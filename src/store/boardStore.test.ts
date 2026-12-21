@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { STORAGE_KEY, useBoardStore } from './boardStore'
+import { DEFAULT_WIP_LIMITS, STORAGE_KEY, isOverWipLimit, useBoardStore } from './boardStore'
 
 const state = () => useBoardStore.getState()
 
@@ -42,5 +42,35 @@ describe('boardStore', () => {
     const id = state().tasks[0].id
     state().renameTask(id, '   ')
     expect(state().tasks[0].title).toBe('そのまま')
+  })
+})
+
+describe('WIP limits', () => {
+  it('sets and clears a WIP limit', () => {
+    state().setWipLimit('doing', 3)
+    expect(state().wipLimits.doing).toBe(3)
+    state().setWipLimit('doing', null)
+    expect(state().wipLimits.doing).toBeNull()
+  })
+
+  it('rejects zero, negative and fractional limits', () => {
+    state().setWipLimit('doing', 2)
+    for (const bad of [0, -1, 1.5, Number.NaN]) state().setWipLimit('doing', bad)
+    expect(state().wipLimits.doing).toBe(2)
+  })
+
+  it('is over the limit only when the count exceeds it', () => {
+    expect(isOverWipLimit(3, 3)).toBe(false)
+    expect(isOverWipLimit(4, 3)).toBe(true)
+    expect(isOverWipLimit(100, null)).toBe(false)
+  })
+
+  it('migrates v1 data without losing tasks', async () => {
+    const task = { id: 'a', title: '旧データ', status: 'doing', createdAt: 1 }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { tasks: [task] }, version: 1 }))
+    await useBoardStore.persist.rehydrate()
+    expect(state().tasks).toEqual([task])
+    expect(state().wipLimits).toEqual(DEFAULT_WIP_LIMITS)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(2)
   })
 })

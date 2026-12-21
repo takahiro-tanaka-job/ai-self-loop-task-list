@@ -1,17 +1,33 @@
 import { useState, type DragEvent } from 'react'
-import { STATUS_LABELS, useBoardStore, type Status } from '../store/boardStore'
+import {
+  STATUS_LABELS,
+  WIP_STATUSES,
+  isOverWipLimit,
+  useBoardStore,
+  type Status,
+  type WipStatus,
+} from '../store/boardStore'
 import { AddTaskForm } from './AddTaskForm'
 import { TASK_DRAG_TYPE } from './dnd'
 import { TaskCard } from './TaskCard'
+import { WipLimitInput } from './WipLimitInput'
+
+const isWipStatus = (status: Status): status is WipStatus =>
+  (WIP_STATUSES as readonly Status[]).includes(status)
 
 const isTaskDrag = (e: DragEvent) => e.dataTransfer.types.includes(TASK_DRAG_TYPE)
 
 export function Column({ status }: { status: Status }) {
   const tasks = useBoardStore((s) => s.tasks)
   const moveTask = useBoardStore((s) => s.moveTask)
+  const wipLimit = useBoardStore((s) => (isWipStatus(status) ? s.wipLimits[status] : null))
   const [dragOver, setDragOver] = useState(false)
   const columnTasks = tasks.filter((t) => t.status === status)
   const label = STATUS_LABELS[status]
+  const overLimit = isOverWipLimit(columnTasks.length, wipLimit)
+  const className = ['column', dragOver && 'drag-over', overLimit && 'over-limit']
+    .filter(Boolean)
+    .join(' ')
 
   const onDragOver = (e: DragEvent<HTMLElement>) => {
     if (!isTaskDrag(e)) return
@@ -37,16 +53,25 @@ export function Column({ status }: { status: Status }) {
 
   return (
     <section
-      className={dragOver ? 'column drag-over' : 'column'}
+      className={className}
       aria-label={label}
       data-testid={`column-${status}`}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
       onDrop={onDrop}
     >
-      <h2>
-        {label} <span className="count">{columnTasks.length}</span>
-      </h2>
+      <div className="column-header">
+        <h2>
+          {label}{' '}
+          <span className="count" data-testid={`count-${status}`}>
+            {wipLimit === null ? columnTasks.length : `${columnTasks.length} / ${wipLimit}`}
+          </span>
+        </h2>
+        {isWipStatus(status) && <WipLimitInput status={status} />}
+      </div>
+      <p className="wip-warning" role="status">
+        {overLimit ? `WIP上限（${wipLimit}）を超えています` : ''}
+      </p>
       {status === 'todo' && <AddTaskForm />}
       <ul className="cards">
         {columnTasks.map((task) => (
