@@ -1,10 +1,10 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterEach, beforeEach } from 'vitest'
-import { useBoardStore } from './store/boardStore'
+import { DEFAULT_WIP_LIMITS, useBoardStore } from './store/boardStore'
 
 beforeEach(() => {
   localStorage.clear()
-  useBoardStore.setState({ tasks: [] })
+  useBoardStore.setState({ tasks: [], wipLimits: DEFAULT_WIP_LIMITS })
 })
 afterEach(() => cleanup())

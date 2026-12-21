@@ -44,3 +44,21 @@ test('ドラッグ＆ドロップで列を移動でき、リロード後も残�
   await page.reload()
   await expect(page.getByTestId('column-done').getByText('ドラッグ')).toBeVisible()
 })
+
+test('WIP上限を超えると警告され、上限はリロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('DoingのWIP上限').fill('1')
+  for (const title of ['作業A', '作業B']) {
+    await page.getByLabel('新しいタスクのタイトル').fill(title)
+    await page.keyboard.press('Enter')
+    await page.getByRole('button', { name: `「${title}」をDoingへ進める` }).click()
+  }
+
+  const doing = page.getByTestId('column-doing')
+  await expect(doing).toHaveClass(/over-limit/)
+  await expect(doing.getByText('WIP上限（1）を超えています')).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByLabel('DoingのWIP上限')).toHaveValue('1')
+  await expect(page.getByTestId('count-doing')).toHaveText('2 / 1')
+})
