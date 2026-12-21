@@ -29,4 +29,18 @@ describe('boardStore', () => {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
     expect(saved.state.tasks[0].title).toBe('保存される')
   })
+
+  it('renames a task with a trimmed title', () => {
+    state().addTask('古いタイトル')
+    const id = state().tasks[0].id
+    state().renameTask(id, '  新しいタイトル  ')
+    expect(state().tasks[0].title).toBe('新しいタイトル')
+  })
+
+  it('ignores a blank rename', () => {
+    state().addTask('そのまま')
+    const id = state().tasks[0].id
+    state().renameTask(id, '   ')
+    expect(state().tasks[0].title).toBe('そのまま')
+  })
 })
