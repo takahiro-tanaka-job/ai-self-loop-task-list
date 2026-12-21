@@ -20,3 +20,4 @@ h1 { font-size: 1.4rem; margin: 0 0 16px; }
 button { padding: 4px 10px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; }
 button:hover { background: #eaeef2; }
 button.danger { color: #cf222e; }
+.card-title-input { padding: 4px 6px; border: 1px solid #0969da; border-radius: 4px; font: inherit; }
