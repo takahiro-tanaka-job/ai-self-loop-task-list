@@ -1,4 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
+import { TASK_DRAG_TYPE } from './dnd'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
 
 export function TaskCard({ task }: { task: Task }) {
@@ -39,7 +40,15 @@ export function TaskCard({ task }: { task: Task }) {
   }
 
   return (
-    <li className="card" data-testid="task-card">
+    <li
+      className="card"
+      data-testid="task-card"
+      draggable={!editing}
+      onDragStart={(e) => {
+        e.dataTransfer.setData(TASK_DRAG_TYPE, task.id)
+        e.dataTransfer.effectAllowed = 'move'
+      }}
+    >
       {editing ? (
         <input
           className="card-title-input"

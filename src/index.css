@@ -21,3 +21,5 @@ button { padding: 4px 10px; border: 1px solid #d0d7de; border-radius: 6px; backg
 button:hover { background: #eaeef2; }
 button.danger { color: #cf222e; }
 .card-title-input { padding: 4px 6px; border: 1px solid #0969da; border-radius: 4px; font: inherit; }
+.card[draggable='true'] { cursor: grab; }
+.column.drag-over { outline: 2px dashed #0969da; outline-offset: -2px; background: #ddf4ff; }
