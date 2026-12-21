@@ -14,6 +14,7 @@ export type Task = {
   id: string
   title: string
   status: Status
+  description: string
   createdAt: number
 }
 
@@ -33,11 +34,14 @@ type BoardState = {
   addTask: (title: string) => void
   moveTask: (id: string, status: Status) => void
   renameTask: (id: string, title: string) => void
+  setDescription: (id: string, description: string) => void
   deleteTask: (id: string) => void
   setWipLimit: (status: WipStatus, limit: number | null) => void
 }
 
-type PersistedV1 = { tasks: Task[] }
+type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits'>
+type PersistedV1 = { tasks: Omit<Task, 'description'>[] }
+type PersistedV2 = { tasks: Omit<Task, 'description'>[]; wipLimits: WipLimits }
 
 export const STORAGE_KEY = 'ai-self-loop-kanban'
 
@@ -52,7 +56,13 @@ export const useBoardStore = create<BoardState>()(
         set((state) => ({
           tasks: [
             ...state.tasks,
-            { id: crypto.randomUUID(), title: trimmed, status: 'todo', createdAt: Date.now() },
+            {
+              id: crypto.randomUUID(),
+              title: trimmed,
+              description: '',
+              status: 'todo',
+              createdAt: Date.now(),
+            },
           ],
         }))
       },
@@ -67,6 +77,12 @@ export const useBoardStore = create<BoardState>()(
           tasks: state.tasks.map((t) => (t.id === id ? { ...t, title: trimmed } : t)),
         }))
       },
+      setDescription: (id, description) =>
+        set((state) => ({
+          tasks: state.tasks.map((t) =>
+            t.id === id ? { ...t, description: description.trim() } : t,
+          ),
+        })),
       deleteTask: (id) =>
         set((state) => ({ tasks: state.tasks.filter((t) => t.id !== id) })),
       setWipLimit: (status, limit) => {
@@ -76,14 +92,19 @@ export const useBoardStore = create<BoardState>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 2,
+      version: 3,
       migrate: (persisted, version) => {
+        let data = persisted
         // v1 -> v2: add WIP limits, keep tasks as they are
         if (version < 2) {
-          const v1 = persisted as PersistedV1
-          return { tasks: v1.tasks ?? [], wipLimits: DEFAULT_WIP_LIMITS }
+          data = { tasks: (data as PersistedV1).tasks ?? [], wipLimits: DEFAULT_WIP_LIMITS }
         }
-        return persisted as Pick<BoardState, 'tasks' | 'wipLimits'>
+        // v2 -> v3: tasks get an empty description
+        if (version < 3) {
+          const v2 = data as PersistedV2
+          data = { ...v2, tasks: v2.tasks.map((t) => ({ ...t, description: '' })) }
+        }
+        return data as PersistedState
       },
     },
   ),
