@@ -1,16 +1,71 @@
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
 
 export function TaskCard({ task }: { task: Task }) {
   const moveTask = useBoardStore((s) => s.moveTask)
+  const renameTask = useBoardStore((s) => s.renameTask)
   const deleteTask = useBoardStore((s) => s.deleteTask)
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState(task.title)
+  const finishedRef = useRef(false)
+  const editButtonRef = useRef<HTMLButtonElement>(null)
   const index = STATUSES.indexOf(task.status)
   const prev = STATUSES[index - 1]
   const next = STATUSES[index + 1]
 
+  const startEditing = () => {
+    finishedRef.current = false
+    setDraft(task.title)
+    setEditing(true)
+  }
+
+  const finishEditing = (save: boolean) => {
+    if (finishedRef.current) return
+    finishedRef.current = true
+    if (save) renameTask(task.id, draft)
+    setEditing(false)
+    // Return focus to the edit button so keyboard users keep their place
+    requestAnimationFrame(() => editButtonRef.current?.focus())
+  }
+
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      finishEditing(true)
+    } else if (e.key === 'Escape') {
+      e.preventDefault()
+      finishEditing(false)
+    }
+  }
+
   return (
     <li className="card" data-testid="task-card">
-      <span className="card-title">{task.title}</span>
+      {editing ? (
+        <input
+          className="card-title-input"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={onKeyDown}
+          onBlur={() => finishEditing(true)}
+          aria-label={`「${task.title}」の新しいタイトル`}
+          autoFocus
+        />
+      ) : (
+        <span className="card-title" onDoubleClick={startEditing}>
+          {task.title}
+        </span>
+      )}
       <div className="card-actions">
+        {!editing && (
+          <button
+            type="button"
+            ref={editButtonRef}
+            onClick={startEditing}
+            aria-label={`「${task.title}」のタイトルを編集`}
+          >
+            編集
+          </button>
+        )}
         {prev && (
           <button
             type="button"

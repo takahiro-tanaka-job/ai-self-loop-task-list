@@ -21,6 +21,7 @@ type BoardState = {
   tasks: Task[]
   addTask: (title: string) => void
   moveTask: (id: string, status: Status) => void
+  renameTask: (id: string, title: string) => void
   deleteTask: (id: string) => void
 }
 
@@ -44,6 +45,13 @@ export const useBoardStore = create<BoardState>()(
         set((state) => ({
           tasks: state.tasks.map((t) => (t.id === id ? { ...t, status } : t)),
         })),
+      renameTask: (id, title) => {
+        const trimmed = title.trim()
+        if (!trimmed) return
+        set((state) => ({
+          tasks: state.tasks.map((t) => (t.id === id ? { ...t, title: trimmed } : t)),
+        }))
+      },
       deleteTask: (id) =>
         set((state) => ({ tasks: state.tasks.filter((t) => t.id !== id) })),
     }),

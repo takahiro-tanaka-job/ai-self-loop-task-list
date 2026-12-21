@@ -13,3 +13,21 @@ test('タスクを追加・移動し、リロード後も保持される', async
   await page.reload()
   await expect(page.getByTestId('column-done').getByText('E2Eのタスク')).toBeVisible()
 })
+
+test('キーボードだけでタイトルを編集でき、リロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('新しいタスクのタイトル').fill('編集前')
+  await page.keyboard.press('Enter')
+
+  await page.getByRole('button', { name: '「編集前」のタイトルを編集' }).focus()
+  await page.keyboard.press('Enter')
+  const input = page.getByLabel('「編集前」の新しいタイトル')
+  await expect(input).toBeFocused()
+  await input.fill('編集後')
+  await page.keyboard.press('Enter')
+
+  await expect(page.getByTestId('column-todo').getByText('編集後')).toBeVisible()
+  await expect(page.getByRole('button', { name: '「編集後」のタイトルを編集' })).toBeFocused()
+  await page.reload()
+  await expect(page.getByTestId('column-todo').getByText('編集後')).toBeVisible()
+})
