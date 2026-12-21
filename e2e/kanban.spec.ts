@@ -31,3 +31,16 @@ test('キーボードだけでタイトルを編集でき、リロード後も�
   await page.reload()
   await expect(page.getByTestId('column-todo').getByText('編集後')).toBeVisible()
 })
+
+test('ドラッグ＆ドロップで列を移動でき、リロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('新しいタスクのタイトル').fill('ドラッグ')
+  await page.keyboard.press('Enter')
+
+  await page.getByTestId('column-todo').getByTestId('task-card').dragTo(page.getByTestId('column-done'))
+  await expect(page.getByTestId('column-done').getByText('ドラッグ')).toBeVisible()
+  await expect(page.getByTestId('column-todo').getByText('ドラッグ')).toHaveCount(0)
+
+  await page.reload()
+  await expect(page.getByTestId('column-done').getByText('ドラッグ')).toBeVisible()
+})
