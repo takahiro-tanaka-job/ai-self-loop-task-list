@@ -118,6 +118,43 @@ test('キーボードだけで説明を書け、リロード後も残る', async
   await expect(page.getByLabel('「説明を書く」の説明', { exact: true })).toHaveValue('受け入れ条件を3つ')
 })
 
+test('「説明あり」からキーボードだけで説明を開き、直して閉じられる', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('新しいタスクのタイトル').fill('資料作成')
+  await page.keyboard.press('Enter')
+  await menuButton(page, '資料作成').click()
+  await page.getByRole('menuitem', { name: '「資料作成」の説明を開く' }).click()
+  await page.keyboard.type('3ページで')
+  await page.keyboard.press('Tab')
+  await page.reload()
+
+  const openButton = page.getByRole('button', { name: '説明あり：「資料作成」の説明を開く' })
+  const field = page.getByLabel('「資料作成」の説明', { exact: true })
+  await openButton.focus()
+  await page.keyboard.press('Enter')
+  await expect(field).toBeFocused()
+  await expect(field).toHaveValue('3ページで')
+
+  await page.keyboard.press('End')
+  await page.keyboard.type('まとめる')
+  await page.keyboard.press('Shift+Tab')
+  await expect(page.getByRole('button', { name: '「資料作成」の説明を閉じる' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(field).toHaveCount(0)
+  await expect(openButton).toBeFocused()
+
+  await page.reload()
+  await openButton.click()
+  await expect(field).toHaveValue('3ページでまとめる')
+
+  // Emptying it by mouse removes the button without losing the keyboard position
+  await field.fill('')
+  await page.getByRole('button', { name: '「資料作成」の説明を閉じる' }).click()
+  await expect(field).toHaveCount(0)
+  await expect(openButton).toHaveCount(0)
+  await expect(menuButton(page, '資料作成')).toBeFocused()
+})
+
 test('削除をキーボードで取り消せ、リロード後も残る', async ({ page }) => {
   await page.goto('./')
   for (const title of ['一番目', '二番目']) {
