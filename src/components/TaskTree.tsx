@@ -1,5 +1,5 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
-import { useBoardStore } from '../store/boardStore'
+import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { STATUS_LABELS, useBoardStore } from '../store/boardStore'
 import {
   buildHierarchy,
   countProgress,
@@ -12,6 +12,7 @@ import { isShown } from '../store/search'
 import { OpenSubtasks } from './OpenSubtasks'
 import { PriorityBadge } from './PriorityBadge'
 import { StatusBadge } from './StatusBadge'
+import { StatusSwitch } from './StatusSwitch'
 
 const isOnBoard = (node: TaskNode): boolean => !node.archived || node.children.some(isOnBoard)
 
@@ -28,6 +29,7 @@ export function TaskTree() {
   const collapsedIds = useBoardStore((s) => s.collapsedIds)
   const setCollapsedIds = useBoardStore((s) => s.setCollapsedIds)
   const [focusedId, setFocusedId] = useState<string | null>(null)
+  const treeId = useId()
   const treeRef = useRef<HTMLDivElement>(null)
 
   const all = buildHierarchy(tasks, archived).tree
@@ -53,6 +55,8 @@ export function TaskTree() {
   }
 
   const onKeyDown = (e: KeyboardEvent, row: TreeRow) => {
+    // Keys pressed on a status button belong to that button
+    if (e.target !== e.currentTarget) return
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
     const { id } = row.node.task
     const index = rows.indexOf(row)
@@ -104,11 +108,14 @@ export function TaskTree() {
             const { task, archived: isArchived, children } = row.node
             const isParent = children.length > 0
             const isCollapsed = collapsed.has(task.id)
+            const tabIndex = row === tabStop ? 0 : -1
+            const infoId = `${treeId}-${task.id}`
             const { done, total: below } = countProgress(children)
             return (
               <div
                 key={task.id}
                 role="treeitem"
+                aria-labelledby={infoId}
                 aria-level={row.level}
                 aria-posinset={row.position}
                 aria-setsize={row.siblingCount}
@@ -116,7 +123,7 @@ export function TaskTree() {
                 className={searching && !isMatch(row.node) ? 'tree-row context' : 'tree-row'}
                 style={{ paddingLeft: `${(row.level - 1) * 20 + 4}px` }}
                 data-task-id={task.id}
-                tabIndex={row === tabStop ? 0 : -1}
+                tabIndex={tabIndex}
                 onFocus={() => setFocusedId(task.id)}
                 onKeyDown={(e) => onKeyDown(e, row)}
               >
@@ -127,16 +134,24 @@ export function TaskTree() {
                 >
                   {isParent && (isCollapsed ? '▸' : '▾')}
                 </span>
-                <span className="tree-title">{task.title}</span>
-                <PriorityBadge priority={task.priority} />
-                <StatusBadge status={task.status} archived={isArchived} />
-                {isParent && !searching && (
-                  <span className="tree-progress">
-                    子タスク {done}/{below} 完了
-                  </span>
-                )}
-                {/* A search leaves out subtasks, so the count would be wrong */}
-                {!searching && <OpenSubtasks task={task} nodes={children} />}
+                {/* Names the row, so the status buttons are not read out with every row */}
+                <span className="tree-info" id={infoId}>
+                  <span className="tree-title">{task.title}</span>
+                  <PriorityBadge priority={task.priority} />
+                  {isArchived ? (
+                    <StatusBadge status={task.status} archived />
+                  ) : (
+                    <span className="visually-hidden">{STATUS_LABELS[task.status]}</span>
+                  )}
+                  {isParent && !searching && (
+                    <span className="tree-progress">
+                      子タスク {done}/{below} 完了
+                    </span>
+                  )}
+                  {/* A search leaves out subtasks, so the count would be wrong */}
+                  {!searching && <OpenSubtasks task={task} nodes={children} />}
+                </span>
+                {!isArchived && <StatusSwitch task={task} tabIndex={tabIndex} />}
               </div>
             )
           })}
