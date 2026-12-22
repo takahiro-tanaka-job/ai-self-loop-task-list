@@ -3,8 +3,9 @@ import { AddSubtaskForm } from './AddSubtaskForm'
 import { CardMenu } from './CardMenu'
 import { TASK_DRAG_TYPE } from './dnd'
 import { Subtasks } from './Subtasks'
+import { useNow } from './useNow'
 import type { TaskNode } from '../store/hierarchy'
-import { cycleTimeMs, formatDuration, leadTimeMs } from '../store/leadTime'
+import { cycleTimeMs, formatDuration, isStalled, leadTimeMs, workAgeMs } from '../store/leadTime'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
 
 type Props = {
@@ -33,6 +34,11 @@ export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTar
   const cardRef = useRef<HTMLLIElement>(null)
   const leadTime = leadTimeMs(task)
   const cycleTime = cycleTimeMs(task)
+  const workAge = workAgeMs(task, useNow())
+  const stalled = isStalled(workAge)
+  const className = ['card', isDropTarget && 'drop-before', stalled && 'stalled']
+    .filter(Boolean)
+    .join(' ')
   const index = STATUSES.indexOf(task.status)
   const prev = STATUSES[index - 1]
   const next = STATUSES[index + 1]
@@ -77,7 +83,7 @@ export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTar
   return (
     <li
       ref={cardRef}
-      className={isDropTarget ? 'card drop-before' : 'card'}
+      className={className}
       data-testid="task-card"
       data-task-id={task.id}
       draggable={!editing}
@@ -117,6 +123,12 @@ export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTar
         />
       ) : (
         task.description && <span className="has-description">説明あり</span>
+      )}
+      {workAge !== null && (
+        <span className="work-age">
+          {stalled && <strong className="stalled-label">滞留</strong>} 着手から{' '}
+          {formatDuration(workAge)}
+        </span>
       )}
       {leadTime !== null && (
         <span className="lead-time">リードタイム {formatDuration(leadTime)}</span>
