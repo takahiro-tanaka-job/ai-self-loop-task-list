@@ -10,17 +10,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - name: docs/ が最新のビルドと一致するか確認
-        run: |
-          npm run build
-          git add -A docs
-          git diff --cached --exit-code --stat docs || (echo "::error::docs/ is stale. Run 'npm run build' and commit docs/." && exit 1)
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: 案のフォルダが決まった形か確認
+        run: python3 scripts/check_proposals.py

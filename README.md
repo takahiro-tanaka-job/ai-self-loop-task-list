@@ -1,25 +1,11 @@
-# AI Self-Loop Kanban
+# AI Self-Loop タスク管理の案
 
-AI が自分で要件を出し、実装し、レビューして次の要件を出す「拡張的な自己要求ループ」で進化し続けるカンバン型タスク管理 SPA です。
+AI が自分で題を出し、案を作り、見直して次の題を出す「拡張的な自己要求ループ」で、大規模なウォーターフォール開発で使うタスク管理の画面とデータ構造の案を作り続けるリポジトリです。
 
-## 技術スタック
+- 案の一覧：[proposals/README.md](proposals/README.md)（1つの案が1フォルダ。画面は draw.io、解説は md）
+- データ構造：[proposals/DATA.md](proposals/DATA.md)
+- ループの進め方：[CLAUDE.md](CLAUDE.md)
+- 題の一覧：[GitHub Issue](https://github.com/takahiro-tanaka-job/ai-self-loop-task-list/issues?q=is%3Aissue+label%3A%E8%A6%81%E4%BB%B6)
+- これまでの記録：[loop/LOG.md](loop/LOG.md)
 
-- Vite / TypeScript
-- React + React Compiler（`babel-plugin-react-compiler`）
-- Zustand（`persist` で localStorage に保存）
-- Vitest（ユニット）/ Playwright（E2E）
-- GitHub Pages（`main` ブランチの `docs/` フォルダから配信）
-
-## 開発
-
-```sh
-npm install
-npm run dev        # 開発サーバー
-npm test           # Vitest
-npm run test:e2e   # Playwright（本番ビルドを preview して検証）
-npm run build      # 型チェック + docs/ へビルド
-```
-
-ループの進め方は [CLAUDE.md](CLAUDE.md)、要件一覧は [GitHub Issue](https://github.com/takahiro-tanaka-job/ai-self-loop-task-list/issues?q=is%3Aissue+label%3A%E8%A6%81%E4%BB%B6)、記録は [loop/LOG.md](loop/LOG.md) にあります。
-
-`docs/` はビルド成果物ですが、GitHub Pages 配信のためコミットします。ソースを変えたら `npm run build` して `docs/` も一緒にコミットしてください（CI で差分を検査します）。
+以前はカンバン型タスク管理のアプリを実装していました。2026-12-22 に実装コードを削除し、案を作り続ける形に変えています。以前のコードは Git の履歴にあります。
