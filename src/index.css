@@ -12,7 +12,8 @@ h1 { font-size: 1.4rem; margin: 0 0 16px; }
 .column h2 { font-size: 1rem; margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
 .count { white-space: nowrap; background: #d0d7de; border-radius: 999px; padding: 0 8px; font-size: 0.8rem; }
 .add-form { display: flex; gap: 6px; margin-bottom: 8px; }
-.add-form input { flex: 1; padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; }
+.add-form input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; }
+.add-form button { flex: none; white-space: nowrap; }
 .cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .card { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
 .card-title { overflow-wrap: anywhere; }
