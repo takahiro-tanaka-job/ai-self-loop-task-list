@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { TASK_DRAG_TYPE } from './dnd'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
 
@@ -6,6 +6,10 @@ export function TaskCard({ task }: { task: Task }) {
   const moveTask = useBoardStore((s) => s.moveTask)
   const renameTask = useBoardStore((s) => s.renameTask)
   const deleteTask = useBoardStore((s) => s.deleteTask)
+  const setDescription = useBoardStore((s) => s.setDescription)
+  const [descriptionOpen, setDescriptionOpen] = useState(false)
+  const [descriptionDraft, setDescriptionDraft] = useState(task.description)
+  const descriptionId = useId()
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(task.title)
   const finishedRef = useRef(false)
@@ -27,6 +31,11 @@ export function TaskCard({ task }: { task: Task }) {
     setEditing(false)
     // Return focus to the edit button so keyboard users keep their place
     requestAnimationFrame(() => editButtonRef.current?.focus())
+  }
+
+  const toggleDescription = () => {
+    if (!descriptionOpen) setDescriptionDraft(task.description)
+    setDescriptionOpen(!descriptionOpen)
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -64,7 +73,30 @@ export function TaskCard({ task }: { task: Task }) {
           {task.title}
         </span>
       )}
+      {descriptionOpen ? (
+        <textarea
+          id={descriptionId}
+          className="card-description-input"
+          value={descriptionDraft}
+          onChange={(e) => setDescriptionDraft(e.target.value)}
+          onBlur={() => setDescription(task.id, descriptionDraft)}
+          placeholder="完了条件やメモ"
+          rows={3}
+          aria-label={`「${task.title}」の説明`}
+        />
+      ) : (
+        task.description && <span className="has-description">説明あり</span>
+      )}
       <div className="card-actions">
+        <button
+          type="button"
+          onClick={toggleDescription}
+          aria-expanded={descriptionOpen}
+          aria-controls={descriptionOpen ? descriptionId : undefined}
+          aria-label={`「${task.title}」の説明を${descriptionOpen ? '閉じる' : '開く'}`}
+        >
+          説明
+        </button>
         {!editing && (
           <button
             type="button"
