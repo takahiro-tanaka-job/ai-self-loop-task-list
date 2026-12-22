@@ -11,6 +11,7 @@ beforeEach(() => {
     wipLimits: DEFAULT_WIP_LIMITS,
     lastDeleted: null,
     lastArchived: null,
+    query: '',
   })
 })
 afterEach(() => cleanup())

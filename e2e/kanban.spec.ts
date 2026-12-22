@@ -229,3 +229,26 @@ test('幅768pxでもカードのボタンは1行に収まり、メニューは�
   await expect(menu).toHaveCount(0)
   await expect(menuButton(page, '狭い列')).toBeFocused()
 })
+
+test('キーワードで絞り込み、Esc とリロードで全件表示に戻る', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['API 設計', '画面', 'API テスト'])
+  await page.getByRole('button', { name: '「API テスト」をDoingへ進める' }).click()
+
+  const titles = page.locator('.card-title')
+  const search = page.getByLabel('タスクを検索')
+  await search.fill('ａｐｉ')
+  await expect(titles).toHaveText(['API 設計', 'API テスト'])
+  await expect(page.getByRole('status', { name: '検索結果' })).toHaveText('2件見つかりました')
+  await expect(page.getByTestId('count-todo')).toHaveText('2')
+
+  await page.keyboard.press('Escape')
+  await expect(titles).toHaveCount(3)
+  await expect(search).toBeFocused()
+
+  await search.fill('画面')
+  await expect(titles).toHaveText(['画面'])
+  await page.reload()
+  await expect(search).toHaveValue('')
+  await expect(titles).toHaveCount(3)
+})
