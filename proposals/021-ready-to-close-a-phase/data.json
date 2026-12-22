@@ -1,0 +1,936 @@
+{
+ "examples": [
+  {
+   "name": "製造を終える前",
+   "screens": [
+    "screen-1.drawio.svg",
+    "screen-2.drawio.svg",
+    "screen-3.drawio.svg",
+    "screen-4.drawio.svg"
+   ],
+   "tasks": [
+    {
+     "title": "要件を決める",
+     "counts": { "total": 64, "done": 64, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+     "children": [
+      {
+       "title": "業務の流れ",
+       "counts": { "total": 38, "done": 38, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+       "children": [
+        {
+         "unnamedTasks": 38,
+         "status": "done",
+         "counts": { "total": 38, "done": 38, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        }
+       ]
+      },
+      {
+       "title": "処理の速さ",
+       "counts": { "total": 9, "done": 9, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+       "children": [
+        {
+         "unnamedTasks": 9,
+         "status": "done",
+         "counts": { "total": 9, "done": 9, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        }
+       ]
+      },
+      {
+       "title": "帳票の一覧",
+       "counts": { "total": 17, "done": 17, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+       "children": [
+        {
+         "unnamedTasks": 17,
+         "status": "done",
+         "counts": { "total": 17, "done": 17, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "基本設計",
+     "counts": { "total": 118, "done": 118, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+     "children": [
+      {
+       "title": "画面の設計",
+       "counts": { "total": 46, "done": 46, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+       "children": [
+        {
+         "unnamedTasks": 46,
+         "status": "done",
+         "counts": { "total": 46, "done": 46, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        }
+       ]
+      },
+      {
+       "title": "データベースの設計",
+       "counts": { "total": 31, "done": 31, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+       "children": [
+        {
+         "title": "消費税の端数の持ち方を決め直す",
+         "status": "done",
+         "doneDaysAgo": 2
+        },
+        {
+         "unnamedTasks": 30,
+         "status": "done",
+         "counts": { "total": 30, "done": 30, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        }
+       ]
+      },
+      {
+       "title": "外部との接続の設計",
+       "counts": { "total": 25, "done": 25, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+       "children": [
+        {
+         "unnamedTasks": 25,
+         "status": "done",
+         "counts": { "total": 25, "done": 25, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        }
+       ]
+      },
+      {
+       "title": "帳票の設計",
+       "counts": { "total": 16, "done": 16, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+       "children": [
+        {
+         "unnamedTasks": 16,
+         "status": "done",
+         "counts": { "total": 16, "done": 16, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "画面の見本",
+     "counts": { "total": 9, "done": 9, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+     "children": [
+      {
+       "unnamedTasks": 9,
+       "status": "done",
+       "counts": { "total": 9, "done": 9, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+      }
+     ]
+    },
+    {
+     "title": "開発環境の更新",
+     "status": "done"
+    },
+    {
+     "title": "サーバーの調達",
+     "counts": { "total": 6, "done": 6, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+     "children": [
+      {
+       "unnamedTasks": 6,
+       "status": "done",
+       "counts": { "total": 6, "done": 6, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+      }
+     ]
+    },
+    {
+     "title": "製造",
+     "counts": { "total": 297, "done": 285, "doing": 4, "stuck": 1, "ready": 7, "waiting": 1 },
+     "children": [
+      {
+       "title": "受注と出荷",
+       "counts": { "total": 98, "done": 94, "doing": 2, "stuck": 0, "ready": 2, "waiting": 0 },
+       "children": [
+        {
+         "title": "受注の登録",
+         "counts": { "total": 35, "done": 34, "doing": 1, "stuck": 0, "ready": 0, "waiting": 0 },
+         "children": [
+          {
+           "title": "受注の一覧の読み込みを直す",
+           "status": "doing",
+           "startedDaysAgo": 2
+          },
+          {
+           "unnamedTasks": 34,
+           "status": "done",
+           "counts": { "total": 34, "done": 34, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        },
+        {
+         "title": "受注の変更と取消",
+         "counts": { "total": 22, "done": 20, "doing": 1, "stuck": 0, "ready": 1, "waiting": 0 },
+         "children": [
+          {
+           "title": "取消の理由を残す",
+           "status": "doing",
+           "startedDaysAgo": 3
+          },
+          {
+           "title": "変更の履歴を出す",
+           "status": "todo"
+          },
+          {
+           "unnamedTasks": 20,
+           "status": "done",
+           "counts": { "total": 20, "done": 20, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        },
+        {
+         "title": "出荷の指示",
+         "counts": { "total": 41, "done": 40, "doing": 0, "stuck": 0, "ready": 1, "waiting": 0 },
+         "children": [
+          {
+           "title": "出荷の一覧の絞り込みを直す",
+           "status": "todo"
+          },
+          {
+           "unnamedTasks": 40,
+           "status": "done",
+           "counts": { "total": 40, "done": 40, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "在庫と引当",
+       "counts": { "total": 66, "done": 63, "doing": 1, "stuck": 1, "ready": 1, "waiting": 1 },
+       "children": [
+        {
+         "title": "引当の計算",
+         "counts": { "total": 13, "done": 11, "doing": 1, "stuck": 1, "ready": 0, "waiting": 1 },
+         "children": [
+          {
+           "title": "同時更新の制御",
+           "status": "doing",
+           "startedDaysAgo": 9
+          },
+          {
+           "title": "引当の解除",
+           "status": "todo"
+          },
+          {
+           "unnamedTasks": 11,
+           "status": "done",
+           "counts": { "total": 11, "done": 11, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        },
+        {
+         "title": "在庫の受け払い",
+         "counts": { "total": 17, "done": 17, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+         "children": [
+          {
+           "unnamedTasks": 17,
+           "status": "done",
+           "counts": { "total": 17, "done": 17, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        },
+        {
+         "title": "倉庫との連携",
+         "counts": { "total": 22, "done": 22, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+         "children": [
+          {
+           "unnamedTasks": 22,
+           "status": "done",
+           "counts": { "total": 22, "done": 22, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        },
+        {
+         "title": "棚卸",
+         "counts": { "total": 14, "done": 13, "doing": 0, "stuck": 0, "ready": 1, "waiting": 0 },
+         "children": [
+          {
+           "title": "棚卸の差異を出す",
+           "status": "todo"
+          },
+          {
+           "unnamedTasks": 13,
+           "status": "done",
+           "counts": { "total": 13, "done": 13, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "請求と入金",
+       "counts": { "total": 58, "done": 54, "doing": 0, "stuck": 0, "ready": 4, "waiting": 0 },
+       "children": [
+        {
+         "title": "請求書の作成",
+         "counts": { "total": 26, "done": 26, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+         "children": [
+          {
+           "title": "金額の計算",
+           "counts": { "total": 18, "done": 18, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+           "children": [
+            {
+             "unnamedTasks": 18,
+             "status": "done",
+             "counts": { "total": 18, "done": 18, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+            }
+           ]
+          },
+          {
+           "title": "書式",
+           "counts": { "total": 8, "done": 8, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+           "children": [
+            {
+             "unnamedTasks": 8,
+             "status": "done",
+             "counts": { "total": 8, "done": 8, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "title": "入金の消し込み",
+         "counts": { "total": 20, "done": 16, "doing": 0, "stuck": 0, "ready": 4, "waiting": 0 },
+         "children": [
+          {
+           "title": "端数の差額を寄せる",
+           "status": "todo"
+          },
+          {
+           "title": "一部入金を割り振る",
+           "status": "todo"
+          },
+          {
+           "unnamedTasks": 2,
+           "status": "todo",
+           "counts": { "total": 2, "done": 0, "doing": 0, "stuck": 0, "ready": 2, "waiting": 0 }
+          },
+          {
+           "unnamedTasks": 16,
+           "status": "done",
+           "counts": { "total": 16, "done": 16, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        },
+        {
+         "title": "売掛の締め",
+         "counts": { "total": 12, "done": 12, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+         "children": [
+          {
+           "unnamedTasks": 12,
+           "status": "done",
+           "counts": { "total": 12, "done": 12, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "帳票",
+       "counts": { "total": 44, "done": 43, "doing": 1, "stuck": 0, "ready": 0, "waiting": 0 },
+       "children": [
+        {
+         "title": "月次の帳票",
+         "counts": { "total": 26, "done": 26, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+         "children": [
+          {
+           "unnamedTasks": 26,
+           "status": "done",
+           "counts": { "total": 26, "done": 26, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        },
+        {
+         "title": "日次の帳票",
+         "counts": { "total": 18, "done": 17, "doing": 1, "stuck": 0, "ready": 0, "waiting": 0 },
+         "children": [
+          {
+           "title": "日報の並び順をそろえる",
+           "status": "doing",
+           "startedDaysAgo": 1
+          },
+          {
+           "title": "売上の日報",
+           "counts": { "total": 5, "done": 5, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+           "children": [
+            {
+             "unnamedTasks": 5,
+             "status": "done",
+             "counts": { "total": 5, "done": 5, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+            }
+           ]
+          },
+          {
+           "unnamedTasks": 12,
+           "status": "done",
+           "counts": { "total": 12, "done": 12, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "共通部品",
+       "counts": { "total": 31, "done": 31, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+       "children": [
+        {
+         "unnamedTasks": 31,
+         "status": "done",
+         "counts": { "total": 31, "done": 31, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "顧客からの追加要望",
+     "counts": { "total": 23, "done": 12, "doing": 4, "stuck": 0, "ready": 7, "waiting": 0 },
+     "children": [
+      {
+       "unnamedTasks": 12,
+       "status": "done",
+       "counts": { "total": 12, "done": 12, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+      },
+      {
+       "unnamedTasks": 4,
+       "status": "doing",
+       "counts": { "total": 4, "done": 0, "doing": 4, "stuck": 0, "ready": 0, "waiting": 0 }
+      },
+      {
+       "unnamedTasks": 7,
+       "status": "todo",
+       "counts": { "total": 7, "done": 0, "doing": 0, "stuck": 0, "ready": 7, "waiting": 0 }
+      }
+     ]
+    },
+    {
+     "title": "データ移行の準備",
+     "counts": { "total": 88, "done": 70, "doing": 5, "stuck": 1, "ready": 13, "waiting": 0 },
+     "children": [
+      {
+       "title": "文字の変換表を作る",
+       "status": "doing",
+       "startedDaysAgo": 11
+      },
+      {
+       "unnamedTasks": 4,
+       "status": "doing",
+       "counts": { "total": 4, "done": 0, "doing": 4, "stuck": 0, "ready": 0, "waiting": 0 }
+      },
+      {
+       "unnamedTasks": 13,
+       "status": "todo",
+       "counts": { "total": 13, "done": 0, "doing": 0, "stuck": 0, "ready": 13, "waiting": 0 }
+      },
+      {
+       "unnamedTasks": 70,
+       "status": "done",
+       "counts": { "total": 70, "done": 70, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+      }
+     ]
+    },
+    {
+     "title": "過去の伝票の移行",
+     "counts": { "total": 110, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 110 },
+     "children": [
+      {
+       "unnamedTasks": 110,
+       "status": "todo",
+       "counts": { "total": 110, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 110 }
+      }
+     ]
+    },
+    {
+     "title": "テストの計画",
+     "counts": { "total": 45, "done": 45, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 },
+     "children": [
+      {
+       "unnamedTasks": 45,
+       "status": "done",
+       "counts": { "total": 45, "done": 45, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+      }
+     ]
+    },
+    {
+     "title": "結合の確認",
+     "counts": { "total": 197, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 197 },
+     "children": [
+      {
+       "title": "受注から出荷まで",
+       "counts": { "total": 72, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 72 },
+       "children": [
+        {
+         "title": "受注を登録する",
+         "counts": { "total": 28, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 28 },
+         "children": [
+          {
+           "unnamedTasks": 28,
+           "status": "todo",
+           "counts": { "total": 28, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 28 }
+          }
+         ]
+        },
+        {
+         "title": "変更と取消をする",
+         "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 14 },
+         "children": [
+          {
+           "unnamedTasks": 14,
+           "status": "todo",
+           "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 14 }
+          }
+         ]
+        },
+        {
+         "title": "出荷する",
+         "counts": { "total": 30, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 30 },
+         "children": [
+          {
+           "unnamedTasks": 30,
+           "status": "todo",
+           "counts": { "total": 30, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 30 }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "在庫の動き",
+       "counts": { "total": 48, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 48 },
+       "children": [
+        {
+         "unnamedTasks": 48,
+         "status": "todo",
+         "counts": { "total": 48, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 48 }
+        }
+       ]
+      },
+      {
+       "title": "請求から入金まで",
+       "counts": { "total": 51, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 51 },
+       "children": [
+        {
+         "unnamedTasks": 51,
+         "status": "todo",
+         "counts": { "total": 51, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 51 }
+        }
+       ]
+      },
+      {
+       "title": "帳票の突き合わせ",
+       "counts": { "total": 26, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 26 },
+       "children": [
+        {
+         "unnamedTasks": 26,
+         "status": "todo",
+         "counts": { "total": 26, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 26 }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "性能の確認",
+     "counts": { "total": 40, "done": 5, "doing": 4, "stuck": 0, "ready": 17, "waiting": 14 },
+     "children": [
+      {
+       "title": "画面の応答",
+       "counts": { "total": 16, "done": 5, "doing": 4, "stuck": 0, "ready": 7, "waiting": 0 },
+       "children": [
+        {
+         "title": "受注の一覧を開く",
+         "status": "doing",
+         "startedDaysAgo": 4
+        },
+        {
+         "title": "出荷の一覧を開く",
+         "status": "doing",
+         "startedDaysAgo": 3
+        },
+        {
+         "unnamedTasks": 2,
+         "status": "doing",
+         "counts": { "total": 2, "done": 0, "doing": 2, "stuck": 0, "ready": 0, "waiting": 0 }
+        },
+        {
+         "unnamedTasks": 7,
+         "status": "todo",
+         "counts": { "total": 7, "done": 0, "doing": 0, "stuck": 0, "ready": 7, "waiting": 0 }
+        },
+        {
+         "unnamedTasks": 5,
+         "status": "done",
+         "counts": { "total": 5, "done": 5, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        }
+       ]
+      },
+      {
+       "title": "夜間処理の時間",
+       "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 14 },
+       "children": [
+        {
+         "unnamedTasks": 14,
+         "status": "todo",
+         "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 14 }
+        }
+       ]
+      },
+      {
+       "title": "同時の接続",
+       "counts": { "total": 10, "done": 0, "doing": 0, "stuck": 0, "ready": 10, "waiting": 0 },
+       "children": [
+        {
+         "unnamedTasks": 10,
+         "status": "todo",
+         "counts": { "total": 10, "done": 0, "doing": 0, "stuck": 0, "ready": 10, "waiting": 0 }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "受け入れの確認",
+     "counts": { "total": 48, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 48 },
+     "children": [
+      {
+       "unnamedTasks": 48,
+       "status": "todo",
+       "counts": { "total": 48, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 48 }
+      }
+     ]
+    },
+    {
+     "title": "切替",
+     "counts": { "total": 35, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 35 },
+     "children": [
+      {
+       "unnamedTasks": 35,
+       "status": "todo",
+       "counts": { "total": 35, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 35 }
+      }
+     ]
+    },
+    {
+     "title": "利用者の教育",
+     "counts": { "total": 12, "done": 3, "doing": 2, "stuck": 0, "ready": 3, "waiting": 4 },
+     "children": [
+      {
+       "title": "教材",
+       "counts": { "total": 8, "done": 3, "doing": 2, "stuck": 0, "ready": 3, "waiting": 0 },
+       "children": [
+        {
+         "unnamedTasks": 3,
+         "status": "done",
+         "counts": { "total": 3, "done": 3, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0 }
+        },
+        {
+         "unnamedTasks": 2,
+         "status": "doing",
+         "counts": { "total": 2, "done": 0, "doing": 2, "stuck": 0, "ready": 0, "waiting": 0 }
+        },
+        {
+         "unnamedTasks": 3,
+         "status": "todo",
+         "counts": { "total": 3, "done": 0, "doing": 0, "stuck": 0, "ready": 3, "waiting": 0 }
+        }
+       ]
+      },
+      {
+       "title": "説明会",
+       "counts": { "total": 4, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 4 },
+       "children": [
+        {
+         "unnamedTasks": 4,
+         "status": "todo",
+         "counts": { "total": 4, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 4 }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "運用の引き継ぎ",
+     "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 14 },
+     "children": [
+      {
+       "unnamedTasks": 14,
+       "status": "todo",
+       "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 14 }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "要件を決める",
+     "to": "基本設計",
+     "kind": "precedes"
+    },
+    {
+     "from": "基本設計",
+     "to": "製造",
+     "kind": "precedes"
+    },
+    {
+     "from": "サーバーの調達",
+     "to": "性能の確認",
+     "kind": "precedes"
+    },
+    {
+     "from": "製造 › 受注と出荷 › 受注の登録",
+     "to": "性能の確認 › 画面の応答",
+     "kind": "precedes"
+    },
+    {
+     "from": "製造 › 受注と出荷 › 出荷の指示",
+     "to": "性能の確認 › 画面の応答",
+     "kind": "precedes"
+    },
+    {
+     "from": "製造 › 在庫と引当",
+     "to": "性能の確認 › 夜間処理の時間",
+     "kind": "precedes",
+     "waiting": 14
+    },
+    {
+     "from": "製造",
+     "to": "結合の確認",
+     "kind": "precedes",
+     "waiting": 197
+    },
+    {
+     "from": "テストの計画",
+     "to": "結合の確認",
+     "kind": "precedes"
+    },
+    {
+     "from": "結合の確認",
+     "to": "受け入れの確認",
+     "kind": "precedes",
+     "waiting": 48
+    },
+    {
+     "from": "性能の確認",
+     "to": "受け入れの確認",
+     "kind": "precedes",
+     "waiting": 48
+    },
+    {
+     "from": "顧客からの追加要望",
+     "to": "受け入れの確認",
+     "kind": "precedes",
+     "waiting": 48
+    },
+    {
+     "from": "データ移行の準備",
+     "to": "過去の伝票の移行",
+     "kind": "precedes",
+     "waiting": 110
+    },
+    {
+     "from": "過去の伝票の移行",
+     "to": "切替",
+     "kind": "precedes",
+     "waiting": 35
+    },
+    {
+     "from": "受け入れの確認",
+     "to": "切替",
+     "kind": "precedes",
+     "waiting": 35
+    },
+    {
+     "from": "受け入れの確認",
+     "to": "利用者の教育 › 説明会",
+     "kind": "precedes",
+     "waiting": 4
+    },
+    {
+     "from": "切替",
+     "to": "運用の引き継ぎ",
+     "kind": "precedes",
+     "waiting": 14
+    },
+    {
+     "from": "製造 › 在庫と引当 › 引当の計算 › 同時更新の制御",
+     "to": "製造 › 在庫と引当 › 引当の計算 › 引当の解除",
+     "kind": "precedes",
+     "waiting": 1
+    },
+    {
+     "from": "受け入れの確認",
+     "to": "要件を決める",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 受注から出荷まで",
+     "to": "基本設計 › 画面の設計",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 在庫の動き",
+     "to": "基本設計 › データベースの設計",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 在庫の動き",
+     "to": "基本設計 › 外部との接続の設計",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 受注から出荷まで › 受注を登録する",
+     "to": "製造 › 受注と出荷 › 受注の登録",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 受注から出荷まで › 受注を登録する",
+     "to": "製造 › 共通部品",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 受注から出荷まで › 変更と取消をする",
+     "to": "製造 › 受注と出荷 › 受注の変更と取消",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 受注から出荷まで › 出荷する",
+     "to": "製造 › 受注と出荷 › 出荷の指示",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 在庫の動き",
+     "to": "製造 › 在庫と引当 › 引当の計算",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 在庫の動き",
+     "to": "製造 › 在庫と引当 › 在庫の受け払い",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 在庫の動き",
+     "to": "製造 › 在庫と引当 › 倉庫との連携",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 請求から入金まで",
+     "to": "製造 › 請求と入金",
+     "kind": "verifies"
+    },
+    {
+     "from": "結合の確認 › 帳票の突き合わせ",
+     "to": "製造 › 帳票 › 月次の帳票",
+     "kind": "verifies"
+    },
+    {
+     "from": "性能の確認 › 画面の応答 › 受注の一覧を開く",
+     "to": "製造 › 受注と出荷 › 受注の登録 › 受注の一覧の読み込みを直す",
+     "kind": "reworks"
+    },
+    {
+     "from": "性能の確認 › 画面の応答 › 出荷の一覧を開く",
+     "to": "製造 › 受注と出荷 › 出荷の指示 › 出荷の一覧の絞り込みを直す",
+     "kind": "reworks"
+    },
+    {
+     "from": "基本設計 › データベースの設計 › 消費税の端数の持ち方を決め直す",
+     "to": "製造 › 請求と入金 › 請求書の作成",
+     "kind": "revisits",
+     "decision": "open"
+    },
+    {
+     "from": "基本設計 › データベースの設計 › 消費税の端数の持ち方を決め直す",
+     "to": "製造 › 請求と入金 › 請求書の作成 › 書式",
+     "kind": "revisits",
+     "decision": "keep"
+    },
+    {
+     "from": "基本設計 › データベースの設計 › 消費税の端数の持ち方を決め直す",
+     "to": "製造 › 請求と入金 › 入金の消し込み",
+     "kind": "revisits",
+     "decision": "keep"
+    },
+    {
+     "from": "基本設計 › データベースの設計 › 消費税の端数の持ち方を決め直す",
+     "to": "製造 › 請求と入金 › 売掛の締め",
+     "kind": "revisits",
+     "decision": "open"
+    },
+    {
+     "from": "基本設計 › データベースの設計 › 消費税の端数の持ち方を決め直す",
+     "to": "製造 › 帳票 › 日次の帳票 › 売上の日報",
+     "kind": "revisits",
+     "decision": "open"
+    },
+    {
+     "from": "基本設計 › データベースの設計 › 消費税の端数の持ち方を決め直す",
+     "to": "製造 › 帳票 › 月次の帳票",
+     "kind": "revisits",
+     "decision": "keep"
+    }
+   ],
+   "decisions": [
+    {
+     "to": "結合の確認 › 受注から出荷まで › 受注を登録する",
+     "waitsFor": [
+      "製造 › 受注と出荷 › 受注の登録",
+      "製造 › 共通部品"
+     ]
+    },
+    {
+     "to": "結合の確認 › 受注から出荷まで › 変更と取消をする",
+     "waitsFor": [
+      "製造 › 受注と出荷 › 受注の変更と取消"
+     ],
+     "skip": [
+      "取消の理由を残す",
+      "変更の履歴を出す"
+     ]
+    },
+    {
+     "to": "結合の確認 › 受注から出荷まで › 出荷する",
+     "waitsFor": [
+      "製造 › 受注と出荷 › 出荷の指示"
+     ]
+    },
+    {
+     "to": "結合の確認 › 在庫の動き",
+     "waitsFor": [
+      "製造 › 在庫と引当 › 引当の計算",
+      "製造 › 在庫と引当 › 在庫の受け払い",
+      "製造 › 在庫と引当 › 倉庫との連携"
+     ]
+    },
+    {
+     "to": "結合の確認 › 請求から入金まで",
+     "waitsFor": [
+      "製造 › 請求と入金"
+     ]
+    },
+    {
+     "to": "結合の確認 › 帳票の突き合わせ",
+     "waitsFor": [
+      "製造 › 帳票 › 月次の帳票"
+     ]
+    },
+    {
+     "to": "性能の確認 › 夜間処理の時間",
+     "waitsFor": [
+      "製造 › 在庫と引当"
+     ]
+    }
+   ],
+   "finishBefore": [
+    {
+     "task": "製造 › 受注と出荷 › 受注の変更と取消 › 取消の理由を残す",
+     "before": "受け入れの確認"
+    },
+    {
+     "task": "製造 › 受注と出荷 › 受注の変更と取消 › 変更の履歴を出す",
+     "before": "受け入れの確認"
+    },
+    {
+     "task": "製造 › 帳票 › 日次の帳票 › 日報の並び順をそろえる",
+     "before": "受け入れの確認"
+    }
+   ]
+  }
+ ]
+}
