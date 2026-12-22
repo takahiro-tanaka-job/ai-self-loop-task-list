@@ -56,6 +56,21 @@ export const pruneTree = (nodes: TaskNode[], keep: (node: TaskNode) => boolean):
     return keep(node) || children.length > 0 ? [{ ...node, children }] : []
   })
 
+export type ParentOption = { id: string; path: string }
+
+// Every task on the board that can become the parent of this one, so not the task itself or
+// anything below it. An archived task is only offered when it is the parent already.
+export const parentOptions = (nodes: TaskNode[], task: Task, above = ''): ParentOption[] =>
+  nodes.flatMap((node) => {
+    if (node.task.id === task.id) return []
+    const path = above + node.task.title
+    const offered = !node.archived || node.task.id === task.parentId
+    return [
+      ...(offered ? [{ id: node.task.id, path }] : []),
+      ...parentOptions(node.children, task, `${path} › `),
+    ]
+  })
+
 export type TreeRow = {
   node: TaskNode
   // 1 at the top

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
+import { buildHierarchy } from './hierarchy'
 import { reportingStorage } from './saveStatus'
 import { isInScope, type ScopeId } from './scope'
 import { isShown, matchesQuery, type Search } from './search'
@@ -50,6 +51,9 @@ export type DeletedTask = { task: Task; index: number; childIds: string[] }
 
 // Where a task ended up after its last move; position counts from 1 among all tasks in the column
 export type MovedTask = { title: string; status: Status; position: number; total: number }
+
+// The new parent of a task; null when the task is now at the top of the hierarchy
+export type ReparentedTask = { title: string; parentTitle: string | null }
 
 const setParent = (tasks: Task[], ids: string[], parentId: string | null) =>
   tasks.map((t) => (ids.includes(t.id) ? { ...t, parentId } : t))
@@ -127,8 +131,8 @@ type BoardState = {
   lastDeleted: DeletedTask | null
   // Last archived tasks, kept in memory only so archiving can be undone
   lastArchived: Task[] | null
-  // Last moved task, kept in memory only so the move can be announced
-  lastMoved: MovedTask | null
+  // Last task moved on the board or in the hierarchy, kept in memory only so it can be announced
+  lastMoved: MovedTask | ReparentedTask | null
   dismissMoved: () => void
   // Search text that narrows the visible cards, kept in memory only
   query: string
@@ -146,6 +150,9 @@ type BoardState = {
   renameTask: (id: string, title: string) => void
   setDescription: (id: string, description: string) => void
   setPriority: (id: string, priority: Priority | null) => void
+  // Puts the task, with everything below it, under another task or at the top when null.
+  // Does nothing when the new parent is the task itself or below it.
+  changeParent: (id: string, parentId: string | null) => void
   // Subtasks are kept and move up one level
   deleteTask: (id: string) => void
   undoDelete: () => void
@@ -303,6 +310,26 @@ export const useBoardStore = create<BoardState>()(
         set((state) => ({
           tasks: state.tasks.map((t) => (t.id === id ? { ...t, priority } : t)),
         })),
+      changeParent: (id, parentId) =>
+        set((state) => {
+          const task = state.tasks.find((t) => t.id === id)
+          if (!task || task.parentId === parentId) return state
+          const parent = [...state.tasks, ...state.archived].find((t) => t.id === parentId)
+          if (parentId !== null) {
+            if (!parent || parentId === id) return state
+            const { ancestorsOf } = buildHierarchy(state.tasks, state.archived)
+            if (ancestorsOf(parent).some((t) => t.id === id)) return state
+          }
+          const { lastDeleted } = state
+          return {
+            tasks: setParent(state.tasks, [id], parentId),
+            lastMoved: { title: task.title, parentTitle: parent?.title ?? null },
+            // Undoing a delete must not take the task back from the parent chosen since then
+            lastDeleted: lastDeleted?.childIds.includes(id)
+              ? { ...lastDeleted, childIds: lastDeleted.childIds.filter((c) => c !== id) }
+              : lastDeleted,
+          }
+        }),
       deleteTask: (id) =>
         set((state) => {
           const index = state.tasks.findIndex((t) => t.id === id)
