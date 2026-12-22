@@ -9,6 +9,7 @@ const task = (id: string, over: Partial<Task> = {}): Task => ({
   status: 'todo',
   createdAt: 1,
   doneAt: null,
+  parentId: null,
   ...over,
 })
 const board: PersistedState = {
@@ -39,7 +40,7 @@ describe('parseBackup', () => {
     expect(parseBackup(file({ tasks: [v1] }, 1))).toEqual({
       ok: true,
       board: {
-        tasks: [{ ...v1, description: '', doneAt: null }],
+        tasks: [{ ...v1, description: '', doneAt: null, parentId: null }],
         archived: [],
         wipLimits: DEFAULT_WIP_LIMITS,
       },

@@ -1,18 +1,24 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
+import { AddSubtaskForm } from './AddSubtaskForm'
 import { CardMenu } from './CardMenu'
 import { TASK_DRAG_TYPE } from './dnd'
+import { Subtasks } from './Subtasks'
+import type { TaskNode } from '../store/hierarchy'
 import { formatDuration, leadTimeMs } from '../store/leadTime'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
 
 type Props = {
   task: Task
+  // From the top of the hierarchy down to the direct parent
+  ancestors: Task[]
+  subtasks: TaskNode[]
   isFirst: boolean
   isLast: boolean
   // A card being dragged would be dropped just before this one
   isDropTarget: boolean
 }
 
-export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
+export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTarget }: Props) {
   const moveTask = useBoardStore((s) => s.moveTask)
   const shiftTask = useBoardStore((s) => s.shiftTask)
   const renameTask = useBoardStore((s) => s.renameTask)
@@ -20,6 +26,7 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
   const setDescription = useBoardStore((s) => s.setDescription)
   const [descriptionOpen, setDescriptionOpen] = useState(false)
   const [descriptionDraft, setDescriptionDraft] = useState(task.description)
+  const [addingSubtask, setAddingSubtask] = useState(false)
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(task.title)
   const finishedRef = useRef(false)
@@ -78,6 +85,9 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
         e.dataTransfer.effectAllowed = 'move'
       }}
     >
+      {ancestors.length > 0 && (
+        <span className="card-parents">親：{ancestors.map((t) => t.title).join(' › ')}</span>
+      )}
       {editing ? (
         <input
           className="card-title-input"
@@ -109,6 +119,16 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
       )}
       {leadTime !== null && (
         <span className="lead-time">リードタイム {formatDuration(leadTime)}</span>
+      )}
+      {subtasks.length > 0 && <Subtasks title={task.title} nodes={subtasks} />}
+      {addingSubtask && (
+        <AddSubtaskForm
+          parent={task}
+          onClose={() => {
+            setAddingSubtask(false)
+            focusMenuButton()
+          }}
+        />
       )}
       <div className="card-actions">
         {/* aria-disabled instead of disabled, so the button keeps focus at the edge of the column */}
@@ -158,6 +178,11 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
               text: 'タイトルを編集',
               label: `「${task.title}」のタイトルを編集`,
               onSelect: startEditing,
+            },
+            {
+              text: '子タスクを追加',
+              label: `「${task.title}」に子タスクを追加`,
+              onSelect: () => setAddingSubtask(true),
             },
             {
               text: '削除',

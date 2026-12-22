@@ -19,6 +19,7 @@ const task = (id: string, title: string, over: Partial<Task> = {}): Task => ({
   status: 'todo',
   createdAt: 1,
   doneAt: null,
+  parentId: null,
   ...over,
 })
 const current: PersistedState = {

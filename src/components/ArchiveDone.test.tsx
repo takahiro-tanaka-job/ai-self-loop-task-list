@@ -12,6 +12,7 @@ const done = (id: string, days: number): Task => ({
   status: 'done',
   createdAt: 0,
   doneAt: days * DAY,
+  parentId: null,
 })
 const archiveButton = () => screen.getByRole('button', { name: 'Doneのタスクをすべてアーカイブ' })
 

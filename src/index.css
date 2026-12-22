@@ -55,3 +55,15 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .backup-message.error { color: #cf222e; font-weight: 600; }
 .backup-confirm { margin-top: 8px; padding: 12px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; }
 .backup-confirm p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.card-parents { font-size: 0.75rem; color: #59636e; overflow-wrap: anywhere; }
+.subtasks { font-size: 0.85rem; overflow-x: auto; }
+.subtasks summary { cursor: pointer; font-size: 0.75rem; color: #59636e; }
+.subtasks ul { list-style: none; margin: 0; padding: 0; }
+.subtasks li { margin-top: 4px; min-width: 9em; }
+.subtasks ul ul { margin-left: 5px; padding-left: 9px; border-left: 1px solid #d0d7de; }
+.subtask-title { overflow-wrap: anywhere; }
+.status-badge { padding: 0 6px; border-radius: 999px; background: #eaeef2; color: #1f2328; font-size: 0.7rem; white-space: nowrap; }
+.status-badge.doing { background: #ddf4ff; color: #0550ae; }
+.status-badge.done { background: #dafbe1; color: #116329; }
+.add-subtask-form { display: flex; flex-wrap: wrap; gap: 4px; }
+.add-subtask-form input { flex: 1 1 8em; min-width: 0; padding: 4px 6px; border: 1px solid #0969da; border-radius: 4px; font: inherit; }

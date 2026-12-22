@@ -9,6 +9,7 @@ const task = (id: string, status: Task['status']): Task => ({
   status,
   createdAt: 1,
   doneAt: status === 'done' ? 2 : null,
+  parentId: null,
 })
 const ids = (tasks: Task[]) => tasks.map((t) => t.id)
 
@@ -55,7 +56,7 @@ describe('archiveDone', () => {
     useBoardStore.setState({ tasks: [task('a', 'done')] })
     state().archiveDone()
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
-    expect(saved.version).toBe(5)
+    expect(saved.version).toBe(6)
     expect(saved.state.archived).toEqual([task('a', 'done')])
     expect(saved.state).not.toHaveProperty('lastArchived')
   })

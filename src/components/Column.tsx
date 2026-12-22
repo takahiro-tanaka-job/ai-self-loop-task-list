@@ -7,6 +7,7 @@ import {
   type Status,
   type WipStatus,
 } from '../store/boardStore'
+import { buildHierarchy } from '../store/hierarchy'
 import { averageLeadTimeMs, formatDuration } from '../store/leadTime'
 import { matchesQuery } from '../store/search'
 import { AddTaskForm } from './AddTaskForm'
@@ -43,6 +44,7 @@ export function Column({ status }: { status: Status }) {
   const columnTasks = tasks.filter((t) => t.status === status)
   // Counts, WIP and lead time use columnTasks, so searching does not change them
   const visibleTasks = columnTasks.filter((t) => matchesQuery(t, query))
+  const hierarchy = buildHierarchy(tasks, archived)
   const label = STATUS_LABELS[status]
   const averageLeadTime = status === 'done' ? averageLeadTimeMs([...archived, ...columnTasks]) : null
   const overLimit = isOverWipLimit(columnTasks.length, wipLimit)
@@ -110,6 +112,8 @@ export function Column({ status }: { status: Status }) {
           <TaskCard
             key={task.id}
             task={task}
+            ancestors={hierarchy.ancestorsOf(task)}
+            subtasks={hierarchy.subtreeOf(task.id)}
             isFirst={i === 0}
             isLast={i === visibleTasks.length - 1}
             isDropTarget={dragOver && dropBefore === task.id}
