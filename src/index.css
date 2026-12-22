@@ -39,3 +39,5 @@ button.danger { color: #cf222e; }
 .card.drop-before { box-shadow: 0 -6px 0 -2px #0969da; }
 .cards.drop-at-end { box-shadow: 0 6px 0 -2px #0969da; }
 button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
+.archive-done { font-size: 0.8rem; }
+.archived-count { margin: 4px 0 0; font-size: 0.8rem; color: #59636e; }
