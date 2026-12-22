@@ -8,6 +8,7 @@ import {
   type WipStatus,
 } from '../store/boardStore'
 import { averageLeadTimeMs, formatDuration } from '../store/leadTime'
+import { matchesQuery } from '../store/search'
 import { AddTaskForm } from './AddTaskForm'
 import { ArchiveDone } from './ArchiveDone'
 import { TASK_DRAG_TYPE, dropBeforeId } from './dnd'
@@ -33,12 +34,15 @@ const findDropBeforeId = (e: DragEvent<HTMLElement>) => {
 export function Column({ status }: { status: Status }) {
   const tasks = useBoardStore((s) => s.tasks)
   const archived = useBoardStore((s) => s.archived)
+  const query = useBoardStore((s) => s.query)
   const placeTask = useBoardStore((s) => s.placeTask)
   const wipLimit = useBoardStore((s) => (isWipStatus(status) ? s.wipLimits[status] : null))
   const [dragOver, setDragOver] = useState(false)
   // Where a drop would go: before this card, or at the end when null
   const [dropBefore, setDropBefore] = useState<string | null>(null)
   const columnTasks = tasks.filter((t) => t.status === status)
+  // Counts, WIP and lead time use columnTasks, so searching does not change them
+  const visibleTasks = columnTasks.filter((t) => matchesQuery(t, query))
   const label = STATUS_LABELS[status]
   const averageLeadTime = status === 'done' ? averageLeadTimeMs([...archived, ...columnTasks]) : null
   const overLimit = isOverWipLimit(columnTasks.length, wipLimit)
@@ -102,12 +106,12 @@ export function Column({ status }: { status: Status }) {
       </p>
       {status === 'todo' && <AddTaskForm />}
       <ul className={dragOver && dropBefore === null ? 'cards drop-at-end' : 'cards'}>
-        {columnTasks.map((task, i) => (
+        {visibleTasks.map((task, i) => (
           <TaskCard
             key={task.id}
             task={task}
             isFirst={i === 0}
-            isLast={i === columnTasks.length - 1}
+            isLast={i === visibleTasks.length - 1}
             isDropTarget={dragOver && dropBefore === task.id}
           />
         ))}

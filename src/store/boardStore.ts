@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { matchesQuery } from './search'
 
 export const STATUSES = ['todo', 'doing', 'done'] as const
 export type Status = (typeof STATUSES)[number]
@@ -62,12 +63,16 @@ type BoardState = {
   lastDeleted: DeletedTask | null
   // Last archived tasks, kept in memory only so archiving can be undone
   lastArchived: Task[] | null
+  // Search text that narrows the visible cards, kept in memory only
+  query: string
+  setQuery: (query: string) => void
+  // Clears the search when it would hide the new task
   addTask: (title: string) => void
   // Moves to the end of another column
   moveTask: (id: string, status: Status) => void
   // Moves to a position in any column; beforeId null means the end
   placeTask: (id: string, status: Status, beforeId: string | null) => void
-  // Moves one step within the column
+  // Moves past the neighbouring visible card in the column
   shiftTask: (id: string, direction: 'up' | 'down') => void
   renameTask: (id: string, title: string) => void
   setDescription: (id: string, description: string) => void
@@ -96,10 +101,13 @@ export const useBoardStore = create<BoardState>()(
       wipLimits: DEFAULT_WIP_LIMITS,
       lastDeleted: null,
       lastArchived: null,
+      query: '',
+      setQuery: (query) => set({ query }),
       addTask: (title) => {
         const trimmed = title.trim()
         if (!trimmed) return
         set((state) => ({
+          query: matchesQuery({ title: trimmed, description: '' }, state.query) ? state.query : '',
           tasks: [
             ...state.tasks,
             {
@@ -125,9 +133,13 @@ export const useBoardStore = create<BoardState>()(
           const task = state.tasks.find((t) => t.id === id)
           if (!task) return state
           const column = state.tasks.filter((t) => t.status === task.status)
-          const index = column.indexOf(task)
-          if (direction === 'up' ? index === 0 : index === column.length - 1) return state
-          const beforeId = column[direction === 'up' ? index - 1 : index + 2]?.id ?? null
+          const visible = column.filter((t) => t === task || matchesQuery(t, state.query))
+          const neighbour = visible[visible.indexOf(task) + (direction === 'up' ? -1 : 1)]
+          if (!neighbour) return state
+          const beforeId =
+            direction === 'up'
+              ? neighbour.id
+              : (column[column.indexOf(neighbour) + 1]?.id ?? null)
           return { tasks: placeTask(state.tasks, id, task.status, beforeId) }
         }),
       renameTask: (id, title) => {
@@ -191,7 +203,7 @@ export const useBoardStore = create<BoardState>()(
     }),
     {
       name: STORAGE_KEY,
-      // lastDeleted and lastArchived are session-only and are not saved
+      // lastDeleted, lastArchived and query are session-only and are not saved
       partialize: (state): PersistedState => ({
         tasks: state.tasks,
         wipLimits: state.wipLimits,

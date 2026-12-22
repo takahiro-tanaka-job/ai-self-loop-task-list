@@ -46,3 +46,6 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .card-menu-items { position: absolute; top: calc(100% + 4px); right: 0; z-index: 1; display: flex; flex-direction: column; min-width: 9em; padding: 4px; background: #fff; border: 1px solid #d0d7de; border-radius: 6px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
 .card-menu-items button { border-color: transparent; background: transparent; text-align: left; white-space: nowrap; }
 .card-menu-items button:hover, .card-menu-items button:focus { background: #eaeef2; }
+.search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.search input { flex: 0 1 320px; min-width: 0; padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; font: inherit; }
+.search-result { font-size: 0.85rem; color: #59636e; }
