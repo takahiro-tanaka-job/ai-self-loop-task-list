@@ -1,4 +1,5 @@
 import { Column } from './components/Column'
+import { UndoToast } from './components/UndoToast'
 import { STATUSES } from './store/boardStore'
 
 export function App() {
@@ -10,6 +11,7 @@ export function App() {
           <Column key={status} status={status} />
         ))}
       </div>
+      <UndoToast />
     </main>
   )
 }
