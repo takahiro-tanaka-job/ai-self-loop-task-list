@@ -12,6 +12,7 @@ beforeEach(() => {
     wipLimits: DEFAULT_WIP_LIMITS,
     lastDeleted: null,
     lastArchived: null,
+    lastMoved: null,
     query: '',
     collapsedIds: [],
   })

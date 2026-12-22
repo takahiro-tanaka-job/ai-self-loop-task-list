@@ -381,3 +381,26 @@ test('着手から完了までのサイクルタイムがリードタイムと�
   await expect(page.getByTestId('average-lead-time')).toHaveText('平均リードタイム 5日')
   await expect(page.getByTestId('average-cycle-time')).toHaveText('平均サイクルタイム 2日')
 })
+
+test('キーボードでカードを動かすと、列と位置が読み上げ用の領域に出て、しばらくすると消える', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['一', '二', '三'])
+  const result = page.getByRole('status', { name: '移動結果' })
+  await expect(result).toBeEmpty()
+
+  await page.getByRole('button', { name: '「一」を下へ' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(result).toHaveText('「一」を To Do の 2/3 番目に移動しました')
+  await page.keyboard.press('Enter')
+  await expect(result).toHaveText('「一」を To Do の 3/3 番目に移動しました')
+
+  await page.getByRole('button', { name: '「一」をDoingへ進める' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(result).toHaveText('「一」を Doing の 1/1 番目に移動しました')
+  await expect(result).toBeEmpty({ timeout: 10_000 })
+
+  await page.getByTestId('task-card').filter({ hasText: '二' }).dragTo(page.getByTestId('column-doing'))
+  await expect(result).toHaveText(/^「二」を Doing の [12]\/2 番目に移動しました$/)
+  await page.reload()
+  await expect(result).toBeEmpty()
+})

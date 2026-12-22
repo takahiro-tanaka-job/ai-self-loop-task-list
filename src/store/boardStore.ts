@@ -38,6 +38,9 @@ export const isOverWipLimit = (count: number, limit: number | null) =>
 // childIds: tasks that moved up one level when their parent was deleted
 export type DeletedTask = { task: Task; index: number; childIds: string[] }
 
+// Where a task ended up after its last move; position counts from 1 among all tasks in the column
+export type MovedTask = { title: string; status: Status; position: number; total: number }
+
 const setParent = (tasks: Task[], ids: string[], parentId: string | null) =>
   tasks.map((t) => (ids.includes(t.id) ? { ...t, parentId } : t))
 
@@ -74,6 +77,20 @@ const placeTask = (tasks: Task[], id: string, status: Status, beforeId: string |
   return rest
 }
 
+// State after a move; null when nothing moved
+const afterMove = (before: Task[], after: Task[], id: string) => {
+  const task = after.find((t) => t.id === id)
+  if (after === before || !task) return null
+  const column = after.filter((t) => t.status === task.status)
+  const lastMoved: MovedTask = {
+    title: task.title,
+    status: task.status,
+    position: column.indexOf(task) + 1,
+    total: column.length,
+  }
+  return { tasks: after, lastMoved }
+}
+
 type BoardState = {
   tasks: Task[]
   // Done tasks taken off the board, oldest first; kept for lead time statistics
@@ -83,6 +100,9 @@ type BoardState = {
   lastDeleted: DeletedTask | null
   // Last archived tasks, kept in memory only so archiving can be undone
   lastArchived: Task[] | null
+  // Last moved task, kept in memory only so the move can be announced
+  lastMoved: MovedTask | null
+  dismissMoved: () => void
   // Search text that narrows the visible cards, kept in memory only
   query: string
   setQuery: (query: string) => void
@@ -176,6 +196,8 @@ export const useBoardStore = create<BoardState>()(
       wipLimits: DEFAULT_WIP_LIMITS,
       lastDeleted: null,
       lastArchived: null,
+      lastMoved: null,
+      dismissMoved: () => set({ lastMoved: null }),
       query: '',
       setQuery: (query) => set({ query }),
       addTask: (title, parentId) => {
@@ -201,10 +223,13 @@ export const useBoardStore = create<BoardState>()(
       moveTask: (id, status) =>
         set((state) => {
           if (state.tasks.find((t) => t.id === id)?.status === status) return state
-          return { tasks: placeTask(state.tasks, id, status, null) }
+          return afterMove(state.tasks, placeTask(state.tasks, id, status, null), id) ?? state
         }),
       placeTask: (id, status, beforeId) =>
-        set((state) => ({ tasks: placeTask(state.tasks, id, status, beforeId) })),
+        set(
+          (state) =>
+            afterMove(state.tasks, placeTask(state.tasks, id, status, beforeId), id) ?? state,
+        ),
       shiftTask: (id, direction) =>
         set((state) => {
           const task = state.tasks.find((t) => t.id === id)
@@ -217,7 +242,9 @@ export const useBoardStore = create<BoardState>()(
             direction === 'up'
               ? neighbour.id
               : (column[column.indexOf(neighbour) + 1]?.id ?? null)
-          return { tasks: placeTask(state.tasks, id, task.status, beforeId) }
+          return (
+            afterMove(state.tasks, placeTask(state.tasks, id, task.status, beforeId), id) ?? state
+          )
         }),
       renameTask: (id, title) => {
         const trimmed = title.trim()
@@ -249,6 +276,7 @@ export const useBoardStore = create<BoardState>()(
             archived: setParent(state.archived, childIds, task.parentId),
             lastDeleted: { task, index, childIds },
             lastArchived: null,
+            lastMoved: null,
           }
         }),
       undoDelete: () =>
@@ -271,6 +299,7 @@ export const useBoardStore = create<BoardState>()(
             tasks: state.tasks.filter((t) => t.status !== 'done'),
             archived: [...state.archived, ...done],
             lastArchived: done,
+            lastMoved: null,
             lastDeleted: null,
           }
         }),
@@ -298,6 +327,7 @@ export const useBoardStore = create<BoardState>()(
           ...persistedState(board),
           lastDeleted: null,
           lastArchived: null,
+          lastMoved: null,
           query: '',
           collapsedIds: [],
           boardRevision: state.boardRevision + 1,
