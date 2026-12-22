@@ -74,6 +74,8 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .card-parents { font-size: 0.75rem; color: #59636e; overflow-wrap: anywhere; }
 .subtasks { font-size: 0.85rem; overflow-x: auto; }
 .subtasks summary { cursor: pointer; font-size: 0.75rem; color: #59636e; }
+.subtasks-progress { font-size: 0.75rem; color: #59636e; }
+.show-subtasks { display: table; margin-top: 4px; font-size: 0.75rem; color: #0969da; }
 .subtasks ul { list-style: none; margin: 0; padding: 0; }
 .subtasks li { margin-top: 4px; min-width: 9em; }
 .subtasks ul ul { margin-left: 5px; padding-left: 9px; border-left: 1px solid #d0d7de; }
@@ -83,6 +85,14 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .status-badge.done { background: #dafbe1; color: #116329; }
 .add-subtask-form { display: flex; flex-wrap: wrap; gap: 4px; }
 .add-subtask-form input { flex: 1 1 8em; min-width: 0; padding: 4px 6px; border: 1px solid #0969da; border-radius: 4px; font: inherit; }
+.column h2:has(.count-total) { flex-wrap: wrap; gap: 0 8px; }
+.count-total { white-space: nowrap; font-size: 0.75rem; font-weight: normal; color: #59636e; }
+.board-scope { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-bottom: 16px; padding: 8px 12px; background: #ddf4ff; border: 1px solid #54aeff; border-radius: 8px; }
+.board-scope ol { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; margin: 0; padding: 0; }
+.board-scope li { overflow-wrap: anywhere; min-width: 0; }
+.board-scope li + li::before { content: '›' / ''; margin: 0 8px; color: #59636e; }
+.board-scope a { color: #0550ae; }
+.board-scope-note { font-size: 0.85rem; color: #59636e; }
 .view-switch { display: flex; gap: 4px; margin-bottom: 16px; }
 .view-switch a { padding: 4px 14px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; color: inherit; font-size: 0.9rem; text-decoration: none; }
 .view-switch a:hover { background: #eaeef2; }

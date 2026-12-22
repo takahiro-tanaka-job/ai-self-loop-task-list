@@ -458,3 +458,47 @@ test('キーボードだけでアーカイブの一覧を開いて1件戻せ、�
   await expect(doneCards).toContainText('二')
   await expect(toggle).toHaveText('アーカイブ済み 1件')
 })
+
+test('キーボードだけで直下の子タスクだけの表示に切り替えて戻れ、リロード後も同じ表示のまま', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['親', '別の親'])
+  const addSubtasks = async (parent: string, titles: string[]) => {
+    await menuButton(page, parent).click()
+    await page.getByRole('menuitem', { name: `「${parent}」に子タスクを追加` }).click()
+    for (const title of titles) {
+      await page.getByLabel(`「${parent}」の子タスクのタイトル`).fill(title)
+      await page.keyboard.press('Enter')
+    }
+    await page.keyboard.press('Escape')
+  }
+  await addSubtasks('親', ['子1', '子2'])
+  await addSubtasks('子2', ['孫'])
+  await page.getByRole('button', { name: '「子2」をDoingへ進める' }).click()
+
+  const cardTitles = page.locator('.card-title')
+  const current = page.locator('.board-scope [aria-current]')
+  await expect(cardTitles).toHaveCount(5)
+  const link = page.getByRole('link', { name: '「親」の子タスクだけを表示' })
+  await link.focus()
+  await page.keyboard.press('Enter')
+  await expect(cardTitles).toHaveText(['子1', '子2'])
+  await expect(page.getByText('孫', { exact: true })).toHaveCount(0)
+  await expect(current).toHaveText('親')
+  await expect(current).toBeFocused()
+
+  await page.getByLabel('「親」の新しい子タスクのタイトル').fill('子3')
+  await page.keyboard.press('Enter')
+  await page.reload()
+  await expect(cardTitles).toHaveText(['子1', '子3', '子2'])
+
+  await page.getByRole('link', { name: '「子2」の子タスクだけを表示' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(cardTitles).toHaveText(['孫'])
+  await page.goBack()
+  await expect(cardTitles).toHaveText(['子1', '子3', '子2'])
+
+  await page.getByRole('link', { name: 'すべてのタスク' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(cardTitles).toHaveCount(6)
+  await expect(link).toBeFocused()
+})

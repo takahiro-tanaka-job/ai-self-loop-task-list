@@ -2,16 +2,20 @@ import { useId, useRef, useState } from 'react'
 import { useBoardStore } from '../store/boardStore'
 import type { Hierarchy } from '../store/hierarchy'
 import { formatDuration, leadTimeMs } from '../store/leadTime'
+import { isInScope, type ScopeId } from '../store/scope'
 import { matchesQuery } from '../store/search'
 
-export function ArchivedTasks({ ancestorsOf }: Pick<Hierarchy, 'ancestorsOf'>) {
-  const archived = useBoardStore((s) => s.archived)
+type Props = Pick<Hierarchy, 'ancestorsOf'> & { scopeId: ScopeId }
+
+export function ArchivedTasks({ ancestorsOf, scopeId }: Props) {
+  const allArchived = useBoardStore((s) => s.archived)
   const query = useBoardStore((s) => s.query)
   const restoreArchived = useBoardStore((s) => s.restoreArchived)
   const [open, setOpen] = useState(false)
   const listId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
 
+  const archived = allArchived.filter((t) => isInScope(t, scopeId))
   if (archived.length === 0) return null
 
   // The latest archived first, since that is the one most likely archived by mistake

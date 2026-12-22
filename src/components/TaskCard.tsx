@@ -5,6 +5,7 @@ import { TASK_DRAG_TYPE } from './dnd'
 import { Subtasks } from './Subtasks'
 import { useNow } from './useNow'
 import type { TaskNode } from '../store/hierarchy'
+import type { ScopeId } from '../store/scope'
 import { cycleTimeMs, formatDuration, isStalled, leadTimeMs, workAgeMs } from '../store/leadTime'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
 
@@ -13,13 +14,23 @@ type Props = {
   // From the top of the hierarchy down to the direct parent
   ancestors: Task[]
   subtasks: TaskNode[]
+  // Set while only the direct subtasks of one task are shown
+  scopeId: ScopeId
   isFirst: boolean
   isLast: boolean
   // A card being dragged would be dropped just before this one
   isDropTarget: boolean
 }
 
-export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTarget }: Props) {
+export function TaskCard({
+  task,
+  ancestors,
+  subtasks,
+  scopeId,
+  isFirst,
+  isLast,
+  isDropTarget,
+}: Props) {
   const moveTask = useBoardStore((s) => s.moveTask)
   const shiftTask = useBoardStore((s) => s.shiftTask)
   const renameTask = useBoardStore((s) => s.renameTask)
@@ -92,7 +103,8 @@ export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTar
         e.dataTransfer.effectAllowed = 'move'
       }}
     >
-      {ancestors.length > 0 && (
+      {/* The path above the board already shows the parents when there is a scope */}
+      {scopeId === null && ancestors.length > 0 && (
         <span className="card-parents">親：{ancestors.map((t) => t.title).join(' › ')}</span>
       )}
       {editing ? (
@@ -136,7 +148,7 @@ export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTar
       {cycleTime !== null && (
         <span className="cycle-time">サイクルタイム {formatDuration(cycleTime)}</span>
       )}
-      {subtasks.length > 0 && <Subtasks title={task.title} nodes={subtasks} />}
+      {subtasks.length > 0 && <Subtasks task={task} nodes={subtasks} summaryOnly={scopeId !== null} />}
       {addingSubtask && (
         <AddSubtaskForm
           parent={task}
@@ -150,7 +162,7 @@ export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTar
         {/* aria-disabled instead of disabled, so the button keeps focus at the edge of the column */}
         <button
           type="button"
-          onClick={() => shiftTask(task.id, 'up')}
+          onClick={() => shiftTask(task.id, 'up', scopeId)}
           aria-disabled={isFirst}
           aria-label={`「${task.title}」を上へ`}
         >
@@ -158,7 +170,7 @@ export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTar
         </button>
         <button
           type="button"
-          onClick={() => shiftTask(task.id, 'down')}
+          onClick={() => shiftTask(task.id, 'down', scopeId)}
           aria-disabled={isLast}
           aria-label={`「${task.title}」を下へ`}
         >
