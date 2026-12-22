@@ -3,8 +3,17 @@ import { TASK_DRAG_TYPE } from './dnd'
 import { formatDuration, leadTimeMs } from '../store/leadTime'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
 
-export function TaskCard({ task }: { task: Task }) {
+type Props = {
+  task: Task
+  isFirst: boolean
+  isLast: boolean
+  // A card being dragged would be dropped just before this one
+  isDropTarget: boolean
+}
+
+export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
   const moveTask = useBoardStore((s) => s.moveTask)
+  const shiftTask = useBoardStore((s) => s.shiftTask)
   const renameTask = useBoardStore((s) => s.renameTask)
   const deleteTask = useBoardStore((s) => s.deleteTask)
   const setDescription = useBoardStore((s) => s.setDescription)
@@ -52,8 +61,9 @@ export function TaskCard({ task }: { task: Task }) {
 
   return (
     <li
-      className="card"
+      className={isDropTarget ? 'card drop-before' : 'card'}
       data-testid="task-card"
+      data-task-id={task.id}
       draggable={!editing}
       onDragStart={(e) => {
         e.dataTransfer.setData(TASK_DRAG_TYPE, task.id)
@@ -112,6 +122,23 @@ export function TaskCard({ task }: { task: Task }) {
             編集
           </button>
         )}
+        {/* aria-disabled instead of disabled, so the button keeps focus at the edge of the column */}
+        <button
+          type="button"
+          onClick={() => shiftTask(task.id, 'up')}
+          aria-disabled={isFirst}
+          aria-label={`「${task.title}」を上へ`}
+        >
+          ↑
+        </button>
+        <button
+          type="button"
+          onClick={() => shiftTask(task.id, 'down')}
+          aria-disabled={isLast}
+          aria-label={`「${task.title}」を下へ`}
+        >
+          ↓
+        </button>
         {prev && (
           <button
             type="button"

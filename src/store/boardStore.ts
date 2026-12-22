@@ -32,13 +32,39 @@ export const isOverWipLimit = (count: number, limit: number | null) =>
 
 export type DeletedTask = { task: Task; index: number }
 
+// Array order is the display order, so a column's order is the order of its tasks in the array.
+// Puts the task before `beforeId`, or at the end of the column when it is null.
+// Returns the same array when nothing changes.
+const placeTask = (tasks: Task[], id: string, status: Status, beforeId: string | null) => {
+  const task = tasks.find((t) => t.id === id)
+  if (!task || beforeId === id) return tasks
+  if (task.status === status) {
+    const column = tasks.filter((t) => t.status === status)
+    const nextId = column[column.indexOf(task) + 1]?.id ?? null
+    if (nextId === beforeId) return tasks
+  }
+  const placed =
+    task.status === status
+      ? task
+      : { ...task, status, doneAt: status === 'done' ? Date.now() : null }
+  const rest = tasks.filter((t) => t.id !== id)
+  const index = rest.findIndex((t) => t.id === beforeId)
+  rest.splice(index === -1 ? rest.length : index, 0, placed)
+  return rest
+}
+
 type BoardState = {
   tasks: Task[]
   wipLimits: WipLimits
   // Last deleted task, kept in memory only so it can be undone
   lastDeleted: DeletedTask | null
   addTask: (title: string) => void
+  // Moves to the end of another column
   moveTask: (id: string, status: Status) => void
+  // Moves to a position in any column; beforeId null means the end
+  placeTask: (id: string, status: Status, beforeId: string | null) => void
+  // Moves one step within the column
+  shiftTask: (id: string, direction: 'up' | 'down') => void
   renameTask: (id: string, title: string) => void
   setDescription: (id: string, description: string) => void
   deleteTask: (id: string) => void
@@ -78,12 +104,22 @@ export const useBoardStore = create<BoardState>()(
         }))
       },
       moveTask: (id, status) =>
-        set((state) => ({
-          tasks: state.tasks.map((t) => {
-            if (t.id !== id || t.status === status) return t
-            return { ...t, status, doneAt: status === 'done' ? Date.now() : null }
-          }),
-        })),
+        set((state) => {
+          if (state.tasks.find((t) => t.id === id)?.status === status) return state
+          return { tasks: placeTask(state.tasks, id, status, null) }
+        }),
+      placeTask: (id, status, beforeId) =>
+        set((state) => ({ tasks: placeTask(state.tasks, id, status, beforeId) })),
+      shiftTask: (id, direction) =>
+        set((state) => {
+          const task = state.tasks.find((t) => t.id === id)
+          if (!task) return state
+          const column = state.tasks.filter((t) => t.status === task.status)
+          const index = column.indexOf(task)
+          if (direction === 'up' ? index === 0 : index === column.length - 1) return state
+          const beforeId = column[direction === 'up' ? index - 1 : index + 2]?.id ?? null
+          return { tasks: placeTask(state.tasks, id, task.status, beforeId) }
+        }),
       renameTask: (id, title) => {
         const trimmed = title.trim()
         if (!trimmed) return

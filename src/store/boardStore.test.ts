@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { DEFAULT_WIP_LIMITS, STORAGE_KEY, isOverWipLimit, useBoardStore } from './boardStore'
+import { DEFAULT_WIP_LIMITS, STORAGE_KEY, isOverWipLimit, useBoardStore, type Status } from './boardStore'
 
 const state = () => useBoardStore.getState()
 
@@ -155,5 +155,79 @@ describe('lead time tracking', () => {
     )
     await useBoardStore.persist.rehydrate()
     expect(state().tasks).toEqual([{ ...task, doneAt: null }])
+  })
+})
+
+describe('task order', () => {
+  const add = (...titles: string[]) => titles.forEach((t) => state().addTask(t))
+  const idOf = (title: string) => state().tasks.find((t) => t.title === title)!.id
+  const column = (status: Status) =>
+    state()
+      .tasks.filter((t) => t.status === status)
+      .map((t) => t.title)
+
+  it('places a task before another one or at the end of its column', () => {
+    add('A', 'B', 'C')
+    state().placeTask(idOf('C'), 'todo', idOf('A'))
+    expect(column('todo')).toEqual(['C', 'A', 'B'])
+    state().placeTask(idOf('C'), 'todo', null)
+    expect(column('todo')).toEqual(['A', 'B', 'C'])
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(saved.state.tasks.map((t: { title: string }) => t.title)).toEqual(['A', 'B', 'C'])
+  })
+
+  it('places a task between cards of another column', () => {
+    add('A', 'B', 'C')
+    state().moveTask(idOf('A'), 'doing')
+    state().moveTask(idOf('B'), 'doing')
+    state().placeTask(idOf('C'), 'doing', idOf('B'))
+    expect(column('doing')).toEqual(['A', 'C', 'B'])
+    expect(column('todo')).toEqual([])
+  })
+
+  it('changes nothing when dropped on its current position or when the task is unknown', () => {
+    add('A', 'B')
+    const before = state().tasks
+    state().placeTask(idOf('A'), 'todo', idOf('A'))
+    state().placeTask(idOf('A'), 'todo', idOf('B'))
+    state().placeTask(idOf('B'), 'todo', null)
+    state().placeTask('unknown', 'doing', null)
+    expect(state().tasks).toBe(before)
+  })
+
+  it('shifts one step within the column, skipping tasks of other columns', () => {
+    add('A', 'other', 'B', 'C')
+    state().placeTask(idOf('other'), 'doing', idOf('B'))
+    state().shiftTask(idOf('A'), 'down')
+    expect(column('todo')).toEqual(['B', 'A', 'C'])
+    state().shiftTask(idOf('C'), 'up')
+    expect(column('todo')).toEqual(['B', 'C', 'A'])
+  })
+
+  it('does not shift past the ends of the column', () => {
+    add('A', 'B')
+    const before = state().tasks
+    state().shiftTask(idOf('A'), 'up')
+    state().shiftTask(idOf('B'), 'down')
+    expect(state().tasks).toBe(before)
+  })
+
+  it('moves to the end of another column', () => {
+    add('A', 'B', 'C')
+    state().moveTask(idOf('C'), 'doing')
+    state().moveTask(idOf('A'), 'doing')
+    expect(column('doing')).toEqual(['C', 'A'])
+  })
+
+  it('keeps the completion time when reordered in Done', () => {
+    add('A', 'B')
+    vi.useFakeTimers({ now: 1000 })
+    state().moveTask(idOf('A'), 'done')
+    state().moveTask(idOf('B'), 'done')
+    vi.setSystemTime(9000)
+    state().shiftTask(idOf('B'), 'up')
+    vi.useRealTimers()
+    expect(column('done')).toEqual(['B', 'A'])
+    expect(state().tasks.map((t) => t.doneAt)).toEqual([1000, 1000])
   })
 })
