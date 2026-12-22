@@ -1,5 +1,6 @@
 import { BoardBackup } from './components/BoardBackup'
 import { Column } from './components/Column'
+import { MoveAnnouncer } from './components/MoveAnnouncer'
 import { SearchBox } from './components/SearchBox'
 import { TaskTree } from './components/TaskTree'
 import { UndoToast } from './components/UndoToast'
@@ -25,6 +26,7 @@ export function App() {
           ))}
         </div>
       )}
+      <MoveAnnouncer />
       <UndoToast />
     </main>
   )
