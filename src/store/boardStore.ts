@@ -28,14 +28,20 @@ export const DEFAULT_WIP_LIMITS: WipLimits = { todo: null, doing: null }
 export const isOverWipLimit = (count: number, limit: number | null) =>
   limit !== null && count > limit
 
+export type DeletedTask = { task: Task; index: number }
+
 type BoardState = {
   tasks: Task[]
   wipLimits: WipLimits
+  // Last deleted task, kept in memory only so it can be undone
+  lastDeleted: DeletedTask | null
   addTask: (title: string) => void
   moveTask: (id: string, status: Status) => void
   renameTask: (id: string, title: string) => void
   setDescription: (id: string, description: string) => void
   deleteTask: (id: string) => void
+  undoDelete: () => void
+  dismissUndo: () => void
   setWipLimit: (status: WipStatus, limit: number | null) => void
 }
 
@@ -50,6 +56,7 @@ export const useBoardStore = create<BoardState>()(
     (set) => ({
       tasks: [],
       wipLimits: DEFAULT_WIP_LIMITS,
+      lastDeleted: null,
       addTask: (title) => {
         const trimmed = title.trim()
         if (!trimmed) return
@@ -84,7 +91,23 @@ export const useBoardStore = create<BoardState>()(
           ),
         })),
       deleteTask: (id) =>
-        set((state) => ({ tasks: state.tasks.filter((t) => t.id !== id) })),
+        set((state) => {
+          const index = state.tasks.findIndex((t) => t.id === id)
+          if (index === -1) return state
+          return {
+            tasks: state.tasks.filter((t) => t.id !== id),
+            lastDeleted: { task: state.tasks[index], index },
+          }
+        }),
+      undoDelete: () =>
+        set((state) => {
+          if (!state.lastDeleted) return state
+          const { task, index } = state.lastDeleted
+          const tasks = [...state.tasks]
+          tasks.splice(Math.min(index, tasks.length), 0, task)
+          return { tasks, lastDeleted: null }
+        }),
+      dismissUndo: () => set({ lastDeleted: null }),
       setWipLimit: (status, limit) => {
         if (limit !== null && (!Number.isInteger(limit) || limit < 1)) return
         set((state) => ({ wipLimits: { ...state.wipLimits, [status]: limit } }))
@@ -92,6 +115,8 @@ export const useBoardStore = create<BoardState>()(
     }),
     {
       name: STORAGE_KEY,
+      // lastDeleted is session-only, so the saved format stays at v3
+      partialize: (state): PersistedState => ({ tasks: state.tasks, wipLimits: state.wipLimits }),
       version: 3,
       migrate: (persisted, version) => {
         let data = persisted

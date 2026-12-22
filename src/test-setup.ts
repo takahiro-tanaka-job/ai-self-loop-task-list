@@ -5,6 +5,6 @@ import { DEFAULT_WIP_LIMITS, useBoardStore } from './store/boardStore'
 
 beforeEach(() => {
   localStorage.clear()
-  useBoardStore.setState({ tasks: [], wipLimits: DEFAULT_WIP_LIMITS })
+  useBoardStore.setState({ tasks: [], wipLimits: DEFAULT_WIP_LIMITS, lastDeleted: null })
 })
 afterEach(() => cleanup())
