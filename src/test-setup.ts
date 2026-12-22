@@ -5,6 +5,7 @@ import { DEFAULT_WIP_LIMITS, useBoardStore } from './store/boardStore'
 
 beforeEach(() => {
   localStorage.clear()
+  window.location.hash = ''
   useBoardStore.setState({
     tasks: [],
     archived: [],
@@ -12,6 +13,7 @@ beforeEach(() => {
     lastDeleted: null,
     lastArchived: null,
     query: '',
+    collapsedIds: [],
   })
 })
 afterEach(() => cleanup())

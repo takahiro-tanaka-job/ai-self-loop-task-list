@@ -7,6 +7,8 @@ export type Hierarchy = {
   ancestorsOf: (task: Task) => Task[]
   // Every task below this one, nested
   subtreeOf: (id: string) => TaskNode[]
+  // Every task, nested from the top level
+  tree: TaskNode[]
 }
 
 // Archived tasks are included, so a finished subtask still shows under its parent
@@ -23,12 +25,12 @@ export const buildHierarchy = (tasks: Task[], archived: Task[]): Hierarchy => {
     else children.set(task.parentId, [task])
   }
 
-  const subtreeOf = (id: string): TaskNode[] =>
-    (children.get(id) ?? []).map((task) => ({
-      task,
-      archived: archivedIds.has(task.id),
-      children: subtreeOf(task.id),
-    }))
+  const toNode = (task: Task): TaskNode => ({
+    task,
+    archived: archivedIds.has(task.id),
+    children: subtreeOf(task.id),
+  })
+  const subtreeOf = (id: string): TaskNode[] => (children.get(id) ?? []).map(toNode)
 
   const ancestorsOf = (task: Task) => {
     const ancestors: Task[] = []
@@ -40,8 +42,42 @@ export const buildHierarchy = (tasks: Task[], archived: Task[]): Hierarchy => {
     return ancestors
   }
 
-  return { ancestorsOf, subtreeOf }
+  return {
+    ancestorsOf,
+    subtreeOf,
+    tree: all.filter((t) => t.parentId === null).map(toNode),
+  }
 }
+
+// Keeps the matching tasks and the ancestors that lead to them
+export const pruneTree = (nodes: TaskNode[], keep: (node: TaskNode) => boolean): TaskNode[] =>
+  nodes.flatMap((node) => {
+    const children = pruneTree(node.children, keep)
+    return keep(node) || children.length > 0 ? [{ ...node, children }] : []
+  })
+
+export type TreeRow = {
+  node: TaskNode
+  // 1 at the top
+  level: number
+  position: number
+  siblingCount: number
+  parentId: string | null
+}
+
+// The visible rows from top to bottom, leaving out what is inside collapsed tasks
+export const treeRows = (
+  nodes: TaskNode[],
+  collapsed: ReadonlySet<string>,
+  level = 1,
+  parentId: string | null = null,
+): TreeRow[] =>
+  nodes.flatMap((node, i) => [
+    { node, level, position: i + 1, siblingCount: nodes.length, parentId },
+    ...(collapsed.has(node.task.id)
+      ? []
+      : treeRows(node.children, collapsed, level + 1, node.task.id)),
+  ])
 
 export const countProgress = (nodes: TaskNode[]): { done: number; total: number } =>
   nodes.reduce(
