@@ -14,6 +14,7 @@ const done = (id: string, extra: Partial<Task> = {}): Task => ({
   startedAt: new Date(2026, 0, 6).getTime(),
   doneAt: new Date(2026, 0, 5).getTime() + 2 * DAY,
   parentId: null,
+  priority: null,
   ...extra,
 })
 const toggle = () => screen.getByRole('button', { name: /^アーカイブ済み/ })

@@ -46,6 +46,7 @@ describe('focus after undo', () => {
     startedAt: null,
     doneAt: status === 'done' ? 1 : null,
     parentId: null,
+    priority: null,
   })
   const undo = async () => {
     const button = screen.getByRole('button', { name: '元に戻す' })

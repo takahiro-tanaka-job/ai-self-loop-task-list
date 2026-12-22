@@ -3,12 +3,20 @@ import { AddSubtaskForm } from './AddSubtaskForm'
 import { CardMenu } from './CardMenu'
 import { TASK_DRAG_TYPE } from './dnd'
 import { isImeKey } from './ime'
+import { PriorityBadge } from './PriorityBadge'
 import { Subtasks } from './Subtasks'
 import { useNow } from './useNow'
 import type { TaskNode } from '../store/hierarchy'
 import type { ScopeId } from '../store/scope'
 import { cycleTimeMs, formatDuration, isStalled, leadTimeMs, workAgeMs } from '../store/leadTime'
-import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
+import {
+  PRIORITIES,
+  PRIORITY_LABELS,
+  STATUSES,
+  STATUS_LABELS,
+  useBoardStore,
+  type Task,
+} from '../store/boardStore'
 
 type Props = {
   task: Task
@@ -37,6 +45,7 @@ export function TaskCard({
   const renameTask = useBoardStore((s) => s.renameTask)
   const deleteTask = useBoardStore((s) => s.deleteTask)
   const setDescription = useBoardStore((s) => s.setDescription)
+  const setPriority = useBoardStore((s) => s.setPriority)
   const [descriptionOpen, setDescriptionOpen] = useState(false)
   const [descriptionDraft, setDescriptionDraft] = useState(task.description)
   const [addingSubtask, setAddingSubtask] = useState(false)
@@ -110,6 +119,7 @@ export function TaskCard({
       {scopeId === null && ancestors.length > 0 && (
         <span className="card-parents">親：{ancestors.map((t) => t.title).join(' › ')}</span>
       )}
+      <PriorityBadge priority={task.priority} />
       {editing ? (
         <input
           className="card-title-input"
@@ -230,6 +240,18 @@ export function TaskCard({
               text: '子タスクを追加',
               label: `「${task.title}」に子タスクを追加`,
               onSelect: () => setAddingSubtask(true),
+            },
+            {
+              groupLabel: `「${task.title}」の優先度`,
+              choices: [...PRIORITIES, null].map((priority) => {
+                const name = priority ? PRIORITY_LABELS[priority] : 'なし'
+                return {
+                  text: `優先度：${name}`,
+                  label: `「${task.title}」の優先度を${name}にする`,
+                  checked: task.priority === priority,
+                  onSelect: () => setPriority(task.id, priority),
+                }
+              }),
             },
             {
               text: '削除',

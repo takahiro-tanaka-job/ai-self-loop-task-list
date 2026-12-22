@@ -7,18 +7,28 @@ export type CardMenuItem = {
   onSelect: () => void
 }
 
-export function CardMenu({ label, items }: { label: string; items: CardMenuItem[] }) {
+// Choices of which exactly one is selected
+export type CardMenuChoices = {
+  groupLabel: string
+  choices: (CardMenuItem & { checked: boolean })[]
+}
+
+type Props = { label: string; items: (CardMenuItem | CardMenuChoices)[] }
+
+const ITEM_SELECTOR = '[role="menuitem"], [role="menuitemradio"]'
+
+export function CardMenu({ label, items }: Props) {
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const menuId = useId()
 
   const menuItems = () => [
-    ...(menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]') ?? []),
+    ...(menuRef.current?.querySelectorAll<HTMLButtonElement>(ITEM_SELECTOR) ?? []),
   ]
 
   useEffect(() => {
-    if (open) menuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus()
+    if (open) menuRef.current?.querySelector<HTMLButtonElement>(ITEM_SELECTOR)?.focus()
   }, [open])
 
   const closeToButton = () => {
@@ -61,6 +71,21 @@ export function CardMenu({ label, items }: { label: string; items: CardMenuItem[
     if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
   }
 
+  const renderItem = (item: CardMenuItem, checked?: boolean) => (
+    <button
+      key={item.text}
+      type="button"
+      role={checked === undefined ? 'menuitem' : 'menuitemradio'}
+      aria-checked={checked}
+      tabIndex={-1}
+      className={item.danger ? 'danger' : undefined}
+      onClick={() => select(item)}
+      aria-label={item.label}
+    >
+      {item.text}
+    </button>
+  )
+
   return (
     <div
       className="card-menu"
@@ -83,19 +108,20 @@ export function CardMenu({ label, items }: { label: string; items: CardMenuItem[
       </button>
       {open && (
         <div id={menuId} ref={menuRef} className="card-menu-items" role="menu" aria-label={label}>
-          {items.map((item) => (
-            <button
-              key={item.text}
-              type="button"
-              role="menuitem"
-              tabIndex={-1}
-              className={item.danger ? 'danger' : undefined}
-              onClick={() => select(item)}
-              aria-label={item.label}
-            >
-              {item.text}
-            </button>
-          ))}
+          {items.map((item) =>
+            'choices' in item ? (
+              <div
+                key={item.groupLabel}
+                role="group"
+                aria-label={item.groupLabel}
+                className="card-menu-choices"
+              >
+                {item.choices.map((choice) => renderItem(choice, choice.checked))}
+              </div>
+            ) : (
+              renderItem(item)
+            ),
+          )}
         </div>
       )}
     </div>

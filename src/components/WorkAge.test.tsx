@@ -16,6 +16,7 @@ const task = (id: string, status: Task['status'], startedAt: number | null): Tas
   startedAt,
   doneAt: status === 'done' ? NOW : null,
   parentId: null,
+  priority: null,
 })
 const card = (id: string) => screen.getByText(`タスク${id}`).closest('li')!
 

@@ -69,9 +69,9 @@ describe('WIP limits', () => {
     const task = { id: 'a', title: '旧データ', status: 'doing', createdAt: 1 }
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { tasks: [task] }, version: 1 }))
     await useBoardStore.persist.rehydrate()
-    expect(state().tasks).toEqual([{ ...task, description: '', startedAt: null, doneAt: null, parentId: null }])
+    expect(state().tasks).toEqual([{ ...task, description: '', startedAt: null, doneAt: null, parentId: null, priority: null }])
     expect(state().wipLimits).toEqual(DEFAULT_WIP_LIMITS)
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(7)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(8)
   })
 })
 
@@ -89,7 +89,7 @@ describe('descriptions', () => {
     const wipLimits = { todo: null, doing: 2 }
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { tasks: [task], wipLimits }, version: 2 }))
     await useBoardStore.persist.rehydrate()
-    expect(state().tasks).toEqual([{ ...task, description: '', startedAt: null, doneAt: null, parentId: null }])
+    expect(state().tasks).toEqual([{ ...task, description: '', startedAt: null, doneAt: null, parentId: null, priority: null }])
     expect(state().wipLimits).toEqual(wipLimits)
   })
 })
@@ -120,7 +120,7 @@ describe('undo delete', () => {
     state().deleteTask(state().tasks[0].id)
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
     expect(saved.state).not.toHaveProperty('lastDeleted')
-    expect(saved.version).toBe(7)
+    expect(saved.version).toBe(8)
   })
 })
 
@@ -154,7 +154,7 @@ describe('lead time tracking', () => {
       JSON.stringify({ state: { tasks: [task], wipLimits: DEFAULT_WIP_LIMITS }, version: 3 }),
     )
     await useBoardStore.persist.rehydrate()
-    expect(state().tasks).toEqual([{ ...task, startedAt: null, doneAt: null, parentId: null }])
+    expect(state().tasks).toEqual([{ ...task, startedAt: null, doneAt: null, parentId: null, priority: null }])
   })
 })
 

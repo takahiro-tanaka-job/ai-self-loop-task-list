@@ -13,6 +13,7 @@ const task = (id: string, parentId: string | null, over: Partial<Task> = {}): Ta
   startedAt: null,
   doneAt: null,
   parentId,
+  priority: null,
   ...over,
 })
 const done = { status: 'done', doneAt: 2 } as const

@@ -21,6 +21,7 @@ const task = (id: string, title: string, over: Partial<Task> = {}): Task => ({
   startedAt: null,
   doneAt: null,
   parentId: null,
+  priority: null,
   ...over,
 })
 const current: PersistedState = {

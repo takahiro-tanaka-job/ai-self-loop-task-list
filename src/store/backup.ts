@@ -1,5 +1,6 @@
 import {
   BOARD_VERSION,
+  PRIORITIES,
   STATUSES,
   WIP_STATUSES,
   migrateBoard,
@@ -37,7 +38,8 @@ const isTask = (value: unknown): value is Task =>
   Number.isFinite(value.createdAt) &&
   (value.startedAt === null || Number.isFinite(value.startedAt)) &&
   (value.doneAt === null || Number.isFinite(value.doneAt)) &&
-  (value.parentId === null || typeof value.parentId === 'string')
+  (value.parentId === null || typeof value.parentId === 'string') &&
+  (value.priority === null || PRIORITIES.some((priority) => priority === value.priority))
 
 const isBoard = (value: unknown): value is PersistedState => {
   if (!isRecord(value)) return false
