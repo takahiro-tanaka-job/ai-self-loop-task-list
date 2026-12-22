@@ -11,7 +11,7 @@ import {
 import { buildHierarchy } from '../store/hierarchy'
 import { averageCycleTimeMs, averageLeadTimeMs, formatDuration } from '../store/leadTime'
 import { isInScope } from '../store/scope'
-import { matchesQuery } from '../store/search'
+import { isShown } from '../store/search'
 import { AddTaskForm } from './AddTaskForm'
 import { ArchiveDone } from './ArchiveDone'
 import { ArchivedTasks } from './ArchivedTasks'
@@ -40,6 +40,7 @@ export function Column({ status, scope }: { status: Status; scope: Task | null }
   const tasks = useBoardStore((s) => s.tasks)
   const archived = useBoardStore((s) => s.archived)
   const query = useBoardStore((s) => s.query)
+  const keptIds = useBoardStore((s) => s.keptIds)
   const placeTask = useBoardStore((s) => s.placeTask)
   const wipLimit = useBoardStore((s) => (isWipStatus(status) ? s.wipLimits[status] : null))
   const [dragOver, setDragOver] = useState(false)
@@ -49,7 +50,7 @@ export function Column({ status, scope }: { status: Status; scope: Task | null }
   const allColumnTasks = tasks.filter((t) => t.status === status)
   const columnTasks = allColumnTasks.filter((t) => isInScope(t, scopeId))
   // Counts and lead time use columnTasks, so searching does not change them
-  const visibleTasks = columnTasks.filter((t) => matchesQuery(t, query))
+  const visibleTasks = columnTasks.filter((t) => isShown(t, { query, keptIds }))
   const hierarchy = buildHierarchy(tasks, archived)
   const label = STATUS_LABELS[status]
   const finished = status === 'done' ? [...archived.filter((t) => isInScope(t, scopeId)), ...columnTasks] : []

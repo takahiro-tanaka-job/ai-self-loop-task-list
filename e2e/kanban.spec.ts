@@ -320,6 +320,30 @@ test('キーワードで絞り込み、Esc とリロードで全件表示に戻�
   await expect(titles).toHaveCount(3)
 })
 
+test('検索中にキーボードでタイトルを直しても、検索語を変えるまでカードが残る', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['API 設計', 'API テスト', '画面'])
+  const titles = page.locator('.card-title')
+  const search = page.getByLabel('タスクを検索')
+  await search.fill('API')
+  await page.getByRole('button', { name: '「API 設計」のその他の操作' }).press('Enter')
+  await page.getByRole('menuitem', { name: '「API 設計」のタイトルを編集' }).press('Enter')
+  const editor = page.getByLabel('「API 設計」の新しいタイトル')
+  await editor.fill('データ設計')
+  await editor.press('Enter')
+
+  await expect(titles).toHaveText(['データ設計', 'API テスト'])
+  await expect(page.getByRole('button', { name: '「データ設計」のその他の操作' })).toBeFocused()
+  await expect(page.getByRole('status', { name: '検索結果' })).toHaveText(
+    '1件見つかりました（ほかに編集したカード 1件を表示中）',
+  )
+
+  await search.fill('AP')
+  await expect(titles).toHaveText(['API テスト'])
+  await page.reload()
+  await expect(titles).toHaveText(['データ設計', 'API テスト', '画面'])
+})
+
 test('書き出したファイルをキーボードで読み込むと、ボードが元に戻りリロード後も残る', async ({ page }) => {
   await page.goto('./')
   await addTasks(page, ['残したい A', '残したい B'])

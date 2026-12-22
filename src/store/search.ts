@@ -10,3 +10,13 @@ export const matchesQuery = (task: Pick<Task, 'title' | 'description'>, query: s
     .split(/\s+/)
     .every((word) => text.includes(word))
 }
+
+// What decides which tasks a search shows
+export type Search = {
+  query: string
+  // Tasks that stopped matching because they were edited; they stay until the query changes
+  keptIds: string[]
+}
+
+export const isShown = (task: Task, { query, keptIds }: Search) =>
+  matchesQuery(task, query) || keptIds.includes(task.id)
