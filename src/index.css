@@ -49,3 +49,9 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
 .search input { flex: 0 1 320px; min-width: 0; padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; font: inherit; }
 .search-result { font-size: 0.85rem; color: #59636e; }
+.backup { margin-bottom: 16px; }
+.backup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.backup-message { font-size: 0.85rem; color: #59636e; overflow-wrap: anywhere; }
+.backup-message.error { color: #cf222e; font-weight: 600; }
+.backup-confirm { margin-top: 8px; padding: 12px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; }
+.backup-confirm p { margin: 0 0 8px; overflow-wrap: anywhere; }
