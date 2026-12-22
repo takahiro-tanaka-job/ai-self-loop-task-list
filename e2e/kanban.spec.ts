@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 test('タスクを追加・移動し、リロード後も保持される', async ({ page }) => {
   await page.goto('./')
@@ -113,4 +113,60 @@ test('Done へ移動するとリードタイムが表示され、戻すと消え
   await expect(done.getByText('リードタイム 1時間未満', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: '「計測する」をDoingへ戻す' }).click()
   await expect(page.getByText(/リードタイム/)).toHaveCount(0)
+})
+
+const addTasks = async (page: Page, titles: string[]) => {
+  for (const title of titles) {
+    await page.getByLabel('新しいタスクのタイトル').fill(title)
+    await page.keyboard.press('Enter')
+  }
+}
+
+test('ドラッグ＆ドロップで狙った位置に並べ替えられ、リロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['一', '二', '三'])
+  const todo = page.getByTestId('column-todo')
+  const doing = page.getByTestId('column-doing')
+  const card = (title: string) => page.getByTestId('task-card').filter({ hasText: title })
+  const upperHalf = { targetPosition: { x: 20, y: 4 } }
+
+  // Within the same column
+  await card('三').dragTo(card('一'), upperHalf)
+  await expect(todo.locator('.card-title')).toHaveText(['三', '一', '二'])
+
+  // The arrow button adds to the end of the next column
+  await page.getByRole('button', { name: '「二」をDoingへ進める' }).click()
+  await page.getByRole('button', { name: '「三」をDoingへ進める' }).click()
+  await expect(doing.locator('.card-title')).toHaveText(['二', '三'])
+
+  // Between cards of another column, with a line at the drop position
+  await card('一').hover()
+  await page.mouse.down()
+  await card('三').hover({ position: { x: 20, y: 4 } })
+  await card('三').hover({ position: { x: 22, y: 5 } })
+  await expect(card('三')).toHaveClass(/drop-before/)
+  await page.mouse.up()
+  await expect(doing.locator('.card-title')).toHaveText(['二', '一', '三'])
+  await expect(page.locator('.drop-before, .drop-at-end')).toHaveCount(0)
+
+  await page.reload()
+  await expect(doing.locator('.card-title')).toHaveText(['二', '一', '三'])
+})
+
+test('キーボードだけで並べ替えられ、フォーカスが残り、リロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['一', '二', '三'])
+  const titles = page.getByTestId('column-todo').locator('.card-title')
+
+  const down = page.getByRole('button', { name: '「一」を下へ' })
+  await down.focus()
+  await page.keyboard.press('Enter')
+  await expect(titles).toHaveText(['二', '一', '三'])
+  await expect(down).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(titles).toHaveText(['二', '三', '一'])
+  await expect(down).toBeFocused()
+
+  await page.reload()
+  await expect(titles).toHaveText(['二', '三', '一'])
 })

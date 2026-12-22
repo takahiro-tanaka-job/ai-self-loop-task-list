@@ -9,7 +9,7 @@ import {
 } from '../store/boardStore'
 import { averageLeadTimeMs, formatDuration } from '../store/leadTime'
 import { AddTaskForm } from './AddTaskForm'
-import { TASK_DRAG_TYPE } from './dnd'
+import { TASK_DRAG_TYPE, dropBeforeId } from './dnd'
 import { TaskCard } from './TaskCard'
 import { WipLimitInput } from './WipLimitInput'
 
@@ -18,11 +18,24 @@ const isWipStatus = (status: Status): status is WipStatus =>
 
 const isTaskDrag = (e: DragEvent) => e.dataTransfer.types.includes(TASK_DRAG_TYPE)
 
+const findDropBeforeId = (e: DragEvent<HTMLElement>) => {
+  const cards = [...e.currentTarget.querySelectorAll<HTMLElement>('[data-task-id]')]
+  return dropBeforeId(
+    cards.map((el) => {
+      const { top, height } = el.getBoundingClientRect()
+      return { id: el.dataset.taskId!, top, height }
+    }),
+    e.clientY,
+  )
+}
+
 export function Column({ status }: { status: Status }) {
   const tasks = useBoardStore((s) => s.tasks)
-  const moveTask = useBoardStore((s) => s.moveTask)
+  const placeTask = useBoardStore((s) => s.placeTask)
   const wipLimit = useBoardStore((s) => (isWipStatus(status) ? s.wipLimits[status] : null))
   const [dragOver, setDragOver] = useState(false)
+  // Where a drop would go: before this card, or at the end when null
+  const [dropBefore, setDropBefore] = useState<string | null>(null)
   const columnTasks = tasks.filter((t) => t.status === status)
   const label = STATUS_LABELS[status]
   const averageLeadTime = status === 'done' ? averageLeadTimeMs(columnTasks) : null
@@ -36,6 +49,7 @@ export function Column({ status }: { status: Status }) {
     e.preventDefault()
     e.dataTransfer.dropEffect = 'move'
     setDragOver(true)
+    setDropBefore(findDropBeforeId(e))
   }
 
   const onDragLeave = (e: DragEvent<HTMLElement>) => {
@@ -49,8 +63,7 @@ export function Column({ status }: { status: Status }) {
     const id = e.dataTransfer.getData(TASK_DRAG_TYPE)
     if (!id) return
     e.preventDefault()
-    const task = tasks.find((t) => t.id === id)
-    if (task && task.status !== status) moveTask(id, status)
+    placeTask(id, status, findDropBeforeId(e))
   }
 
   return (
@@ -80,9 +93,15 @@ export function Column({ status }: { status: Status }) {
         {overLimit ? `WIP上限（${wipLimit}）を超えています` : ''}
       </p>
       {status === 'todo' && <AddTaskForm />}
-      <ul className="cards">
-        {columnTasks.map((task) => (
-          <TaskCard key={task.id} task={task} />
+      <ul className={dragOver && dropBefore === null ? 'cards drop-at-end' : 'cards'}>
+        {columnTasks.map((task, i) => (
+          <TaskCard
+            key={task.id}
+            task={task}
+            isFirst={i === 0}
+            isLast={i === columnTasks.length - 1}
+            isDropTarget={dragOver && dropBefore === task.id}
+          />
         ))}
       </ul>
     </section>

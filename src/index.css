@@ -16,7 +16,7 @@ h1 { font-size: 1.4rem; margin: 0 0 16px; }
 .cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .card { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
 .card-title { overflow-wrap: anywhere; }
-.card-actions { display: flex; gap: 4px; justify-content: flex-end; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
 button { padding: 4px 10px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; }
 button:hover { background: #eaeef2; }
 button.danger { color: #cf222e; }
@@ -36,3 +36,6 @@ button.danger { color: #cf222e; }
 .toast button { background: transparent; color: #54aeff; border-color: #54aeff; }
 .lead-time { font-size: 0.75rem; color: #1a7f37; }
 .average-lead-time { margin: 4px 0 0; font-size: 0.8rem; color: #1a7f37; }
+.card.drop-before { box-shadow: 0 -6px 0 -2px #0969da; }
+.cards.drop-at-end { box-shadow: 0 6px 0 -2px #0969da; }
+button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
