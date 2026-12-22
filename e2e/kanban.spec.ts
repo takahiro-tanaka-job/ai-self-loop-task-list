@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
 const menuButton = (page: Page, title: string) =>
@@ -615,4 +616,45 @@ test('キーボードだけで優先度を付けられ、並び順は変わら�
   await expect(
     page.getByRole('treeitem').filter({ hasText: '急ぎの仕事' }).getByText('優先度：高'),
   ).toBeVisible()
+})
+
+test('保存容量がいっぱいだと知らせ、書き出せる。空きができると保存し直す', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['保存済み'])
+  // Really use up the quota: fill it with ever smaller pieces until not one more fits
+  await page.evaluate(() => {
+    for (let size = 4 * 1024 * 1024, i = 0; size >= 1; ) {
+      try {
+        localStorage.setItem(`filler-${i}`, 'x'.repeat(size))
+        i++
+      } catch {
+        size = Math.floor(size / 2)
+      }
+    }
+  })
+  const alert = page.getByRole('alert', { name: '保存の状態' })
+  await expect(alert).toBeEmpty()
+
+  await addTasks(page, ['まだ保存できていない'])
+  await expect(page.locator('.card-title')).toHaveText(['保存済み', 'まだ保存できていない'])
+  await expect(alert).toContainText('保存できませんでした')
+
+  const exportButton = page.getByRole('button', { name: '今の内容を書き出す' })
+  await exportButton.focus()
+  const downloading = page.waitForEvent('download')
+  await page.keyboard.press('Enter')
+  const file = await readFile(await (await downloading).path(), 'utf8')
+  expect(file).toContain('まだ保存できていない')
+
+  await page.evaluate(() => {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith('filler-')) localStorage.removeItem(key)
+    }
+  })
+  await page.getByRole('button', { name: '「保存済み」をDoingへ進める' }).click()
+  await expect(alert).toBeEmpty()
+  await expect(exportButton).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByTestId('column-todo').getByText('まだ保存できていない')).toBeVisible()
+  await expect(page.getByTestId('column-doing').getByText('保存済み')).toBeVisible()
 })

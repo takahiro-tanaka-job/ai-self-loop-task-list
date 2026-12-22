@@ -74,6 +74,9 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .backup-message.error { color: #cf222e; font-weight: 600; }
 .backup-confirm { margin-top: 8px; padding: 12px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; }
 .backup-confirm p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.save-error { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; padding: 8px 12px; background: #ffebe9; border: 2px solid #cf222e; border-radius: 8px; color: #82071e; font-size: 0.9rem; font-weight: 600; }
+/* Keeps a focused card from ending up behind the message */
+html:has(.save-error) { scroll-padding-top: 120px; }
 .card-parents { font-size: 0.75rem; color: #59636e; overflow-wrap: anywhere; }
 .subtasks { font-size: 0.85rem; overflow-x: auto; }
 .subtasks summary { cursor: pointer; font-size: 0.75rem; color: #59636e; }

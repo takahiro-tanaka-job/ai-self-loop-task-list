@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { reportingStorage } from './saveStatus'
 import { isInScope, type ScopeId } from './scope'
 import { isShown, matchesQuery, type Search } from './search'
 
@@ -391,6 +392,7 @@ export const useBoardStore = create<BoardState>()(
     }),
     {
       name: STORAGE_KEY,
+      storage: createJSONStorage(() => reportingStorage),
       partialize: (state) => persistedState(state),
       version: BOARD_VERSION,
       migrate: migrateBoard,

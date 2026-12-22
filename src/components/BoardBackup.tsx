@@ -1,6 +1,7 @@
 import { useRef, useState, type ChangeEvent } from 'react'
 import { backupFileName, parseBackup, serializeBoard } from '../store/backup'
 import { useBoardStore, type PersistedState } from '../store/boardStore'
+import { SaveError } from './SaveError'
 
 type Message = { text: string; isError: boolean }
 type Pending = { fileName: string; board: PersistedState }
@@ -63,60 +64,63 @@ export function BoardBackup() {
   }
 
   return (
-    <section className="backup" aria-label="データの書き出しと読み込み">
-      <div className="backup-actions">
-        <button type="button" onClick={exportBoard} aria-label="ボードのデータをファイルに書き出す">
-          書き出す
-        </button>
-        <button
-          ref={importButtonRef}
-          type="button"
-          onClick={() => fileRef.current?.click()}
-          aria-label="ファイルからボードのデータを読み込む"
-        >
-          読み込む
-        </button>
-        <input
-          ref={fileRef}
-          type="file"
-          accept=".json,application/json"
-          onChange={readFile}
-          aria-label="読み込むファイル"
-          hidden
-        />
-        <span
-          className={message?.isError ? 'backup-message error' : 'backup-message'}
-          role="status"
-          aria-label="書き出しと読み込みの結果"
-        >
-          {message?.text}
-        </span>
-      </div>
-      {pending && (
-        <div
-          className="backup-confirm"
-          role="alertdialog"
-          aria-label="読み込みの確認"
-          aria-describedby="backup-confirm-text"
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') closeConfirm()
-          }}
-        >
-          <p id="backup-confirm-text">
-            今のボード（{summary(taskCount, archivedCount)}）を、「{pending.fileName}」の内容（
-            {summary(pending.board.tasks.length, pending.board.archived.length)}
-            ）に置き換えます。この操作は元に戻せません。
-          </p>
-          <div className="backup-actions">
-            <button type="button" onClick={closeConfirm} autoFocus>
-              キャンセル
-            </button>
-            <button type="button" className="danger" onClick={confirmImport}>
-              置き換える
-            </button>
-          </div>
+    <>
+      <SaveError onExport={exportBoard} />
+      <section className="backup" aria-label="データの書き出しと読み込み">
+        <div className="backup-actions">
+          <button type="button" onClick={exportBoard} aria-label="ボードのデータをファイルに書き出す">
+            書き出す
+          </button>
+          <button
+            ref={importButtonRef}
+            type="button"
+            onClick={() => fileRef.current?.click()}
+            aria-label="ファイルからボードのデータを読み込む"
+          >
+            読み込む
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept=".json,application/json"
+            onChange={readFile}
+            aria-label="読み込むファイル"
+            hidden
+          />
+          <span
+            className={message?.isError ? 'backup-message error' : 'backup-message'}
+            role="status"
+            aria-label="書き出しと読み込みの結果"
+          >
+            {message?.text}
+          </span>
         </div>
-      )}
-    </section>
+        {pending && (
+          <div
+            className="backup-confirm"
+            role="alertdialog"
+            aria-label="読み込みの確認"
+            aria-describedby="backup-confirm-text"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') closeConfirm()
+            }}
+          >
+            <p id="backup-confirm-text">
+              今のボード（{summary(taskCount, archivedCount)}）を、「{pending.fileName}」の内容（
+              {summary(pending.board.tasks.length, pending.board.archived.length)}
+              ）に置き換えます。この操作は元に戻せません。
+            </p>
+            <div className="backup-actions">
+              <button type="button" onClick={closeConfirm} autoFocus>
+                キャンセル
+              </button>
+              <button type="button" className="danger" onClick={confirmImport}>
+                置き換える
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+    </>
   )
 }
