@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { isInScope, type ScopeId } from './scope'
 import { matchesQuery } from './search'
 
 export const STATUSES = ['todo', 'doing', 'done'] as const
@@ -113,14 +114,14 @@ type BoardState = {
   // Moves to a position in any column; beforeId null means the end
   placeTask: (id: string, status: Status, beforeId: string | null) => void
   // Moves past the neighbouring visible card in the column
-  shiftTask: (id: string, direction: 'up' | 'down') => void
+  shiftTask: (id: string, direction: 'up' | 'down', scopeId?: ScopeId) => void
   renameTask: (id: string, title: string) => void
   setDescription: (id: string, description: string) => void
   // Subtasks are kept and move up one level
   deleteTask: (id: string) => void
   undoDelete: () => void
-  // Takes every Done task off the board
-  archiveDone: () => void
+  // Takes every Done task in the scope off the board
+  archiveDone: (scopeId?: ScopeId) => void
   undoArchive: () => void
   // Puts one archived task back at the top of Done, with its times unchanged
   restoreArchived: (id: string) => void
@@ -232,12 +233,14 @@ export const useBoardStore = create<BoardState>()(
           (state) =>
             afterMove(state.tasks, placeTask(state.tasks, id, status, beforeId), id) ?? state,
         ),
-      shiftTask: (id, direction) =>
+      shiftTask: (id, direction, scopeId = null) =>
         set((state) => {
           const task = state.tasks.find((t) => t.id === id)
           if (!task) return state
           const column = state.tasks.filter((t) => t.status === task.status)
-          const visible = column.filter((t) => t === task || matchesQuery(t, state.query))
+          const visible = column.filter(
+            (t) => t === task || (isInScope(t, scopeId) && matchesQuery(t, state.query)),
+          )
           const neighbour = visible[visible.indexOf(task) + (direction === 'up' ? -1 : 1)]
           if (!neighbour) return state
           const beforeId =
@@ -293,12 +296,13 @@ export const useBoardStore = create<BoardState>()(
             lastDeleted: null,
           }
         }),
-      archiveDone: () =>
+      archiveDone: (scopeId = null) =>
         set((state) => {
-          const done = state.tasks.filter((t) => t.status === 'done')
+          const isArchiving = (t: Task) => t.status === 'done' && isInScope(t, scopeId)
+          const done = state.tasks.filter(isArchiving)
           if (done.length === 0) return state
           return {
-            tasks: state.tasks.filter((t) => t.status !== 'done'),
+            tasks: state.tasks.filter((t) => !isArchiving(t)),
             archived: [...state.archived, ...done],
             lastArchived: done,
             lastMoved: null,

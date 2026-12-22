@@ -5,10 +5,12 @@ import {
   isOverWipLimit,
   useBoardStore,
   type Status,
+  type Task,
   type WipStatus,
 } from '../store/boardStore'
 import { buildHierarchy } from '../store/hierarchy'
 import { averageCycleTimeMs, averageLeadTimeMs, formatDuration } from '../store/leadTime'
+import { isInScope } from '../store/scope'
 import { matchesQuery } from '../store/search'
 import { AddTaskForm } from './AddTaskForm'
 import { ArchiveDone } from './ArchiveDone'
@@ -33,7 +35,8 @@ const findDropBeforeId = (e: DragEvent<HTMLElement>) => {
   )
 }
 
-export function Column({ status }: { status: Status }) {
+export function Column({ status, scope }: { status: Status; scope: Task | null }) {
+  const scopeId = scope?.id ?? null
   const tasks = useBoardStore((s) => s.tasks)
   const archived = useBoardStore((s) => s.archived)
   const query = useBoardStore((s) => s.query)
@@ -42,15 +45,19 @@ export function Column({ status }: { status: Status }) {
   const [dragOver, setDragOver] = useState(false)
   // Where a drop would go: before this card, or at the end when null
   const [dropBefore, setDropBefore] = useState<string | null>(null)
-  const columnTasks = tasks.filter((t) => t.status === status)
-  // Counts, WIP and lead time use columnTasks, so searching does not change them
+  // The WIP limit is about all the work in progress, so it ignores the scope
+  const allColumnTasks = tasks.filter((t) => t.status === status)
+  const columnTasks = allColumnTasks.filter((t) => isInScope(t, scopeId))
+  // Counts and lead time use columnTasks, so searching does not change them
   const visibleTasks = columnTasks.filter((t) => matchesQuery(t, query))
   const hierarchy = buildHierarchy(tasks, archived)
   const label = STATUS_LABELS[status]
-  const finished = status === 'done' ? [...archived, ...columnTasks] : []
+  const finished = status === 'done' ? [...archived.filter((t) => isInScope(t, scopeId)), ...columnTasks] : []
   const averageLeadTime = averageLeadTimeMs(finished)
   const averageCycleTime = averageCycleTimeMs(finished)
-  const overLimit = isOverWipLimit(columnTasks.length, wipLimit)
+  const overLimit = isOverWipLimit(allColumnTasks.length, wipLimit)
+  const totalText =
+    wipLimit === null ? `${allColumnTasks.length}` : `${allColumnTasks.length} / ${wipLimit}`
   const className = ['column', dragOver && 'drag-over', overLimit && 'over-limit']
     .filter(Boolean)
     .join(' ')
@@ -90,11 +97,12 @@ export function Column({ status }: { status: Status }) {
         <h2>
           {label}{' '}
           <span className="count" data-testid={`count-${status}`}>
-            {wipLimit === null ? columnTasks.length : `${columnTasks.length} / ${wipLimit}`}
+            {scope ? columnTasks.length : totalText}
           </span>
+          {scope && <span className="count-total">全体 {totalText}</span>}
         </h2>
         {isWipStatus(status) && <WipLimitInput status={status} />}
-        {status === 'done' && <ArchiveDone doneCount={columnTasks.length} />}
+        {status === 'done' && <ArchiveDone doneCount={columnTasks.length} scopeId={scopeId} />}
       </div>
       {averageLeadTime !== null && (
         <p className="average-lead-time" data-testid="average-lead-time">
@@ -106,17 +114,18 @@ export function Column({ status }: { status: Status }) {
           平均サイクルタイム {formatDuration(averageCycleTime)}
         </p>
       )}
-      {status === 'done' && <ArchivedTasks ancestorsOf={hierarchy.ancestorsOf} />}
+      {status === 'done' && <ArchivedTasks ancestorsOf={hierarchy.ancestorsOf} scopeId={scopeId} />}
       <p className="wip-warning" role="status">
         {overLimit ? `WIP上限（${wipLimit}）を超えています` : ''}
       </p>
-      {status === 'todo' && <AddTaskForm />}
+      {status === 'todo' && <AddTaskForm parent={scope} />}
       <ul className={dragOver && dropBefore === null ? 'cards drop-at-end' : 'cards'}>
         {visibleTasks.map((task, i) => (
           <TaskCard
             key={task.id}
             task={task}
             ancestors={hierarchy.ancestorsOf(task)}
+            scopeId={scopeId}
             subtasks={hierarchy.subtreeOf(task.id)}
             isFirst={i === 0}
             isLast={i === visibleTasks.length - 1}
