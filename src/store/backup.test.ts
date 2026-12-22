@@ -8,12 +8,13 @@ const task = (id: string, over: Partial<Task> = {}): Task => ({
   description: '',
   status: 'todo',
   createdAt: 1,
+  startedAt: null,
   doneAt: null,
   parentId: null,
   ...over,
 })
 const board: PersistedState = {
-  tasks: [task('1', { description: 'メモ' }), task('2', { status: 'done', doneAt: 5 })],
+  tasks: [task('1', { description: 'メモ' }), task('2', { status: 'done', startedAt: 3, doneAt: 5 })],
   archived: [task('3', { status: 'done', doneAt: 9 })],
   wipLimits: { todo: null, doing: 2 },
 }
@@ -40,7 +41,7 @@ describe('parseBackup', () => {
     expect(parseBackup(file({ tasks: [v1] }, 1))).toEqual({
       ok: true,
       board: {
-        tasks: [{ ...v1, description: '', doneAt: null, parentId: null }],
+        tasks: [{ ...v1, description: '', startedAt: null, doneAt: null, parentId: null }],
         archived: [],
         wipLimits: DEFAULT_WIP_LIMITS,
       },
@@ -75,6 +76,7 @@ describe('parseBackup', () => {
     ['an unknown status', file({ ...board, tasks: [{ ...task('1'), status: 'later' }] })],
     ['an empty title', file({ ...board, tasks: [task('1', { title: ' ' })] })],
     ['a wrong date', file({ ...board, tasks: [{ ...task('1'), createdAt: '昨日' }] })],
+    ['a wrong start date', file({ ...board, tasks: [{ ...task('1'), startedAt: '昨日' }] })],
     ['a repeated id', file({ ...board, tasks: [task('3')] })],
     ['an archived task that is not Done', file({ ...board, archived: [task('9')] })],
     ['an invalid WIP limit', file({ ...board, wipLimits: { todo: 0, doing: null } })],

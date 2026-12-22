@@ -8,7 +8,7 @@ import {
   type WipStatus,
 } from '../store/boardStore'
 import { buildHierarchy } from '../store/hierarchy'
-import { averageLeadTimeMs, formatDuration } from '../store/leadTime'
+import { averageCycleTimeMs, averageLeadTimeMs, formatDuration } from '../store/leadTime'
 import { matchesQuery } from '../store/search'
 import { AddTaskForm } from './AddTaskForm'
 import { ArchiveDone } from './ArchiveDone'
@@ -46,7 +46,9 @@ export function Column({ status }: { status: Status }) {
   const visibleTasks = columnTasks.filter((t) => matchesQuery(t, query))
   const hierarchy = buildHierarchy(tasks, archived)
   const label = STATUS_LABELS[status]
-  const averageLeadTime = status === 'done' ? averageLeadTimeMs([...archived, ...columnTasks]) : null
+  const finished = status === 'done' ? [...archived, ...columnTasks] : []
+  const averageLeadTime = averageLeadTimeMs(finished)
+  const averageCycleTime = averageCycleTimeMs(finished)
   const overLimit = isOverWipLimit(columnTasks.length, wipLimit)
   const className = ['column', dragOver && 'drag-over', overLimit && 'over-limit']
     .filter(Boolean)
@@ -96,6 +98,11 @@ export function Column({ status }: { status: Status }) {
       {averageLeadTime !== null && (
         <p className="average-lead-time" data-testid="average-lead-time">
           平均リードタイム {formatDuration(averageLeadTime)}
+        </p>
+      )}
+      {averageCycleTime !== null && (
+        <p className="average-cycle-time" data-testid="average-cycle-time">
+          平均サイクルタイム {formatDuration(averageCycleTime)}
         </p>
       )}
       {status === 'done' && archived.length > 0 && (

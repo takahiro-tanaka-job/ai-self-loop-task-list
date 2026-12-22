@@ -11,6 +11,7 @@ const task = (id: string, title: string, status: Status, description = ''): Task
   status,
   description,
   createdAt: 0,
+  startedAt: null,
   doneAt: status === 'done' ? 2 * DAY : null,
   parentId: null,
 })

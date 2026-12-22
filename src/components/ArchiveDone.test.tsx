@@ -11,6 +11,7 @@ const done = (id: string, days: number): Task => ({
   description: '',
   status: 'done',
   createdAt: 0,
+  startedAt: null,
   doneAt: days * DAY,
   parentId: null,
 })

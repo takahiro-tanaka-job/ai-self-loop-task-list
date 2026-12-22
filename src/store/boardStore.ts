@@ -17,6 +17,8 @@ export type Task = {
   status: Status
   description: string
   createdAt: number
+  // When work began: the first move to Doing since the task was last in To Do; null if unknown
+  startedAt: number | null
   // When the task last entered Done; null while it is not Done
   doneAt: number | null
   // Task this one is a part of; null at the top of the hierarchy
@@ -39,6 +41,13 @@ export type DeletedTask = { task: Task; index: number; childIds: string[] }
 const setParent = (tasks: Task[], ids: string[], parentId: string | null) =>
   tasks.map((t) => (ids.includes(t.id) ? { ...t, parentId } : t))
 
+// Going back to To Do starts over; going back from Done keeps the start, so rework counts too
+const startedAtAfterMove = (task: Task, status: Status) => {
+  if (status === 'todo') return null
+  if (status === 'doing') return task.startedAt ?? Date.now()
+  return task.startedAt
+}
+
 // Array order is the display order, so a column's order is the order of its tasks in the array.
 // Puts the task before `beforeId`, or at the end of the column when it is null.
 // Returns the same array when nothing changes.
@@ -53,7 +62,12 @@ const placeTask = (tasks: Task[], id: string, status: Status, beforeId: string |
   const placed =
     task.status === status
       ? task
-      : { ...task, status, doneAt: status === 'done' ? Date.now() : null }
+      : {
+          ...task,
+          status,
+          startedAt: startedAtAfterMove(task, status),
+          doneAt: status === 'done' ? Date.now() : null,
+        }
   const rest = tasks.filter((t) => t.id !== id)
   const index = rest.findIndex((t) => t.id === beforeId)
   rest.splice(index === -1 ? rest.length : index, 0, placed)
@@ -100,16 +114,18 @@ type BoardState = {
 }
 
 export type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits' | 'archived'>
-type TaskV5 = Omit<Task, 'parentId'>
+type TaskV6 = Omit<Task, 'startedAt'>
+type TaskV5 = Omit<TaskV6, 'parentId'>
 type PersistedV1 = { tasks: Omit<TaskV5, 'description' | 'doneAt'>[] }
 type PersistedV2 = { tasks: Omit<TaskV5, 'description' | 'doneAt'>[]; wipLimits: WipLimits }
 type PersistedV3 = { tasks: Omit<TaskV5, 'doneAt'>[]; wipLimits: WipLimits }
 type PersistedV4 = { tasks: TaskV5[]; wipLimits: WipLimits }
 type PersistedV5 = { tasks: TaskV5[]; wipLimits: WipLimits; archived: TaskV5[] }
+type PersistedV6 = { tasks: TaskV6[]; wipLimits: WipLimits; archived: TaskV6[] }
 
 export const STORAGE_KEY = 'ai-self-loop-kanban'
 
-export const BOARD_VERSION = 6
+export const BOARD_VERSION = 7
 
 // Brings data saved by an older version up to BOARD_VERSION
 export const migrateBoard = (persisted: unknown, version: number): PersistedState => {
@@ -133,8 +149,14 @@ export const migrateBoard = (persisted: unknown, version: number): PersistedStat
   // v5 -> v6: there was no hierarchy, so every task is at the top
   if (version < 6) {
     const v5 = data as PersistedV5
-    const atTop = (t: TaskV5): Task => ({ ...t, parentId: null })
+    const atTop = (t: TaskV5): TaskV6 => ({ ...t, parentId: null })
     data = { ...v5, tasks: v5.tasks.map(atTop), archived: v5.archived.map(atTop) }
+  }
+  // v6 -> v7: when work began is unknown for existing tasks
+  if (version < 7) {
+    const v6 = data as PersistedV6
+    const notStarted = (t: TaskV6): Task => ({ ...t, startedAt: null })
+    data = { ...v6, tasks: v6.tasks.map(notStarted), archived: v6.archived.map(notStarted) }
   }
   return data as PersistedState
 }
@@ -169,6 +191,7 @@ export const useBoardStore = create<BoardState>()(
               description: '',
               status: 'todo',
               createdAt: Date.now(),
+              startedAt: null,
               doneAt: null,
               parentId: parentId ?? null,
             },
