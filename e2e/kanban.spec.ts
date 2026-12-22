@@ -775,3 +775,28 @@ test('キーボードだけでリスト画面から状態を変えられ、ボ�
   await expect(column).toContainText('WIP上限（1）を超えています')
   await expect(column.getByText('着手から')).toHaveCount(2)
 })
+
+test('キーボードで列を移動してもフォーカスがカードに残り、続けて Done まで進められる', async ({ page }) => {
+  await page.goto('./')
+  for (const title of ['続けて進める', '残るタスク']) {
+    await page.getByLabel('新しいタスクのタイトル').fill(title)
+    await page.keyboard.press('Enter')
+  }
+  await page.getByRole('button', { name: '「続けて進める」をDoingへ進める' }).focus()
+
+  // Holding Enter moves the card only once
+  await page.keyboard.down('Enter')
+  await page.keyboard.down('Enter')
+  await page.keyboard.down('Enter')
+  await page.keyboard.up('Enter')
+  await expect(page.getByTestId('column-doing').getByText('続けて進める')).toBeVisible()
+  await expect(page.getByRole('button', { name: '「続けて進める」をDoneへ進める' })).toBeFocused()
+
+  await page.keyboard.press('Space')
+  await expect(page.getByTestId('column-done').getByText('続けて進める')).toBeVisible()
+  await expect(page.getByRole('button', { name: '「続けて進める」をDoingへ戻す' })).toBeFocused()
+
+  await page.reload()
+  await expect(page.getByTestId('column-done').getByText('続けて進める')).toBeVisible()
+  await expect(page.getByTestId('column-todo').getByText('残るタスク')).toBeVisible()
+})

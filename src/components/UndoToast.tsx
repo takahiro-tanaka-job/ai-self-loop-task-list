@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 import { flushSync } from 'react-dom'
 import { useBoardStore } from '../store/boardStore'
+import { findTaskElement } from './findTask'
 
 export const UNDO_TIMEOUT_MS = 5000
 
 // A card on the board, where its menu button takes the focus, or a row in the list
 const findTask = (id: string) => {
-  const elements = [...document.querySelectorAll<HTMLElement>('[data-task-id]')]
-  const element = elements.find((el) => el.dataset.taskId === id)
+  const element = findTaskElement(id)
   return element?.querySelector<HTMLElement>('[aria-haspopup="menu"]') ?? element
 }
 
