@@ -393,8 +393,8 @@ test('キーボードだけで何階層でも子タスクを作れ、リロー�
     await menuButton(page, parent).focus()
     await page.keyboard.press('Enter')
     await expect(page.getByRole('menu')).toBeVisible()
-    await page.keyboard.press('End')
-    await page.keyboard.press('ArrowUp')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
     await expect(page.getByLabel(`「${parent}」の子タスクのタイトル`)).toBeFocused()
     await page.keyboard.type(title)
@@ -592,4 +592,27 @@ test('キーボードだけで直下の子タスクだけの表示に切り替�
   await page.keyboard.press('Enter')
   await expect(cardTitles).toHaveCount(6)
   await expect(link).toBeFocused()
+})
+
+test('キーボードだけで優先度を付けられ、並び順は変わらず、リロード後とリスト画面でも見える', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['普通の仕事', '急ぎの仕事'])
+  await menuButton(page, '急ぎの仕事').focus()
+  await page.keyboard.press('Enter')
+  const high = page.getByRole('menuitemradio', { name: '「急ぎの仕事」の優先度を高にする' })
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown')
+  await expect(high).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(menuButton(page, '急ぎの仕事')).toBeFocused()
+
+  const card = page.getByTestId('task-card').filter({ hasText: '急ぎの仕事' })
+  await expect(card.getByText('優先度：高')).toBeVisible()
+  await page.reload()
+  await expect(card.getByText('優先度：高')).toBeVisible()
+  await expect(page.locator('.card-title')).toHaveText(['普通の仕事', '急ぎの仕事'])
+
+  await page.getByRole('link', { name: 'リスト' }).click()
+  await expect(
+    page.getByRole('treeitem').filter({ hasText: '急ぎの仕事' }).getByText('優先度：高'),
+  ).toBeVisible()
 })

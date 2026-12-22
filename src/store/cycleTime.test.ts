@@ -74,6 +74,6 @@ it('migrates v6 data with an unknown start, on the board and in the archive', as
     JSON.stringify({ state: { tasks, archived, wipLimits: DEFAULT_WIP_LIMITS }, version: 6 }),
   )
   await useBoardStore.persist.rehydrate()
-  expect(state().tasks).toEqual([{ ...tasks[0], startedAt: null }])
-  expect(state().archived).toEqual([{ ...archived[0], startedAt: null }])
+  expect(state().tasks).toEqual([{ ...tasks[0], startedAt: null, priority: null }])
+  expect(state().archived).toEqual([{ ...archived[0], startedAt: null, priority: null }])
 })

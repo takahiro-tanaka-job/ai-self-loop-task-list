@@ -12,6 +12,12 @@ export const STATUS_LABELS: Record<Status, string> = {
   done: 'Done',
 }
 
+// From the most to the least important
+export const PRIORITIES = ['high', 'medium', 'low'] as const
+export type Priority = (typeof PRIORITIES)[number]
+
+export const PRIORITY_LABELS: Record<Priority, string> = { high: '高', medium: '中', low: '低' }
+
 export type Task = {
   id: string
   title: string
@@ -24,6 +30,8 @@ export type Task = {
   doneAt: number | null
   // Task this one is a part of; null at the top of the hierarchy
   parentId: string | null
+  // null when no priority is set; it never changes the order of the cards
+  priority: Priority | null
 }
 
 // Columns that can have a WIP limit (Done is the end of the flow, so it has none)
@@ -136,6 +144,7 @@ type BoardState = {
   shiftTask: (id: string, direction: 'up' | 'down', scopeId?: ScopeId) => void
   renameTask: (id: string, title: string) => void
   setDescription: (id: string, description: string) => void
+  setPriority: (id: string, priority: Priority | null) => void
   // Subtasks are kept and move up one level
   deleteTask: (id: string) => void
   undoDelete: () => void
@@ -156,7 +165,8 @@ type BoardState = {
 }
 
 export type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits' | 'archived'>
-type TaskV6 = Omit<Task, 'startedAt'>
+type TaskV7 = Omit<Task, 'priority'>
+type TaskV6 = Omit<TaskV7, 'startedAt'>
 type TaskV5 = Omit<TaskV6, 'parentId'>
 type PersistedV1 = { tasks: Omit<TaskV5, 'description' | 'doneAt'>[] }
 type PersistedV2 = { tasks: Omit<TaskV5, 'description' | 'doneAt'>[]; wipLimits: WipLimits }
@@ -164,10 +174,11 @@ type PersistedV3 = { tasks: Omit<TaskV5, 'doneAt'>[]; wipLimits: WipLimits }
 type PersistedV4 = { tasks: TaskV5[]; wipLimits: WipLimits }
 type PersistedV5 = { tasks: TaskV5[]; wipLimits: WipLimits; archived: TaskV5[] }
 type PersistedV6 = { tasks: TaskV6[]; wipLimits: WipLimits; archived: TaskV6[] }
+type PersistedV7 = { tasks: TaskV7[]; wipLimits: WipLimits; archived: TaskV7[] }
 
 export const STORAGE_KEY = 'ai-self-loop-kanban'
 
-export const BOARD_VERSION = 7
+export const BOARD_VERSION = 8
 
 // Brings data saved by an older version up to BOARD_VERSION
 export const migrateBoard = (persisted: unknown, version: number): PersistedState => {
@@ -197,8 +208,14 @@ export const migrateBoard = (persisted: unknown, version: number): PersistedStat
   // v6 -> v7: when work began is unknown for existing tasks
   if (version < 7) {
     const v6 = data as PersistedV6
-    const notStarted = (t: TaskV6): Task => ({ ...t, startedAt: null })
+    const notStarted = (t: TaskV6): TaskV7 => ({ ...t, startedAt: null })
     data = { ...v6, tasks: v6.tasks.map(notStarted), archived: v6.archived.map(notStarted) }
+  }
+  // v7 -> v8: existing tasks have no priority
+  if (version < 8) {
+    const v7 = data as PersistedV7
+    const noPriority = (t: TaskV7): Task => ({ ...t, priority: null })
+    data = { ...v7, tasks: v7.tasks.map(noPriority), archived: v7.archived.map(noPriority) }
   }
   return data as PersistedState
 }
@@ -241,6 +258,7 @@ export const useBoardStore = create<BoardState>()(
               startedAt: null,
               doneAt: null,
               parentId: parentId ?? null,
+              priority: null,
             },
           ],
         }))
@@ -280,6 +298,10 @@ export const useBoardStore = create<BoardState>()(
       },
       setDescription: (id, description) =>
         set((state) => editTask(state, id, { description: description.trim() })),
+      setPriority: (id, priority) =>
+        set((state) => ({
+          tasks: state.tasks.map((t) => (t.id === id ? { ...t, priority } : t)),
+        })),
       deleteTask: (id) =>
         set((state) => {
           const index = state.tasks.findIndex((t) => t.id === id)

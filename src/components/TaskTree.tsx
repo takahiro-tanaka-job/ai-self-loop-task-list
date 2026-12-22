@@ -9,6 +9,7 @@ import {
   type TreeRow,
 } from '../store/hierarchy'
 import { isShown } from '../store/search'
+import { PriorityBadge } from './PriorityBadge'
 import { StatusBadge } from './StatusBadge'
 
 const isOnBoard = (node: TaskNode): boolean => !node.archived || node.children.some(isOnBoard)
@@ -126,6 +127,7 @@ export function TaskTree() {
                   {isParent && (isCollapsed ? '▸' : '▾')}
                 </span>
                 <span className="tree-title">{task.title}</span>
+                <PriorityBadge priority={task.priority} />
                 <StatusBadge status={task.status} archived={isArchived} />
                 {isParent && !searching && (
                   <span className="tree-progress">

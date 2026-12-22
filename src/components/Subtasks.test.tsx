@@ -14,6 +14,7 @@ const task = (id: string, parentId: string | null, over: Partial<Task> = {}): Ta
   startedAt: null,
   doneAt: null,
   parentId,
+  priority: null,
   ...over,
 })
 const setup = (tasks: Task[], archived: Task[] = []) => {

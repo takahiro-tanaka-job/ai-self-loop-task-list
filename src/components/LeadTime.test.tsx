@@ -13,6 +13,7 @@ const task = (id: string, status: Task['status'], doneAt: number | null, started
   startedAt,
   doneAt,
   parentId: null,
+  priority: null,
 })
 
 describe('Cycle time display', () => {
