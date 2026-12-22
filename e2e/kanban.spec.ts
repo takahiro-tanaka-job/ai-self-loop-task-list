@@ -184,7 +184,7 @@ test('Done へ移動するとリードタイムが表示され、戻すと消え
 
   const done = page.getByTestId('column-done')
   await expect(done.getByText('リードタイム 1時間未満', { exact: true })).toBeVisible()
-  await expect(page.getByTestId('average-lead-time')).toHaveText('平均リードタイム 1時間未満')
+  await expect(page.getByTestId('average-lead-time')).toHaveText('1時間未満（1件）')
 
   await page.reload()
   await expect(done.getByText('リードタイム 1時間未満', { exact: true })).toBeVisible()
@@ -271,7 +271,7 @@ test('キーボードだけで Done をアーカイブして取り消せ、リ�
   await page.reload()
   await expect(doneTitles).toHaveCount(0)
   await expect(page.getByTestId('archived-count')).toHaveText('アーカイブ済み 2件')
-  await expect(page.getByTestId('average-lead-time')).toHaveText('平均リードタイム 1時間未満')
+  await expect(page.getByTestId('average-lead-time')).toHaveText('1時間未満（2件）')
   await expect(page.getByTestId('column-todo').locator('.card-title')).toHaveText(['残る'])
 })
 
@@ -470,8 +470,36 @@ test('着手から完了までのサイクルタイムがリードタイムと�
   const done = page.getByTestId('column-done')
   await expect(done.getByTestId('task-card')).toContainText('リードタイム 5日')
   await expect(done.getByTestId('task-card')).toContainText('サイクルタイム 2日')
-  await expect(page.getByTestId('average-lead-time')).toHaveText('平均リードタイム 5日')
-  await expect(page.getByTestId('average-cycle-time')).toHaveText('平均サイクルタイム 2日')
+  await expect(page.getByTestId('average-lead-time')).toHaveText('5日（1件）')
+  await expect(page.getByTestId('average-cycle-time')).toHaveText('2日（1件）')
+})
+
+test('平均を直近30日と全期間で見比べられ、日がたつと直近から外れる', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-01T09:00:00') })
+  await page.goto('./')
+  const finish = async (title: string, finishAt: string) => {
+    await page.getByLabel('新しいタスクのタイトル').fill(title)
+    await page.keyboard.press('Enter')
+    await page.getByRole('button', { name: `「${title}」をDoingへ進める` }).click()
+    await page.clock.setSystemTime(new Date(finishAt))
+    await page.getByRole('button', { name: `「${title}」をDoneへ進める` }).click()
+  }
+  await finish('以前', '2026-01-11T10:00:00')
+  await page.getByRole('button', { name: 'Doneのタスクをすべてアーカイブ' }).click()
+  await page.clock.setSystemTime(new Date('2026-02-20T09:00:00'))
+  await finish('最近', '2026-02-22T10:00:00')
+
+  await page.reload()
+  const averages = page.getByRole('table', { name: '完了したタスクの平均' })
+  await expect(averages.getByRole('columnheader')).toHaveText(['直近30日', '全期間'])
+  const lead = averages.getByRole('row', { name: '平均リードタイム' }).getByRole('cell')
+  const cycle = averages.getByRole('row', { name: '平均サイクルタイム' }).getByRole('cell')
+  await expect(lead).toHaveText(['2日（1件）', '6日（2件）'])
+  await expect(cycle).toHaveText(['2日（1件）', '6日（2件）'])
+
+  // Without a reload, the task leaves the recent average once 30 days have passed
+  await page.clock.fastForward(31 * 24 * 60 * 60 * 1000)
+  await expect(lead).toHaveText(['0件', '6日（2件）'])
 })
 
 test('キーボードでカードを動かすと、列と位置が読み上げ用の領域に出て、しばらくすると消える', async ({ page }) => {
@@ -699,6 +727,8 @@ test('キーボードで親を Done にすると残っている子の件数が�
   await page.keyboard.type('残りの仕事')
   await page.keyboard.press('Enter')
   await page.keyboard.press('Escape')
+  // The focus comes back a frame later; moving on before that would send Enter to the menu
+  await expect(menuButton(page, '親の仕事')).toBeFocused()
 
   const finish = async (title: string) => {
     for (const column of ['Doing', 'Done']) {

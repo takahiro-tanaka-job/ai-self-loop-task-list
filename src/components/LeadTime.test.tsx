@@ -34,7 +34,7 @@ describe('Cycle time display', () => {
       archived: [task('3', 'done', 5 * DAY, DAY)],
     })
     render(<App />)
-    expect(screen.getByTestId('average-cycle-time')).toHaveTextContent('平均サイクルタイム 3日')
+    expect(screen.getByTestId('average-cycle-time')).toHaveTextContent('3日（2件）')
   })
 
   it('shows no average when no start is known', () => {
@@ -50,7 +50,7 @@ describe('Lead time display', () => {
     render(<App />)
     expect(screen.getByText('リードタイム 2日')).toBeInTheDocument()
     expect(screen.getByText('リードタイム 4日')).toBeInTheDocument()
-    expect(screen.getByTestId('average-lead-time')).toHaveTextContent('平均リードタイム 3日')
+    expect(screen.getByTestId('average-lead-time')).toHaveTextContent('3日（2件）')
     expect(screen.getAllByText(/^リードタイム/)).toHaveLength(2)
   })
 

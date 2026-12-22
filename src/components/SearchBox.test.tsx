@@ -51,7 +51,7 @@ describe('SearchBox', () => {
     expect(screen.getByTestId('count-doing')).toHaveTextContent('2 / 1')
     expect(screen.getByText('WIP上限（1）を超えています')).toBeInTheDocument()
     expect(screen.getByTestId('count-done')).toHaveTextContent('1')
-    expect(screen.getByTestId('average-lead-time')).toHaveTextContent('平均リードタイム 2日')
+    expect(screen.getByTestId('average-lead-time')).toHaveTextContent('2日（1件）')
   })
 
   it('clears with the button or Escape, keeps focus and never saves the query', async () => {

@@ -16,18 +16,18 @@ export const formatDuration = (ms: number) => {
   return `${Math.floor(ms / DAY)}日`
 }
 
-// Ignores tasks whose time is unknown
-const average = (values: (number | null)[]) => {
-  const known = values.filter((v): v is number => v !== null)
+// The average over the tasks whose time is known, and how many those are; null when there are none
+export const averageTime = <T>(tasks: T[], timeOf: (task: T) => number | null) => {
+  const known = tasks.map(timeOf).filter((v) => v !== null)
   if (known.length === 0) return null
-  return known.reduce((a, b) => a + b, 0) / known.length
+  return { ms: known.reduce((a, b) => a + b, 0) / known.length, count: known.length }
 }
 
-export const averageLeadTimeMs = (tasks: Pick<Task, 'createdAt' | 'doneAt'>[]) =>
-  average(tasks.map(leadTimeMs))
+// How far back the recent averages go
+export const RECENT_DAYS = 30
 
-export const averageCycleTimeMs = (tasks: Pick<Task, 'startedAt' | 'doneAt'>[]) =>
-  average(tasks.map(cycleTimeMs))
+export const isRecentlyDone = ({ doneAt }: Pick<Task, 'doneAt'>, now: number) =>
+  doneAt !== null && doneAt >= now - RECENT_DAYS * DAY
 
 // Work that has been in Doing this long is marked as stalled
 export const STALLED_AFTER_MS = 3 * DAY

@@ -28,10 +28,10 @@ describe('ArchiveDone', () => {
     fireEvent.click(archiveButton())
     expect(screen.queryAllByTestId('task-card')).toHaveLength(0)
     expect(screen.getByTestId('archived-count')).toHaveTextContent('アーカイブ済み 2件')
-    expect(screen.getByTestId('average-lead-time')).toHaveTextContent('平均リードタイム 3日')
+    expect(screen.getByTestId('average-lead-time')).toHaveTextContent('3日（2件）')
 
     act(() => useBoardStore.setState({ tasks: [done('3', 9)] }))
-    expect(screen.getByTestId('average-lead-time')).toHaveTextContent('平均リードタイム 5日')
+    expect(screen.getByTestId('average-lead-time')).toHaveTextContent('5日（3件）')
   })
 
   it('announces the archive and lets it be undone for five seconds', () => {
