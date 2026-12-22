@@ -58,7 +58,7 @@ describe('archiveDone', () => {
     useBoardStore.setState({ tasks: [task('a', 'done')] })
     state().archiveDone()
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
-    expect(saved.version).toBe(8)
+    expect(saved.version).toBe(9)
     expect(saved.state.archived).toEqual([task('a', 'done')])
     expect(saved.state).not.toHaveProperty('lastArchived')
   })

@@ -5,7 +5,7 @@ export function WipLimitInput({ status }: { status: WipStatus }) {
   const setWipLimit = useBoardStore((s) => s.setWipLimit)
 
   return (
-    <label className="wip-limit">
+    <label className="column-setting">
       WIP上限
       <input
         type="number"

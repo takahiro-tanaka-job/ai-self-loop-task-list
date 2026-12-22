@@ -28,11 +28,13 @@ const current: PersistedState = {
   tasks: [task('1', '今のタスク')],
   archived: [],
   wipLimits: DEFAULT_WIP_LIMITS,
+  stalledAfterDays: 3,
 }
 const saved: PersistedState = {
   tasks: [task('1', '戻すタスク', { description: '元の説明' }), task('2', '別のタスク')],
   archived: [task('3', '済み', { status: 'done', doneAt: 2 })],
   wipLimits: { todo: null, doing: 3 },
+  stalledAfterDays: 7,
 }
 const setup = () => {
   useBoardStore.setState(current)
@@ -45,8 +47,8 @@ const importButton = () => screen.getByRole('button', { name: 'ファイルか�
 const message = () => screen.getByRole('status', { name: '書き出しと読み込みの結果' })
 const findConfirm = () => screen.findByRole('alertdialog', { name: '読み込みの確認' })
 const board = () => {
-  const { tasks, archived, wipLimits } = useBoardStore.getState()
-  return { tasks, archived, wipLimits }
+  const { tasks, archived, wipLimits, stalledAfterDays } = useBoardStore.getState()
+  return { tasks, archived, wipLimits, stalledAfterDays }
 }
 
 afterEach(() => vi.restoreAllMocks())

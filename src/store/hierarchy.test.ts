@@ -96,6 +96,7 @@ describe('hierarchy in backup files', () => {
     tasks,
     archived: [task('z', null, done)],
     wipLimits: DEFAULT_WIP_LIMITS,
+    stalledAfterDays: 3,
   })
 
   it('reads back the hierarchy, including archived parents', () => {

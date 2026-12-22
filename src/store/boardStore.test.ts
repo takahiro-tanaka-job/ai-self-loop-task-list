@@ -71,7 +71,7 @@ describe('WIP limits', () => {
     await useBoardStore.persist.rehydrate()
     expect(state().tasks).toEqual([{ ...task, description: '', startedAt: null, doneAt: null, parentId: null, priority: null }])
     expect(state().wipLimits).toEqual(DEFAULT_WIP_LIMITS)
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(8)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(9)
   })
 })
 
@@ -120,7 +120,7 @@ describe('undo delete', () => {
     state().deleteTask(state().tasks[0].id)
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
     expect(saved.state).not.toHaveProperty('lastDeleted')
-    expect(saved.version).toBe(8)
+    expect(saved.version).toBe(9)
   })
 })
 

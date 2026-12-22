@@ -51,6 +51,7 @@ export function TaskCard({
   const deleteTask = useBoardStore((s) => s.deleteTask)
   const setDescription = useBoardStore((s) => s.setDescription)
   const setPriority = useBoardStore((s) => s.setPriority)
+  const stalledAfterDays = useBoardStore((s) => s.stalledAfterDays)
   const [descriptionOpen, setDescriptionOpen] = useState(false)
   const [descriptionDraft, setDescriptionDraft] = useState(task.description)
   const [addingSubtask, setAddingSubtask] = useState(false)
@@ -62,7 +63,7 @@ export function TaskCard({
   const leadTime = leadTimeMs(task)
   const cycleTime = cycleTimeMs(task)
   const workAge = workAgeMs(task, useNow())
-  const stalled = isStalled(workAge)
+  const stalled = isStalled(workAge, stalledAfterDays)
   const className = ['card', isDropTarget && 'drop-before', stalled && 'stalled']
     .filter(Boolean)
     .join(' ')

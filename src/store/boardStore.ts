@@ -43,6 +43,13 @@ export type WipLimits = Record<WipStatus, number | null>
 
 export const DEFAULT_WIP_LIMITS: WipLimits = { todo: null, doing: null }
 
+// Days in Doing after which a card is marked as stalled
+export const DEFAULT_STALLED_AFTER_DAYS = 3
+
+// A WIP limit or a number of days; null means it is not used
+export const isValidLimit = (value: unknown): value is number | null =>
+  value === null || (Number.isInteger(value) && Number(value) >= 1)
+
 export const isOverWipLimit = (count: number, limit: number | null) =>
   limit !== null && count > limit
 
@@ -137,6 +144,8 @@ type BoardState = {
   // Done tasks taken off the board, oldest first; kept for lead time statistics
   archived: Task[]
   wipLimits: WipLimits
+  // Days in Doing after which a card is marked as stalled; null when no card is marked
+  stalledAfterDays: number | null
   // Last deleted task, kept in memory only so it can be undone
   lastDeleted: DeletedTask | null
   // Last archived tasks, kept in memory only so archiving can be undone
@@ -173,6 +182,7 @@ type BoardState = {
   restoreArchived: (id: string) => void
   dismissUndo: () => void
   setWipLimit: (status: WipStatus, limit: number | null) => void
+  setStalledAfterDays: (days: number | null) => void
   // Tasks whose subtasks are hidden in the list view, kept in memory only
   collapsedIds: string[]
   setCollapsedIds: (ids: string[]) => void
@@ -182,7 +192,10 @@ type BoardState = {
   replaceBoard: (board: PersistedState) => void
 }
 
-export type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits' | 'archived'>
+export type PersistedState = Pick<
+  BoardState,
+  'tasks' | 'wipLimits' | 'archived' | 'stalledAfterDays'
+>
 type TaskV7 = Omit<Task, 'priority'>
 type TaskV6 = Omit<TaskV7, 'startedAt'>
 type TaskV5 = Omit<TaskV6, 'parentId'>
@@ -193,10 +206,11 @@ type PersistedV4 = { tasks: TaskV5[]; wipLimits: WipLimits }
 type PersistedV5 = { tasks: TaskV5[]; wipLimits: WipLimits; archived: TaskV5[] }
 type PersistedV6 = { tasks: TaskV6[]; wipLimits: WipLimits; archived: TaskV6[] }
 type PersistedV7 = { tasks: TaskV7[]; wipLimits: WipLimits; archived: TaskV7[] }
+type PersistedV8 = { tasks: Task[]; wipLimits: WipLimits; archived: Task[] }
 
 export const STORAGE_KEY = 'ai-self-loop-kanban'
 
-export const BOARD_VERSION = 8
+export const BOARD_VERSION = 9
 
 // Brings data saved by an older version up to BOARD_VERSION
 export const migrateBoard = (persisted: unknown, version: number): PersistedState => {
@@ -235,6 +249,10 @@ export const migrateBoard = (persisted: unknown, version: number): PersistedStat
     const noPriority = (t: TaskV7): Task => ({ ...t, priority: null })
     data = { ...v7, tasks: v7.tasks.map(noPriority), archived: v7.archived.map(noPriority) }
   }
+  // v8 -> v9: the number of days was fixed until now
+  if (version < 9) {
+    data = { ...(data as PersistedV8), stalledAfterDays: DEFAULT_STALLED_AFTER_DAYS }
+  }
   return data as PersistedState
 }
 
@@ -243,6 +261,7 @@ export const persistedState = (state: PersistedState): PersistedState => ({
   tasks: state.tasks,
   wipLimits: state.wipLimits,
   archived: state.archived,
+  stalledAfterDays: state.stalledAfterDays,
 })
 
 export const useBoardStore = create<BoardState>()(
@@ -251,6 +270,7 @@ export const useBoardStore = create<BoardState>()(
       tasks: [],
       archived: [],
       wipLimits: DEFAULT_WIP_LIMITS,
+      stalledAfterDays: DEFAULT_STALLED_AFTER_DAYS,
       lastDeleted: null,
       lastArchived: null,
       lastMoved: null,
@@ -410,8 +430,11 @@ export const useBoardStore = create<BoardState>()(
         }),
       dismissUndo: () => set({ lastDeleted: null, lastArchived: null }),
       setWipLimit: (status, limit) => {
-        if (limit !== null && (!Number.isInteger(limit) || limit < 1)) return
+        if (!isValidLimit(limit)) return
         set((state) => ({ wipLimits: { ...state.wipLimits, [status]: limit } }))
+      },
+      setStalledAfterDays: (days) => {
+        if (isValidLimit(days)) set({ stalledAfterDays: days })
       },
       collapsedIds: [],
       setCollapsedIds: (collapsedIds) => set({ collapsedIds }),

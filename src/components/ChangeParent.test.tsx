@@ -119,7 +119,7 @@ describe('changeParent', () => {
     state().changeParent('B', 'A')
     expect(state().tasks).toEqual(tasks.map((t) => (t.id === 'B' ? { ...t, parentId: 'A' } : t)))
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
-    expect(saved.version).toBe(8)
+    expect(saved.version).toBe(9)
     expect(saved.state.tasks[1].parentId).toBe('A')
   })
 

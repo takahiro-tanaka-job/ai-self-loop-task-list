@@ -18,6 +18,7 @@ const board: PersistedState = {
   tasks: [task('1', { description: 'メモ', priority: 'high' }), task('2', { status: 'done', startedAt: 3, doneAt: 5 })],
   archived: [task('3', { status: 'done', doneAt: 9 })],
   wipLimits: { todo: null, doing: 2 },
+  stalledAfterDays: 5,
 }
 const file = (state: unknown, version: unknown = BOARD_VERSION) => JSON.stringify({ version, state })
 
@@ -45,6 +46,7 @@ describe('parseBackup', () => {
         tasks: [{ ...v1, description: '', startedAt: null, doneAt: null, parentId: null, priority: null }],
         archived: [],
         wipLimits: DEFAULT_WIP_LIMITS,
+        stalledAfterDays: 3,
       },
     })
     expect(parseBackup(file({ tasks: [v1], wipLimits }, 2))).toMatchObject({
@@ -56,6 +58,16 @@ describe('parseBackup', () => {
     expect(parseBackup(file({ tasks: [v4], wipLimits }, 4))).toMatchObject({
       board: { tasks: [v4], archived: [] },
     })
+  })
+
+  it('reads a version 8 file as 3 days until a card is stalled', () => {
+    const { stalledAfterDays: _, ...v8 } = board
+    expect(parseBackup(file(v8, 8))).toEqual({ ok: true, board: { ...board, stalledAfterDays: 3 } })
+  })
+
+  it('keeps "never stalled"', () => {
+    const never = { ...board, stalledAfterDays: null }
+    expect(parseBackup(serializeBoard(never))).toEqual({ ok: true, board: never })
   })
 
   it('rejects a file from a newer version', () => {
@@ -73,7 +85,7 @@ describe('parseBackup', () => {
     ['no state', JSON.stringify({ version: 5 })],
     ['broken old data', file({ tasks: [null] }, 1)],
     ['tasks that are not a list', file({ ...board, tasks: {} })],
-    ['no archive', file({ tasks: [], wipLimits: DEFAULT_WIP_LIMITS })],
+    ['no archive', file({ tasks: [], wipLimits: DEFAULT_WIP_LIMITS, stalledAfterDays: 3 })],
     ['an unknown status', file({ ...board, tasks: [{ ...task('1'), status: 'later' }] })],
     ['an empty title', file({ ...board, tasks: [task('1', { title: ' ' })] })],
     ['a wrong date', file({ ...board, tasks: [{ ...task('1'), createdAt: '昨日' }] })],
@@ -82,6 +94,8 @@ describe('parseBackup', () => {
     ['a repeated id', file({ ...board, tasks: [task('3')] })],
     ['an archived task that is not Done', file({ ...board, archived: [task('9')] })],
     ['an invalid WIP limit', file({ ...board, wipLimits: { todo: 0, doing: null } })],
+    ['an invalid number of stalled days', file({ ...board, stalledAfterDays: 0 })],
+    ['no stalled days', file({ ...board, stalledAfterDays: undefined })],
   ])('rejects %s', (_, text) => {
     expect(parseBackup(text)).toMatchObject({ ok: false, error: expect.stringContaining('壊れて') })
   })
