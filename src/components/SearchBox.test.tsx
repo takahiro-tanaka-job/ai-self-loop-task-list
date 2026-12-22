@@ -12,6 +12,7 @@ const task = (id: string, title: string, status: Status, description = ''): Task
   description,
   createdAt: 0,
   doneAt: status === 'done' ? 2 * DAY : null,
+  parentId: null,
 })
 const setup = (tasks: Task[]) => {
   useBoardStore.setState({ tasks })

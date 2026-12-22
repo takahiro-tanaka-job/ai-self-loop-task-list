@@ -292,3 +292,39 @@ test('書き出したファイルをキーボードで読み込むと、ボー�
   await expect(page.getByTestId('column-doing').locator('.card-title')).toHaveText(['残したい B'])
   await expect(page.getByLabel('DoingのWIP上限')).toHaveValue('2')
 })
+
+test('キーボードだけで何階層でも子タスクを作れ、リロード後も親と子がすべて見える', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['親'])
+  const card = (title: string) =>
+    page.getByTestId('task-card').filter({ has: page.locator('.card-title', { hasText: new RegExp(`^${title}$`) }) })
+  const addSubtask = async (parent: string, title: string) => {
+    await menuButton(page, parent).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('menu')).toBeVisible()
+    await page.keyboard.press('End')
+    await page.keyboard.press('ArrowUp')
+    await page.keyboard.press('Enter')
+    await expect(page.getByLabel(`「${parent}」の子タスクのタイトル`)).toBeFocused()
+    await page.keyboard.type(title)
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Escape')
+    await expect(menuButton(page, parent)).toBeFocused()
+  }
+  await addSubtask('親', '子')
+  await addSubtask('子', '孫')
+  await addSubtask('孫', 'ひ孫')
+  await page.getByRole('button', { name: '「孫」をDoingへ進める' }).press('Enter')
+
+  await page.reload()
+  await expect(card('親').locator('.subtask-title')).toHaveText(['子', '孫', 'ひ孫'])
+  await expect(card('親').locator('.status-badge')).toHaveText(['To Do', 'Doing', 'To Do'])
+  await expect(card('ひ孫')).toContainText('親：親 › 子 › 孫')
+
+  // Deleting a parent keeps its subtasks one level up
+  await menuButton(page, '子').click()
+  await page.getByRole('menuitem', { name: '「子」を削除' }).click()
+  await expect(card('ひ孫')).toContainText('親：親 › 孫')
+  await page.getByRole('button', { name: '元に戻す' }).click()
+  await expect(card('ひ孫')).toContainText('親：親 › 子 › 孫')
+})

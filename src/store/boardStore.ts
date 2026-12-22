@@ -19,6 +19,8 @@ export type Task = {
   createdAt: number
   // When the task last entered Done; null while it is not Done
   doneAt: number | null
+  // Task this one is a part of; null at the top of the hierarchy
+  parentId: string | null
 }
 
 // Columns that can have a WIP limit (Done is the end of the flow, so it has none)
@@ -31,7 +33,11 @@ export const DEFAULT_WIP_LIMITS: WipLimits = { todo: null, doing: null }
 export const isOverWipLimit = (count: number, limit: number | null) =>
   limit !== null && count > limit
 
-export type DeletedTask = { task: Task; index: number }
+// childIds: tasks that moved up one level when their parent was deleted
+export type DeletedTask = { task: Task; index: number; childIds: string[] }
+
+const setParent = (tasks: Task[], ids: string[], parentId: string | null) =>
+  tasks.map((t) => (ids.includes(t.id) ? { ...t, parentId } : t))
 
 // Array order is the display order, so a column's order is the order of its tasks in the array.
 // Puts the task before `beforeId`, or at the end of the column when it is null.
@@ -67,7 +73,7 @@ type BoardState = {
   query: string
   setQuery: (query: string) => void
   // Clears the search when it would hide the new task
-  addTask: (title: string) => void
+  addTask: (title: string, parentId?: string) => void
   // Moves to the end of another column
   moveTask: (id: string, status: Status) => void
   // Moves to a position in any column; beforeId null means the end
@@ -76,6 +82,7 @@ type BoardState = {
   shiftTask: (id: string, direction: 'up' | 'down') => void
   renameTask: (id: string, title: string) => void
   setDescription: (id: string, description: string) => void
+  // Subtasks are kept and move up one level
   deleteTask: (id: string) => void
   undoDelete: () => void
   // Takes every Done task off the board
@@ -90,14 +97,16 @@ type BoardState = {
 }
 
 export type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits' | 'archived'>
-type PersistedV1 = { tasks: Omit<Task, 'description' | 'doneAt'>[] }
-type PersistedV2 = { tasks: Omit<Task, 'description' | 'doneAt'>[]; wipLimits: WipLimits }
-type PersistedV3 = { tasks: Omit<Task, 'doneAt'>[]; wipLimits: WipLimits }
-type PersistedV4 = { tasks: Task[]; wipLimits: WipLimits }
+type TaskV5 = Omit<Task, 'parentId'>
+type PersistedV1 = { tasks: Omit<TaskV5, 'description' | 'doneAt'>[] }
+type PersistedV2 = { tasks: Omit<TaskV5, 'description' | 'doneAt'>[]; wipLimits: WipLimits }
+type PersistedV3 = { tasks: Omit<TaskV5, 'doneAt'>[]; wipLimits: WipLimits }
+type PersistedV4 = { tasks: TaskV5[]; wipLimits: WipLimits }
+type PersistedV5 = { tasks: TaskV5[]; wipLimits: WipLimits; archived: TaskV5[] }
 
 export const STORAGE_KEY = 'ai-self-loop-kanban'
 
-export const BOARD_VERSION = 5
+export const BOARD_VERSION = 6
 
 // Brings data saved by an older version up to BOARD_VERSION
 export const migrateBoard = (persisted: unknown, version: number): PersistedState => {
@@ -118,6 +127,12 @@ export const migrateBoard = (persisted: unknown, version: number): PersistedStat
   }
   // v4 -> v5: nothing has been archived yet
   if (version < 5) data = { ...(data as PersistedV4), archived: [] }
+  // v5 -> v6: there was no hierarchy, so every task is at the top
+  if (version < 6) {
+    const v5 = data as PersistedV5
+    const atTop = (t: TaskV5): Task => ({ ...t, parentId: null })
+    data = { ...v5, tasks: v5.tasks.map(atTop), archived: v5.archived.map(atTop) }
+  }
   return data as PersistedState
 }
 
@@ -138,7 +153,7 @@ export const useBoardStore = create<BoardState>()(
       lastArchived: null,
       query: '',
       setQuery: (query) => set({ query }),
-      addTask: (title) => {
+      addTask: (title, parentId) => {
         const trimmed = title.trim()
         if (!trimmed) return
         set((state) => ({
@@ -152,6 +167,7 @@ export const useBoardStore = create<BoardState>()(
               status: 'todo',
               createdAt: Date.now(),
               doneAt: null,
+              parentId: parentId ?? null,
             },
           ],
         }))
@@ -194,19 +210,32 @@ export const useBoardStore = create<BoardState>()(
         set((state) => {
           const index = state.tasks.findIndex((t) => t.id === id)
           if (index === -1) return state
+          const task = state.tasks[index]
+          const childIds = [...state.tasks, ...state.archived]
+            .filter((t) => t.parentId === id)
+            .map((t) => t.id)
           return {
-            tasks: state.tasks.filter((t) => t.id !== id),
-            lastDeleted: { task: state.tasks[index], index },
+            tasks: setParent(
+              state.tasks.filter((t) => t.id !== id),
+              childIds,
+              task.parentId,
+            ),
+            archived: setParent(state.archived, childIds, task.parentId),
+            lastDeleted: { task, index, childIds },
             lastArchived: null,
           }
         }),
       undoDelete: () =>
         set((state) => {
           if (!state.lastDeleted) return state
-          const { task, index } = state.lastDeleted
-          const tasks = [...state.tasks]
+          const { task, index, childIds } = state.lastDeleted
+          const tasks = setParent(state.tasks, childIds, task.id)
           tasks.splice(Math.min(index, tasks.length), 0, task)
-          return { tasks, lastDeleted: null }
+          return {
+            tasks,
+            archived: setParent(state.archived, childIds, task.id),
+            lastDeleted: null,
+          }
         }),
       archiveDone: () =>
         set((state) => {

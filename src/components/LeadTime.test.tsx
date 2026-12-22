@@ -11,6 +11,7 @@ const task = (id: string, status: Task['status'], doneAt: number | null): Task =
   status,
   createdAt: 0,
   doneAt,
+  parentId: null,
 })
 
 describe('Lead time display', () => {

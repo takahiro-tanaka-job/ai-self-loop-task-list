@@ -7,6 +7,7 @@ import {
   type PersistedState,
   type Task,
 } from './boardStore'
+import { hasValidParents } from './hierarchy'
 
 // Same shape as the data in localStorage, so the same migration works for both
 export const serializeBoard = (board: PersistedState) =>
@@ -34,7 +35,8 @@ const isTask = (value: unknown): value is Task =>
   typeof value.description === 'string' &&
   STATUSES.some((status) => status === value.status) &&
   Number.isFinite(value.createdAt) &&
-  (value.doneAt === null || Number.isFinite(value.doneAt))
+  (value.doneAt === null || Number.isFinite(value.doneAt)) &&
+  (value.parentId === null || typeof value.parentId === 'string')
 
 const isBoard = (value: unknown): value is PersistedState => {
   if (!isRecord(value)) return false
@@ -44,6 +46,7 @@ const isBoard = (value: unknown): value is PersistedState => {
   return (
     all.every(isTask) &&
     new Set(all.map((t) => t.id)).size === all.length &&
+    hasValidParents(all) &&
     archived.every((t: Task) => t.status === 'done') &&
     WIP_STATUSES.every((status) => {
       const limit = wipLimits[status]
