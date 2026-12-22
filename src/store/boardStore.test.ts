@@ -69,8 +69,27 @@ describe('WIP limits', () => {
     const task = { id: 'a', title: '旧データ', status: 'doing', createdAt: 1 }
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { tasks: [task] }, version: 1 }))
     await useBoardStore.persist.rehydrate()
-    expect(state().tasks).toEqual([task])
+    expect(state().tasks).toEqual([{ ...task, description: '' }])
     expect(state().wipLimits).toEqual(DEFAULT_WIP_LIMITS)
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(2)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(3)
+  })
+})
+
+describe('descriptions', () => {
+  it('starts empty and saves a trimmed description', () => {
+    state().addTask('説明つき')
+    const id = state().tasks[0].id
+    expect(state().tasks[0].description).toBe('')
+    state().setDescription(id, '  完了条件：テストが通る  ')
+    expect(state().tasks[0].description).toBe('完了条件：テストが通る')
+  })
+
+  it('migrates v2 data by adding empty descriptions', async () => {
+    const task = { id: 'b', title: 'v2のタスク', status: 'todo', createdAt: 1 }
+    const wipLimits = { todo: null, doing: 2 }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { tasks: [task], wipLimits }, version: 2 }))
+    await useBoardStore.persist.rehydrate()
+    expect(state().tasks).toEqual([{ ...task, description: '' }])
+    expect(state().wipLimits).toEqual(wipLimits)
   })
 })

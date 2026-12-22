@@ -62,3 +62,21 @@ test('WIP上限を超えると警告され、上限はリロード後も残る',
   await expect(page.getByLabel('DoingのWIP上限')).toHaveValue('1')
   await expect(page.getByTestId('count-doing')).toHaveText('2 / 1')
 })
+
+test('キーボードだけで説明を書け、リロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('新しいタスクのタイトル').fill('説明を書く')
+  await page.keyboard.press('Enter')
+
+  await page.getByRole('button', { name: '「説明を書く」の説明を開く' }).focus()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Shift+Tab')
+  await expect(page.getByLabel('「説明を書く」の説明', { exact: true })).toBeFocused()
+  await page.keyboard.type('受け入れ条件を3つ')
+  await page.keyboard.press('Tab')
+
+  await page.reload()
+  await expect(page.getByText('説明あり')).toBeVisible()
+  await page.getByRole('button', { name: '「説明を書く」の説明を開く' }).click()
+  await expect(page.getByLabel('「説明を書く」の説明', { exact: true })).toHaveValue('受け入れ条件を3つ')
+})
