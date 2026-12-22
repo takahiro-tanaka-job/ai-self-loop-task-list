@@ -158,6 +158,9 @@ type BoardState = {
   // Tasks edited during this search that no longer match it, kept in memory only
   keptIds: string[]
   setQuery: (query: string) => void
+  // True from asking for the archived list until that list is open with the focus on it
+  revealingArchived: boolean
+  setRevealingArchived: (revealing: boolean) => void
   // Clears the search when it would hide the new task
   addTask: (title: string, parentId?: string) => void
   // Moves to the end of another column
@@ -278,6 +281,8 @@ export const useBoardStore = create<BoardState>()(
       query: '',
       keptIds: [],
       setQuery: (query) => set({ query, keptIds: [] }),
+      revealingArchived: false,
+      setRevealingArchived: (revealingArchived) => set({ revealingArchived }),
       addTask: (title, parentId) => {
         const trimmed = title.trim()
         if (!trimmed) return

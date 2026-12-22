@@ -17,7 +17,7 @@ const done = (id: string, extra: Partial<Task> = {}): Task => ({
   priority: null,
   ...extra,
 })
-const toggle = () => screen.getByRole('button', { name: /^アーカイブ済み/ })
+const toggle = () => screen.getByRole('button', { name: /^アーカイブ済み \d+件$/ })
 const rows = () => within(screen.getByRole('list', { name: 'アーカイブ済みのタスク' })).getAllByRole('listitem')
 const restoreButton = (id: string) => screen.getByRole('button', { name: `「タスク${id}」をDoneへ戻す` })
 

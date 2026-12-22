@@ -835,3 +835,37 @@ test('キーボードで列を移動してもフォーカスがカードに残�
   await expect(page.getByTestId('column-done').getByText('続けて進める')).toBeVisible()
   await expect(page.getByTestId('column-todo').getByText('残るタスク')).toBeVisible()
 })
+
+test('検索でアーカイブ済みにも一致すると件数が出て、リスト画面からキーボードだけで一覧へたどれる', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 500 })
+  await page.goto('./')
+  await addTasks(page, ['前に終えた設計', '前に終えた実装'])
+  for (const title of ['前に終えた設計', '前に終えた実装']) {
+    await page.getByRole('button', { name: `「${title}」をDoingへ進める` }).click()
+    await page.getByRole('button', { name: `「${title}」をDoneへ進める` }).click()
+  }
+  await page.getByRole('button', { name: 'Doneのタスクをすべてアーカイブ' }).click()
+  // A board that is taller than the screen
+  await addTasks(page, ['残り1', '残り2', '残り3', '残り4', '残り5', '残り6', '残り7', '残り8'])
+  await page.getByRole('link', { name: 'リスト' }).click()
+  await page.reload()
+
+  await page.getByLabel('タスクを検索').focus()
+  await page.keyboard.insertText('設計')
+  await expect(page.getByRole('status', { name: '検索結果' })).toHaveText(
+    '一致するタスクはありません（ほかにアーカイブ済み 1件）',
+  )
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'アーカイブ済みの一覧を見る' })).toBeFocused()
+  await page.keyboard.press('Enter')
+
+  await expect(page).toHaveURL(/#board$/)
+  await expect(page.getByTestId('archived-count')).toBeFocused()
+  const items = page.getByRole('list', { name: 'アーカイブ済みのタスク' }).getByRole('listitem')
+  await expect(items).toHaveCount(1)
+  await expect(items).toContainText('前に終えた設計')
+  await expect(items).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: '「前に終えた設計」をDoneへ戻す' })).toBeFocused()
+})
