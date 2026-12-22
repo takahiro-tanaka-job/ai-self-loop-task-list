@@ -81,6 +81,8 @@ html:has(.save-error) { scroll-padding-top: 120px; }
 .subtasks { font-size: 0.85rem; overflow-x: auto; }
 .subtasks summary { cursor: pointer; font-size: 0.75rem; color: #59636e; }
 .subtasks-progress { font-size: 0.75rem; color: #59636e; }
+.open-subtasks { align-self: flex-start; padding: 0 6px; border: 1px solid #9a6700; border-radius: 4px; background: #fff8c5; color: #7d4e00; font-size: 0.75rem; white-space: nowrap; }
+.tree-row .open-subtasks { align-self: center; }
 .show-subtasks { display: table; margin-top: 4px; font-size: 0.75rem; color: #0969da; }
 .subtasks ul { list-style: none; margin: 0; padding: 0; }
 .subtasks li { margin-top: 4px; min-width: 9em; }

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { buildHierarchy } from './hierarchy'
+import { buildHierarchy, countOpen } from './hierarchy'
 import { reportingStorage } from './saveStatus'
 import { isInScope, type ScopeId } from './scope'
 import { isShown, matchesQuery, type Search } from './search'
@@ -49,8 +49,15 @@ export const isOverWipLimit = (count: number, limit: number | null) =>
 // childIds: tasks that moved up one level when their parent was deleted
 export type DeletedTask = { task: Task; index: number; childIds: string[] }
 
-// Where a task ended up after its last move; position counts from 1 among all tasks in the column
-export type MovedTask = { title: string; status: Status; position: number; total: number }
+// Where a task ended up after its last move; position counts from 1 among all tasks in the column.
+// openSubtasks: tasks below it that are not Done, counted only when the move finished the task
+export type MovedTask = {
+  title: string
+  status: Status
+  position: number
+  total: number
+  openSubtasks: number
+}
 
 // The new parent of a task; null when the task is now at the top of the hierarchy
 export type ReparentedTask = { title: string; parentTitle: string | null }
@@ -92,15 +99,18 @@ const placeTask = (tasks: Task[], id: string, status: Status, beforeId: string |
 }
 
 // State after a move; null when nothing moved
-const afterMove = (before: Task[], after: Task[], id: string) => {
+const afterMove = (before: Task[], after: Task[], archived: Task[], id: string) => {
   const task = after.find((t) => t.id === id)
   if (after === before || !task) return null
   const column = after.filter((t) => t.status === task.status)
+  const finished =
+    task.status === 'done' && before.find((t) => t.id === id)?.status !== 'done'
   const lastMoved: MovedTask = {
     title: task.title,
     status: task.status,
     position: column.indexOf(task) + 1,
     total: column.length,
+    openSubtasks: finished ? countOpen(buildHierarchy(after, archived).subtreeOf(id)) : 0,
   }
   return { tasks: after, lastMoved }
 }
@@ -274,13 +284,14 @@ export const useBoardStore = create<BoardState>()(
       moveTask: (id, status) =>
         set((state) => {
           if (state.tasks.find((t) => t.id === id)?.status === status) return state
-          return afterMove(state.tasks, placeTask(state.tasks, id, status, null), id) ?? state
+          const after = placeTask(state.tasks, id, status, null)
+          return afterMove(state.tasks, after, state.archived, id) ?? state
         }),
       placeTask: (id, status, beforeId) =>
-        set(
-          (state) =>
-            afterMove(state.tasks, placeTask(state.tasks, id, status, beforeId), id) ?? state,
-        ),
+        set((state) => {
+          const after = placeTask(state.tasks, id, status, beforeId)
+          return afterMove(state.tasks, after, state.archived, id) ?? state
+        }),
       shiftTask: (id, direction, scopeId = null) =>
         set((state) => {
           const task = state.tasks.find((t) => t.id === id)
@@ -295,9 +306,8 @@ export const useBoardStore = create<BoardState>()(
             direction === 'up'
               ? neighbour.id
               : (column[column.indexOf(neighbour) + 1]?.id ?? null)
-          return (
-            afterMove(state.tasks, placeTask(state.tasks, id, task.status, beforeId), id) ?? state
-          )
+          const after = placeTask(state.tasks, id, task.status, beforeId)
+          return afterMove(state.tasks, after, state.archived, id) ?? state
         }),
       renameTask: (id, title) => {
         const trimmed = title.trim()
@@ -390,9 +400,10 @@ export const useBoardStore = create<BoardState>()(
         set((state) => {
           const task = state.archived.find((t) => t.id === id)
           if (!task) return state
+          const archived = state.archived.filter((t) => t.id !== id)
           return {
-            ...afterMove(state.tasks, [task, ...state.tasks], id),
-            archived: state.archived.filter((t) => t.id !== id),
+            ...afterMove(state.tasks, [task, ...state.tasks], archived, id),
+            archived,
             // Undoing the whole batch would bring this task back a second time
             lastArchived: null,
           }

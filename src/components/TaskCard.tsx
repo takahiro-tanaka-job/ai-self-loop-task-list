@@ -4,6 +4,7 @@ import { CardMenu } from './CardMenu'
 import { ChangeParentForm } from './ChangeParentForm'
 import { TASK_DRAG_TYPE } from './dnd'
 import { isImeKey } from './ime'
+import { OpenSubtasks } from './OpenSubtasks'
 import { PriorityBadge } from './PriorityBadge'
 import { Subtasks } from './Subtasks'
 import { useNow } from './useNow'
@@ -183,6 +184,7 @@ export function TaskCard({
       {cycleTime !== null && (
         <span className="cycle-time">サイクルタイム {formatDuration(cycleTime)}</span>
       )}
+      <OpenSubtasks task={task} nodes={subtasks} />
       {subtasks.length > 0 && <Subtasks task={task} nodes={subtasks} summaryOnly={scopeId !== null} />}
       {addingSubtask && (
         <AddSubtaskForm

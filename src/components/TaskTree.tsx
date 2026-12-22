@@ -9,6 +9,7 @@ import {
   type TreeRow,
 } from '../store/hierarchy'
 import { isShown } from '../store/search'
+import { OpenSubtasks } from './OpenSubtasks'
 import { PriorityBadge } from './PriorityBadge'
 import { StatusBadge } from './StatusBadge'
 
@@ -134,6 +135,8 @@ export function TaskTree() {
                     子タスク {done}/{below} 完了
                   </span>
                 )}
+                {/* A search leaves out subtasks, so the count would be wrong */}
+                {!searching && <OpenSubtasks task={task} nodes={children} />}
               </div>
             )
           })}
