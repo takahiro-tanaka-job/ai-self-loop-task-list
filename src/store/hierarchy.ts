@@ -106,6 +106,12 @@ export const countProgress = (nodes: TaskNode[]): { done: number; total: number 
     { done: 0, total: 0 },
   )
 
+// Tasks that are not Done yet, at every level
+export const countOpen = (nodes: TaskNode[]) => {
+  const { done, total } = countProgress(nodes)
+  return total - done
+}
+
 // True when every parent exists and no task is its own ancestor
 export const hasValidParents = (tasks: Pick<Task, 'id' | 'parentId'>[]) => {
   const parentOf = new Map(tasks.map((t) => [t.id, t.parentId]))

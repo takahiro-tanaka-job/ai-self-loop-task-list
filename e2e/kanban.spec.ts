@@ -690,3 +690,30 @@ test('キーボードだけで既存のタスクを別の親の下へ移せ、�
   await page.reload()
   await expect(parents).toHaveText(['親：大きな目標', '親：大きな目標 › 作業'])
 })
+
+test('キーボードで親を Done にすると残っている子の件数が出て、子を終えると消える', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['親の仕事'])
+  await menuButton(page, '親の仕事').click()
+  await page.getByRole('menuitem', { name: '「親の仕事」に子タスクを追加' }).click()
+  await page.keyboard.type('残りの仕事')
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Escape')
+
+  const finish = async (title: string) => {
+    for (const column of ['Doing', 'Done']) {
+      await page.getByRole('button', { name: `「${title}」を${column}へ進める` }).focus()
+      await page.keyboard.press('Enter')
+    }
+  }
+  await finish('親の仕事')
+  const parent = page.getByTestId('column-done').getByTestId('task-card').filter({ hasText: '子タスク 0/1 完了' })
+  await expect(parent.getByText('未完了の子タスク 1件')).toBeVisible()
+  await expect(page.getByRole('status', { name: '移動結果' })).toContainText('未完了の子タスクが 1件あります')
+  await page.reload()
+  await expect(parent.getByText('未完了の子タスク 1件')).toBeVisible()
+
+  await finish('残りの仕事')
+  await expect(page.getByTestId('column-done').getByTestId('task-card')).toHaveCount(2)
+  await expect(page.getByText(/^未完了の子タスク/)).toHaveCount(0)
+})

@@ -10,7 +10,10 @@ export const MOVE_MESSAGE_MS = 5000
 
 const message = (moved: MovedTask | ReparentedTask) => {
   if ('status' in moved) {
-    return `「${moved.title}」を ${STATUS_LABELS[moved.status]} の ${moved.position}/${moved.total} 番目に移動しました`
+    const place = `「${moved.title}」を ${STATUS_LABELS[moved.status]} の ${moved.position}/${moved.total} 番目に移動しました`
+    return moved.openSubtasks > 0
+      ? `${place}。未完了の子タスクが ${moved.openSubtasks}件あります`
+      : place
   }
   return moved.parentTitle === null
     ? `「${moved.title}」を親なしにしました`
