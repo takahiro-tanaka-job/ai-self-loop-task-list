@@ -122,6 +122,8 @@ type BoardState = {
   // Takes every Done task off the board
   archiveDone: () => void
   undoArchive: () => void
+  // Puts one archived task back at the top of Done, with its times unchanged
+  restoreArchived: (id: string) => void
   dismissUndo: () => void
   setWipLimit: (status: WipStatus, limit: number | null) => void
   // Tasks whose subtasks are hidden in the list view, kept in memory only
@@ -311,6 +313,17 @@ export const useBoardStore = create<BoardState>()(
             // In front, so they come before tasks that entered Done after archiving
             tasks: [...state.lastArchived, ...state.tasks],
             archived: state.archived.filter((t) => !ids.has(t.id)),
+            lastArchived: null,
+          }
+        }),
+      restoreArchived: (id) =>
+        set((state) => {
+          const task = state.archived.find((t) => t.id === id)
+          if (!task) return state
+          return {
+            ...afterMove(state.tasks, [task, ...state.tasks], id),
+            archived: state.archived.filter((t) => t.id !== id),
+            // Undoing the whole batch would bring this task back a second time
             lastArchived: null,
           }
         }),

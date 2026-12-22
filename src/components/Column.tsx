@@ -12,6 +12,7 @@ import { averageCycleTimeMs, averageLeadTimeMs, formatDuration } from '../store/
 import { matchesQuery } from '../store/search'
 import { AddTaskForm } from './AddTaskForm'
 import { ArchiveDone } from './ArchiveDone'
+import { ArchivedTasks } from './ArchivedTasks'
 import { TASK_DRAG_TYPE, dropBeforeId } from './dnd'
 import { TaskCard } from './TaskCard'
 import { WipLimitInput } from './WipLimitInput'
@@ -105,11 +106,7 @@ export function Column({ status }: { status: Status }) {
           平均サイクルタイム {formatDuration(averageCycleTime)}
         </p>
       )}
-      {status === 'done' && archived.length > 0 && (
-        <p className="archived-count" data-testid="archived-count">
-          アーカイブ済み {archived.length}件
-        </p>
-      )}
+      {status === 'done' && <ArchivedTasks ancestorsOf={hierarchy.ancestorsOf} />}
       <p className="wip-warning" role="status">
         {overLimit ? `WIP上限（${wipLimit}）を超えています` : ''}
       </p>

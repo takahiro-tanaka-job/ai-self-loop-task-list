@@ -73,3 +73,37 @@ describe('archiveDone', () => {
     expect(state().archived).toEqual([])
   })
 })
+
+describe('restoreArchived', () => {
+  it('puts one task back at the top of Done with its data unchanged', () => {
+    useBoardStore.setState({
+      tasks: [task('x', 'todo'), task('c', 'done')],
+      archived: [task('a', 'done'), task('b', 'done')],
+    })
+    state().restoreArchived('a')
+    expect(state().tasks.filter((t) => t.status === 'done')).toEqual([
+      task('a', 'done'),
+      task('c', 'done'),
+    ])
+    expect(ids(state().archived)).toEqual(['b'])
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
+    expect(ids(saved.state.tasks)).toEqual(['a', 'x', 'c'])
+    expect(ids(saved.state.archived)).toEqual(['b'])
+  })
+
+  it('cannot be doubled by undoing the archive afterwards', () => {
+    useBoardStore.setState({ tasks: [task('a', 'done'), task('b', 'done')] })
+    state().archiveDone()
+    state().restoreArchived('a')
+    state().undoArchive()
+    expect(ids(state().tasks)).toEqual(['a'])
+    expect(ids(state().archived)).toEqual(['b'])
+  })
+
+  it('does nothing for a task that is not archived', () => {
+    useBoardStore.setState({ tasks: [task('a', 'done')] })
+    const before = state()
+    state().restoreArchived('a')
+    expect(state()).toBe(before)
+  })
+})
