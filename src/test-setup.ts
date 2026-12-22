@@ -14,6 +14,7 @@ beforeEach(() => {
     lastArchived: null,
     lastMoved: null,
     query: '',
+    keptIds: [],
     collapsedIds: [],
   })
 })

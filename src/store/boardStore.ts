@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { isInScope, type ScopeId } from './scope'
-import { matchesQuery } from './search'
+import { isShown, matchesQuery, type Search } from './search'
 
 export const STATUSES = ['todo', 'doing', 'done'] as const
 export type Status = (typeof STATUSES)[number]
@@ -92,6 +92,23 @@ const afterMove = (before: Task[], after: Task[], id: string) => {
   return { tasks: after, lastMoved }
 }
 
+// Applies an edit; a task that was found by the search stays visible when it no longer matches
+const editTask = (
+  state: Search & { tasks: Task[] },
+  id: string,
+  changes: Partial<Pick<Task, 'title' | 'description'>>,
+) => {
+  const before = state.tasks.find((t) => t.id === id)
+  if (!before) return state
+  const after = { ...before, ...changes }
+  const stoppedMatching = matchesQuery(before, state.query) && !matchesQuery(after, state.query)
+  return {
+    tasks: state.tasks.map((t) => (t.id === id ? after : t)),
+    keptIds:
+      stoppedMatching && !state.keptIds.includes(id) ? [...state.keptIds, id] : state.keptIds,
+  }
+}
+
 type BoardState = {
   tasks: Task[]
   // Done tasks taken off the board, oldest first; kept for lead time statistics
@@ -106,6 +123,8 @@ type BoardState = {
   dismissMoved: () => void
   // Search text that narrows the visible cards, kept in memory only
   query: string
+  // Tasks edited during this search that no longer match it, kept in memory only
+  keptIds: string[]
   setQuery: (query: string) => void
   // Clears the search when it would hide the new task
   addTask: (title: string, parentId?: string) => void
@@ -202,12 +221,15 @@ export const useBoardStore = create<BoardState>()(
       lastMoved: null,
       dismissMoved: () => set({ lastMoved: null }),
       query: '',
-      setQuery: (query) => set({ query }),
+      keptIds: [],
+      setQuery: (query) => set({ query, keptIds: [] }),
       addTask: (title, parentId) => {
         const trimmed = title.trim()
         if (!trimmed) return
         set((state) => ({
-          query: matchesQuery({ title: trimmed, description: '' }, state.query) ? state.query : '',
+          ...(matchesQuery({ title: trimmed, description: '' }, state.query)
+            ? {}
+            : { query: '', keptIds: [] }),
           tasks: [
             ...state.tasks,
             {
@@ -239,7 +261,7 @@ export const useBoardStore = create<BoardState>()(
           if (!task) return state
           const column = state.tasks.filter((t) => t.status === task.status)
           const visible = column.filter(
-            (t) => t === task || (isInScope(t, scopeId) && matchesQuery(t, state.query)),
+            (t) => t === task || (isInScope(t, scopeId) && isShown(t, state)),
           )
           const neighbour = visible[visible.indexOf(task) + (direction === 'up' ? -1 : 1)]
           if (!neighbour) return state
@@ -254,16 +276,10 @@ export const useBoardStore = create<BoardState>()(
       renameTask: (id, title) => {
         const trimmed = title.trim()
         if (!trimmed) return
-        set((state) => ({
-          tasks: state.tasks.map((t) => (t.id === id ? { ...t, title: trimmed } : t)),
-        }))
+        set((state) => editTask(state, id, { title: trimmed }))
       },
       setDescription: (id, description) =>
-        set((state) => ({
-          tasks: state.tasks.map((t) =>
-            t.id === id ? { ...t, description: description.trim() } : t,
-          ),
-        })),
+        set((state) => editTask(state, id, { description: description.trim() })),
       deleteTask: (id) =>
         set((state) => {
           const index = state.tasks.findIndex((t) => t.id === id)
@@ -346,6 +362,7 @@ export const useBoardStore = create<BoardState>()(
           lastArchived: null,
           lastMoved: null,
           query: '',
+          keptIds: [],
           collapsedIds: [],
           boardRevision: state.boardRevision + 1,
         })),

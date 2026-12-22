@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { App } from '../App'
+import { chooseFromMenu, menuButton } from '../test-utils'
 import { STORAGE_KEY, useBoardStore, type Status, type Task } from '../store/boardStore'
 
 const DAY = 86_400_000
@@ -85,6 +86,62 @@ describe('SearchBox', () => {
     expect(orderedIds()).toEqual(['2', '3', '1', '4'])
     await user.click(screen.getByRole('button', { name: '「対象 一」を上へ' }))
     expect(orderedIds()).toEqual(['2', '1', '3', '4'])
+  })
+
+  it('keeps a renamed card that stops matching, with the focus on it, until the query changes', async () => {
+    const user = setup([task('1', '設計 A', 'todo'), task('2', '設計 B', 'todo')])
+    await user.type(input(), '設計')
+    await chooseFromMenu(user, '設計 A', '「設計 A」のタイトルを編集')
+    await user.clear(screen.getByLabelText('「設計 A」の新しいタイトル'))
+    await user.keyboard('実装{Enter}')
+    expect(visibleIds()).toEqual(['1', '2'])
+    await waitFor(() => expect(menuButton('実装')).toHaveFocus())
+    expect(result()).toHaveTextContent(
+      '1件見つかりました（ほかに編集したカード 1件を表示中）',
+    )
+
+    await user.type(input(), '{Backspace}')
+    expect(visibleIds()).toEqual(['2'])
+    expect(result()).toHaveTextContent(/^1件見つかりました$/)
+    // Typing the same query again does not bring the card back
+    await user.type(input(), '計')
+    expect(visibleIds()).toEqual(['2'])
+  })
+
+  it('keeps a card whose description stops matching, and still moves it past visible cards', async () => {
+    const user = setup([
+      task('1', 'A', 'todo', '対象'),
+      task('2', '別', 'todo'),
+      task('3', 'C', 'todo', '対象'),
+    ])
+    await user.type(input(), '対象')
+    await user.click(screen.getByRole('button', { name: '説明あり：「A」の説明を開く' }))
+    await user.clear(screen.getByLabelText('「A」の説明'))
+    await user.click(screen.getByRole('button', { name: '「A」の説明を閉じる' }))
+    expect(visibleIds()).toEqual(['1', '3'])
+    await user.click(screen.getByRole('button', { name: '「A」を下へ' }))
+    expect(orderedIds()).toEqual(['2', '3', '1'])
+    await user.click(screen.getByRole('button', { name: '「C」を下へ' }))
+    expect(orderedIds()).toEqual(['2', '1', '3'])
+
+    await user.click(screen.getByRole('button', { name: '検索をクリア' }))
+    await user.type(input(), '対象')
+    expect(visibleIds()).toEqual(['3'])
+  })
+
+  it('shows a kept task in the list view too, and never saves which tasks are kept', async () => {
+    const user = setup([task('1', '設計', 'todo'), task('2', '別', 'todo')])
+    await user.type(input(), '設計')
+    await user.dblClick(screen.getByText('設計'))
+    await user.clear(screen.getByLabelText('「設計」の新しいタイトル'))
+    await user.keyboard('実装{Enter}')
+    expect(result()).toHaveTextContent(
+      '一致するタスクはありません（ほかに編集したカード 1件を表示中）',
+    )
+    await user.click(screen.getByRole('link', { name: 'リスト' }))
+    expect(await screen.findByRole('treeitem', { name: /実装/ })).toBeInTheDocument()
+    expect(screen.getAllByRole('treeitem')).toHaveLength(1)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).state).not.toHaveProperty('keptIds')
   })
 
   it('clears the search only when it would hide a newly added task', async () => {

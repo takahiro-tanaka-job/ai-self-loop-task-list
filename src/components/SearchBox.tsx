@@ -2,14 +2,17 @@ import { useRef } from 'react'
 import { isImeKey } from './ime'
 import { useBoardStore } from '../store/boardStore'
 import { isInScope, type ScopeId } from '../store/scope'
-import { matchesQuery } from '../store/search'
+import { isShown, matchesQuery } from '../store/search'
 
 export function SearchBox({ scopeId }: { scopeId: ScopeId }) {
   const tasks = useBoardStore((s) => s.tasks)
   const query = useBoardStore((s) => s.query)
+  const keptIds = useBoardStore((s) => s.keptIds)
   const setQuery = useBoardStore((s) => s.setQuery)
   const inputRef = useRef<HTMLInputElement>(null)
-  const count = tasks.filter((t) => isInScope(t, scopeId) && matchesQuery(t, query)).length
+  const inScope = tasks.filter((t) => isInScope(t, scopeId))
+  const count = inScope.filter((t) => matchesQuery(t, query)).length
+  const keptCount = inScope.filter((t) => isShown(t, { query, keptIds })).length - count
 
   const clear = () => {
     setQuery('')
@@ -37,6 +40,7 @@ export function SearchBox({ scopeId }: { scopeId: ScopeId }) {
       <span className="search-result" role="status" aria-label="検索結果">
         {query.trim() &&
           (count > 0 ? `${count}件見つかりました` : '一致するタスクはありません')}
+        {keptCount > 0 && `（ほかに編集したカード ${keptCount}件を表示中）`}
       </span>
     </div>
   )

@@ -8,7 +8,7 @@ import {
   type TaskNode,
   type TreeRow,
 } from '../store/hierarchy'
-import { matchesQuery } from '../store/search'
+import { isShown } from '../store/search'
 import { StatusBadge } from './StatusBadge'
 
 const isOnBoard = (node: TaskNode): boolean => !node.archived || node.children.some(isOnBoard)
@@ -22,6 +22,7 @@ export function TaskTree() {
   const tasks = useBoardStore((s) => s.tasks)
   const archived = useBoardStore((s) => s.archived)
   const query = useBoardStore((s) => s.query)
+  const keptIds = useBoardStore((s) => s.keptIds)
   const collapsedIds = useBoardStore((s) => s.collapsedIds)
   const setCollapsedIds = useBoardStore((s) => s.setCollapsedIds)
   const [focusedId, setFocusedId] = useState<string | null>(null)
@@ -34,7 +35,7 @@ export function TaskTree() {
   const hiddenCount = tasks.length + archived.length - total
   // A search opens everything, so no match is hidden inside a collapsed task
   const searching = query.trim() !== ''
-  const isMatch = (node: TaskNode) => !node.archived && matchesQuery(node.task, query)
+  const isMatch = (node: TaskNode) => !node.archived && isShown(node.task, { query, keptIds })
   const nodes = searching ? pruneTree(onBoard, isMatch) : onBoard
   const collapsed = searching ? NOTHING_COLLAPSED : new Set(collapsedIds)
   const rows = treeRows(nodes, collapsed)
