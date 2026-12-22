@@ -125,7 +125,25 @@ export function TaskCard({
           {task.title}
         </span>
       )}
-      {descriptionOpen ? (
+      {(descriptionOpen || task.description) && (
+        <button
+          type="button"
+          className="description-toggle"
+          onClick={() => {
+            toggleDescription()
+            // Closing an emptied description removes this button
+            if (descriptionOpen && !task.description) focusMenuButton()
+          }}
+          aria-label={
+            descriptionOpen
+              ? `「${task.title}」の説明を閉じる`
+              : `説明あり：「${task.title}」の説明を開く`
+          }
+        >
+          {descriptionOpen ? '説明を閉じる' : '説明あり'}
+        </button>
+      )}
+      {descriptionOpen && (
         <textarea
           className="card-description-input"
           value={descriptionDraft}
@@ -136,8 +154,6 @@ export function TaskCard({
           aria-label={`「${task.title}」の説明`}
           autoFocus
         />
-      ) : (
-        task.description && <span className="has-description">説明あり</span>
       )}
       {workAge !== null && (
         <span className="work-age">
