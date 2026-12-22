@@ -404,3 +404,25 @@ test('キーボードでカードを動かすと、列と位置が読み上げ�
   await page.reload()
   await expect(result).toBeEmpty()
 })
+
+test('Doing で3日たったカードが、開いたままの画面でもリロード後も「滞留」と表示される', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-05T09:00:00') })
+  await page.goto('./')
+  await addTasks(page, ['止まる作業', '未着手'])
+  await page.getByRole('button', { name: '「止まる作業」をDoingへ進める' }).focus()
+  await page.keyboard.press('Enter')
+
+  const card = page.getByTestId('column-doing').getByTestId('task-card')
+  await expect(card).toContainText('着手から 1時間未満')
+  await page.clock.fastForward('50:00:00')
+  await expect(card).toContainText('着手から 2日')
+  await expect(card).not.toContainText('滞留')
+  await page.clock.fastForward('24:00:00')
+  await expect(card).toContainText('滞留 着手から 3日')
+  await expect(page.getByTestId('column-todo').getByTestId('task-card')).not.toContainText('着手から')
+
+  await page.reload()
+  await expect(card).toContainText('滞留 着手から 3日')
+  await page.getByRole('button', { name: '「止まる作業」をDoneへ進める' }).click()
+  await expect(page.getByTestId('column-done').getByTestId('task-card')).not.toContainText('滞留')
+})

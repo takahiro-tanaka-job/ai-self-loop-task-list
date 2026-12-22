@@ -36,6 +36,10 @@ button.danger { color: #cf222e; }
 .toast button { background: transparent; color: #54aeff; border-color: #54aeff; }
 .lead-time { font-size: 0.75rem; color: #1a7f37; }
 .cycle-time { font-size: 0.75rem; color: #0550ae; }
+.work-age { font-size: 0.75rem; color: #59636e; }
+.card.stalled { background: #fff8c5; border-color: #9a6700; border-left-width: 4px; }
+.card.stalled .work-age { color: #7d4e00; }
+.stalled-label { padding: 0 6px; border-radius: 999px; background: #7d4e00; color: #fff; }
 .average-lead-time { margin: 4px 0 0; font-size: 0.8rem; color: #1a7f37; }
 .average-cycle-time { margin: 4px 0 0; font-size: 0.8rem; color: #0550ae; }
 .card.drop-before { box-shadow: 0 -6px 0 -2px #0969da; }

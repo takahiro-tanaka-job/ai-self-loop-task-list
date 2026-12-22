@@ -28,3 +28,12 @@ export const averageLeadTimeMs = (tasks: Pick<Task, 'createdAt' | 'doneAt'>[]) =
 
 export const averageCycleTimeMs = (tasks: Pick<Task, 'startedAt' | 'doneAt'>[]) =>
   average(tasks.map(cycleTimeMs))
+
+// Work that has been in Doing this long is marked as stalled
+export const STALLED_AFTER_MS = 3 * DAY
+
+// Time since work began, for tasks in Doing; null elsewhere or when the start is unknown
+export const workAgeMs = ({ status, startedAt }: Pick<Task, 'status' | 'startedAt'>, now: number) =>
+  status !== 'doing' || startedAt === null ? null : Math.max(0, now - startedAt)
+
+export const isStalled = (ageMs: number | null) => ageMs !== null && ageMs >= STALLED_AFTER_MS
