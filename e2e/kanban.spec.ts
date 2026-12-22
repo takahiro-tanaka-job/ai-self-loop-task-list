@@ -98,3 +98,19 @@ test('削除をキーボードで取り消せ、リロード後も残る', async
   await expect(page.getByTestId('task-card')).toHaveCount(2)
   await expect(page.getByTestId('task-card').first()).toContainText('一番目')
 })
+
+test('Done へ移動するとリードタイムが表示され、戻すと消える', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('新しいタスクのタイトル').fill('計測する')
+  await page.keyboard.press('Enter')
+  await page.getByTestId('task-card').dragTo(page.getByTestId('column-done'))
+
+  const done = page.getByTestId('column-done')
+  await expect(done.getByText('リードタイム 1時間未満', { exact: true })).toBeVisible()
+  await expect(page.getByTestId('average-lead-time')).toHaveText('平均リードタイム 1時間未満')
+
+  await page.reload()
+  await expect(done.getByText('リードタイム 1時間未満', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: '「計測する」をDoingへ戻す' }).click()
+  await expect(page.getByText(/リードタイム/)).toHaveCount(0)
+})

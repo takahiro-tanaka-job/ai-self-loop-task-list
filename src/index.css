@@ -34,3 +34,5 @@ button.danger { color: #cf222e; }
 .toast-region { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); }
 .toast { display: flex; gap: 12px; align-items: center; background: #1f2328; color: #fff; padding: 8px 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
 .toast button { background: transparent; color: #54aeff; border-color: #54aeff; }
+.lead-time { font-size: 0.75rem; color: #1a7f37; }
+.average-lead-time { margin: 4px 0 0; font-size: 0.8rem; color: #1a7f37; }
