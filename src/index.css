@@ -95,6 +95,8 @@ html:has(.save-error) { scroll-padding-top: 120px; }
 .tree-row .priority-badge { align-self: center; }
 .add-subtask-form { display: flex; flex-wrap: wrap; gap: 4px; }
 .add-subtask-form input { flex: 1 1 8em; min-width: 0; padding: 4px 6px; border: 1px solid #0969da; border-radius: 4px; font: inherit; }
+.change-parent-form { display: flex; flex-wrap: wrap; gap: 4px; }
+.change-parent-form select { flex: 1 0 100%; min-width: 0; width: 100%; padding: 4px 6px; border: 1px solid #0969da; border-radius: 4px; font: inherit; }
 .column h2:has(.count-total) { flex-wrap: wrap; gap: 0 8px; }
 .count-total { white-space: nowrap; font-size: 0.75rem; font-weight: normal; color: #59636e; }
 .board-scope { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-bottom: 16px; padding: 8px 12px; background: #ddf4ff; border: 1px solid #54aeff; border-radius: 8px; }

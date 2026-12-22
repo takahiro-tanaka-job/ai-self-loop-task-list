@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { AddSubtaskForm } from './AddSubtaskForm'
 import { CardMenu } from './CardMenu'
+import { ChangeParentForm } from './ChangeParentForm'
 import { TASK_DRAG_TYPE } from './dnd'
 import { isImeKey } from './ime'
 import { PriorityBadge } from './PriorityBadge'
@@ -49,6 +50,7 @@ export function TaskCard({
   const [descriptionOpen, setDescriptionOpen] = useState(false)
   const [descriptionDraft, setDescriptionDraft] = useState(task.description)
   const [addingSubtask, setAddingSubtask] = useState(false)
+  const [changingParent, setChangingParent] = useState(false)
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(task.title)
   const finishedRef = useRef(false)
@@ -77,11 +79,15 @@ export function TaskCard({
     setEditing(false)
   }
 
-  // Return focus to the menu button so keyboard users keep their place
+  // Return focus to the menu button so keyboard users keep their place. A card that left the
+  // shown subtasks is gone, so then the focus goes to the task whose subtasks are shown.
   const focusMenuButton = () => {
-    requestAnimationFrame(() =>
-      cardRef.current?.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')?.focus(),
-    )
+    requestAnimationFrame(() => {
+      const target =
+        cardRef.current?.querySelector<HTMLElement>('[aria-haspopup="menu"]') ??
+        document.querySelector<HTMLElement>('.board-scope [aria-current]')
+      target?.focus()
+    })
   }
 
   const toggleDescription = () => {
@@ -187,6 +193,15 @@ export function TaskCard({
           }}
         />
       )}
+      {changingParent && (
+        <ChangeParentForm
+          task={task}
+          onClose={() => {
+            setChangingParent(false)
+            focusMenuButton()
+          }}
+        />
+      )}
       <div className="card-actions">
         {/* aria-disabled instead of disabled, so the button keeps focus at the edge of the column */}
         <button
@@ -252,6 +267,11 @@ export function TaskCard({
                   onSelect: () => setPriority(task.id, priority),
                 }
               }),
+            },
+            {
+              text: '親を変更',
+              label: `「${task.title}」の親を変更`,
+              onSelect: () => setChangingParent(true),
             },
             {
               text: '削除',
