@@ -93,3 +93,33 @@ describe('descriptions', () => {
     expect(state().wipLimits).toEqual(wipLimits)
   })
 })
+
+describe('undo delete', () => {
+  const titles = () => state().tasks.map((t) => t.title)
+
+  it('restores a deleted task at its original position', () => {
+    for (const t of ['A', 'B', 'C']) state().addTask(t)
+    state().deleteTask(state().tasks[1].id)
+    expect(titles()).toEqual(['A', 'C'])
+    expect(state().lastDeleted?.task.title).toBe('B')
+    state().undoDelete()
+    expect(titles()).toEqual(['A', 'B', 'C'])
+    expect(state().lastDeleted).toBeNull()
+  })
+
+  it('only undoes the most recent delete', () => {
+    for (const t of ['A', 'B']) state().addTask(t)
+    state().deleteTask(state().tasks[0].id)
+    state().deleteTask(state().tasks[0].id)
+    state().undoDelete()
+    expect(titles()).toEqual(['B'])
+  })
+
+  it('does not save the undo state to localStorage', () => {
+    state().addTask('A')
+    state().deleteTask(state().tasks[0].id)
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
+    expect(saved.state).not.toHaveProperty('lastDeleted')
+    expect(saved.version).toBe(3)
+  })
+})

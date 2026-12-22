@@ -80,3 +80,21 @@ test('キーボードだけで説明を書け、リロード後も残る', async
   await page.getByRole('button', { name: '「説明を書く」の説明を開く' }).click()
   await expect(page.getByLabel('「説明を書く」の説明', { exact: true })).toHaveValue('受け入れ条件を3つ')
 })
+
+test('削除をキーボードで取り消せ、リロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  for (const title of ['一番目', '二番目']) {
+    await page.getByLabel('新しいタスクのタイトル').fill(title)
+    await page.keyboard.press('Enter')
+  }
+  await page.getByRole('button', { name: '「一番目」を削除' }).click()
+  await expect(page.getByRole('status', { name: '通知' })).toHaveText(/「一番目」を削除しました/)
+
+  await page.getByRole('button', { name: '元に戻す' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('task-card').first()).toContainText('一番目')
+
+  await page.reload()
+  await expect(page.getByTestId('task-card')).toHaveCount(2)
+  await expect(page.getByTestId('task-card').first()).toContainText('一番目')
+})
