@@ -10,6 +10,7 @@ const task = (id: string, parentId: string | null = null, over: Partial<Task> = 
   description: '',
   status: 'todo',
   createdAt: 1,
+  startedAt: null,
   doneAt: null,
   parentId,
   ...over,

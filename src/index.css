@@ -35,7 +35,9 @@ button.danger { color: #cf222e; }
 .toast { display: flex; gap: 12px; align-items: center; background: #1f2328; color: #fff; padding: 8px 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
 .toast button { background: transparent; color: #54aeff; border-color: #54aeff; }
 .lead-time { font-size: 0.75rem; color: #1a7f37; }
+.cycle-time { font-size: 0.75rem; color: #0550ae; }
 .average-lead-time { margin: 4px 0 0; font-size: 0.8rem; color: #1a7f37; }
+.average-cycle-time { margin: 4px 0 0; font-size: 0.8rem; color: #0550ae; }
 .card.drop-before { box-shadow: 0 -6px 0 -2px #0969da; }
 .cards.drop-at-end { box-shadow: 0 6px 0 -2px #0969da; }
 button[aria-disabled='true'] { opacity: 0.4; cursor: default; }

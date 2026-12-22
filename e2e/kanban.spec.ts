@@ -357,3 +357,27 @@ test('キーボードだけでリスト画面に切り替えて階層を開閉�
   await page.goBack()
   await expect(page.getByTestId('column-doing').getByTestId('task-card')).toHaveCount(1)
 })
+
+test('着手から完了までのサイクルタイムがリードタイムと並んで表示され、リロード後も残る', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-05T09:00:00') })
+  await page.goto('./')
+  await page.getByLabel('新しいタスクのタイトル').fill('計測する')
+  await page.keyboard.press('Enter')
+
+  // Waits over 3 days in To Do, then takes over 2 days in Doing, with a reload in between
+  await page.clock.setSystemTime(new Date('2026-01-08T10:00:00'))
+  await page.getByRole('button', { name: '「計測する」をDoingへ進める' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('column-doing').getByText('計測する')).toBeVisible()
+  await page.reload()
+  await page.clock.setSystemTime(new Date('2026-01-10T11:00:00'))
+  await page.getByRole('button', { name: '「計測する」をDoneへ進める' }).focus()
+  await page.keyboard.press('Enter')
+
+  await page.reload()
+  const done = page.getByTestId('column-done')
+  await expect(done.getByTestId('task-card')).toContainText('リードタイム 5日')
+  await expect(done.getByTestId('task-card')).toContainText('サイクルタイム 2日')
+  await expect(page.getByTestId('average-lead-time')).toHaveText('平均リードタイム 5日')
+  await expect(page.getByTestId('average-cycle-time')).toHaveText('平均サイクルタイム 2日')
+})

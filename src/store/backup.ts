@@ -35,6 +35,7 @@ const isTask = (value: unknown): value is Task =>
   typeof value.description === 'string' &&
   STATUSES.some((status) => status === value.status) &&
   Number.isFinite(value.createdAt) &&
+  (value.startedAt === null || Number.isFinite(value.startedAt)) &&
   (value.doneAt === null || Number.isFinite(value.doneAt)) &&
   (value.parentId === null || typeof value.parentId === 'string')
 

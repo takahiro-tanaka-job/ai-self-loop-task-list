@@ -4,7 +4,7 @@ import { CardMenu } from './CardMenu'
 import { TASK_DRAG_TYPE } from './dnd'
 import { Subtasks } from './Subtasks'
 import type { TaskNode } from '../store/hierarchy'
-import { formatDuration, leadTimeMs } from '../store/leadTime'
+import { cycleTimeMs, formatDuration, leadTimeMs } from '../store/leadTime'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
 
 type Props = {
@@ -32,6 +32,7 @@ export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTar
   const finishedRef = useRef(false)
   const cardRef = useRef<HTMLLIElement>(null)
   const leadTime = leadTimeMs(task)
+  const cycleTime = cycleTimeMs(task)
   const index = STATUSES.indexOf(task.status)
   const prev = STATUSES[index - 1]
   const next = STATUSES[index + 1]
@@ -119,6 +120,9 @@ export function TaskCard({ task, ancestors, subtasks, isFirst, isLast, isDropTar
       )}
       {leadTime !== null && (
         <span className="lead-time">リードタイム {formatDuration(leadTime)}</span>
+      )}
+      {cycleTime !== null && (
+        <span className="cycle-time">サイクルタイム {formatDuration(cycleTime)}</span>
       )}
       {subtasks.length > 0 && <Subtasks title={task.title} nodes={subtasks} />}
       {addingSubtask && (
