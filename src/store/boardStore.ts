@@ -55,9 +55,13 @@ const placeTask = (tasks: Task[], id: string, status: Status, beforeId: string |
 
 type BoardState = {
   tasks: Task[]
+  // Done tasks taken off the board, oldest first; kept for lead time statistics
+  archived: Task[]
   wipLimits: WipLimits
   // Last deleted task, kept in memory only so it can be undone
   lastDeleted: DeletedTask | null
+  // Last archived tasks, kept in memory only so archiving can be undone
+  lastArchived: Task[] | null
   addTask: (title: string) => void
   // Moves to the end of another column
   moveTask: (id: string, status: Status) => void
@@ -69,14 +73,18 @@ type BoardState = {
   setDescription: (id: string, description: string) => void
   deleteTask: (id: string) => void
   undoDelete: () => void
+  // Takes every Done task off the board
+  archiveDone: () => void
+  undoArchive: () => void
   dismissUndo: () => void
   setWipLimit: (status: WipStatus, limit: number | null) => void
 }
 
-type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits'>
+type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits' | 'archived'>
 type PersistedV1 = { tasks: Omit<Task, 'description' | 'doneAt'>[] }
 type PersistedV2 = { tasks: Omit<Task, 'description' | 'doneAt'>[]; wipLimits: WipLimits }
 type PersistedV3 = { tasks: Omit<Task, 'doneAt'>[]; wipLimits: WipLimits }
+type PersistedV4 = { tasks: Task[]; wipLimits: WipLimits }
 
 export const STORAGE_KEY = 'ai-self-loop-kanban'
 
@@ -84,8 +92,10 @@ export const useBoardStore = create<BoardState>()(
   persist(
     (set) => ({
       tasks: [],
+      archived: [],
       wipLimits: DEFAULT_WIP_LIMITS,
       lastDeleted: null,
+      lastArchived: null,
       addTask: (title) => {
         const trimmed = title.trim()
         if (!trimmed) return
@@ -140,6 +150,7 @@ export const useBoardStore = create<BoardState>()(
           return {
             tasks: state.tasks.filter((t) => t.id !== id),
             lastDeleted: { task: state.tasks[index], index },
+            lastArchived: null,
           }
         }),
       undoDelete: () =>
@@ -150,7 +161,29 @@ export const useBoardStore = create<BoardState>()(
           tasks.splice(Math.min(index, tasks.length), 0, task)
           return { tasks, lastDeleted: null }
         }),
-      dismissUndo: () => set({ lastDeleted: null }),
+      archiveDone: () =>
+        set((state) => {
+          const done = state.tasks.filter((t) => t.status === 'done')
+          if (done.length === 0) return state
+          return {
+            tasks: state.tasks.filter((t) => t.status !== 'done'),
+            archived: [...state.archived, ...done],
+            lastArchived: done,
+            lastDeleted: null,
+          }
+        }),
+      undoArchive: () =>
+        set((state) => {
+          if (!state.lastArchived) return state
+          const ids = new Set(state.lastArchived.map((t) => t.id))
+          return {
+            // In front, so they come before tasks that entered Done after archiving
+            tasks: [...state.lastArchived, ...state.tasks],
+            archived: state.archived.filter((t) => !ids.has(t.id)),
+            lastArchived: null,
+          }
+        }),
+      dismissUndo: () => set({ lastDeleted: null, lastArchived: null }),
       setWipLimit: (status, limit) => {
         if (limit !== null && (!Number.isInteger(limit) || limit < 1)) return
         set((state) => ({ wipLimits: { ...state.wipLimits, [status]: limit } }))
@@ -158,9 +191,13 @@ export const useBoardStore = create<BoardState>()(
     }),
     {
       name: STORAGE_KEY,
-      // lastDeleted is session-only and is not saved
-      partialize: (state): PersistedState => ({ tasks: state.tasks, wipLimits: state.wipLimits }),
-      version: 4,
+      // lastDeleted and lastArchived are session-only and are not saved
+      partialize: (state): PersistedState => ({
+        tasks: state.tasks,
+        wipLimits: state.wipLimits,
+        archived: state.archived,
+      }),
+      version: 5,
       migrate: (persisted, version) => {
         let data = persisted
         // v1 -> v2: add WIP limits, keep tasks as they are
@@ -177,6 +214,8 @@ export const useBoardStore = create<BoardState>()(
           const v3 = data as PersistedV3
           data = { ...v3, tasks: v3.tasks.map((t) => ({ ...t, doneAt: null })) }
         }
+        // v4 -> v5: nothing has been archived yet
+        if (version < 5) data = { ...(data as PersistedV4), archived: [] }
         return data as PersistedState
       },
     },

@@ -170,3 +170,30 @@ test('キーボードだけで並べ替えられ、フォーカスが残り、�
   await page.reload()
   await expect(titles).toHaveText(['二', '三', '一'])
 })
+
+test('キーボードだけで Done をアーカイブして取り消せ、リロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['残る', '一', '二'])
+  for (const title of ['一', '二']) {
+    await page.getByRole('button', { name: `「${title}」をDoingへ進める` }).click()
+    await page.getByRole('button', { name: `「${title}」をDoneへ進める` }).click()
+  }
+  const doneTitles = page.getByTestId('column-done').locator('.card-title')
+  const archive = page.getByRole('button', { name: 'Doneのタスクをすべてアーカイブ' })
+
+  await archive.focus()
+  await page.keyboard.press('Enter')
+  await expect(doneTitles).toHaveCount(0)
+  await expect(archive).toBeFocused()
+  await page.getByRole('button', { name: '元に戻す' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(doneTitles).toHaveText(['一', '二'])
+
+  await archive.focus()
+  await page.keyboard.press('Enter')
+  await page.reload()
+  await expect(doneTitles).toHaveCount(0)
+  await expect(page.getByTestId('archived-count')).toHaveText('アーカイブ済み 2件')
+  await expect(page.getByTestId('average-lead-time')).toHaveText('平均リードタイム 1時間未満')
+  await expect(page.getByTestId('column-todo').locator('.card-title')).toHaveText(['残る'])
+})

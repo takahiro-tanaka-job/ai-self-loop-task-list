@@ -9,6 +9,7 @@ import {
 } from '../store/boardStore'
 import { averageLeadTimeMs, formatDuration } from '../store/leadTime'
 import { AddTaskForm } from './AddTaskForm'
+import { ArchiveDone } from './ArchiveDone'
 import { TASK_DRAG_TYPE, dropBeforeId } from './dnd'
 import { TaskCard } from './TaskCard'
 import { WipLimitInput } from './WipLimitInput'
@@ -31,6 +32,7 @@ const findDropBeforeId = (e: DragEvent<HTMLElement>) => {
 
 export function Column({ status }: { status: Status }) {
   const tasks = useBoardStore((s) => s.tasks)
+  const archived = useBoardStore((s) => s.archived)
   const placeTask = useBoardStore((s) => s.placeTask)
   const wipLimit = useBoardStore((s) => (isWipStatus(status) ? s.wipLimits[status] : null))
   const [dragOver, setDragOver] = useState(false)
@@ -38,7 +40,7 @@ export function Column({ status }: { status: Status }) {
   const [dropBefore, setDropBefore] = useState<string | null>(null)
   const columnTasks = tasks.filter((t) => t.status === status)
   const label = STATUS_LABELS[status]
-  const averageLeadTime = status === 'done' ? averageLeadTimeMs(columnTasks) : null
+  const averageLeadTime = status === 'done' ? averageLeadTimeMs([...archived, ...columnTasks]) : null
   const overLimit = isOverWipLimit(columnTasks.length, wipLimit)
   const className = ['column', dragOver && 'drag-over', overLimit && 'over-limit']
     .filter(Boolean)
@@ -83,10 +85,16 @@ export function Column({ status }: { status: Status }) {
           </span>
         </h2>
         {isWipStatus(status) && <WipLimitInput status={status} />}
+        {status === 'done' && <ArchiveDone doneCount={columnTasks.length} />}
       </div>
       {averageLeadTime !== null && (
         <p className="average-lead-time" data-testid="average-lead-time">
           平均リードタイム {formatDuration(averageLeadTime)}
+        </p>
+      )}
+      {status === 'done' && archived.length > 0 && (
+        <p className="archived-count" data-testid="archived-count">
+          アーカイブ済み {archived.length}件
         </p>
       )}
       <p className="wip-warning" role="status">
