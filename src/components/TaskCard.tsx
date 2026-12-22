@@ -1,8 +1,10 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { AddSubtaskForm } from './AddSubtaskForm'
 import { CardMenu } from './CardMenu'
 import { ChangeParentForm } from './ChangeParentForm'
 import { TASK_DRAG_TYPE } from './dnd'
+import { findTaskElement } from './findTask'
 import { isImeKey } from './ime'
 import { OpenSubtasks } from './OpenSubtasks'
 import { PriorityBadge } from './PriorityBadge'
@@ -17,6 +19,7 @@ import {
   STATUSES,
   STATUS_LABELS,
   useBoardStore,
+  type Status,
   type Task,
 } from '../store/boardStore'
 
@@ -89,6 +92,23 @@ export function TaskCard({
         document.querySelector<HTMLElement>('.board-scope [aria-current]')
       target?.focus()
     })
+  }
+
+  // The card is built anew in the other column, so move the focus to the same button there, or
+  // to the opposite one in the first and last column. flushSync puts it on the page first.
+  const moveAndFocus = (e: MouseEvent, status: Status, direction: 'prev' | 'next') => {
+    flushSync(() => moveTask(task.id, status))
+    const card = findTaskElement(task.id)
+    const target =
+      card?.querySelector<HTMLElement>(`[data-move="${direction}"]`) ??
+      card?.querySelector<HTMLElement>('[data-move]')
+    // detail is 0 for the keyboard. After a mouse click the page must not jump to the card.
+    target?.focus({ preventScroll: e.detail > 0 })
+  }
+
+  // The focus stays on a move button, so holding Enter would send the card back and forth
+  const ignoreHeldKey = (e: KeyboardEvent) => {
+    if (e.repeat && e.key === 'Enter') e.preventDefault()
   }
 
   const toggleDescription = () => {
@@ -225,7 +245,9 @@ export function TaskCard({
         {prev && (
           <button
             type="button"
-            onClick={() => moveTask(task.id, prev)}
+            data-move="prev"
+            onClick={(e) => moveAndFocus(e, prev, 'prev')}
+            onKeyDown={ignoreHeldKey}
             aria-label={`「${task.title}」を${STATUS_LABELS[prev]}へ戻す`}
           >
             ←
@@ -234,7 +256,9 @@ export function TaskCard({
         {next && (
           <button
             type="button"
-            onClick={() => moveTask(task.id, next)}
+            data-move="next"
+            onClick={(e) => moveAndFocus(e, next, 'next')}
+            onKeyDown={ignoreHeldKey}
             aria-label={`「${task.title}」を${STATUS_LABELS[next]}へ進める`}
           >
             →
