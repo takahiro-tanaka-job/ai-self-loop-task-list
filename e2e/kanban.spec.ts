@@ -102,6 +102,7 @@ test('削除をキーボードで取り消せ、リロード後も残る', async
   await page.getByRole('button', { name: '元に戻す' }).focus()
   await page.keyboard.press('Enter')
   await expect(page.getByTestId('task-card').first()).toContainText('一番目')
+  await expect(menuButton(page, '一番目')).toBeFocused()
 
   await page.reload()
   await expect(page.getByTestId('task-card')).toHaveCount(2)
@@ -197,8 +198,8 @@ test('キーボードだけで Done をアーカイブして取り消せ、リ�
   await page.getByRole('button', { name: '元に戻す' }).focus()
   await page.keyboard.press('Enter')
   await expect(doneTitles).toHaveText(['一', '二'])
+  await expect(archive).toBeFocused()
 
-  await archive.focus()
   await page.keyboard.press('Enter')
   await page.reload()
   await expect(doneTitles).toHaveCount(0)
