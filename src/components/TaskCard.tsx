@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 import { AddSubtaskForm } from './AddSubtaskForm'
 import { CardMenu } from './CardMenu'
 import { TASK_DRAG_TYPE } from './dnd'
+import { isImeKey } from './ime'
 import { Subtasks } from './Subtasks'
 import { useNow } from './useNow'
 import type { TaskNode } from '../store/hierarchy'
@@ -80,6 +81,8 @@ export function TaskCard({
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    // While composing Japanese text, Enter and Escape only affect the conversion
+    if (isImeKey(e)) return
     if (e.key === 'Enter') {
       e.preventDefault()
       finishEditing(true)
