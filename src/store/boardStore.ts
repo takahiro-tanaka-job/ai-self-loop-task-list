@@ -16,6 +16,8 @@ export type Task = {
   status: Status
   description: string
   createdAt: number
+  // When the task last entered Done; null while it is not Done
+  doneAt: number | null
 }
 
 // Columns that can have a WIP limit (Done is the end of the flow, so it has none)
@@ -46,8 +48,9 @@ type BoardState = {
 }
 
 type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits'>
-type PersistedV1 = { tasks: Omit<Task, 'description'>[] }
-type PersistedV2 = { tasks: Omit<Task, 'description'>[]; wipLimits: WipLimits }
+type PersistedV1 = { tasks: Omit<Task, 'description' | 'doneAt'>[] }
+type PersistedV2 = { tasks: Omit<Task, 'description' | 'doneAt'>[]; wipLimits: WipLimits }
+type PersistedV3 = { tasks: Omit<Task, 'doneAt'>[]; wipLimits: WipLimits }
 
 export const STORAGE_KEY = 'ai-self-loop-kanban'
 
@@ -69,13 +72,17 @@ export const useBoardStore = create<BoardState>()(
               description: '',
               status: 'todo',
               createdAt: Date.now(),
+              doneAt: null,
             },
           ],
         }))
       },
       moveTask: (id, status) =>
         set((state) => ({
-          tasks: state.tasks.map((t) => (t.id === id ? { ...t, status } : t)),
+          tasks: state.tasks.map((t) => {
+            if (t.id !== id || t.status === status) return t
+            return { ...t, status, doneAt: status === 'done' ? Date.now() : null }
+          }),
         })),
       renameTask: (id, title) => {
         const trimmed = title.trim()
@@ -115,9 +122,9 @@ export const useBoardStore = create<BoardState>()(
     }),
     {
       name: STORAGE_KEY,
-      // lastDeleted is session-only, so the saved format stays at v3
+      // lastDeleted is session-only and is not saved
       partialize: (state): PersistedState => ({ tasks: state.tasks, wipLimits: state.wipLimits }),
-      version: 3,
+      version: 4,
       migrate: (persisted, version) => {
         let data = persisted
         // v1 -> v2: add WIP limits, keep tasks as they are
@@ -128,6 +135,11 @@ export const useBoardStore = create<BoardState>()(
         if (version < 3) {
           const v2 = data as PersistedV2
           data = { ...v2, tasks: v2.tasks.map((t) => ({ ...t, description: '' })) }
+        }
+        // v3 -> v4: completion time is unknown for tasks that were already Done
+        if (version < 4) {
+          const v3 = data as PersistedV3
+          data = { ...v3, tasks: v3.tasks.map((t) => ({ ...t, doneAt: null })) }
         }
         return data as PersistedState
       },

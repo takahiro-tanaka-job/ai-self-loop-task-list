@@ -7,6 +7,7 @@ import {
   type Status,
   type WipStatus,
 } from '../store/boardStore'
+import { averageLeadTimeMs, formatDuration } from '../store/leadTime'
 import { AddTaskForm } from './AddTaskForm'
 import { TASK_DRAG_TYPE } from './dnd'
 import { TaskCard } from './TaskCard'
@@ -24,6 +25,7 @@ export function Column({ status }: { status: Status }) {
   const [dragOver, setDragOver] = useState(false)
   const columnTasks = tasks.filter((t) => t.status === status)
   const label = STATUS_LABELS[status]
+  const averageLeadTime = status === 'done' ? averageLeadTimeMs(columnTasks) : null
   const overLimit = isOverWipLimit(columnTasks.length, wipLimit)
   const className = ['column', dragOver && 'drag-over', overLimit && 'over-limit']
     .filter(Boolean)
@@ -69,6 +71,11 @@ export function Column({ status }: { status: Status }) {
         </h2>
         {isWipStatus(status) && <WipLimitInput status={status} />}
       </div>
+      {averageLeadTime !== null && (
+        <p className="average-lead-time" data-testid="average-lead-time">
+          平均リードタイム {formatDuration(averageLeadTime)}
+        </p>
+      )}
       <p className="wip-warning" role="status">
         {overLimit ? `WIP上限（${wipLimit}）を超えています` : ''}
       </p>

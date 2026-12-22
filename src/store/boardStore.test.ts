@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { DEFAULT_WIP_LIMITS, STORAGE_KEY, isOverWipLimit, useBoardStore } from './boardStore'
 
 const state = () => useBoardStore.getState()
@@ -69,9 +69,9 @@ describe('WIP limits', () => {
     const task = { id: 'a', title: '旧データ', status: 'doing', createdAt: 1 }
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { tasks: [task] }, version: 1 }))
     await useBoardStore.persist.rehydrate()
-    expect(state().tasks).toEqual([{ ...task, description: '' }])
+    expect(state().tasks).toEqual([{ ...task, description: '', doneAt: null }])
     expect(state().wipLimits).toEqual(DEFAULT_WIP_LIMITS)
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(3)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).version).toBe(4)
   })
 })
 
@@ -89,7 +89,7 @@ describe('descriptions', () => {
     const wipLimits = { todo: null, doing: 2 }
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { tasks: [task], wipLimits }, version: 2 }))
     await useBoardStore.persist.rehydrate()
-    expect(state().tasks).toEqual([{ ...task, description: '' }])
+    expect(state().tasks).toEqual([{ ...task, description: '', doneAt: null }])
     expect(state().wipLimits).toEqual(wipLimits)
   })
 })
@@ -120,6 +120,40 @@ describe('undo delete', () => {
     state().deleteTask(state().tasks[0].id)
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
     expect(saved.state).not.toHaveProperty('lastDeleted')
-    expect(saved.version).toBe(3)
+    expect(saved.version).toBe(4)
+  })
+})
+
+describe('lead time tracking', () => {
+  it('records doneAt when a task enters Done and clears it when it leaves', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(1_000)
+    state().addTask('A')
+    const id = state().tasks[0].id
+    vi.setSystemTime(5_000)
+    state().moveTask(id, 'done')
+    expect(state().tasks[0].doneAt).toBe(5_000)
+    state().moveTask(id, 'doing')
+    expect(state().tasks[0].doneAt).toBeNull()
+    vi.useRealTimers()
+  })
+
+  it('keeps doneAt when moved to the same column', () => {
+    state().addTask('A')
+    const id = state().tasks[0].id
+    state().moveTask(id, 'done')
+    const doneAt = state().tasks[0].doneAt
+    state().moveTask(id, 'done')
+    expect(state().tasks[0].doneAt).toBe(doneAt)
+  })
+
+  it('migrates v3 data with unknown completion time', async () => {
+    const task = { id: 'c', title: 'v3', description: '', status: 'done', createdAt: 1 }
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ state: { tasks: [task], wipLimits: DEFAULT_WIP_LIMITS }, version: 3 }),
+    )
+    await useBoardStore.persist.rehydrate()
+    expect(state().tasks).toEqual([{ ...task, doneAt: null }])
   })
 })

@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { TASK_DRAG_TYPE } from './dnd'
+import { formatDuration, leadTimeMs } from '../store/leadTime'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
 
 export function TaskCard({ task }: { task: Task }) {
@@ -14,6 +15,7 @@ export function TaskCard({ task }: { task: Task }) {
   const [draft, setDraft] = useState(task.title)
   const finishedRef = useRef(false)
   const editButtonRef = useRef<HTMLButtonElement>(null)
+  const leadTime = leadTimeMs(task)
   const index = STATUSES.indexOf(task.status)
   const prev = STATUSES[index - 1]
   const next = STATUSES[index + 1]
@@ -86,6 +88,9 @@ export function TaskCard({ task }: { task: Task }) {
         />
       ) : (
         task.description && <span className="has-description">説明あり</span>
+      )}
+      {leadTime !== null && (
+        <span className="lead-time">リードタイム {formatDuration(leadTime)}</span>
       )}
       <div className="card-actions">
         <button
