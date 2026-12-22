@@ -1,4 +1,5 @@
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
+import { CardMenu } from './CardMenu'
 import { TASK_DRAG_TYPE } from './dnd'
 import { formatDuration, leadTimeMs } from '../store/leadTime'
 import { STATUSES, STATUS_LABELS, useBoardStore, type Task } from '../store/boardStore'
@@ -19,11 +20,10 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
   const setDescription = useBoardStore((s) => s.setDescription)
   const [descriptionOpen, setDescriptionOpen] = useState(false)
   const [descriptionDraft, setDescriptionDraft] = useState(task.description)
-  const descriptionId = useId()
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(task.title)
   const finishedRef = useRef(false)
-  const editButtonRef = useRef<HTMLButtonElement>(null)
+  const cardRef = useRef<HTMLLIElement>(null)
   const leadTime = leadTimeMs(task)
   const index = STATUSES.indexOf(task.status)
   const prev = STATUSES[index - 1]
@@ -40,8 +40,13 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
     finishedRef.current = true
     if (save) renameTask(task.id, draft)
     setEditing(false)
-    // Return focus to the edit button so keyboard users keep their place
-    requestAnimationFrame(() => editButtonRef.current?.focus())
+  }
+
+  // Return focus to the menu button so keyboard users keep their place
+  const focusMenuButton = () => {
+    requestAnimationFrame(() =>
+      cardRef.current?.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')?.focus(),
+    )
   }
 
   const toggleDescription = () => {
@@ -53,14 +58,17 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
     if (e.key === 'Enter') {
       e.preventDefault()
       finishEditing(true)
+      focusMenuButton()
     } else if (e.key === 'Escape') {
       e.preventDefault()
       finishEditing(false)
+      focusMenuButton()
     }
   }
 
   return (
     <li
+      ref={cardRef}
       className={isDropTarget ? 'card drop-before' : 'card'}
       data-testid="task-card"
       data-task-id={task.id}
@@ -87,7 +95,6 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
       )}
       {descriptionOpen ? (
         <textarea
-          id={descriptionId}
           className="card-description-input"
           value={descriptionDraft}
           onChange={(e) => setDescriptionDraft(e.target.value)}
@@ -95,6 +102,7 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
           placeholder="完了条件やメモ"
           rows={3}
           aria-label={`「${task.title}」の説明`}
+          autoFocus
         />
       ) : (
         task.description && <span className="has-description">説明あり</span>
@@ -103,25 +111,6 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
         <span className="lead-time">リードタイム {formatDuration(leadTime)}</span>
       )}
       <div className="card-actions">
-        <button
-          type="button"
-          onClick={toggleDescription}
-          aria-expanded={descriptionOpen}
-          aria-controls={descriptionOpen ? descriptionId : undefined}
-          aria-label={`「${task.title}」の説明を${descriptionOpen ? '閉じる' : '開く'}`}
-        >
-          説明
-        </button>
-        {!editing && (
-          <button
-            type="button"
-            ref={editButtonRef}
-            onClick={startEditing}
-            aria-label={`「${task.title}」のタイトルを編集`}
-          >
-            編集
-          </button>
-        )}
         {/* aria-disabled instead of disabled, so the button keeps focus at the edge of the column */}
         <button
           type="button"
@@ -157,14 +146,27 @@ export function TaskCard({ task, isFirst, isLast, isDropTarget }: Props) {
             →
           </button>
         )}
-        <button
-          type="button"
-          className="danger"
-          onClick={() => deleteTask(task.id)}
-          aria-label={`「${task.title}」を削除`}
-        >
-          削除
-        </button>
+        <CardMenu
+          label={`「${task.title}」のその他の操作`}
+          items={[
+            {
+              text: descriptionOpen ? '説明を閉じる' : '説明を開く',
+              label: `「${task.title}」の説明を${descriptionOpen ? '閉じる' : '開く'}`,
+              onSelect: toggleDescription,
+            },
+            {
+              text: 'タイトルを編集',
+              label: `「${task.title}」のタイトルを編集`,
+              onSelect: startEditing,
+            },
+            {
+              text: '削除',
+              label: `「${task.title}」を削除`,
+              danger: true,
+              onSelect: () => deleteTask(task.id),
+            },
+          ]}
+        />
       </div>
     </li>
   )

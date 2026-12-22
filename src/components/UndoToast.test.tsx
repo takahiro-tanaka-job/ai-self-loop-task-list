@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../App'
 import { useBoardStore } from '../store/boardStore'
+import { menuButton } from '../test-utils'
 import { UNDO_TIMEOUT_MS } from './UndoToast'
 
 describe('UndoToast', () => {
@@ -9,7 +10,8 @@ describe('UndoToast', () => {
     vi.useFakeTimers()
     useBoardStore.getState().addTask('消すタスク')
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: '「消すタスク」を削除' }))
+    fireEvent.click(menuButton('消すタスク'))
+    fireEvent.click(screen.getByRole('menuitem', { name: '「消すタスク」を削除' }))
   })
   afterEach(() => vi.useRealTimers())
 

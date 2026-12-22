@@ -31,7 +31,7 @@ button.danger { color: #cf222e; }
 .column.over-limit { background: #ffebe9; outline: 2px solid #cf222e; outline-offset: -2px; }
 .card-description-input { padding: 4px 6px; border: 1px solid #d0d7de; border-radius: 4px; font: inherit; resize: vertical; }
 .has-description { font-size: 0.75rem; color: #59636e; }
-.toast-region { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); }
+.toast-region { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2; }
 .toast { display: flex; gap: 12px; align-items: center; background: #1f2328; color: #fff; padding: 8px 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
 .toast button { background: transparent; color: #54aeff; border-color: #54aeff; }
 .lead-time { font-size: 0.75rem; color: #1a7f37; }
@@ -41,3 +41,8 @@ button.danger { color: #cf222e; }
 button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .archive-done { font-size: 0.8rem; }
 .archived-count { margin: 4px 0 0; font-size: 0.8rem; color: #59636e; }
+.card-actions button { padding: 4px 8px; }
+.card-menu { position: relative; }
+.card-menu-items { position: absolute; top: calc(100% + 4px); right: 0; z-index: 1; display: flex; flex-direction: column; min-width: 9em; padding: 4px; background: #fff; border: 1px solid #d0d7de; border-radius: 6px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+.card-menu-items button { border-color: transparent; background: transparent; text-align: left; white-space: nowrap; }
+.card-menu-items button:hover, .card-menu-items button:focus { background: #eaeef2; }

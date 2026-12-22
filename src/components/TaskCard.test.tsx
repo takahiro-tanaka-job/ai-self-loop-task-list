@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { App } from '../App'
 import { useBoardStore } from '../store/boardStore'
+import { chooseFromMenu } from '../test-utils'
 
 const setup = () => {
   useBoardStore.getState().addTask('元のタイトル')
@@ -14,7 +15,7 @@ const setup = () => {
 describe('TaskCard title editing', () => {
   it('opens an input filled with the current title', async () => {
     const user = setup()
-    await user.click(screen.getByRole('button', { name: '「元のタイトル」のタイトルを編集' }))
+    await chooseFromMenu(user, '元のタイトル', '「元のタイトル」のタイトルを編集')
     const input = screen.getByLabelText('「元のタイトル」の新しいタイトル')
     expect(input).toHaveValue('元のタイトル')
     expect(input).toHaveFocus()
@@ -22,7 +23,7 @@ describe('TaskCard title editing', () => {
 
   it('saves a trimmed title on Enter', async () => {
     const user = setup()
-    await user.click(screen.getByRole('button', { name: '「元のタイトル」のタイトルを編集' }))
+    await chooseFromMenu(user, '元のタイトル', '「元のタイトル」のタイトルを編集')
     const input = screen.getByLabelText('「元のタイトル」の新しいタイトル')
     await user.clear(input)
     await user.type(input, '  直したタイトル  {Enter}')
@@ -42,7 +43,7 @@ describe('TaskCard title editing', () => {
 
   it('keeps the original title when confirmed empty', async () => {
     const user = setup()
-    await user.click(screen.getByRole('button', { name: '「元のタイトル」のタイトルを編集' }))
+    await chooseFromMenu(user, '元のタイトル', '「元のタイトル」のタイトルを編集')
     await user.clear(screen.getByLabelText('「元のタイトル」の新しいタイトル'))
     await user.keyboard('{Enter}')
     expect(screen.getByText('元のタイトル')).toBeInTheDocument()
@@ -50,7 +51,7 @@ describe('TaskCard title editing', () => {
 
   it('cancels with Escape', async () => {
     const user = setup()
-    await user.click(screen.getByRole('button', { name: '「元のタイトル」のタイトルを編集' }))
+    await chooseFromMenu(user, '元のタイトル', '「元のタイトル」のタイトルを編集')
     await user.type(screen.getByLabelText('「元のタイトル」の新しいタイトル'), '追記{Escape}')
     expect(screen.getByText('元のタイトル')).toBeInTheDocument()
     expect(useBoardStore.getState().tasks[0].title).toBe('元のタイトル')
