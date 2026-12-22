@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { averageCycleTimeMs, averageLeadTimeMs, cycleTimeMs, formatDuration, leadTimeMs } from './leadTime'
+import { averageTime, cycleTimeMs, formatDuration, isRecentlyDone, leadTimeMs } from './leadTime'
 
 const HOUR = 3_600_000
 const DAY = 24 * HOUR
@@ -14,14 +14,17 @@ describe('leadTime', () => {
     expect(cycleTimeMs({ startedAt: DAY, doneAt: 3 * DAY })).toBe(2 * DAY)
     expect(cycleTimeMs({ startedAt: null, doneAt: 3 * DAY })).toBeNull()
     expect(cycleTimeMs({ startedAt: DAY, doneAt: null })).toBeNull()
-    expect(averageCycleTimeMs([{ startedAt: null, doneAt: DAY }])).toBeNull()
+    expect(averageTime([{ startedAt: null, doneAt: DAY }], cycleTimeMs)).toBeNull()
     expect(
-      averageCycleTimeMs([
-        { startedAt: DAY, doneAt: 3 * DAY },
-        { startedAt: 0, doneAt: 4 * DAY },
-        { startedAt: null, doneAt: 9 * DAY },
-      ]),
-    ).toBe(3 * DAY)
+      averageTime(
+        [
+          { startedAt: DAY, doneAt: 3 * DAY },
+          { startedAt: 0, doneAt: 4 * DAY },
+          { startedAt: null, doneAt: 9 * DAY },
+        ],
+        cycleTimeMs,
+      ),
+    ).toEqual({ ms: 3 * DAY, count: 2 })
   })
 
   it('formats under an hour, in hours, then in whole days', () => {
@@ -33,13 +36,22 @@ describe('leadTime', () => {
   })
 
   it('averages only tasks with a recorded completion', () => {
-    expect(averageLeadTimeMs([{ createdAt: 0, doneAt: null }])).toBeNull()
+    expect(averageTime([{ createdAt: 0, doneAt: null }], leadTimeMs)).toBeNull()
     expect(
-      averageLeadTimeMs([
-        { createdAt: 0, doneAt: 2 * DAY },
-        { createdAt: 0, doneAt: 4 * DAY },
-        { createdAt: 0, doneAt: null },
-      ]),
-    ).toBe(3 * DAY)
+      averageTime(
+        [
+          { createdAt: 0, doneAt: 2 * DAY },
+          { createdAt: 0, doneAt: 4 * DAY },
+          { createdAt: 0, doneAt: null },
+        ],
+        leadTimeMs,
+      ),
+    ).toEqual({ ms: 3 * DAY, count: 2 })
+  })
+
+  it('counts a task as recent until more than 30 days have passed since it was done', () => {
+    expect(isRecentlyDone({ doneAt: null }, 40 * DAY)).toBe(false)
+    expect(isRecentlyDone({ doneAt: 10 * DAY }, 40 * DAY)).toBe(true)
+    expect(isRecentlyDone({ doneAt: 10 * DAY - 1 }, 40 * DAY)).toBe(false)
   })
 })

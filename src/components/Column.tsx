@@ -9,13 +9,13 @@ import {
   type WipStatus,
 } from '../store/boardStore'
 import { buildHierarchy } from '../store/hierarchy'
-import { averageCycleTimeMs, averageLeadTimeMs, formatDuration } from '../store/leadTime'
 import { isInScope } from '../store/scope'
 import { isShown } from '../store/search'
 import { AddTaskForm } from './AddTaskForm'
 import { ArchiveDone } from './ArchiveDone'
 import { ArchivedTasks } from './ArchivedTasks'
 import { TASK_DRAG_TYPE, dropBeforeId } from './dnd'
+import { FlowAverages } from './FlowAverages'
 import { TaskCard } from './TaskCard'
 import { WipLimitInput } from './WipLimitInput'
 
@@ -53,9 +53,7 @@ export function Column({ status, scope }: { status: Status; scope: Task | null }
   const visibleTasks = columnTasks.filter((t) => isShown(t, { query, keptIds }))
   const hierarchy = buildHierarchy(tasks, archived)
   const label = STATUS_LABELS[status]
-  const finished = status === 'done' ? [...archived.filter((t) => isInScope(t, scopeId)), ...columnTasks] : []
-  const averageLeadTime = averageLeadTimeMs(finished)
-  const averageCycleTime = averageCycleTimeMs(finished)
+  const finished = [...archived.filter((t) => isInScope(t, scopeId)), ...columnTasks]
   const overLimit = isOverWipLimit(allColumnTasks.length, wipLimit)
   const totalText =
     wipLimit === null ? `${allColumnTasks.length}` : `${allColumnTasks.length} / ${wipLimit}`
@@ -105,16 +103,7 @@ export function Column({ status, scope }: { status: Status; scope: Task | null }
         {isWipStatus(status) && <WipLimitInput status={status} />}
         {status === 'done' && <ArchiveDone doneCount={columnTasks.length} scopeId={scopeId} />}
       </div>
-      {averageLeadTime !== null && (
-        <p className="average-lead-time" data-testid="average-lead-time">
-          平均リードタイム {formatDuration(averageLeadTime)}
-        </p>
-      )}
-      {averageCycleTime !== null && (
-        <p className="average-cycle-time" data-testid="average-cycle-time">
-          平均サイクルタイム {formatDuration(averageCycleTime)}
-        </p>
-      )}
+      {status === 'done' && <FlowAverages finished={finished} />}
       {status === 'done' && <ArchivedTasks ancestorsOf={hierarchy.ancestorsOf} scopeId={scopeId} />}
       <p className="wip-warning" role="status">
         {overLimit ? `WIP上限（${wipLimit}）を超えています` : ''}

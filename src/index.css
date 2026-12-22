@@ -40,8 +40,12 @@ button.danger { color: #cf222e; }
 .card.stalled { background: #fff8c5; border-color: #9a6700; border-left-width: 4px; }
 .card.stalled .work-age { color: #7d4e00; }
 .stalled-label { padding: 0 6px; border-radius: 999px; background: #7d4e00; color: #fff; }
-.average-lead-time { margin: 4px 0 0; font-size: 0.8rem; color: #1a7f37; }
-.average-cycle-time { margin: 4px 0 0; font-size: 0.8rem; color: #0550ae; }
+.flow-averages { margin: 4px 0 0; border-collapse: collapse; font-size: 0.8rem; color: #59636e; }
+.flow-averages th { font-weight: normal; text-align: left; }
+.flow-averages th, .flow-averages td { padding: 1px 8px 1px 0; }
+.flow-averages td span, .flow-averages thead th { white-space: nowrap; }
+.flow-averages .average-lead-time { color: #1a7f37; }
+.flow-averages .average-cycle-time { color: #0550ae; }
 .card.drop-before { box-shadow: 0 -6px 0 -2px #0969da; }
 .cards.drop-at-end { box-shadow: 0 6px 0 -2px #0969da; }
 button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
