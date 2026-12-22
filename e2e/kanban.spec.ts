@@ -426,3 +426,35 @@ test('Doing で3日たったカードが、開いたままの画面でもリロ�
   await page.getByRole('button', { name: '「止まる作業」をDoneへ進める' }).click()
   await expect(page.getByTestId('column-done').getByTestId('task-card')).not.toContainText('滞留')
 })
+
+test('キーボードだけでアーカイブの一覧を開いて1件戻せ、リロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['一', '二'])
+  for (const title of ['一', '二']) {
+    await page.getByRole('button', { name: `「${title}」をDoingへ進める` }).click()
+    await page.getByRole('button', { name: `「${title}」をDoneへ進める` }).click()
+  }
+  await page.getByRole('button', { name: 'Doneのタスクをすべてアーカイブ' }).click()
+  await page.reload()
+
+  const doneCards = page.getByTestId('column-done').getByTestId('task-card')
+  const toggle = page.getByTestId('archived-count')
+  await expect(doneCards).toHaveCount(0)
+  await toggle.focus()
+  await page.keyboard.press('Enter')
+  const items = page.getByRole('list', { name: 'アーカイブ済みのタスク' }).getByRole('listitem')
+  await expect(items).toHaveCount(2)
+  await expect(items.first()).toContainText('二')
+
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: '「二」をDoneへ戻す' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('button', { name: '「一」をDoneへ戻す' })).toBeFocused()
+  await expect(doneCards).toContainText('二')
+  await expect(toggle).toHaveText('アーカイブ済み 1件')
+
+  await page.reload()
+  await expect(doneCards).toHaveCount(1)
+  await expect(doneCards).toContainText('二')
+  await expect(toggle).toHaveText('アーカイブ済み 1件')
+})
