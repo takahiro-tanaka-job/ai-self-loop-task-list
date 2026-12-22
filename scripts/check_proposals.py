@@ -4,6 +4,7 @@
 """
 
 import base64
+import json
 import re
 import sys
 import urllib.parse
@@ -62,6 +63,50 @@ def check_screen(path: Path) -> list[str]:
     return errors
 
 
+def check_counts(task: dict, errors: list[str]) -> dict[str, int]:
+    """件数の合計が合うかを確かめ、下にある作業の件数を返す。"""
+    name = task.get("title") or "（名前のない作業）"
+    children = task.get("children", [])
+    below: dict[str, int] = {}
+    for child in children:
+        for key, n in check_counts(child, errors).items():
+            below[key] = below.get(key, 0) + n
+    for key, n in task.get("unnamed", {}).items():
+        for k in (key, "total"):
+            below[k] = below.get(k, 0) + n
+    counts = task.get("counts")
+    if counts is None:
+        if children:
+            return below
+        status = task.get("status")
+        if status not in ("todo", "doing", "done"):
+            errors.append(f"{name}: 子も件数もないのに status がない")
+        return {"total": 1, status: 1}
+    if counts["done"] + counts["doing"] > counts["total"] or counts["stuck"] > counts["doing"]:
+        errors.append(f"{name}: 件数の内訳が合わない")
+    if "ready" in counts and counts["total"] != sum(counts[k] for k in ("done", "doing", "ready", "waiting")):
+        errors.append(f"{name}: 件数の内訳が合わない")
+    for key in ("total", "done", "doing", "stuck", "ready", "waiting"):
+        if below.get(key, 0) > counts.get(key, below.get(key, 0)):
+            errors.append(f"{name}: 子の件数の合計が counts より多い（{key}）")
+    return counts
+
+
+def check_data(path: Path, screens: list[str]) -> list[str]:
+    try:
+        examples = json.loads(path.read_text(encoding="utf-8"))["examples"]
+        errors: list[str] = []
+        shown = [s for e in examples for s in e["screens"]]
+        for name in sorted(set(screens) ^ set(shown)):
+            errors.append(f"screens と画面のファイルが合わない: {name}")
+        for example in examples:
+            for task in example["tasks"]:
+                check_counts(task, errors)
+        return errors
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        return [f"DATA.md の「例のデータ」の形になっていない: {e!r}"]
+
+
 def check_readme(path: Path) -> list[str]:
     headings = re.findall(r"^## (.+)$", path.read_text(encoding="utf-8"), re.M)
     return [f"見出し「{h}」がない" for h in HEADINGS if not any(x.startswith(h) for x in headings)]
@@ -85,7 +130,7 @@ def main() -> int:
         screens = sorted((p for p in found if SCREEN.fullmatch(p)), key=lambda n: int(SCREEN.fullmatch(n)[1]))
         if screens != [f"screen-{i}.drawio.svg" for i in range(1, len(screens) + 1)] or not screens:
             errors.append(f"{label}: 画面は screen-1.drawio.svg から順に番号を付ける")
-        for name in sorted(found - set(screens) - {"README.md"}):
+        for name in sorted(found - set(screens) - {"README.md", "data.json"}):
             errors.append(f"{label}: 決まっていないファイルがある: {name}")
         for name in screens:
             errors += [f"{label}/{name}: {e}" for e in check_screen(folder / name)]
@@ -94,6 +139,12 @@ def main() -> int:
             continue
         errors += [f"{label}/README.md: {e}" for e in check_readme(folder / "README.md")]
         text = (folder / "README.md").read_text(encoding="utf-8")
+        if "data.json" in found:
+            errors += [f"{label}/data.json: {e}" for e in check_data(folder / "data.json", screens)]
+            if "](data.json)" not in text:
+                errors.append(f"{label}/README.md: data.json へのリンクがない")
+        elif "例のデータ：なし" not in text:
+            errors.append(f"{label}: data.json がない（残せないなら、理由と一緒に「例のデータ：なし」と書く）")
         images = set(re.findall(r"!\[[^\]]+\]\(([^)]+)\)", text))
         for name in sorted(set(screens) - images):
             errors.append(f"{label}/README.md: {name} が画像として貼られていない")
