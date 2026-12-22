@@ -16,6 +16,7 @@ import { ArchiveDone } from './ArchiveDone'
 import { ArchivedTasks } from './ArchivedTasks'
 import { TASK_DRAG_TYPE, dropBeforeId } from './dnd'
 import { FlowAverages } from './FlowAverages'
+import { StalledAfterInput } from './StalledAfterInput'
 import { TaskCard } from './TaskCard'
 import { WipLimitInput } from './WipLimitInput'
 
@@ -100,7 +101,12 @@ export function Column({ status, scope }: { status: Status; scope: Task | null }
           </span>
           {scope && <span className="count-total">全体 {totalText}</span>}
         </h2>
-        {isWipStatus(status) && <WipLimitInput status={status} />}
+        {isWipStatus(status) && (
+          <div className="column-settings">
+            <WipLimitInput status={status} />
+            {status === 'doing' && <StalledAfterInput />}
+          </div>
+        )}
         {status === 'done' && <ArchiveDone doneCount={columnTasks.length} scopeId={scopeId} />}
       </div>
       {status === 'done' && <FlowAverages finished={finished} />}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { STALLED_AFTER_MS, isStalled, workAgeMs } from './leadTime'
+import { isStalled, workAgeMs } from './leadTime'
 
 describe('workAgeMs', () => {
   it('counts from the start of work while the task is in Doing', () => {
@@ -17,9 +17,11 @@ describe('workAgeMs', () => {
   })
 })
 
-it('isStalled is true from 3 days on', () => {
-  expect(STALLED_AFTER_MS).toBe(3 * 86_400_000)
-  expect(isStalled(STALLED_AFTER_MS - 1)).toBe(false)
-  expect(isStalled(STALLED_AFTER_MS)).toBe(true)
-  expect(isStalled(null)).toBe(false)
+it('isStalled is true from the given number of days on', () => {
+  const DAY = 86_400_000
+  expect(isStalled(3 * DAY - 1, 3)).toBe(false)
+  expect(isStalled(3 * DAY, 3)).toBe(true)
+  expect(isStalled(3 * DAY, 4)).toBe(false)
+  expect(isStalled(null, 3)).toBe(false)
+  expect(isStalled(100 * DAY, null)).toBe(false)
 })

@@ -142,6 +142,7 @@ describe('Showing only the direct subtasks of a task', () => {
         tasks: [task('新しい', null)],
         archived: [],
         wipLimits: DEFAULT_WIP_LIMITS,
+        stalledAfterDays: 3,
       }),
     )
     expect(cardsIn('todo')).toEqual(['新しい'])

@@ -29,11 +29,10 @@ export const RECENT_DAYS = 30
 export const isRecentlyDone = ({ doneAt }: Pick<Task, 'doneAt'>, now: number) =>
   doneAt !== null && doneAt >= now - RECENT_DAYS * DAY
 
-// Work that has been in Doing this long is marked as stalled
-export const STALLED_AFTER_MS = 3 * DAY
-
 // Time since work began, for tasks in Doing; null elsewhere or when the start is unknown
 export const workAgeMs = ({ status, startedAt }: Pick<Task, 'status' | 'startedAt'>, now: number) =>
   status !== 'doing' || startedAt === null ? null : Math.max(0, now - startedAt)
 
-export const isStalled = (ageMs: number | null) => ageMs !== null && ageMs >= STALLED_AFTER_MS
+// Whether work has been in Doing for the given number of days; never when that is null
+export const isStalled = (ageMs: number | null, afterDays: number | null) =>
+  ageMs !== null && afterDays !== null && ageMs >= afterDays * DAY

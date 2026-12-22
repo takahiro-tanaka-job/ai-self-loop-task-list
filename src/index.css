@@ -10,7 +10,7 @@ h1 { font-size: 1.4rem; margin: 0 0 16px; }
 @media (max-width: 720px) { .board { grid-template-columns: 1fr; } }
 .column { background: #eaeef2; border-radius: 8px; padding: 12px; min-height: 200px; }
 .column h2 { font-size: 1rem; margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
-.count { background: #d0d7de; border-radius: 999px; padding: 0 8px; font-size: 0.8rem; }
+.count { white-space: nowrap; background: #d0d7de; border-radius: 999px; padding: 0 8px; font-size: 0.8rem; }
 .add-form { display: flex; gap: 6px; margin-bottom: 8px; }
 .add-form input { flex: 1; padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; }
 .cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -23,10 +23,11 @@ button.danger { color: #cf222e; }
 .card-title-input { padding: 4px 6px; border: 1px solid #0969da; border-radius: 4px; font: inherit; }
 .card[draggable='true'] { cursor: grab; }
 .column.drag-over { outline: 2px dashed #0969da; outline-offset: -2px; background: #ddf4ff; }
-.column-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.column-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .column-header h2 { margin: 0; }
-.wip-limit { display: flex; align-items: center; gap: 4px; font-size: 0.8rem; color: #59636e; }
-.wip-limit input { width: 3.5em; padding: 2px 4px; border: 1px solid #d0d7de; border-radius: 4px; }
+.column-settings { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.column-setting { white-space: nowrap; display: flex; align-items: center; gap: 4px; font-size: 0.8rem; color: #59636e; }
+.column-setting input { width: 3.5em; padding: 2px 4px; border: 1px solid #d0d7de; border-radius: 4px; }
 .wip-warning { margin: 4px 0 8px; min-height: 1.2em; font-size: 0.8rem; color: #cf222e; font-weight: 600; }
 .column.over-limit { background: #ffebe9; outline: 2px solid #cf222e; outline-offset: -2px; }
 .card-description-input { padding: 4px 6px; border: 1px solid #d0d7de; border-radius: 4px; font: inherit; resize: vertical; }

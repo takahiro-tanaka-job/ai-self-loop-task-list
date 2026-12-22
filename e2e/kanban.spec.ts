@@ -547,6 +547,41 @@ test('Doing で3日たったカードが、開いたままの画面でもリロ�
   await expect(page.getByTestId('column-done').getByTestId('task-card')).not.toContainText('滞留')
 })
 
+test('キーボードだけで滞留とみなす日数を変えられ、リロード後も残る', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-05T09:00:00') })
+  await page.goto('./')
+  await addTasks(page, ['小さい作業'])
+  await page.getByRole('button', { name: '「小さい作業」をDoingへ進める' }).click()
+  await page.clock.fastForward('25:00:00')
+
+  const card = page.getByTestId('column-doing').getByTestId('task-card')
+  await expect(card).toContainText('着手から 1日')
+  await expect(card).not.toContainText('滞留')
+
+  await page.getByLabel('DoingのWIP上限').focus()
+  await page.keyboard.press('Tab')
+  const days = page.getByLabel('Doingで滞留とみなす日数')
+  await expect(days).toBeFocused()
+  await expect(days).toHaveValue('3')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('ArrowDown')
+  await expect(days).toHaveValue('1')
+  await expect(card).toContainText('滞留 着手から 1日')
+
+  await page.reload()
+  await expect(days).toHaveValue('1')
+  await expect(card).toContainText('滞留 着手から 1日')
+
+  await days.focus()
+  await page.keyboard.press('ControlOrMeta+a')
+  await page.keyboard.press('Delete')
+  await expect(card).not.toContainText('滞留')
+  await page.reload()
+  await expect(days).toHaveValue('')
+  await expect(card).toContainText('着手から 1日')
+  await expect(card).not.toContainText('滞留')
+})
+
 test('キーボードだけでアーカイブの一覧を開いて1件戻せ、リロード後も残る', async ({ page }) => {
   await page.goto('./')
   await addTasks(page, ['一', '二'])
