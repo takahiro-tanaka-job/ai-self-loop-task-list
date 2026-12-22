@@ -7,7 +7,7 @@ const OUT_DIR = 'loop/issues'
 
 const q = (v) => (v === null || v === undefined ? 'null' : JSON.stringify(v))
 
-export function renderIssue(issue, comments) {
+export function renderIssue(issue, comments, subIssues = []) {
   const labels = issue.labels.map((l) => (typeof l === 'string' ? l : l.name))
   const lines = [
     '---',
@@ -20,6 +20,8 @@ export function renderIssue(issue, comments) {
     `created_at: ${q(issue.created_at)}`,
     `updated_at: ${q(issue.updated_at)}`,
     `closed_at: ${q(issue.closed_at)}`,
+    `parent: ${issue.parent_number ?? 'null'}`,
+    `sub_issues: [${subIssues.map((i) => i.number).join(', ')}]`,
     `url: ${q(issue.html_url)}`,
     '---',
     '',
@@ -28,6 +30,12 @@ export function renderIssue(issue, comments) {
     (issue.body ?? '').trim() || '（本文なし）',
     '',
   ]
+  if (issue.parent_number) lines.push(`親 Issue：[#${issue.parent_number}](${issue.parent_number}.md)`, '')
+  if (subIssues.length > 0) {
+    lines.push('## 子 Issue', '')
+    for (const c of subIssues) lines.push(`- [${c.state === 'closed' ? 'x' : ' '}] [#${c.number}](${c.number}.md) ${c.title}`)
+    lines.push('')
+  }
   if (comments.length > 0) {
     lines.push('## コメント', '')
     for (const c of comments) {
@@ -42,15 +50,16 @@ export function renderIndex(issues) {
     .sort((a, b) => a.number - b.number)
     .map((i) => {
       const labels = i.labels.map((l) => (typeof l === 'string' ? l : l.name)).join(', ')
-      return `| [#${i.number}](${i.number}.md) | ${i.title.replaceAll('|', '\\|')} | ${i.state} | ${labels} |`
+      const parent = i.parent_number ? `#${i.parent_number}` : ''
+      return `| [#${i.number}](${i.number}.md) | ${i.title.replaceAll('|', '\\|')} | ${i.state} | ${labels} | ${parent} |`
     })
   return [
     '# Issue の写し',
     '',
     'GitHub Issue の内容（本文・ラベル・状態・コメント）を自動で写したものです。正本は GitHub Issue で、このフォルダは `.github/workflows/issues-sync.yml` が更新します。手で編集しないでください。',
     '',
-    '| Issue | タイトル | 状態 | ラベル |',
-    '| --- | --- | --- | --- |',
+    '| Issue | タイトル | 状態 | ラベル | 親 |',
+    '| --- | --- | --- | --- | --- |',
     ...rows,
     '',
   ].join('\n')
@@ -85,13 +94,22 @@ async function main() {
   const issues = (await all(`repos/${repo}/issues?state=all`)).filter(
     (i) => !i.pull_request && i.user?.login === owner,
   )
+  for (const i of issues) {
+    const m = i.parent_issue_url?.match(/\/issues\/(\d+)$/)
+    // Only record a parent that is itself an owner's issue (mirrored here)
+    i.parent_number = m && issues.some((p) => p.number === Number(m[1])) ? Number(m[1]) : null
+  }
   await mkdir(OUT_DIR, { recursive: true })
   const keep = new Set(['README.md'])
   for (const issue of issues) {
     const comments = issue.comments > 0 ? await all(`repos/${repo}/issues/${issue.number}/comments`) : []
+    const subIssues =
+      issue.sub_issues_summary?.total > 0
+        ? (await all(`repos/${repo}/issues/${issue.number}/sub_issues`)).filter((c) => c.user?.login === owner)
+        : []
     const name = `${issue.number}.md`
     keep.add(name)
-    await writeFile(join(OUT_DIR, name), renderIssue(issue, comments))
+    await writeFile(join(OUT_DIR, name), renderIssue(issue, comments, subIssues))
   }
   // Issues deleted on GitHub disappear from the mirror too
   for (const f of await readdir(OUT_DIR)) if (!keep.has(f)) await rm(join(OUT_DIR, f))
