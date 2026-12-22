@@ -20,6 +20,6 @@ npm run test:e2e   # Playwright（本番ビルドを preview して検証）
 npm run build      # 型チェック + docs/ へビルド
 ```
 
-ループの進め方は [CLAUDE.md](CLAUDE.md)、要件一覧は [loop/BACKLOG.md](loop/BACKLOG.md)、記録は [loop/LOG.md](loop/LOG.md) にあります。
+ループの進め方は [CLAUDE.md](CLAUDE.md)、要件一覧は [GitHub Issue](https://github.com/takahiro-tanaka-job/ai-self-loop-task-list/issues?q=is%3Aissue+label%3A%E8%A6%81%E4%BB%B6)、記録は [loop/LOG.md](loop/LOG.md) にあります。
 
 `docs/` はビルド成果物ですが、GitHub Pages 配信のためコミットします。ソースを変えたら `npm run build` して `docs/` も一緒にコミットしてください（CI で差分を検査します）。
