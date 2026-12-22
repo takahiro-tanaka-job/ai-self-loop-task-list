@@ -869,3 +869,49 @@ test('検索でアーカイブ済みにも一致すると件数が出て、リ�
   await page.keyboard.press('Tab')
   await expect(page.getByRole('button', { name: '「前に終えた設計」をDoneへ戻す' })).toBeFocused()
 })
+
+test('狭い画面でも「追加」ボタンが1行のまま列に収まり、キーボードで追加できる', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['親のタスク'])
+  const form = page.locator('.add-form')
+  const button = form.getByRole('button', { name: '追加' })
+  const input = form.getByRole('textbox')
+
+  const expectFits = async () => {
+    await page.setViewportSize({ width: 1024, height: 800 })
+    const oneLine = (await button.boundingBox())!
+    // 721px is the narrowest three-column board, 720px the widest single column
+    for (const width of [1024, 900, 768, 760, 721, 720, 375, 320]) {
+      await page.setViewportSize({ width, height: 800 })
+      const column = (await page.getByTestId('column-todo').boundingBox())!
+      const inputBox = (await input.boundingBox())!
+      const box = (await button.boundingBox())!
+      const at = `幅${width}px`
+      expect(box.x + box.width, at).toBeLessThanOrEqual(column.x + column.width - 12 + 0.5)
+      expect(box.height, at).toBeCloseTo(oneLine.height, 0)
+      expect(box.width, at).toBeCloseTo(oneLine.width, 0)
+      expect(box.x, at).toBeGreaterThanOrEqual(inputBox.x + inputBox.width)
+      expect(inputBox.width, at).toBeGreaterThan(100)
+      const overflow = await page.locator('html').evaluate((el) => el.scrollWidth - el.clientWidth)
+      expect(overflow, at).toBe(0)
+    }
+  }
+  await expectFits()
+
+  // The same form adds subtasks when the board shows one parent's subtasks
+  await menuButton(page, '親のタスク').click()
+  await page.getByRole('menuitem', { name: '「親のタスク」に子タスクを追加' }).click()
+  await page.getByLabel('「親のタスク」の子タスクのタイトル').fill('最初の子')
+  await page.keyboard.press('Enter')
+  await page.getByRole('link', { name: '「親のタスク」の子タスクだけを表示' }).click()
+  await expect(form.getByPlaceholder('新しい子タスク')).toBeVisible()
+  await expectFits()
+
+  await page.setViewportSize({ width: 760, height: 800 })
+  await input.focus()
+  await page.keyboard.insertText('狭い画面で追加')
+  await page.keyboard.press('Tab')
+  await expect(button).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('column-todo').getByText('狭い画面で追加')).toBeVisible()
+})
