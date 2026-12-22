@@ -116,13 +116,29 @@ html:has(.save-error) { scroll-padding-top: 120px; }
 .task-list-header h2 { font-size: 1rem; margin: 0; }
 .task-list-actions { display: flex; gap: 4px; }
 .task-list-note { margin: 8px 0 0; font-size: 0.85rem; color: #59636e; }
-.tree { overflow-x: auto; }
+.tree { position: relative; overflow-x: auto; }
 .tree-row { display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 4px; }
 .tree-row:hover { background: #f6f8fa; }
 .tree-row:focus { outline: 2px solid #0969da; outline-offset: -2px; }
 .tree-row.context .tree-title { color: #59636e; }
+.tree-info { display: contents; }
+.status-switch { flex: none; display: flex; margin-left: auto; }
+.status-switch button { padding: 2px 8px; border-radius: 0; background: #fff; color: #59636e; font-size: 0.75rem; white-space: nowrap; }
+.status-switch button:hover { background: #eaeef2; }
+.status-switch button + button { margin-left: -1px; }
+.status-switch button:first-child { border-radius: 6px 0 0 6px; }
+.status-switch button:last-child { border-radius: 0 6px 6px 0; }
+.status-switch button[aria-pressed='true'] { position: relative; border-color: currentColor; color: #1f2328; background: #eaeef2; font-weight: 600; }
+.status-switch button.doing[aria-pressed='true'] { background: #ddf4ff; color: #0550ae; }
+.status-switch button.done[aria-pressed='true'] { background: #dafbe1; color: #116329; }
+.status-switch button:focus-visible { position: relative; z-index: 1; outline: 2px solid #0969da; outline-offset: -2px; }
 .tree-toggle { flex: none; width: 1.4em; text-align: center; color: #59636e; user-select: none; }
 .tree-toggle.clickable { cursor: pointer; }
 .tree-title { min-width: 6em; overflow-wrap: anywhere; }
+/* The title fills the first line next to the toggle; the rest goes below it */
+@media (max-width: 720px) {
+  .tree-row { flex-wrap: wrap; }
+  .tree-title { flex: 1 1 calc(100% - 3em); }
+}
 .tree-progress { font-size: 0.75rem; color: #59636e; white-space: nowrap; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
