@@ -1,0 +1,108 @@
+{
+  "examples": [
+    {
+      "name": "大規模の例",
+      "screens": [ "screen-1.drawio.svg" ],
+      "tasks": [
+        {
+          "title": "在庫・倉庫連携",
+          "counts": { "total": 142, "done": 38, "doing": 11, "stuck": 5 },
+          "children": [
+            {
+              "title": "在庫数の同期",
+              "counts": { "total": 28, "done": 9, "doing": 4, "stuck": 3 },
+              "children": [
+                { "title": "差分の取込", "status": "doing", "startedDaysAgo": 12 },
+                { "title": "二重更新の防止", "status": "doing", "startedDaysAgo": 9 },
+                { "title": "再送の仕組み", "status": "doing", "startedDaysAgo": 8 },
+                { "title": "監視の追加", "status": "doing", "startedDaysAgo": 3 },
+                { "title": "全件照合の手順", "status": "todo" },
+                { "title": "欠品の通知", "status": "todo" }
+              ],
+              "unnamed": { "done": 9, "todo": 13 }
+            },
+            { "title": "出荷指示", "counts": { "total": 24, "done": 4, "doing": 2, "stuck": 1 } },
+            { "title": "引当", "counts": { "total": 19, "done": 5, "doing": 2, "stuck": 1 } },
+            { "title": "入荷・検品", "counts": { "total": 22, "done": 16, "doing": 1, "stuck": 0 } },
+            { "title": "棚卸し", "counts": { "total": 13, "done": 4, "doing": 1, "stuck": 0 } },
+            { "title": "倉庫会社との接続", "counts": { "total": 22, "done": 0, "doing": 1, "stuck": 0 } },
+            { "title": "返品", "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0 } }
+          ]
+        },
+        { "title": "注文・決済", "counts": { "total": 164, "done": 92, "doing": 14, "stuck": 3 } },
+        { "title": "データ移行", "counts": { "total": 88, "done": 12, "doing": 4, "stuck": 3 } },
+        { "title": "スマホアプリ", "counts": { "total": 155, "done": 47, "doing": 12, "stuck": 2 } },
+        { "title": "管理画面", "counts": { "total": 131, "done": 54, "doing": 8, "stuck": 1 } },
+        { "title": "セキュリティ", "counts": { "total": 58, "done": 31, "doing": 3, "stuck": 1 } },
+        { "title": "商品検索", "counts": { "total": 118, "done": 71, "doing": 9, "stuck": 0 } },
+        { "title": "基盤・監視", "counts": { "total": 102, "done": 63, "doing": 6, "stuck": 0 } },
+        { "title": "会員・認証", "counts": { "total": 96, "done": 88, "doing": 3, "stuck": 0 } },
+        { "title": "性能・負荷", "counts": { "total": 64, "done": 9, "doing": 2, "stuck": 0 } },
+        { "title": "外部API公開", "counts": { "total": 52, "done": 0, "doing": 0, "stuck": 0 } },
+        { "title": "運用・引継ぎ", "counts": { "total": 38, "done": 0, "doing": 0, "stuck": 0 } }
+      ]
+    },
+    {
+      "name": "小規模の例",
+      "screens": [ "screen-2.drawio.svg" ],
+      "tasks": [
+        {
+          "title": "新サービスの公開",
+          "children": [
+            { "title": "要件を決める", "status": "done" },
+            { "title": "画面の設計", "status": "done" },
+            { "title": "ログイン", "status": "done" },
+            { "title": "商品ページ", "status": "done" },
+            { "title": "利用規約", "status": "done" },
+            { "title": "決済の試験", "status": "doing" },
+            { "title": "動画の撮影", "status": "doing" },
+            { "title": "負荷の確認", "status": "todo" },
+            { "title": "公開の告知", "status": "todo" }
+          ]
+        },
+        {
+          "title": "オフィス移転",
+          "children": [
+            { "title": "物件を決める", "status": "done" },
+            { "title": "内装の見積り", "status": "doing" },
+            { "title": "回線の手配", "status": "todo" },
+            { "title": "家具の発注", "status": "todo" },
+            { "title": "住所の変更届", "status": "todo" },
+            { "title": "荷造り", "status": "todo" },
+            { "title": "引っ越し当日", "status": "todo" }
+          ]
+        },
+        {
+          "title": "採用ページの刷新",
+          "children": [
+            { "title": "社員の取材", "status": "done" },
+            { "title": "構成を決める", "status": "done" },
+            { "title": "原稿を書く", "status": "doing" },
+            { "title": "写真の撮影", "status": "todo" },
+            { "title": "デザイン", "status": "todo" },
+            { "title": "公開", "status": "todo" }
+          ]
+        },
+        {
+          "title": "経理の自動化",
+          "children": [
+            { "title": "手順の整理", "status": "done" },
+            { "title": "道具を選ぶ", "status": "done" },
+            { "title": "請求書の取込", "status": "done" },
+            { "title": "承認の流れ", "status": "done" },
+            { "title": "担当者へ引継ぎ", "status": "todo" }
+          ]
+        },
+        {
+          "title": "展示会の準備",
+          "children": [
+            { "title": "ブースの図面", "status": "todo" },
+            { "title": "配布資料", "status": "todo" },
+            { "title": "人員の配置", "status": "todo" },
+            { "title": "機材の予約", "status": "todo" }
+          ]
+        }
+      ]
+    }
+  ]
+}

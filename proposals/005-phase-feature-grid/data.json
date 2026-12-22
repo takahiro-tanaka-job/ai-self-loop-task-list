@@ -1,0 +1,165 @@
+{
+  "examples": [
+    {
+      "name": "販売管理システムの刷新",
+      "screens": [ "screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg" ],
+      "tasks": [
+        {
+          "title": "要件定義",
+          "counts": { "total": 96, "done": 96, "doing": 0, "stuck": 0 },
+          "children": [
+            { "title": "受注", "counts": { "total": 20, "done": 20, "doing": 0, "stuck": 0 } },
+            { "title": "在庫", "counts": { "total": 18, "done": 18, "doing": 0, "stuck": 0 } },
+            { "title": "出荷", "counts": { "total": 16, "done": 16, "doing": 0, "stuck": 0 } },
+            { "title": "請求", "counts": { "total": 16, "done": 16, "doing": 0, "stuck": 0 } },
+            { "title": "会員", "counts": { "total": 14, "done": 14, "doing": 0, "stuck": 0 } },
+            { "title": "共通", "counts": { "total": 12, "done": 12, "doing": 0, "stuck": 0 } }
+          ]
+        },
+        {
+          "title": "基本設計",
+          "counts": { "total": 168, "done": 168, "doing": 0, "stuck": 0 },
+          "children": [
+            { "title": "受注", "counts": { "total": 34, "done": 34, "doing": 0, "stuck": 0 } },
+            { "title": "在庫", "counts": { "total": 32, "done": 32, "doing": 0, "stuck": 0 } },
+            { "title": "出荷", "counts": { "total": 28, "done": 28, "doing": 0, "stuck": 0 } },
+            { "title": "請求", "counts": { "total": 28, "done": 28, "doing": 0, "stuck": 0 } },
+            { "title": "会員", "counts": { "total": 24, "done": 24, "doing": 0, "stuck": 0 } },
+            { "title": "共通", "counts": { "total": 22, "done": 22, "doing": 0, "stuck": 0 } }
+          ]
+        },
+        {
+          "title": "詳細設計",
+          "counts": { "total": 214, "done": 187, "doing": 19, "stuck": 4 },
+          "children": [
+            { "title": "受注", "counts": { "total": 42, "done": 42, "doing": 0, "stuck": 0 } },
+            { "title": "在庫", "counts": { "total": 46, "done": 33, "doing": 9, "stuck": 3 } },
+            { "title": "出荷", "counts": { "total": 38, "done": 34, "doing": 4, "stuck": 1 } },
+            { "title": "請求", "counts": { "total": 36, "done": 30, "doing": 4, "stuck": 0 } },
+            { "title": "会員", "counts": { "total": 28, "done": 26, "doing": 2, "stuck": 0 } },
+            { "title": "共通", "counts": { "total": 24, "done": 22, "doing": 0, "stuck": 0 } }
+          ]
+        },
+        {
+          "title": "製造",
+          "counts": { "total": 326, "done": 88, "doing": 41, "stuck": 6 },
+          "children": [
+            {
+              "title": "受注",
+              "counts": { "total": 72, "done": 30, "doing": 12, "stuck": 1 },
+              "children": [
+                { "title": "見積の複写", "counts": { "total": 6, "done": 0, "doing": 0, "stuck": 0 } },
+                { "title": "定期の受注", "counts": { "total": 5, "done": 0, "doing": 0, "stuck": 0 } },
+                {
+                  "title": "与信の確認",
+                  "counts": { "total": 6, "done": 1, "doing": 3, "stuck": 1 },
+                  "children": [ { "title": "限度額の判定", "status": "doing", "startedDaysAgo": 7 } ],
+                  "unnamed": { "doing": 2, "todo": 2 }
+                },
+                { "title": "受注の登録", "counts": { "total": 9, "done": 4, "doing": 3, "stuck": 0 } },
+                { "title": "受注の照会", "counts": { "total": 4, "done": 4, "doing": 0, "stuck": 0 } }
+              ]
+            },
+            {
+              "title": "在庫",
+              "counts": { "total": 64, "done": 6, "doing": 7, "stuck": 3 },
+              "children": [
+                {
+                  "title": "在庫の引当",
+                  "counts": { "total": 6, "done": 2, "doing": 3, "stuck": 2 },
+                  "children": [
+                    { "title": "引当の解除", "status": "todo" },
+                    { "title": "引当の計算", "status": "doing", "startedDaysAgo": 12 },
+                    { "title": "同時更新の制御", "status": "doing", "startedDaysAgo": 9 },
+                    { "title": "画面との接続", "status": "doing", "startedDaysAgo": 2 },
+                    { "title": "表の作成", "status": "done" },
+                    { "title": "入力の検査", "status": "done" }
+                  ]
+                },
+                {
+                  "title": "棚卸の取込",
+                  "counts": { "total": 6, "done": 1, "doing": 2, "stuck": 1 },
+                  "children": [
+                    { "title": "再取込", "status": "todo" },
+                    { "title": "結果の通知", "status": "todo" },
+                    { "title": "権限の確認", "status": "todo" },
+                    { "title": "ファイルの検査", "status": "doing", "startedDaysAgo": 8 },
+                    { "title": "差異の一覧", "status": "doing", "startedDaysAgo": 3 },
+                    { "title": "様式の決定", "status": "done" }
+                  ]
+                },
+                {
+                  "title": "在庫の照会",
+                  "counts": { "total": 5, "done": 2, "doing": 2, "stuck": 0 },
+                  "children": [
+                    { "title": "CSVの出力", "status": "todo" },
+                    { "title": "検索条件", "status": "doing", "startedDaysAgo": 4 },
+                    { "title": "一覧の表示", "status": "doing", "startedDaysAgo": 1 },
+                    { "title": "画面の枠", "status": "done" },
+                    { "title": "並べ替え", "status": "done" }
+                  ]
+                },
+                { "title": "在庫の移動", "counts": { "total": 7, "done": 0, "doing": 0, "stuck": 0 } },
+                { "title": "入庫の登録", "counts": { "total": 6, "done": 0, "doing": 0, "stuck": 0 } },
+                { "title": "在庫の補正", "counts": { "total": 5, "done": 0, "doing": 0, "stuck": 0 } },
+                { "title": "倉庫マスタ", "counts": { "total": 1, "done": 1, "doing": 0, "stuck": 0 } }
+              ]
+            },
+            { "title": "出荷", "counts": { "total": 58, "done": 9, "doing": 6, "stuck": 1 } },
+            { "title": "請求", "counts": { "total": 52, "done": 10, "doing": 6, "stuck": 1 } },
+            { "title": "会員", "counts": { "total": 44, "done": 18, "doing": 6, "stuck": 0 } },
+            { "title": "共通", "counts": { "total": 36, "done": 15, "doing": 4, "stuck": 0 } }
+          ]
+        },
+        {
+          "title": "単体テスト",
+          "counts": { "total": 198, "done": 12, "doing": 9, "stuck": 0 },
+          "children": [
+            { "title": "受注", "counts": { "total": 44, "done": 5, "doing": 4, "stuck": 0 } },
+            { "title": "在庫", "counts": { "total": 38, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "出荷", "counts": { "total": 34, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "請求", "counts": { "total": 32, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "会員", "counts": { "total": 28, "done": 4, "doing": 3, "stuck": 0 } },
+            { "title": "共通", "counts": { "total": 22, "done": 3, "doing": 2, "stuck": 0 } }
+          ]
+        },
+        {
+          "title": "結合テスト",
+          "counts": { "total": 104, "done": 0, "doing": 0, "stuck": 0 },
+          "children": [
+            { "title": "受注", "counts": { "total": 22, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "在庫", "counts": { "total": 20, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "出荷", "counts": { "total": 18, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "請求", "counts": { "total": 16, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "会員", "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "共通", "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0 } }
+          ]
+        },
+        {
+          "title": "総合テスト",
+          "counts": { "total": 62, "done": 0, "doing": 0, "stuck": 0 },
+          "children": [
+            { "title": "受注", "counts": { "total": 12, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "在庫", "counts": { "total": 11, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "出荷", "counts": { "total": 11, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "請求", "counts": { "total": 10, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "会員", "counts": { "total": 9, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "共通", "counts": { "total": 9, "done": 0, "doing": 0, "stuck": 0 } }
+          ]
+        },
+        {
+          "title": "移行・受入",
+          "counts": { "total": 40, "done": 0, "doing": 0, "stuck": 0 },
+          "children": [
+            { "title": "受注", "counts": { "total": 8, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "在庫", "counts": { "total": 8, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "出荷", "counts": { "total": 7, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "請求", "counts": { "total": 6, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "会員", "counts": { "total": 6, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "共通", "counts": { "total": 5, "done": 0, "doing": 0, "stuck": 0 } }
+          ]
+        }
+      ]
+    }
+  ]
+}

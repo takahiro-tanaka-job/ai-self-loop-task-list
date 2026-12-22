@@ -1,0 +1,48 @@
+{
+  "examples": [
+    {
+      "name": "大規模の例",
+      "screens": [ "screen-1.drawio.svg" ],
+      "tasks": [
+        {
+          "title": "在庫・倉庫連携",
+          "counts": { "total": 142, "done": 38, "doing": 11, "stuck": 5 },
+          "children": [
+            {
+              "title": "在庫数の同期",
+              "counts": { "total": 28, "done": 9, "doing": 4, "stuck": 3 },
+              "children": [
+                { "title": "差分の取込", "status": "doing", "startedDaysAgo": 12 },
+                { "title": "二重更新の防止", "status": "doing", "startedDaysAgo": 9 },
+                { "title": "再送の仕組み", "status": "doing", "startedDaysAgo": 8 },
+                { "title": "監視の追加", "status": "doing", "startedDaysAgo": 3 },
+                { "title": "全件照合の手順", "status": "todo" },
+                { "title": "欠品の通知", "status": "todo" },
+                { "title": "同期の間隔", "status": "todo" },
+                { "title": "手動の補正", "status": "todo" }
+              ],
+              "unnamed": { "done": 9, "todo": 11 }
+            },
+            { "title": "出荷指示", "counts": { "total": 24, "done": 4, "doing": 2, "stuck": 1 } },
+            { "title": "引当", "counts": { "total": 19, "done": 5, "doing": 2, "stuck": 1 } },
+            { "title": "入荷・検品", "counts": { "total": 22, "done": 16, "doing": 1, "stuck": 0 } },
+            { "title": "棚卸し", "counts": { "total": 13, "done": 4, "doing": 1, "stuck": 0 } },
+            { "title": "倉庫会社との接続", "counts": { "total": 22, "done": 0, "doing": 1, "stuck": 0 } },
+            { "title": "返品", "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0 } }
+          ]
+        },
+        { "title": "注文・決済", "counts": { "total": 164, "done": 92, "doing": 14, "stuck": 3 } },
+        { "title": "データ移行", "counts": { "total": 88, "done": 12, "doing": 4, "stuck": 3 } },
+        { "title": "スマホアプリ", "counts": { "total": 155, "done": 47, "doing": 12, "stuck": 2 } },
+        { "title": "管理画面", "counts": { "total": 131, "done": 54, "doing": 8, "stuck": 1 } },
+        { "title": "セキュリティ", "counts": { "total": 58, "done": 31, "doing": 3, "stuck": 1 } },
+        { "title": "商品検索", "counts": { "total": 118, "done": 71, "doing": 9, "stuck": 0 } },
+        { "title": "基盤・監視", "counts": { "total": 102, "done": 63, "doing": 6, "stuck": 0 } },
+        { "title": "会員・認証", "counts": { "total": 96, "done": 88, "doing": 3, "stuck": 0 } },
+        { "title": "性能・負荷", "counts": { "total": 64, "done": 9, "doing": 2, "stuck": 0 } },
+        { "title": "外部API公開", "counts": { "total": 52, "done": 0, "doing": 0, "stuck": 0 } },
+        { "title": "運用・引継ぎ", "counts": { "total": 38, "done": 0, "doing": 0, "stuck": 0 } }
+      ]
+    }
+  ]
+}
