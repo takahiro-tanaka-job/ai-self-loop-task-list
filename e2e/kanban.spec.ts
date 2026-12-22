@@ -328,3 +328,32 @@ test('キーボードだけで何階層でも子タスクを作れ、リロー�
   await page.getByRole('button', { name: '元に戻す' }).click()
   await expect(card('ひ孫')).toContainText('親：親 › 子 › 孫')
 })
+
+test('キーボードだけでリスト画面に切り替えて階層を開閉でき、リロード後もリスト画面のまま', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['親', '別の親'])
+  await menuButton(page, '親').click()
+  await page.getByRole('menuitem', { name: '「親」に子タスクを追加' }).click()
+  await page.keyboard.type('子')
+  await page.keyboard.press('Enter')
+  await page.getByRole('button', { name: '「子」をDoingへ進める' }).click()
+
+  await page.getByRole('link', { name: 'リスト' }).focus()
+  await page.keyboard.press('Enter')
+  const titles = page.locator('.tree-title')
+  await expect(titles).toHaveText(['親', '子', '別の親'])
+  await expect(page.getByRole('treeitem', { name: /^子/ })).toContainText('Doing')
+
+  await page.getByRole('button', { name: 'すべて閉じる' }).focus()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('treeitem', { name: /親/ }).first()).toBeFocused()
+  await page.keyboard.press('ArrowLeft')
+  await expect(titles).toHaveText(['親', '別の親'])
+  await page.keyboard.press('ArrowRight')
+  await expect(titles).toHaveText(['親', '子', '別の親'])
+
+  await page.reload()
+  await expect(titles).toHaveText(['親', '子', '別の親'])
+  await page.goBack()
+  await expect(page.getByTestId('column-doing').getByTestId('task-card')).toHaveCount(1)
+})

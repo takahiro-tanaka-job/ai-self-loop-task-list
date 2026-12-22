@@ -90,6 +90,9 @@ type BoardState = {
   undoArchive: () => void
   dismissUndo: () => void
   setWipLimit: (status: WipStatus, limit: number | null) => void
+  // Tasks whose subtasks are hidden in the list view, kept in memory only
+  collapsedIds: string[]
+  setCollapsedIds: (ids: string[]) => void
   // Goes up when the whole board is replaced, so cards drop drafts of the old tasks
   boardRevision: number
   // Replaces everything that is saved, e.g. with the contents of a backup file
@@ -264,6 +267,8 @@ export const useBoardStore = create<BoardState>()(
         if (limit !== null && (!Number.isInteger(limit) || limit < 1)) return
         set((state) => ({ wipLimits: { ...state.wipLimits, [status]: limit } }))
       },
+      collapsedIds: [],
+      setCollapsedIds: (collapsedIds) => set({ collapsedIds }),
       boardRevision: 0,
       replaceBoard: (board) =>
         set((state) => ({
@@ -271,6 +276,7 @@ export const useBoardStore = create<BoardState>()(
           lastDeleted: null,
           lastArchived: null,
           query: '',
+          collapsedIds: [],
           boardRevision: state.boardRevision + 1,
         })),
     }),

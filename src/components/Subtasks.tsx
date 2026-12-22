@@ -1,15 +1,12 @@
-import { STATUS_LABELS } from '../store/boardStore'
 import { countProgress, type TaskNode } from '../store/hierarchy'
+import { StatusBadge } from './StatusBadge'
 
 function SubtaskList({ nodes }: { nodes: TaskNode[] }) {
   return (
     <ul>
       {nodes.map(({ task, archived, children }) => (
         <li key={task.id}>
-          <span className={`status-badge ${task.status}`}>
-            {STATUS_LABELS[task.status]}
-            {archived && '（アーカイブ済み）'}
-          </span>{' '}
+          <StatusBadge status={task.status} archived={archived} />{' '}
           <span className="subtask-title">{task.title}</span>
           {children.length > 0 && <SubtaskList nodes={children} />}
         </li>
