@@ -13,3 +13,5 @@ GitHub Issue の内容（本文・ラベル・状態・コメント）を自動�
 | [#16](16.md) | Icebox: 複数回の取り消し（操作履歴） | closed | icebox, 提案 |
 | [#17](17.md) | Icebox: WIP 上限を超える移動をブロックする | closed | icebox, 提案 |
 | [#18](18.md) | Icebox: タッチ端末でのドラッグ＆ドロップ | closed | icebox, 提案 |
+| [#20](20.md) | R-013 カードの移動結果が読み上げで伝わる | open | 要件, ready, 提案 |
+| [#21](21.md) | R-014 Doing で止まっているタスクが目立つ | open | 要件, ready, 提案 |
