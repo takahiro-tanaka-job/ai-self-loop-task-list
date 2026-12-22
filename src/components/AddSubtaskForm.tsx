@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { isImeKey } from './ime'
 import { useBoardStore, type Task } from '../store/boardStore'
 
 export function AddSubtaskForm({ parent, onClose }: { parent: Task; onClose: () => void }) {
@@ -19,7 +20,7 @@ export function AddSubtaskForm({ parent, onClose }: { parent: Task; onClose: () 
       onSubmit={onSubmit}
       onKeyDown={(e) => {
         // While composing Japanese text, Escape only cancels the conversion
-        if (e.key === 'Escape' && !e.nativeEvent.isComposing) onClose()
+        if (e.key === 'Escape' && !isImeKey(e)) onClose()
       }}
     >
       <input

@@ -38,6 +38,35 @@ test('キーボードだけでタイトルを編集でき、リロード後も�
   await expect(page.getByTestId('column-todo').getByText('編集後')).toBeVisible()
 })
 
+test('日本語の変換を確定する Enter では、タイトルの編集が終わらない', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel('新しいタスクのタイトル').fill('変換前')
+  await page.keyboard.press('Enter')
+  await page.getByTestId('column-todo').getByText('変換前').dblclick()
+  const input = page.getByLabel('「変換前」の新しいタイトル')
+  await input.fill('')
+
+  // Playwright has no IME, so drive a real composition through Chromium's DevTools protocol
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Input.imeSetComposition', { text: '会議', selectionStart: 2, selectionEnd: 2 })
+  await expect(input).toHaveValue('会議')
+  await cdp.send('Input.dispatchKeyEvent', {
+    type: 'rawKeyDown',
+    key: 'Enter',
+    code: 'Enter',
+    windowsVirtualKeyCode: 229,
+  })
+  await cdp.send('Input.insertText', { text: '会議' })
+  await expect(input).toBeFocused()
+  await expect(input).toHaveValue('会議')
+
+  await page.keyboard.press('Enter')
+  await expect(input).toHaveCount(0)
+  await expect(page.getByTestId('column-todo').getByText('会議')).toBeVisible()
+  await page.reload()
+  await expect(page.getByTestId('column-todo').getByText('会議')).toBeVisible()
+})
+
 test('ドラッグ＆ドロップで列を移動でき、リロード後も残る', async ({ page }) => {
   await page.goto('./')
   await page.getByLabel('新しいタスクのタイトル').fill('ドラッグ')

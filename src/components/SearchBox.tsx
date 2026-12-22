@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { isImeKey } from './ime'
 import { useBoardStore } from '../store/boardStore'
 import { isInScope, type ScopeId } from '../store/scope'
 import { matchesQuery } from '../store/search'
@@ -23,7 +24,7 @@ export function SearchBox({ scopeId }: { scopeId: ScopeId }) {
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => {
           // While composing Japanese text, Escape only cancels the conversion
-          if (e.key === 'Escape' && !e.nativeEvent.isComposing) clear()
+          if (e.key === 'Escape' && !isImeKey(e)) clear()
         }}
         placeholder="タイトルと説明から検索"
         aria-label="タスクを検索"
