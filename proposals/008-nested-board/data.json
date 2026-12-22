@@ -1,0 +1,118 @@
+{
+  "examples": [
+    {
+      "name": "販売管理システムの刷新",
+      "screens": [ "screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg" ],
+      "tasks": [
+        { "title": "要件定義", "counts": { "total": 64, "done": 64, "doing": 0, "stuck": 0 } },
+        {
+          "title": "基本設計",
+          "children": [
+            {
+              "title": "外部接続の設計",
+              "children": [
+                { "title": "銀行との接続", "counts": { "total": 12, "done": 9, "doing": 2, "stuck": 1 } },
+                { "title": "運送会社との接続", "counts": { "total": 14, "done": 14, "doing": 0, "stuck": 0 } }
+              ]
+            },
+            { "title": "画面設計", "counts": { "total": 48, "done": 48, "doing": 0, "stuck": 0 } },
+            { "title": "データベース設計", "counts": { "total": 22, "done": 22, "doing": 0, "stuck": 0 } }
+          ]
+        },
+        {
+          "title": "製造",
+          "children": [
+            {
+              "title": "在庫引当の作り直し",
+              "children": [
+                {
+                  "title": "引当の計算",
+                  "children": [
+                    { "title": "表の作成", "status": "done" },
+                    { "title": "入力の検査", "status": "done" },
+                    {
+                      "title": "倉庫をまたぐ引当",
+                      "children": [
+                        { "title": "優先順の決定", "status": "done" },
+                        { "title": "距離の計算", "status": "doing", "startedDaysAgo": 12 },
+                        { "title": "分割出荷", "status": "doing", "startedDaysAgo": 4 },
+                        { "title": "端数の寄せ", "status": "todo" }
+                      ]
+                    },
+                    { "title": "引当の解除", "status": "todo" }
+                  ]
+                },
+                { "title": "同時更新の制御", "status": "doing", "startedDaysAgo": 9 },
+                {
+                  "title": "旧処理との比較",
+                  "children": [
+                    { "title": "比較の道具", "status": "done" },
+                    {
+                      "title": "差異の洗い出し",
+                      "children": [
+                        { "title": "1月分", "status": "done" },
+                        { "title": "2月分", "status": "doing", "startedDaysAgo": 8 },
+                        { "title": "3月分", "status": "todo" },
+                        { "title": "返品の分", "status": "todo" }
+                      ]
+                    },
+                    { "title": "報告書", "status": "todo" }
+                  ]
+                },
+                { "title": "性能の目標を決める", "status": "done" },
+                {
+                  "title": "夜間の一括処理",
+                  "children": [ { "title": "起動の順", "status": "todo" }, { "title": "失敗時の再実行", "status": "todo" } ]
+                },
+                { "title": "画面の文言の修正", "status": "todo" }
+              ]
+            },
+            {
+              "title": "受注まわり",
+              "children": [
+                { "title": "見積の複写", "status": "todo" },
+                { "title": "定期の受注", "counts": { "total": 14, "done": 0, "doing": 0, "stuck": 0 } },
+                {
+                  "unnamedTasks": 5,
+                  "status": "todo",
+                  "counts": { "total": 38, "done": 0, "doing": 0, "stuck": 0 }
+                },
+                {
+                  "title": "与信の確認",
+                  "children": [
+                    { "title": "限度額の判定", "status": "doing", "startedDaysAgo": 7 },
+                    { "title": "外部の与信照会", "status": "doing", "startedDaysAgo": 2 },
+                    { "title": "確認の画面", "status": "done" }
+                  ]
+                },
+                { "title": "受注の登録", "counts": { "total": 9, "done": 5, "doing": 3, "stuck": 0 } },
+                {
+                  "unnamedTasks": 6,
+                  "status": "done",
+                  "counts": { "total": 58, "done": 58, "doing": 0, "stuck": 0 }
+                }
+              ]
+            },
+            { "title": "消費税の端数の扱いを決める", "status": "doing", "startedDaysAgo": 11 },
+            { "title": "帳票", "counts": { "total": 47, "done": 12, "doing": 5, "stuck": 0 } },
+            { "title": "共通部品", "counts": { "total": 31, "done": 31, "doing": 0, "stuck": 0 } },
+            { "title": "開発環境の更新", "status": "done" },
+            { "title": "命名規則の見直し", "status": "done" }
+          ]
+        },
+        { "title": "サーバーの調達", "status": "doing", "startedDaysAgo": 3 },
+        { "title": "顧客からの追加要望", "counts": { "total": 23, "done": 6, "doing": 4, "stuck": 0 } },
+        {
+          "title": "データ移行",
+          "children": [
+            { "title": "取引先の名寄せ", "counts": { "total": 86, "done": 12, "doing": 3, "stuck": 2 } },
+            { "title": "過去の伝票", "counts": { "total": 210, "done": 0, "doing": 0, "stuck": 0 } },
+            { "title": "商品の写真", "status": "done" }
+          ]
+        },
+        { "title": "テスト", "counts": { "total": 310, "done": 14, "doing": 6, "stuck": 0 } },
+        { "title": "切替と教育", "counts": { "total": 38, "done": 0, "doing": 0, "stuck": 0 } }
+      ]
+    }
+  ]
+}
