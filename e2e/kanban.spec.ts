@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 
+const menuButton = (page: Page, title: string) =>
+  page.getByRole('button', { name: `「${title}」のその他の操作` })
+
 test('タスクを追加・移動し、リロード後も保持される', async ({ page }) => {
   await page.goto('./')
   await page.getByLabel('新しいタスクのタイトル').fill('E2Eのタスク')
@@ -19,7 +22,10 @@ test('キーボードだけでタイトルを編集でき、リロード後も�
   await page.getByLabel('新しいタスクのタイトル').fill('編集前')
   await page.keyboard.press('Enter')
 
-  await page.getByRole('button', { name: '「編集前」のタイトルを編集' }).focus()
+  await menuButton(page, '編集前').focus()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('ArrowDown')
+  await expect(page.getByRole('menuitem', { name: '「編集前」のタイトルを編集' })).toBeFocused()
   await page.keyboard.press('Enter')
   const input = page.getByLabel('「編集前」の新しいタイトル')
   await expect(input).toBeFocused()
@@ -27,7 +33,7 @@ test('キーボードだけでタイトルを編集でき、リロード後も�
   await page.keyboard.press('Enter')
 
   await expect(page.getByTestId('column-todo').getByText('編集後')).toBeVisible()
-  await expect(page.getByRole('button', { name: '「編集後」のタイトルを編集' })).toBeFocused()
+  await expect(menuButton(page, '編集後')).toBeFocused()
   await page.reload()
   await expect(page.getByTestId('column-todo').getByText('編集後')).toBeVisible()
 })
@@ -68,16 +74,18 @@ test('キーボードだけで説明を書け、リロード後も残る', async
   await page.getByLabel('新しいタスクのタイトル').fill('説明を書く')
   await page.keyboard.press('Enter')
 
-  await page.getByRole('button', { name: '「説明を書く」の説明を開く' }).focus()
+  await menuButton(page, '説明を書く').focus()
   await page.keyboard.press('Enter')
-  await page.keyboard.press('Shift+Tab')
+  await expect(page.getByRole('menuitem', { name: '「説明を書く」の説明を開く' })).toBeFocused()
+  await page.keyboard.press('Enter')
   await expect(page.getByLabel('「説明を書く」の説明', { exact: true })).toBeFocused()
   await page.keyboard.type('受け入れ条件を3つ')
   await page.keyboard.press('Tab')
 
   await page.reload()
   await expect(page.getByText('説明あり')).toBeVisible()
-  await page.getByRole('button', { name: '「説明を書く」の説明を開く' }).click()
+  await menuButton(page, '説明を書く').click()
+  await page.getByRole('menuitem', { name: '「説明を書く」の説明を開く' }).click()
   await expect(page.getByLabel('「説明を書く」の説明', { exact: true })).toHaveValue('受け入れ条件を3つ')
 })
 
@@ -87,7 +95,8 @@ test('削除をキーボードで取り消せ、リロード後も残る', async
     await page.getByLabel('新しいタスクのタイトル').fill(title)
     await page.keyboard.press('Enter')
   }
-  await page.getByRole('button', { name: '「一番目」を削除' }).click()
+  await menuButton(page, '一番目').click()
+  await page.getByRole('menuitem', { name: '「一番目」を削除' }).click()
   await expect(page.getByRole('status', { name: '通知' })).toHaveText(/「一番目」を削除しました/)
 
   await page.getByRole('button', { name: '元に戻す' }).focus()
@@ -196,4 +205,27 @@ test('キーボードだけで Done をアーカイブして取り消せ、リ�
   await expect(page.getByTestId('archived-count')).toHaveText('アーカイブ済み 2件')
   await expect(page.getByTestId('average-lead-time')).toHaveText('平均リードタイム 1時間未満')
   await expect(page.getByTestId('column-todo').locator('.card-title')).toHaveText(['残る'])
+})
+
+test('幅768pxでもカードのボタンは1行に収まり、メニューは外側のクリックと Esc で閉じる', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 800 })
+  await page.goto('./')
+  await addTasks(page, ['狭い列'])
+  await page.getByRole('button', { name: '「狭い列」をDoingへ進める' }).click()
+
+  const buttons = page.getByTestId('task-card').getByRole('button')
+  await expect(buttons).toHaveText(['↑', '↓', '←', '→', '…'])
+  const tops = await buttons.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top))
+  expect(new Set(tops).size).toBe(1)
+
+  const menu = page.getByRole('menu')
+  await menuButton(page, '狭い列').click()
+  await expect(menu).toBeInViewport({ ratio: 1 })
+  await page.getByRole('heading', { level: 1 }).click()
+  await expect(menu).toHaveCount(0)
+
+  await menuButton(page, '狭い列').click()
+  await page.keyboard.press('Escape')
+  await expect(menu).toHaveCount(0)
+  await expect(menuButton(page, '狭い列')).toBeFocused()
 })
