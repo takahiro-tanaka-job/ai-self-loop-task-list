@@ -5,7 +5,7 @@
 2026-12-22 に、オーナーの依頼でアプリの実装コードをすべて削除しました（それまでの実装は Git の履歴にあります）。
 
 - **実装コードは置かない。** 作るのは案だけ（オーナーが実装を頼むまで）。
-- **1つの案を1フォルダにする。** 画面は draw.io、データ構造などの解説は md ファイル。
+- **1つの案を1フォルダにする。** データ構造などの解説は md ファイル。画面は draw.io で編集できる SVG にして、解説の md に画像として貼る（GitHub 上でそのまま見えるように）。
 
 ## 案の形
 
@@ -14,8 +14,8 @@ proposals/
   README.md            案の一覧（番号・要点・状態）
   DATA.md              全部の案に共通のデータ構造
   NNN-english-name/    1つの案（NNN は3桁の連番）
-    screen.drawio      画面（複数ページ可。圧縮せずに保存する）
-    README.md          解説
+    screen-1.drawio.svg  画面（1枚が1画面。複数なら screen-2.drawio.svg … と続ける）
+    README.md            解説（全部の画面を画像として貼る）
 ```
 
 解説の見出しは、狙い / 画面 / データ構造 / 集計と表示の決まり / 操作 / 弱い点とオーナーの指摘。
@@ -38,10 +38,13 @@ proposals/
 
 ```sh
 python3 scripts/check_proposals.py                                   # 案の形の確認（CI と同じ）
-node scripts/render-drawio.cjs proposals/NNN-xxx/screen.drawio /tmp/out  # 画面を PNG にして見た目を確かめる
+node scripts/drawio-to-svg.cjs /tmp/screen.drawio proposals/NNN-xxx  # draw.io のファイルを1ページ1枚の SVG にする
+node scripts/render-screens.cjs proposals/NNN-xxx /tmp/out            # SVG を PNG にして見た目を確かめる
 ```
 
-`render-drawio.cjs` は Playwright が入った環境で動く。PNG はコミットしない。
+- 画面は、`/tmp` などに draw.io の XML（`mxfile`、1画面1ページ）で描き、`drawio-to-svg.cjs` で SVG にする。元の `.drawio` と PNG はコミットしない。直すときは SVG を draw.io で開くか、SVG の `content` 属性にある XML を取り出して直し、もう一度 SVG にする。
+- 文字は `html=0` にして、1行ずつ別の図形に置く（どのブラウザの画像でも同じに見えるように）。
+- 2つのスクリプトは Playwright が入った環境で動く。
 
 ## ループのルール
 
@@ -51,8 +54,8 @@ node scripts/render-drawio.cjs proposals/NNN-xxx/screen.drawio /tmp/out  # 画�
 
 1. **題を選ぶ**：先に下の「オーナーからの依頼の受け付け」を行う。次に、ラベル `要件` と `ready` が付いた open な Issue から1つ選ぶ。`依頼` ラベル付き（オーナーの依頼）を優先し、その中で番号が一番小さいもの、なければ残りで番号が一番小さいもの。ラベル `親` の Issue は選ばない（下の「親 Issue と子 Issue」）。選んだ Issue から `ready` を外して `作業中` を付ける。該当がなければ、手順6の方法で題を出してから選ぶ。
 2. **狙いを決める**：この案で確かめたいことと、受け入れ条件（画面を見て確かめられる形）を3〜5個書き、Issue にもコメントで残す。既存の案と何が違うかも書く。
-3. **案を作る**：`proposals/` に次の番号のフォルダを作り、`screen.drawio` と `README.md` を書く。`proposals/README.md` の一覧に足す。前の案は書き換えない（誤りの訂正と、オーナーの指摘・状態の追記は除く）。前の案を良くするときも新しいフォルダにする。
-4. **検証する**：`check_proposals.py` が通ること。すべてのページを PNG にして目で見て、文字の切れ・重なり・合計の食い違いがないことを確かめる。
+3. **案を作る**：`proposals/` に次の番号のフォルダを作り、画面の `screen-N.drawio.svg` と `README.md` を書く。画面は `README.md` に画像として貼る。`proposals/README.md` の一覧に足す。前の案は書き換えない（誤りの訂正と、オーナーの指摘・状態の追記は除く）。前の案を良くするときも新しいフォルダにする。
+4. **検証する**：`check_proposals.py` が通ること。すべての画面を PNG にして目で見て、文字の切れ・重なり・合計の食い違いがないことを確かめる。
 5. **自己レビューする**：下のチェックリストをすべて確認し、結果を PR 本文に書く。
 6. **振り返り、次の題を出す**：`loop/LOG.md` にこのループの記録を追記する。`ready` の `提案` が3件より少なければ、3件になるまで次の題を Issue（ラベル `要件`・`ready`・`提案`、タイトル `P-NNN 案の名前`）として作る（下の「題の出し方」に従う）。
 7. **PR を出す**：タイトルは `Loop N: <題のID> <案の名前>`。本文の先頭近くに `Closes #<Issue番号>` を書き、案の要点、受け入れ条件、確認の結果、自己レビューの結果、作った次の題の Issue 番号を書く。マージされると Issue は自動で閉じる。
@@ -142,7 +145,7 @@ node scripts/render-drawio.cjs proposals/NNN-xxx/screen.drawio /tmp/out  # 画�
 - [ ] 「オーナーが示した方向」をすべて守っている
 - [ ] ボードがあり、2つ以上の階層を同時に見て動かせる
 - [ ] 枝ごとに深さと件数が違う例で描き、件数の合計が合っている
-- [ ] 全ページを PNG にして見て、文字の切れや重なりがない
+- [ ] 全画面を PNG にして見て、文字の切れや重なりがない
 - [ ] 解説が `DATA.md` と食い違っていない。足りない項目は `DATA.md` の「後で決めること」に書いた
 - [ ] 弱い点を正直に書いた
 - [ ] 前の案と何が違うかが、一覧の要点から分かる
@@ -159,4 +162,4 @@ node scripts/render-drawio.cjs proposals/NNN-xxx/screen.drawio /tmp/out  # 画�
 
 - `proposals/` 案（画面と解説）
 - `loop/` ループの記録（LOG）と Issue の写し
-- `scripts/` 案の確認、画面の PNG 化、Issue の写し
+- `scripts/` 案の確認、画面の SVG 化と PNG 化、Issue の写し

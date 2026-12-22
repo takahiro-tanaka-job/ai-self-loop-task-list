@@ -3,52 +3,62 @@
 使い方: python3 scripts/check_proposals.py
 """
 
+import base64
 import re
 import sys
+import urllib.parse
 import xml.etree.ElementTree as ET
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROPOSALS = ROOT / "proposals"
-FILES = {"screen.drawio", "README.md"}
+SCREEN = re.compile(r"screen-(\d+)\.drawio\.svg")
 HEADINGS = ["狙い", "画面", "データ構造", "集計と表示の決まり", "操作", "弱い点"]
 # 実装コードは置かない（オーナーの依頼、2026-12-22）
 FORBIDDEN = ["src", "docs", "e2e", "package.json", "index.html"]
 
 
-def check_drawio(path: Path) -> list[str]:
+def inflate(text: str) -> str:
+    """draw.io が圧縮して保存した図を戻す。"""
+    return urllib.parse.unquote(zlib.decompress(base64.b64decode(text), -15).decode("utf-8"))
+
+
+def check_screen(path: Path) -> list[str]:
+    """画像として見える SVG で、draw.io で直せるデータが1画面分入っていることを確かめる。"""
     try:
-        root = ET.parse(path).getroot()
+        svg = ET.parse(path).getroot()
     except ET.ParseError as e:
         return [f"XML として読めない: {e}"]
+    if svg.tag != "{http://www.w3.org/2000/svg}svg":
+        return ["SVG ではない"]
+    content = svg.get("content")
+    if not content:
+        return ["draw.io のデータが入っていない（content 属性がない）"]
+    try:
+        if not content.lstrip().startswith("<"):
+            content = inflate(content)
+        pages = ET.fromstring(content).findall("diagram")
+        if len(pages) != 1:
+            return [f"draw.io のページが {len(pages)} ある（1枚に1ページにする）"]
+        model = pages[0].find("mxGraphModel")
+        if model is None:
+            model = ET.fromstring(inflate((pages[0].text or "").strip()))
+    except (ET.ParseError, ValueError, zlib.error) as e:
+        return [f"draw.io のデータを読めない: {e}"]
     errors = []
-    pages = root.findall("diagram")
-    if root.tag != "mxfile" or not pages:
-        return ["draw.io のページがない"]
-    page_ids = {p.get("id") for p in pages}
-    if len(page_ids) != len(pages):
-        errors.append("ページの id が重複している")
-    for page in pages:
-        name = page.get("name") or "（名前なし）"
-        if not page.get("name"):
-            errors.append("名前のないページがある")
-        cells = page.find("mxGraphModel/root")
-        if cells is None:
-            errors.append(f"{name}: 図がない（圧縮せずに保存する）")
-            continue
-        ids = [c.get("id") for c in cells]
-        if len(set(ids)) != len(ids):
-            errors.append(f"{name}: 図形の id が重複している")
-        if len(ids) <= 2:
-            errors.append(f"{name}: 図形がない")
-        for cell in cells.iter("mxCell"):
-            parent = cell.get("parent")
-            if parent is not None and parent not in ids:
-                errors.append(f"{name}: 親の図形 {parent} がない")
-        for item in cells:
-            link = item.get("link") or ""
-            if link.startswith("data:page/id,") and link.split(",", 1)[1] not in page_ids:
-                errors.append(f"{name}: リンク先のページがない: {link}")
+    if not pages[0].get("name"):
+        errors.append("ページに名前がない")
+    cells = model.find("root")
+    if cells is None or len(cells) <= 2:
+        return errors + ["draw.io のデータに図形がない"]
+    ids = [c.get("id") for c in cells]
+    if len(set(ids)) != len(ids):
+        errors.append("図形の id が重複している")
+    for cell in cells.iter("mxCell"):
+        parent = cell.get("parent")
+        if parent is not None and parent not in ids:
+            errors.append(f"親の図形 {parent} がない")
     return errors
 
 
@@ -72,14 +82,23 @@ def main() -> int:
         if f"]({folder.name}/README.md)" not in index:
             errors.append(f"{label}: proposals/README.md の一覧にない")
         found = {p.name for p in folder.iterdir()}
-        for name in sorted(FILES - found):
-            errors.append(f"{label}: {name} がない")
-        for name in sorted(found - FILES):
+        screens = sorted((p for p in found if SCREEN.fullmatch(p)), key=lambda n: int(SCREEN.fullmatch(n)[1]))
+        if screens != [f"screen-{i}.drawio.svg" for i in range(1, len(screens) + 1)] or not screens:
+            errors.append(f"{label}: 画面は screen-1.drawio.svg から順に番号を付ける")
+        for name in sorted(found - set(screens) - {"README.md"}):
             errors.append(f"{label}: 決まっていないファイルがある: {name}")
-        if "screen.drawio" in found:
-            errors += [f"{label}/screen.drawio: {e}" for e in check_drawio(folder / "screen.drawio")]
-        if "README.md" in found:
-            errors += [f"{label}/README.md: {e}" for e in check_readme(folder / "README.md")]
+        for name in screens:
+            errors += [f"{label}/{name}: {e}" for e in check_screen(folder / name)]
+        if "README.md" not in found:
+            errors.append(f"{label}: README.md がない")
+            continue
+        errors += [f"{label}/README.md: {e}" for e in check_readme(folder / "README.md")]
+        text = (folder / "README.md").read_text(encoding="utf-8")
+        images = set(re.findall(r"!\[[^\]]+\]\(([^)]+)\)", text))
+        for name in sorted(set(screens) - images):
+            errors.append(f"{label}/README.md: {name} が画像として貼られていない")
+        for name in sorted(images - set(screens)):
+            errors.append(f"{label}/README.md: 貼った画像がない: {name}")
     for error in errors:
         print(f"NG {error}")
     if not errors:
