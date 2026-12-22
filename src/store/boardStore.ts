@@ -2,8 +2,6 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { buildHierarchy, countOpen } from './hierarchy'
 import { reportingStorage } from './saveStatus'
-import { isInScope, type ScopeId } from './scope'
-import { isShown, matchesQuery, type Search } from './search'
 
 export const STATUSES = ['todo', 'doing', 'done'] as const
 export type Status = (typeof STATUSES)[number]
@@ -36,27 +34,11 @@ export type Task = {
   priority: Priority | null
 }
 
-// Columns that can have a WIP limit (Done is the end of the flow, so it has none)
-export const WIP_STATUSES = ['todo', 'doing'] as const satisfies readonly Status[]
-export type WipStatus = (typeof WIP_STATUSES)[number]
-export type WipLimits = Record<WipStatus, number | null>
-
-export const DEFAULT_WIP_LIMITS: WipLimits = { todo: null, doing: null }
-
-// Days in Doing after which a card is marked as stalled
-export const DEFAULT_STALLED_AFTER_DAYS = 3
-
-// A WIP limit or a number of days; null means it is not used
-export const isValidLimit = (value: unknown): value is number | null =>
-  value === null || (Number.isInteger(value) && Number(value) >= 1)
-
-export const isOverWipLimit = (count: number, limit: number | null) =>
-  limit !== null && count > limit
-
 // childIds: tasks that moved up one level when their parent was deleted
 export type DeletedTask = { task: Task; index: number; childIds: string[] }
 
-// Where a task ended up after its last move; position counts from 1 among all tasks in the column.
+// Where a task ended up after its last move; position counts from 1 among the tasks with the same
+// parent and status.
 // openSubtasks: tasks below it that are not Done, counted only when the move finished the task
 export type MovedTask = {
   title: string
@@ -79,22 +61,57 @@ const startedAtAfterMove = (task: Task, status: Status) => {
   return task.startedAt
 }
 
+// The tasks shown together in one column: same parent, same status. parentId null is the top level.
+export const siblingsIn = (tasks: Task[], parentId: string | null, status: Status) =>
+  tasks.filter((t) => t.parentId === parentId && t.status === status)
+
+// Work on a subtask means its parents have begun too, so the top level never says To Do
+// while something below it is moving
+const startParents = (tasks: Task[], task: Task) => {
+  const waiting = new Set(
+    buildHierarchy(tasks)
+      .ancestorsOf(task)
+      .filter((t) => t.status === 'todo')
+      .map((t) => t.id),
+  )
+  if (waiting.size === 0) return tasks
+  return tasks.map((t): Task =>
+    waiting.has(t.id) ? { ...t, status: 'doing', startedAt: Date.now() } : t,
+  )
+}
+
+const canBeUnder = (tasks: Task[], id: string, parentId: string | null) => {
+  if (parentId === null) return true
+  const parent = tasks.find((t) => t.id === parentId)
+  if (!parent || parentId === id) return false
+  return !buildHierarchy(tasks)
+    .ancestorsOf(parent)
+    .some((t) => t.id === id)
+}
+
 // Array order is the display order, so a column's order is the order of its tasks in the array.
 // Puts the task before `beforeId`, or at the end of the column when it is null.
 // Returns the same array when nothing changes.
-const placeTask = (tasks: Task[], id: string, status: Status, beforeId: string | null) => {
+const placeTask = (
+  tasks: Task[],
+  id: string,
+  status: Status,
+  beforeId: string | null,
+  parentId: string | null,
+) => {
   const task = tasks.find((t) => t.id === id)
-  if (!task || beforeId === id) return tasks
-  if (task.status === status) {
-    const column = tasks.filter((t) => t.status === status)
+  if (!task || beforeId === id || !canBeUnder(tasks, id, parentId)) return tasks
+  if (task.status === status && task.parentId === parentId) {
+    const column = siblingsIn(tasks, parentId, status)
     const nextId = column[column.indexOf(task) + 1]?.id ?? null
     if (nextId === beforeId) return tasks
   }
-  const placed =
+  const placed: Task =
     task.status === status
-      ? task
+      ? { ...task, parentId }
       : {
           ...task,
+          parentId,
           status,
           startedAt: startedAtAfterMove(task, status),
           doneAt: status === 'done' ? Date.now() : null,
@@ -102,73 +119,63 @@ const placeTask = (tasks: Task[], id: string, status: Status, beforeId: string |
   const rest = tasks.filter((t) => t.id !== id)
   const index = rest.findIndex((t) => t.id === beforeId)
   rest.splice(index === -1 ? rest.length : index, 0, placed)
-  return rest
+  return status === 'todo' ? rest : startParents(rest, placed)
 }
 
 // State after a move; null when nothing moved
-const afterMove = (before: Task[], after: Task[], archived: Task[], id: string) => {
+const afterMove = (before: Task[], after: Task[], id: string) => {
   const task = after.find((t) => t.id === id)
   if (after === before || !task) return null
-  const column = after.filter((t) => t.status === task.status)
-  const finished =
-    task.status === 'done' && before.find((t) => t.id === id)?.status !== 'done'
+  const column = siblingsIn(after, task.parentId, task.status)
+  const finished = task.status === 'done' && before.find((t) => t.id === id)?.status !== 'done'
   const lastMoved: MovedTask = {
     title: task.title,
     status: task.status,
     position: column.indexOf(task) + 1,
     total: column.length,
-    openSubtasks: finished ? countOpen(buildHierarchy(after, archived).subtreeOf(id)) : 0,
+    openSubtasks: finished ? countOpen(buildHierarchy(after).subtreeOf(id)) : 0,
   }
   return { tasks: after, lastMoved }
 }
 
-// Applies an edit; a task that was found by the search stays visible when it no longer matches
-const editTask = (
-  state: Search & { tasks: Task[] },
+// Undoing a delete must not take a task back from the parent chosen since then
+const withoutMovedChild = (
+  { tasks: before, lastDeleted }: { tasks: Task[]; lastDeleted: DeletedTask | null },
+  after: Task[],
   id: string,
-  changes: Partial<Pick<Task, 'title' | 'description'>>,
 ) => {
-  const before = state.tasks.find((t) => t.id === id)
-  if (!before) return state
-  const after = { ...before, ...changes }
-  const stoppedMatching = matchesQuery(before, state.query) && !matchesQuery(after, state.query)
-  return {
-    tasks: state.tasks.map((t) => (t.id === id ? after : t)),
-    keptIds:
-      stoppedMatching && !state.keptIds.includes(id) ? [...state.keptIds, id] : state.keptIds,
+  const parentIn = (tasks: Task[]) => tasks.find((t) => t.id === id)?.parentId
+  if (!lastDeleted?.childIds.includes(id) || parentIn(before) === parentIn(after)) {
+    return lastDeleted
   }
+  return { ...lastDeleted, childIds: lastDeleted.childIds.filter((c) => c !== id) }
 }
+
+const editTask = (tasks: Task[], id: string, changes: Partial<Task>) =>
+  tasks.map((t) => (t.id === id ? { ...t, ...changes } : t))
 
 type BoardState = {
   tasks: Task[]
-  // Done tasks taken off the board, oldest first; kept for lead time statistics
-  archived: Task[]
-  wipLimits: WipLimits
-  // Days in Doing after which a card is marked as stalled; null when no card is marked
-  stalledAfterDays: number | null
   // Last deleted task, kept in memory only so it can be undone
   lastDeleted: DeletedTask | null
-  // Last archived tasks, kept in memory only so archiving can be undone
-  lastArchived: Task[] | null
   // Last task moved on the board or in the hierarchy, kept in memory only so it can be announced
   lastMoved: MovedTask | ReparentedTask | null
   dismissMoved: () => void
-  // Search text that narrows the visible cards, kept in memory only
+  // Search text; while there is one, the matching tasks are listed. Kept in memory only
   query: string
-  // Tasks edited during this search that no longer match it, kept in memory only
-  keptIds: string[]
   setQuery: (query: string) => void
-  // True from asking for the archived list until that list is open with the focus on it
-  revealingArchived: boolean
-  setRevealingArchived: (revealing: boolean) => void
-  // Clears the search when it would hide the new task
   addTask: (title: string, parentId?: string) => void
   // Moves to the end of another column
   moveTask: (id: string, status: Status) => void
-  // Moves to a position in any column; beforeId null means the end
-  placeTask: (id: string, status: Status, beforeId: string | null) => void
-  // Moves past the neighbouring visible card in the column
-  shiftTask: (id: string, direction: 'up' | 'down', scopeId?: ScopeId) => void
+  // Moves to a position in any column, also under another parent; beforeId null means the end
+  placeTask: (
+    id: string,
+    status: Status,
+    beforeId: string | null,
+    parentId: string | null,
+  ) => void
+  // Moves past the neighbour with the same parent and status
+  shiftTask: (id: string, direction: 'up' | 'down') => void
   renameTask: (id: string, title: string) => void
   setDescription: (id: string, description: string) => void
   setPriority: (id: string, priority: Priority | null) => void
@@ -178,27 +185,21 @@ type BoardState = {
   // Subtasks are kept and move up one level
   deleteTask: (id: string) => void
   undoDelete: () => void
-  // Takes every Done task in the scope off the board
-  archiveDone: (scopeId?: ScopeId) => void
-  undoArchive: () => void
-  // Puts one archived task back at the top of Done, with its times unchanged
-  restoreArchived: (id: string) => void
   dismissUndo: () => void
-  setWipLimit: (status: WipStatus, limit: number | null) => void
-  setStalledAfterDays: (days: number | null) => void
   // Tasks whose subtasks are hidden in the list view, kept in memory only
   collapsedIds: string[]
   setCollapsedIds: (ids: string[]) => void
+  // Top-level tasks opened or closed by hand in the overview, kept in memory only
+  laneOpen: Record<string, boolean>
+  setLaneOpen: (id: string, open: boolean) => void
   // Goes up when the whole board is replaced, so cards drop drafts of the old tasks
   boardRevision: number
   // Replaces everything that is saved, e.g. with the contents of a backup file
   replaceBoard: (board: PersistedState) => void
 }
 
-export type PersistedState = Pick<
-  BoardState,
-  'tasks' | 'wipLimits' | 'archived' | 'stalledAfterDays'
->
+export type PersistedState = Pick<BoardState, 'tasks'>
+type WipLimits = { todo: number | null; doing: number | null }
 type TaskV7 = Omit<Task, 'priority'>
 type TaskV6 = Omit<TaskV7, 'startedAt'>
 type TaskV5 = Omit<TaskV6, 'parentId'>
@@ -210,17 +211,18 @@ type PersistedV5 = { tasks: TaskV5[]; wipLimits: WipLimits; archived: TaskV5[] }
 type PersistedV6 = { tasks: TaskV6[]; wipLimits: WipLimits; archived: TaskV6[] }
 type PersistedV7 = { tasks: TaskV7[]; wipLimits: WipLimits; archived: TaskV7[] }
 type PersistedV8 = { tasks: Task[]; wipLimits: WipLimits; archived: Task[] }
+type PersistedV9 = PersistedV8 & { stalledAfterDays: number | null }
 
 export const STORAGE_KEY = 'ai-self-loop-kanban'
 
-export const BOARD_VERSION = 9
+export const BOARD_VERSION = 10
 
 // Brings data saved by an older version up to BOARD_VERSION
 export const migrateBoard = (persisted: unknown, version: number): PersistedState => {
   let data = persisted
   // v1 -> v2: add WIP limits, keep tasks as they are
   if (version < 2) {
-    data = { tasks: (data as PersistedV1).tasks ?? [], wipLimits: DEFAULT_WIP_LIMITS }
+    data = { tasks: (data as PersistedV1).tasks ?? [], wipLimits: { todo: null, doing: null } }
   }
   // v2 -> v3: tasks get an empty description
   if (version < 3) {
@@ -254,42 +256,33 @@ export const migrateBoard = (persisted: unknown, version: number): PersistedStat
   }
   // v8 -> v9: the number of days was fixed until now
   if (version < 9) {
-    data = { ...(data as PersistedV8), stalledAfterDays: DEFAULT_STALLED_AFTER_DAYS }
+    data = { ...(data as PersistedV8), stalledAfterDays: 3 }
+  }
+  // v9 -> v10: no more archive, limits or stalled days. Archived tasks are Done tasks again,
+  // in front because they were finished first.
+  if (version < 10) {
+    const v9 = data as PersistedV9
+    data = { tasks: [...v9.archived, ...v9.tasks] }
   }
   return data as PersistedState
 }
 
 // The part of the state that is saved; everything else is session-only
-export const persistedState = (state: PersistedState): PersistedState => ({
-  tasks: state.tasks,
-  wipLimits: state.wipLimits,
-  archived: state.archived,
-  stalledAfterDays: state.stalledAfterDays,
-})
+export const persistedState = (state: PersistedState): PersistedState => ({ tasks: state.tasks })
 
 export const useBoardStore = create<BoardState>()(
   persist(
     (set) => ({
       tasks: [],
-      archived: [],
-      wipLimits: DEFAULT_WIP_LIMITS,
-      stalledAfterDays: DEFAULT_STALLED_AFTER_DAYS,
       lastDeleted: null,
-      lastArchived: null,
       lastMoved: null,
       dismissMoved: () => set({ lastMoved: null }),
       query: '',
-      keptIds: [],
-      setQuery: (query) => set({ query, keptIds: [] }),
-      revealingArchived: false,
-      setRevealingArchived: (revealingArchived) => set({ revealingArchived }),
+      setQuery: (query) => set({ query }),
       addTask: (title, parentId) => {
         const trimmed = title.trim()
         if (!trimmed) return
         set((state) => ({
-          ...(matchesQuery({ title: trimmed, description: '' }, state.query)
-            ? {}
-            : { query: '', keptIds: [] }),
           tasks: [
             ...state.tasks,
             {
@@ -308,61 +301,57 @@ export const useBoardStore = create<BoardState>()(
       },
       moveTask: (id, status) =>
         set((state) => {
-          if (state.tasks.find((t) => t.id === id)?.status === status) return state
-          const after = placeTask(state.tasks, id, status, null)
-          return afterMove(state.tasks, after, state.archived, id) ?? state
+          const task = state.tasks.find((t) => t.id === id)
+          if (!task || task.status === status) return state
+          const after = placeTask(state.tasks, id, status, null, task.parentId)
+          return afterMove(state.tasks, after, id) ?? state
         }),
-      placeTask: (id, status, beforeId) =>
+      placeTask: (id, status, beforeId, parentId) =>
         set((state) => {
-          const after = placeTask(state.tasks, id, status, beforeId)
-          return afterMove(state.tasks, after, state.archived, id) ?? state
+          const after = placeTask(state.tasks, id, status, beforeId, parentId)
+          return {
+            ...(afterMove(state.tasks, after, id) ?? state),
+            lastDeleted: withoutMovedChild(state, after, id),
+          }
         }),
-      shiftTask: (id, direction, scopeId = null) =>
+      shiftTask: (id, direction) =>
         set((state) => {
           const task = state.tasks.find((t) => t.id === id)
           if (!task) return state
-          const column = state.tasks.filter((t) => t.status === task.status)
-          const visible = column.filter(
-            (t) => t === task || (isInScope(t, scopeId) && isShown(t, state)),
-          )
-          const neighbour = visible[visible.indexOf(task) + (direction === 'up' ? -1 : 1)]
+          const column = siblingsIn(state.tasks, task.parentId, task.status)
+          const index = column.indexOf(task)
+          const neighbour = column[index + (direction === 'up' ? -1 : 1)]
           if (!neighbour) return state
-          const beforeId =
-            direction === 'up'
-              ? neighbour.id
-              : (column[column.indexOf(neighbour) + 1]?.id ?? null)
-          const after = placeTask(state.tasks, id, task.status, beforeId)
-          return afterMove(state.tasks, after, state.archived, id) ?? state
+          const beforeId = direction === 'up' ? neighbour.id : (column[index + 2]?.id ?? null)
+          const after = placeTask(state.tasks, id, task.status, beforeId, task.parentId)
+          return afterMove(state.tasks, after, id) ?? state
         }),
       renameTask: (id, title) => {
         const trimmed = title.trim()
         if (!trimmed) return
-        set((state) => editTask(state, id, { title: trimmed }))
+        set((state) => ({ tasks: editTask(state.tasks, id, { title: trimmed }) }))
       },
       setDescription: (id, description) =>
-        set((state) => editTask(state, id, { description: description.trim() })),
-      setPriority: (id, priority) =>
         set((state) => ({
-          tasks: state.tasks.map((t) => (t.id === id ? { ...t, priority } : t)),
+          tasks: editTask(state.tasks, id, { description: description.trim() }),
         })),
+      setPriority: (id, priority) =>
+        set((state) => ({ tasks: editTask(state.tasks, id, { priority }) })),
       changeParent: (id, parentId) =>
         set((state) => {
           const task = state.tasks.find((t) => t.id === id)
           if (!task || task.parentId === parentId) return state
-          const parent = [...state.tasks, ...state.archived].find((t) => t.id === parentId)
-          if (parentId !== null) {
-            if (!parent || parentId === id) return state
-            const { ancestorsOf } = buildHierarchy(state.tasks, state.archived)
-            if (ancestorsOf(parent).some((t) => t.id === id)) return state
-          }
-          const { lastDeleted } = state
+          if (!canBeUnder(state.tasks, id, parentId)) return state
+          const moved = { ...task, parentId }
+          const placed = setParent(state.tasks, [id], parentId)
+          const tasks = task.status === 'todo' ? placed : startParents(placed, moved)
           return {
-            tasks: setParent(state.tasks, [id], parentId),
-            lastMoved: { title: task.title, parentTitle: parent?.title ?? null },
-            // Undoing a delete must not take the task back from the parent chosen since then
-            lastDeleted: lastDeleted?.childIds.includes(id)
-              ? { ...lastDeleted, childIds: lastDeleted.childIds.filter((c) => c !== id) }
-              : lastDeleted,
+            tasks,
+            lastMoved: {
+              title: task.title,
+              parentTitle: tasks.find((t) => t.id === parentId)?.title ?? null,
+            },
+            lastDeleted: withoutMovedChild(state, tasks, id),
           }
         }),
       deleteTask: (id) =>
@@ -370,18 +359,14 @@ export const useBoardStore = create<BoardState>()(
           const index = state.tasks.findIndex((t) => t.id === id)
           if (index === -1) return state
           const task = state.tasks[index]
-          const childIds = [...state.tasks, ...state.archived]
-            .filter((t) => t.parentId === id)
-            .map((t) => t.id)
+          const childIds = state.tasks.filter((t) => t.parentId === id).map((t) => t.id)
           return {
             tasks: setParent(
               state.tasks.filter((t) => t.id !== id),
               childIds,
               task.parentId,
             ),
-            archived: setParent(state.archived, childIds, task.parentId),
             lastDeleted: { task, index, childIds },
-            lastArchived: null,
             lastMoved: null,
           }
         }),
@@ -391,68 +376,23 @@ export const useBoardStore = create<BoardState>()(
           const { task, index, childIds } = state.lastDeleted
           const tasks = setParent(state.tasks, childIds, task.id)
           tasks.splice(Math.min(index, tasks.length), 0, task)
-          return {
-            tasks,
-            archived: setParent(state.archived, childIds, task.id),
-            lastDeleted: null,
-          }
+          return { tasks, lastDeleted: null }
         }),
-      archiveDone: (scopeId = null) =>
-        set((state) => {
-          const isArchiving = (t: Task) => t.status === 'done' && isInScope(t, scopeId)
-          const done = state.tasks.filter(isArchiving)
-          if (done.length === 0) return state
-          return {
-            tasks: state.tasks.filter((t) => !isArchiving(t)),
-            archived: [...state.archived, ...done],
-            lastArchived: done,
-            lastMoved: null,
-            lastDeleted: null,
-          }
-        }),
-      undoArchive: () =>
-        set((state) => {
-          if (!state.lastArchived) return state
-          const ids = new Set(state.lastArchived.map((t) => t.id))
-          return {
-            // In front, so they come before tasks that entered Done after archiving
-            tasks: [...state.lastArchived, ...state.tasks],
-            archived: state.archived.filter((t) => !ids.has(t.id)),
-            lastArchived: null,
-          }
-        }),
-      restoreArchived: (id) =>
-        set((state) => {
-          const task = state.archived.find((t) => t.id === id)
-          if (!task) return state
-          const archived = state.archived.filter((t) => t.id !== id)
-          return {
-            ...afterMove(state.tasks, [task, ...state.tasks], archived, id),
-            archived,
-            // Undoing the whole batch would bring this task back a second time
-            lastArchived: null,
-          }
-        }),
-      dismissUndo: () => set({ lastDeleted: null, lastArchived: null }),
-      setWipLimit: (status, limit) => {
-        if (!isValidLimit(limit)) return
-        set((state) => ({ wipLimits: { ...state.wipLimits, [status]: limit } }))
-      },
-      setStalledAfterDays: (days) => {
-        if (isValidLimit(days)) set({ stalledAfterDays: days })
-      },
+      dismissUndo: () => set({ lastDeleted: null }),
       collapsedIds: [],
       setCollapsedIds: (collapsedIds) => set({ collapsedIds }),
+      laneOpen: {},
+      setLaneOpen: (id, open) =>
+        set((state) => ({ laneOpen: { ...state.laneOpen, [id]: open } })),
       boardRevision: 0,
       replaceBoard: (board) =>
         set((state) => ({
           ...persistedState(board),
           lastDeleted: null,
-          lastArchived: null,
           lastMoved: null,
           query: '',
-          keptIds: [],
           collapsedIds: [],
+          laneOpen: {},
           boardRevision: state.boardRevision + 1,
         })),
     }),

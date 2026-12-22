@@ -1,6 +1,6 @@
 import type { Task } from './boardStore'
 
-export type TaskNode = { task: Task; archived: boolean; children: TaskNode[] }
+export type TaskNode = { task: Task; children: TaskNode[] }
 
 export type Hierarchy = {
   // From the top of the hierarchy down to the direct parent
@@ -11,12 +11,10 @@ export type Hierarchy = {
   tree: TaskNode[]
 }
 
-// Archived tasks are included, so a finished subtask still shows under its parent
-export const buildHierarchy = (tasks: Task[], archived: Task[]): Hierarchy => {
+export const buildHierarchy = (tasks: Task[]): Hierarchy => {
   // Creation order, because board order changes whenever a card moves
-  const all = [...tasks, ...archived].sort((a, b) => a.createdAt - b.createdAt)
+  const all = [...tasks].sort((a, b) => a.createdAt - b.createdAt)
   const byId = new Map(all.map((t) => [t.id, t]))
-  const archivedIds = new Set(archived.map((t) => t.id))
   const children = new Map<string, Task[]>()
   for (const task of all) {
     if (task.parentId === null) continue
@@ -27,7 +25,6 @@ export const buildHierarchy = (tasks: Task[], archived: Task[]): Hierarchy => {
 
   const toNode = (task: Task): TaskNode => ({
     task,
-    archived: archivedIds.has(task.id),
     children: subtreeOf(task.id),
   })
   const subtreeOf = (id: string): TaskNode[] => (children.get(id) ?? []).map(toNode)
@@ -58,15 +55,13 @@ export const pruneTree = (nodes: TaskNode[], keep: (node: TaskNode) => boolean):
 
 export type ParentOption = { id: string; path: string }
 
-// Every task on the board that can become the parent of this one, so not the task itself or
-// anything below it. An archived task is only offered when it is the parent already.
+// Every task that can become the parent of this one, so not the task itself or anything below it
 export const parentOptions = (nodes: TaskNode[], task: Task, above = ''): ParentOption[] =>
   nodes.flatMap((node) => {
     if (node.task.id === task.id) return []
     const path = above + node.task.title
-    const offered = !node.archived || node.task.id === task.parentId
     return [
-      ...(offered ? [{ id: node.task.id, path }] : []),
+      { id: node.task.id, path },
       ...parentOptions(node.children, task, `${path} › `),
     ]
   })
@@ -94,17 +89,34 @@ export const treeRows = (
       : treeRows(node.children, collapsed, level + 1, node.task.id)),
   ])
 
-export const countProgress = (nodes: TaskNode[]): { done: number; total: number } =>
+export type Progress = { done: number; doing: number; total: number }
+
+// Counts every task in these trees, at every level
+export const countProgress = (nodes: TaskNode[]): Progress =>
   nodes.reduce(
-    (sum, node) => {
-      const below = countProgress(node.children)
+    (sum, { task, children }) => {
+      const below = countProgress(children)
       return {
-        done: sum.done + below.done + (node.task.status === 'done' ? 1 : 0),
+        done: sum.done + below.done + (task.status === 'done' ? 1 : 0),
+        doing: sum.doing + below.doing + (task.status === 'doing' ? 1 : 0),
         total: sum.total + below.total + 1,
       }
     },
-    { done: 0, total: 0 },
+    { done: 0, doing: 0, total: 0 },
   )
+
+// The actual work going on: tasks in Doing, leaving out those that have one further down
+export const currentWork = (nodes: TaskNode[]): Task[] =>
+  nodes.flatMap(({ task, children }) => {
+    const below = currentWork(children)
+    return below.length > 0 || task.status !== 'doing' ? below : [task]
+  })
+
+// What comes first in To Do below this task, as deep as it goes; follows the order of the cards
+export const nextWork = (tasks: Task[], parentId: string): Task | null => {
+  const next = tasks.find((t) => t.parentId === parentId && t.status === 'todo')
+  return next ? (nextWork(tasks, next.id) ?? next) : null
+}
 
 // Tasks that are not Done yet, at every level
 export const countOpen = (nodes: TaskNode[]) => {

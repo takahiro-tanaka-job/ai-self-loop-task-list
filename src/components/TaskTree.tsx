@@ -8,13 +8,11 @@ import {
   type TaskNode,
   type TreeRow,
 } from '../store/hierarchy'
-import { isShown } from '../store/search'
+import { matchesQuery } from '../store/search'
 import { OpenSubtasks } from './OpenSubtasks'
 import { PriorityBadge } from './PriorityBadge'
-import { StatusBadge } from './StatusBadge'
 import { StatusSwitch } from './StatusSwitch'
-
-const isOnBoard = (node: TaskNode): boolean => !node.archived || node.children.some(isOnBoard)
+import { TaskLink } from './TaskLink'
 
 const parentIds = (nodes: TaskNode[]): string[] =>
   nodes.flatMap((n) => (n.children.length > 0 ? [n.task.id, ...parentIds(n.children)] : []))
@@ -23,24 +21,18 @@ const NOTHING_COLLAPSED: ReadonlySet<string> = new Set()
 
 export function TaskTree() {
   const tasks = useBoardStore((s) => s.tasks)
-  const archived = useBoardStore((s) => s.archived)
   const query = useBoardStore((s) => s.query)
-  const keptIds = useBoardStore((s) => s.keptIds)
   const collapsedIds = useBoardStore((s) => s.collapsedIds)
   const setCollapsedIds = useBoardStore((s) => s.setCollapsedIds)
   const [focusedId, setFocusedId] = useState<string | null>(null)
   const treeId = useId()
   const treeRef = useRef<HTMLDivElement>(null)
 
-  const all = buildHierarchy(tasks, archived).tree
-  // Archived tasks stay visible while something in the same tree is still on the board
-  const onBoard = all.filter(isOnBoard)
-  const total = countProgress(onBoard).total
-  const hiddenCount = tasks.length + archived.length - total
+  const all = buildHierarchy(tasks).tree
   // A search opens everything, so no match is hidden inside a collapsed task
   const searching = query.trim() !== ''
-  const isMatch = (node: TaskNode) => !node.archived && isShown(node.task, { query, keptIds })
-  const nodes = searching ? pruneTree(onBoard, isMatch) : onBoard
+  const isMatch = (node: TaskNode) => matchesQuery(node.task, query)
+  const nodes = searching ? pruneTree(all, isMatch) : all
   const collapsed = searching ? NOTHING_COLLAPSED : new Set(collapsedIds)
   const rows = treeRows(nodes, collapsed)
   // Tab enters the tree at one row; the arrow keys move from there
@@ -55,7 +47,7 @@ export function TaskTree() {
   }
 
   const onKeyDown = (e: KeyboardEvent, row: TreeRow) => {
-    // Keys pressed on a status button belong to that button
+    // Keys pressed on the link or a status button belong to that element
     if (e.target !== e.currentTarget) return
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
     const { id } = row.node.task
@@ -87,14 +79,15 @@ export function TaskTree() {
     <section className="task-list" aria-label="リスト">
       <div className="task-list-header">
         <h2>
-          すべてのタスク <span className="count">{total}</span>
+          {searching ? '検索結果' : 'すべてのタスク'}{' '}
+          {!searching && <span className="count">{tasks.length}</span>}
         </h2>
         {!searching && (
           <div className="task-list-actions">
             <button type="button" onClick={() => setCollapsedIds([])}>
               すべて開く
             </button>
-            <button type="button" onClick={() => setCollapsedIds(parentIds(onBoard))}>
+            <button type="button" onClick={() => setCollapsedIds(parentIds(all))}>
               すべて閉じる
             </button>
           </div>
@@ -105,7 +98,7 @@ export function TaskTree() {
       ) : (
         <div className="tree" role="tree" aria-label="タスクの階層" ref={treeRef}>
           {rows.map((row) => {
-            const { task, archived: isArchived, children } = row.node
+            const { task, children } = row.node
             const isParent = children.length > 0
             const isCollapsed = collapsed.has(task.id)
             const tabIndex = row === tabStop ? 0 : -1
@@ -136,13 +129,9 @@ export function TaskTree() {
                 </span>
                 {/* Names the row, so the status buttons are not read out with every row */}
                 <span className="tree-info" id={infoId}>
-                  <span className="tree-title">{task.title}</span>
+                  <TaskLink task={task} className="tree-title" tabIndex={tabIndex} />
                   <PriorityBadge priority={task.priority} />
-                  {isArchived ? (
-                    <StatusBadge status={task.status} archived />
-                  ) : (
-                    <span className="visually-hidden">{STATUS_LABELS[task.status]}</span>
-                  )}
+                  <span className="visually-hidden">{STATUS_LABELS[task.status]}</span>
                   {isParent && !searching && (
                     <span className="tree-progress">
                       子タスク {done}/{below} 完了
@@ -151,16 +140,11 @@ export function TaskTree() {
                   {/* A search leaves out subtasks, so the count would be wrong */}
                   {!searching && <OpenSubtasks task={task} nodes={children} />}
                 </span>
-                {!isArchived && <StatusSwitch task={task} tabIndex={tabIndex} />}
+                <StatusSwitch task={task} tabIndex={tabIndex} />
               </div>
             )
           })}
         </div>
-      )}
-      {hiddenCount > 0 && (
-        <p className="task-list-note">
-          階層ごとアーカイブ済みの {hiddenCount}件は表示していません
-        </p>
       )}
     </section>
   )

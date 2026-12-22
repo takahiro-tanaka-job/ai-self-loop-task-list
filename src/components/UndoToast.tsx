@@ -5,10 +5,11 @@ import { findTaskElement } from './findTask'
 
 export const UNDO_TIMEOUT_MS = 5000
 
-// A card on the board, where its menu button takes the focus, or a row in the list
+// A task in the overview or on a board, where its link takes the focus, or a row in the list
 const findTask = (id: string) => {
   const element = findTaskElement(id)
-  return element?.querySelector<HTMLElement>('[aria-haspopup="menu"]') ?? element
+  if (element?.role === 'treeitem') return element
+  return element?.querySelector<HTMLElement>('.task-link') ?? element
 }
 
 // The search box is in every view, and may be the reason why the task is not visible
@@ -16,16 +17,14 @@ const findSearchBox = () => document.querySelector<HTMLElement>('[role="search"]
 
 export function UndoToast() {
   const lastDeleted = useBoardStore((s) => s.lastDeleted)
-  const lastArchived = useBoardStore((s) => s.lastArchived)
   const undoDelete = useBoardStore((s) => s.undoDelete)
-  const undoArchive = useBoardStore((s) => s.undoArchive)
   const dismissUndo = useBoardStore((s) => s.dismissUndo)
 
   useEffect(() => {
-    if (!lastDeleted && !lastArchived) return
+    if (!lastDeleted) return
     const timer = setTimeout(dismissUndo, UNDO_TIMEOUT_MS)
     return () => clearTimeout(timer)
-  }, [lastDeleted, lastArchived, dismissUndo])
+  }, [lastDeleted, dismissUndo])
 
   // The undo button disappears with the toast, so move the focus to what came back.
   // flushSync puts it on the page before it is looked up.
@@ -34,26 +33,16 @@ export function UndoToast() {
     ;(findTask(id) ?? findSearchBox())?.focus()
   }
 
-  const undoArchiveAndFocus = (firstId: string) => {
-    flushSync(undoArchive)
-    const archiveButton = document.querySelector<HTMLElement>('.archive-done')
-    ;(archiveButton ?? findTask(firstId) ?? findSearchBox())?.focus()
-  }
-
   return (
     <div className="toast-region" role="status" aria-live="polite" aria-label="通知">
       {lastDeleted && (
         <div className="toast">
-          <span>「{lastDeleted.task.title}」を削除しました</span>
+          <span>
+            「{lastDeleted.task.title}」を削除しました
+            {lastDeleted.childIds.length > 0 &&
+              `（子タスク ${lastDeleted.childIds.length}件は1つ上の階層に残しました）`}
+          </span>
           <button type="button" onClick={() => undoDeleteAndFocus(lastDeleted.task.id)}>
-            元に戻す
-          </button>
-        </div>
-      )}
-      {lastArchived && (
-        <div className="toast">
-          <span>{lastArchived.length}件をアーカイブしました</span>
-          <button type="button" onClick={() => undoArchiveAndFocus(lastArchived[0].id)}>
             元に戻す
           </button>
         </div>

@@ -1,33 +1,24 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { backupFileName, parseBackup, serializeBoard } from '../store/backup'
+import { parseBackup } from '../store/backup'
+import { exportBoard } from './exportBoard'
 import { useBoardStore, type PersistedState } from '../store/boardStore'
-import { SaveError } from './SaveError'
 
 type Message = { text: string; isError: boolean }
 type Pending = { fileName: string; board: PersistedState }
 
-const summary = (taskCount: number, archivedCount: number) =>
-  `カード${taskCount}件・アーカイブ済み${archivedCount}件`
+const summary = (taskCount: number) => `タスク${taskCount}件`
 
 export function BoardBackup() {
   const taskCount = useBoardStore((s) => s.tasks.length)
-  const archivedCount = useBoardStore((s) => s.archived.length)
   const replaceBoard = useBoardStore((s) => s.replaceBoard)
   const [message, setMessage] = useState<Message | null>(null)
   const [pending, setPending] = useState<Pending | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const importButtonRef = useRef<HTMLButtonElement>(null)
 
-  const exportBoard = () => {
-    const blob = new Blob([serializeBoard(useBoardStore.getState())], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = backupFileName(new Date())
-    link.click()
-    // Revoking at once can cancel the download in some browsers
-    setTimeout(() => URL.revokeObjectURL(url), 10_000)
-    setMessage({ text: `${summary(taskCount, archivedCount)}を書き出しました`, isError: false })
+  const exportFile = () => {
+    exportBoard()
+    setMessage({ text: `${summary(taskCount)}を書き出しました`, isError: false })
   }
 
   const readFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -57,25 +48,23 @@ export function BoardBackup() {
 
   const confirmImport = () => {
     if (!pending) return
-    const { tasks, archived } = pending.board
+    const { tasks } = pending.board
     replaceBoard(pending.board)
-    setMessage({ text: `${summary(tasks.length, archived.length)}を読み込みました`, isError: false })
+    setMessage({ text: `${summary(tasks.length)}を読み込みました`, isError: false })
     closeConfirm()
   }
 
   return (
-    <>
-      <SaveError onExport={exportBoard} />
       <section className="backup" aria-label="データの書き出しと読み込み">
         <div className="backup-actions">
-          <button type="button" onClick={exportBoard} aria-label="ボードのデータをファイルに書き出す">
+          <button type="button" onClick={exportFile} aria-label="データをファイルに書き出す">
             書き出す
           </button>
           <button
             ref={importButtonRef}
             type="button"
             onClick={() => fileRef.current?.click()}
-            aria-label="ファイルからボードのデータを読み込む"
+            aria-label="ファイルからデータを読み込む"
           >
             読み込む
           </button>
@@ -106,8 +95,8 @@ export function BoardBackup() {
             }}
           >
             <p id="backup-confirm-text">
-              今のボード（{summary(taskCount, archivedCount)}）を、「{pending.fileName}」の内容（
-              {summary(pending.board.tasks.length, pending.board.archived.length)}
+              今のデータ（{summary(taskCount)}）を、「{pending.fileName}」の内容（
+              {summary(pending.board.tasks.length)}
               ）に置き換えます。この操作は元に戻せません。
             </p>
             <div className="backup-actions">
@@ -121,6 +110,5 @@ export function BoardBackup() {
           </div>
         )}
       </section>
-    </>
   )
 }

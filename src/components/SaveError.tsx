@@ -1,6 +1,7 @@
+import { exportBoard } from './exportBoard'
 import { useSaveStatus } from '../store/saveStatus'
 
-export function SaveError({ onExport }: { onExport: () => void }) {
+export function SaveError() {
   const failed = useSaveStatus((s) => s.failed)
   // The alert is always on the page, so screen readers notice when the text appears in it
   return (
@@ -10,7 +11,7 @@ export function SaveError({ onExport }: { onExport: () => void }) {
           '保存できませんでした。このままページを閉じると、保存できていない変更が消えます。ファイルに書き出して残してください。'}
       </span>
       {failed && (
-        <button type="button" onClick={onExport}>
+        <button type="button" onClick={exportBoard}>
           今の内容を書き出す
         </button>
       )}

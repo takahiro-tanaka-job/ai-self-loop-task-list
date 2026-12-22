@@ -4,10 +4,9 @@ import { buildHierarchy, parentOptions } from '../store/hierarchy'
 
 export function ChangeParentForm({ task, onClose }: { task: Task; onClose: () => void }) {
   const tasks = useBoardStore((s) => s.tasks)
-  const archived = useBoardStore((s) => s.archived)
   const changeParent = useBoardStore((s) => s.changeParent)
   const [selectedId, setSelectedId] = useState(task.parentId)
-  const options = parentOptions(buildHierarchy(tasks, archived).tree, task)
+  const options = parentOptions(buildHierarchy(tasks).tree, task)
   // The selected task may have been deleted while this form is open
   const parentId = options.some((o) => o.id === selectedId) ? selectedId : null
 
@@ -31,7 +30,7 @@ export function ChangeParentForm({ task, onClose }: { task: Task; onClose: () =>
         aria-label={`「${task.title}」の新しい親`}
         autoFocus
       >
-        <option value="">親なし</option>
+        <option value="">親なし（最上位にする）</option>
         {options.map(({ id, path }) => (
           <option key={id} value={id}>
             {path}

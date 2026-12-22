@@ -2,8 +2,6 @@ import {
   BOARD_VERSION,
   PRIORITIES,
   STATUSES,
-  WIP_STATUSES,
-  isValidLimit,
   migrateBoard,
   persistedState,
   type PersistedState,
@@ -43,17 +41,12 @@ const isTask = (value: unknown): value is Task =>
   (value.priority === null || PRIORITIES.some((priority) => priority === value.priority))
 
 const isBoard = (value: unknown): value is PersistedState => {
-  if (!isRecord(value)) return false
-  const { tasks, archived, wipLimits, stalledAfterDays } = value
-  if (!Array.isArray(tasks) || !Array.isArray(archived) || !isRecord(wipLimits)) return false
-  const all: unknown[] = [...tasks, ...archived]
+  if (!isRecord(value) || !Array.isArray(value.tasks)) return false
+  const tasks: unknown[] = value.tasks
   return (
-    all.every(isTask) &&
-    new Set(all.map((t) => t.id)).size === all.length &&
-    hasValidParents(all) &&
-    archived.every((t: Task) => t.status === 'done') &&
-    WIP_STATUSES.every((status) => isValidLimit(wipLimits[status])) &&
-    isValidLimit(stalledAfterDays)
+    tasks.every(isTask) &&
+    new Set(tasks.map((t) => t.id)).size === tasks.length &&
+    hasValidParents(tasks)
   )
 }
 
