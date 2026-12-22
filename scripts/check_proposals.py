@@ -1,0 +1,110 @@
+"""案のフォルダが決まった形になっているかを確かめる。CI と手元の両方で使う。
+
+使い方: python3 scripts/check_proposals.py
+"""
+
+import base64
+import re
+import sys
+import urllib.parse
+import xml.etree.ElementTree as ET
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PROPOSALS = ROOT / "proposals"
+SCREEN = re.compile(r"screen-(\d+)\.drawio\.svg")
+HEADINGS = ["狙い", "画面", "データ構造", "集計と表示の決まり", "操作", "弱い点"]
+# 実装コードは置かない（オーナーの依頼、2026-12-22）
+FORBIDDEN = ["src", "docs", "e2e", "package.json", "index.html"]
+
+
+def inflate(text: str) -> str:
+    """draw.io が圧縮して保存した図を戻す。"""
+    return urllib.parse.unquote(zlib.decompress(base64.b64decode(text), -15).decode("utf-8"))
+
+
+def check_screen(path: Path) -> list[str]:
+    """画像として見える SVG で、draw.io で直せるデータが1画面分入っていることを確かめる。"""
+    try:
+        svg = ET.parse(path).getroot()
+    except ET.ParseError as e:
+        return [f"XML として読めない: {e}"]
+    if svg.tag != "{http://www.w3.org/2000/svg}svg":
+        return ["SVG ではない"]
+    content = svg.get("content")
+    if not content:
+        return ["draw.io のデータが入っていない（content 属性がない）"]
+    try:
+        if not content.lstrip().startswith("<"):
+            content = inflate(content)
+        pages = ET.fromstring(content).findall("diagram")
+        if len(pages) != 1:
+            return [f"draw.io のページが {len(pages)} ある（1枚に1ページにする）"]
+        model = pages[0].find("mxGraphModel")
+        if model is None:
+            model = ET.fromstring(inflate((pages[0].text or "").strip()))
+    except (ET.ParseError, ValueError, zlib.error) as e:
+        return [f"draw.io のデータを読めない: {e}"]
+    errors = []
+    if not pages[0].get("name"):
+        errors.append("ページに名前がない")
+    cells = model.find("root")
+    if cells is None or len(cells) <= 2:
+        return errors + ["draw.io のデータに図形がない"]
+    ids = [c.get("id") for c in cells]
+    if len(set(ids)) != len(ids):
+        errors.append("図形の id が重複している")
+    for cell in cells.iter("mxCell"):
+        parent = cell.get("parent")
+        if parent is not None and parent not in ids:
+            errors.append(f"親の図形 {parent} がない")
+    return errors
+
+
+def check_readme(path: Path) -> list[str]:
+    headings = re.findall(r"^## (.+)$", path.read_text(encoding="utf-8"), re.M)
+    return [f"見出し「{h}」がない" for h in HEADINGS if not any(x.startswith(h) for x in headings)]
+
+
+def main() -> int:
+    errors = [f"{name}: 実装コードは置かない" for name in FORBIDDEN if (ROOT / name).exists()]
+    folders = sorted(p for p in PROPOSALS.iterdir() if p.is_dir())
+    index = (PROPOSALS / "README.md").read_text(encoding="utf-8")
+    if not folders:
+        errors.append("案が1つもない")
+    for number, folder in enumerate(folders, start=1):
+        label = f"proposals/{folder.name}"
+        if not re.fullmatch(r"\d{3}-[a-z0-9]+(-[a-z0-9]+)*", folder.name):
+            errors.append(f"{label}: フォルダ名は「3桁の番号-英小文字の名前」にする")
+        elif int(folder.name[:3]) != number:
+            errors.append(f"{label}: 番号が続いていない（{number:03d} のはず）")
+        if f"]({folder.name}/README.md)" not in index:
+            errors.append(f"{label}: proposals/README.md の一覧にない")
+        found = {p.name for p in folder.iterdir()}
+        screens = sorted((p for p in found if SCREEN.fullmatch(p)), key=lambda n: int(SCREEN.fullmatch(n)[1]))
+        if screens != [f"screen-{i}.drawio.svg" for i in range(1, len(screens) + 1)] or not screens:
+            errors.append(f"{label}: 画面は screen-1.drawio.svg から順に番号を付ける")
+        for name in sorted(found - set(screens) - {"README.md"}):
+            errors.append(f"{label}: 決まっていないファイルがある: {name}")
+        for name in screens:
+            errors += [f"{label}/{name}: {e}" for e in check_screen(folder / name)]
+        if "README.md" not in found:
+            errors.append(f"{label}: README.md がない")
+            continue
+        errors += [f"{label}/README.md: {e}" for e in check_readme(folder / "README.md")]
+        text = (folder / "README.md").read_text(encoding="utf-8")
+        images = set(re.findall(r"!\[[^\]]+\]\(([^)]+)\)", text))
+        for name in sorted(set(screens) - images):
+            errors.append(f"{label}/README.md: {name} が画像として貼られていない")
+        for name in sorted(images - set(screens)):
+            errors.append(f"{label}/README.md: 貼った画像がない: {name}")
+    for error in errors:
+        print(f"NG {error}")
+    if not errors:
+        print(f"OK 案 {len(folders)}件")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

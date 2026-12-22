@@ -1,5 +1,7 @@
 # BACKLOG
 
+2026-12-22 から、ループが作るのは実装ではなく案です。`P-NNN` が案の題、`R-NNN` はそれより前の実装の要件です。
+
 要件は **GitHub Issue** で管理しています（2026-12-22 に移行）。
 
 - 着手待ち：[ラベル `要件` + `ready` の open な Issue](https://github.com/takahiro-tanaka-job/ai-self-loop-task-list/issues?q=is%3Aissue+is%3Aopen+label%3A%E8%A6%81%E4%BB%B6+label%3Aready+sort%3Acreated-asc)（番号の小さい順に着手）
@@ -7,7 +9,7 @@
 - 見送り：[ラベル `icebox`](https://github.com/takahiro-tanaka-job/ai-self-loop-task-list/issues?q=is%3Aissue+label%3Aicebox)
 - 完了：[閉じた `要件` の Issue](https://github.com/takahiro-tanaka-job/ai-self-loop-task-list/issues?q=is%3Aissue+is%3Aclosed+label%3A%E8%A6%81%E4%BB%B6)
 
-運用ルールは [CLAUDE.md](../CLAUDE.md) の「要件の管理（GitHub Issue）」を参照してください。
+運用ルールは [CLAUDE.md](../CLAUDE.md) の「題の管理（GitHub Issue）」を参照してください。
 
 ## 移行前に完了した要件
 

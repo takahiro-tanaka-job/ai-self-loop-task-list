@@ -1,5 +1,4 @@
 node_modules
-test-results
-playwright-report
-*.local
 .DS_Store
+.$*.bkp
+.$*.dtmp
