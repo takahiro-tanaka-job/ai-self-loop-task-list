@@ -83,15 +83,50 @@ type BoardState = {
   undoArchive: () => void
   dismissUndo: () => void
   setWipLimit: (status: WipStatus, limit: number | null) => void
+  // Goes up when the whole board is replaced, so cards drop drafts of the old tasks
+  boardRevision: number
+  // Replaces everything that is saved, e.g. with the contents of a backup file
+  replaceBoard: (board: PersistedState) => void
 }
 
-type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits' | 'archived'>
+export type PersistedState = Pick<BoardState, 'tasks' | 'wipLimits' | 'archived'>
 type PersistedV1 = { tasks: Omit<Task, 'description' | 'doneAt'>[] }
 type PersistedV2 = { tasks: Omit<Task, 'description' | 'doneAt'>[]; wipLimits: WipLimits }
 type PersistedV3 = { tasks: Omit<Task, 'doneAt'>[]; wipLimits: WipLimits }
 type PersistedV4 = { tasks: Task[]; wipLimits: WipLimits }
 
 export const STORAGE_KEY = 'ai-self-loop-kanban'
+
+export const BOARD_VERSION = 5
+
+// Brings data saved by an older version up to BOARD_VERSION
+export const migrateBoard = (persisted: unknown, version: number): PersistedState => {
+  let data = persisted
+  // v1 -> v2: add WIP limits, keep tasks as they are
+  if (version < 2) {
+    data = { tasks: (data as PersistedV1).tasks ?? [], wipLimits: DEFAULT_WIP_LIMITS }
+  }
+  // v2 -> v3: tasks get an empty description
+  if (version < 3) {
+    const v2 = data as PersistedV2
+    data = { ...v2, tasks: v2.tasks.map((t) => ({ ...t, description: '' })) }
+  }
+  // v3 -> v4: completion time is unknown for tasks that were already Done
+  if (version < 4) {
+    const v3 = data as PersistedV3
+    data = { ...v3, tasks: v3.tasks.map((t) => ({ ...t, doneAt: null })) }
+  }
+  // v4 -> v5: nothing has been archived yet
+  if (version < 5) data = { ...(data as PersistedV4), archived: [] }
+  return data as PersistedState
+}
+
+// The part of the state that is saved; everything else is session-only
+export const persistedState = (state: PersistedState): PersistedState => ({
+  tasks: state.tasks,
+  wipLimits: state.wipLimits,
+  archived: state.archived,
+})
 
 export const useBoardStore = create<BoardState>()(
   persist(
@@ -200,36 +235,21 @@ export const useBoardStore = create<BoardState>()(
         if (limit !== null && (!Number.isInteger(limit) || limit < 1)) return
         set((state) => ({ wipLimits: { ...state.wipLimits, [status]: limit } }))
       },
+      boardRevision: 0,
+      replaceBoard: (board) =>
+        set((state) => ({
+          ...persistedState(board),
+          lastDeleted: null,
+          lastArchived: null,
+          query: '',
+          boardRevision: state.boardRevision + 1,
+        })),
     }),
     {
       name: STORAGE_KEY,
-      // lastDeleted, lastArchived and query are session-only and are not saved
-      partialize: (state): PersistedState => ({
-        tasks: state.tasks,
-        wipLimits: state.wipLimits,
-        archived: state.archived,
-      }),
-      version: 5,
-      migrate: (persisted, version) => {
-        let data = persisted
-        // v1 -> v2: add WIP limits, keep tasks as they are
-        if (version < 2) {
-          data = { tasks: (data as PersistedV1).tasks ?? [], wipLimits: DEFAULT_WIP_LIMITS }
-        }
-        // v2 -> v3: tasks get an empty description
-        if (version < 3) {
-          const v2 = data as PersistedV2
-          data = { ...v2, tasks: v2.tasks.map((t) => ({ ...t, description: '' })) }
-        }
-        // v3 -> v4: completion time is unknown for tasks that were already Done
-        if (version < 4) {
-          const v3 = data as PersistedV3
-          data = { ...v3, tasks: v3.tasks.map((t) => ({ ...t, doneAt: null })) }
-        }
-        // v4 -> v5: nothing has been archived yet
-        if (version < 5) data = { ...(data as PersistedV4), archived: [] }
-        return data as PersistedState
-      },
+      partialize: (state) => persistedState(state),
+      version: BOARD_VERSION,
+      migrate: migrateBoard,
     },
   ),
 )

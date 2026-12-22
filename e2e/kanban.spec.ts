@@ -252,3 +252,43 @@ test('キーワードで絞り込み、Esc とリロードで全件表示に戻�
   await expect(search).toHaveValue('')
   await expect(titles).toHaveCount(3)
 })
+
+test('書き出したファイルをキーボードで読み込むと、ボードが元に戻りリロード後も残る', async ({ page }) => {
+  await page.goto('./')
+  await addTasks(page, ['残したい A', '残したい B'])
+  await page.getByRole('button', { name: '「残したい B」をDoingへ進める' }).click()
+  await page.getByLabel('DoingのWIP上限').fill('2')
+
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'ボードのデータをファイルに書き出す' }).press('Enter')
+  const file = await download
+  expect(file.suggestedFilename()).toMatch(/^kanban-\d{4}-\d{2}-\d{2}\.json$/)
+  const path = await file.path()
+
+  // A new browser has nothing saved
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await addTasks(page, ['消えてよい'])
+
+  const importButton = page.getByRole('button', { name: 'ファイルからボードのデータを読み込む' })
+  const chooseFile = async () => {
+    const chooser = page.waitForEvent('filechooser')
+    await importButton.press('Enter')
+    await (await chooser).setFiles(path)
+    await expect(page.getByRole('button', { name: 'キャンセル' })).toBeFocused()
+  }
+  await chooseFile()
+  await page.keyboard.press('Escape')
+  await expect(importButton).toBeFocused()
+  await expect(page.locator('.card-title')).toHaveText(['消えてよい'])
+
+  await chooseFile()
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Enter')
+  await expect(importButton).toBeFocused()
+
+  await page.reload()
+  await expect(page.getByTestId('column-todo').locator('.card-title')).toHaveText(['残したい A'])
+  await expect(page.getByTestId('column-doing').locator('.card-title')).toHaveText(['残したい B'])
+  await expect(page.getByLabel('DoingのWIP上限')).toHaveValue('2')
+})
