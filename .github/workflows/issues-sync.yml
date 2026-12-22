@@ -1,0 +1,49 @@
+name: Issue の写しを同期
+
+on:
+  issues:
+  issue_comment:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 18 * * *' # 毎日 03:17 JST（取りこぼしの補完）
+  push:
+    branches: [main]
+    paths: [.github/workflows/issues-sync.yml, scripts/sync-issues.mjs]
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: issues-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-issues.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 変更があればコミット
+        env:
+          EVENT: ${{ github.event_name }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git add loop/issues
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$NUMBER" ]; then msg="Issue #$NUMBER の内容を同期"; else msg="Issue の内容を同期"; fi
+          git commit -m "$msg" -m "GitHub Issue（$EVENT）の本文・ラベル・状態・コメントを loop/issues/ に写す。"
+          for i in 1 2 3 4; do
+            git push origin HEAD:main && exit 0
+            sleep $((i * 5)); git pull --rebase origin main
+          done
+          exit 1
