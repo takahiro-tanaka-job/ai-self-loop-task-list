@@ -3,6 +3,9 @@ import { cleanup } from '@testing-library/react'
 import { afterEach, beforeEach } from 'vitest'
 import { DEFAULT_STALLED_AFTER_DAYS, DEFAULT_WIP_LIMITS, useBoardStore } from './store/boardStore'
 
+// jsdom has no layout, so it does not implement scrolling
+Element.prototype.scrollIntoView = () => {}
+
 beforeEach(() => {
   localStorage.clear()
   window.location.hash = ''
@@ -16,6 +19,7 @@ beforeEach(() => {
     lastMoved: null,
     query: '',
     keptIds: [],
+    revealingArchived: false,
     collapsedIds: [],
   })
 })

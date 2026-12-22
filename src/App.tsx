@@ -21,7 +21,7 @@ export function App() {
       <h1>AI Self-Loop Kanban</h1>
       <BoardBackup />
       <ViewSwitch view={view} />
-      <SearchBox scopeId={scope?.id ?? null} />
+      <SearchBox scopeId={scope?.id ?? null} view={view} />
       {view === 'list' ? (
         <TaskTree key={boardRevision} />
       ) : (

@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useBoardStore } from '../store/boardStore'
 import type { Hierarchy } from '../store/hierarchy'
 import { formatDuration, leadTimeMs } from '../store/leadTime'
@@ -11,9 +11,21 @@ export function ArchivedTasks({ ancestorsOf, scopeId }: Props) {
   const allArchived = useBoardStore((s) => s.archived)
   const query = useBoardStore((s) => s.query)
   const restoreArchived = useBoardStore((s) => s.restoreArchived)
+  const revealing = useBoardStore((s) => s.revealingArchived)
+  const setRevealing = useBoardStore((s) => s.setRevealingArchived)
   const [open, setOpen] = useState(false)
+  if (revealing && !open) setOpen(true)
   const listId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!revealing) return
+    toggleRef.current?.focus({ preventScroll: true })
+    // The whole list, not only the button that has the focus
+    rootRef.current?.scrollIntoView({ block: 'nearest' })
+    setRevealing(false)
+  }, [revealing, setRevealing])
 
   const archived = allArchived.filter((t) => isInScope(t, scopeId))
   if (archived.length === 0) return null
@@ -35,7 +47,7 @@ export function ArchivedTasks({ ancestorsOf, scopeId }: Props) {
   }
 
   return (
-    <div className="archived">
+    <div className="archived" ref={rootRef}>
       <button
         type="button"
         ref={toggleRef}
