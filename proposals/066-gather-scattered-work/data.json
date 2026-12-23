@@ -331,11 +331,20 @@
           "ready": 1,
           "waiting": 6
          },
-         "doneByStream": {
-          "受注の製造": 2,
-          "在庫の製造": 2,
-          "返品の製造": 1
-         },
+         "doneByStream": [
+          {
+           "stream": "受注の製造",
+           "done": 2
+          },
+          {
+           "stream": "在庫の製造",
+           "done": 2
+          },
+          {
+           "stream": "返品の製造",
+           "done": 1
+          }
+         ],
          "children": [
           {
            "title": "数の変更",
@@ -411,10 +420,16 @@
           "ready": 4,
           "waiting": 1
          },
-         "doneByStream": {
-          "受注の製造": 2,
-          "請求の製造": 1
-         },
+         "doneByStream": [
+          {
+           "stream": "受注の製造",
+           "done": 2
+          },
+          {
+           "stream": "請求の製造",
+           "done": 1
+          }
+         ],
          "children": [
           {
            "title": "数量の値引き",
@@ -490,11 +505,20 @@
           "ready": 1,
           "waiting": 8
          },
-         "doneByStream": {
-          "出荷の製造": 4,
-          "在庫の製造": 2,
-          "請求の製造": 1
-         },
+         "doneByStream": [
+          {
+           "stream": "出荷の製造",
+           "done": 4
+          },
+          {
+           "stream": "在庫の製造",
+           "done": 2
+          },
+          {
+           "stream": "請求の製造",
+           "done": 1
+          }
+         ],
          "children": [
           {
            "title": "出す倉庫を選ぶ",
@@ -557,10 +581,16 @@
           "ready": 3,
           "waiting": 1
          },
-         "doneByStream": {
-          "出荷の製造": 2,
-          "返品の製造": 1
-         },
+         "doneByStream": [
+          {
+           "stream": "出荷の製造",
+           "done": 2
+          },
+          {
+           "stream": "返品の製造",
+           "done": 1
+          }
+         ],
          "children": [
           {
            "title": "国内の送り状",
@@ -663,10 +693,16 @@
           "ready": 1,
           "waiting": 4
          },
-         "doneByStream": {
-          "請求の製造": 2,
-          "受注の製造": 2
-         },
+         "doneByStream": [
+          {
+           "stream": "請求の製造",
+           "done": 2
+          },
+          {
+           "stream": "受注の製造",
+           "done": 2
+          }
+         ],
          "children": [
           {
            "title": "締め日を決める",
@@ -1114,11 +1150,20 @@
           "ready": 1,
           "waiting": 3
          },
-         "doneByStream": {
-          "受注の製造": 2,
-          "在庫の製造": 2,
-          "返品の製造": 1
-         },
+         "doneByStream": [
+          {
+           "stream": "受注の製造",
+           "done": 2
+          },
+          {
+           "stream": "在庫の製造",
+           "done": 2
+          },
+          {
+           "stream": "返品の製造",
+           "done": 1
+          }
+         ],
          "children": [
           {
            "title": "数の変更",
@@ -1197,10 +1242,16 @@
           "ready": 0,
           "waiting": 0
          },
-         "doneByStream": {
-          "受注の製造": 2,
-          "請求の製造": 1
-         },
+         "doneByStream": [
+          {
+           "stream": "受注の製造",
+           "done": 2
+          },
+          {
+           "stream": "請求の製造",
+           "done": 1
+          }
+         ],
          "children": [
           {
            "title": "数量の値引き",
@@ -1276,11 +1327,20 @@
           "ready": 1,
           "waiting": 6
          },
-         "doneByStream": {
-          "出荷の製造": 4,
-          "在庫の製造": 2,
-          "請求の製造": 1
-         },
+         "doneByStream": [
+          {
+           "stream": "出荷の製造",
+           "done": 4
+          },
+          {
+           "stream": "在庫の製造",
+           "done": 2
+          },
+          {
+           "stream": "請求の製造",
+           "done": 1
+          }
+         ],
          "children": [
           {
            "title": "出す倉庫を選ぶ",
@@ -1348,10 +1408,16 @@
           "ready": 2,
           "waiting": 1
          },
-         "doneByStream": {
-          "出荷の製造": 2,
-          "返品の製造": 1
-         },
+         "doneByStream": [
+          {
+           "stream": "出荷の製造",
+           "done": 2
+          },
+          {
+           "stream": "返品の製造",
+           "done": 1
+          }
+         ],
          "children": [
           {
            "title": "国内の送り状",
@@ -1454,10 +1520,16 @@
           "ready": 0,
           "waiting": 4
          },
-         "doneByStream": {
-          "請求の製造": 2,
-          "受注の製造": 2
-         },
+         "doneByStream": [
+          {
+           "stream": "請求の製造",
+           "done": 2
+          },
+          {
+           "stream": "受注の製造",
+           "done": 2
+          }
+         ],
          "children": [
           {
            "title": "締め日を決める",
