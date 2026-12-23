@@ -1,0 +1,654 @@
+{
+ "examples": [
+  {
+   "name": "2回目の切替が終わった直後。やめ方は下書き",
+   "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+   "keepCases": [
+    {
+     "name": "全部残す",
+     "keepUntil": [{"way": "全部を戻す", "step": 6}, {"way": "2回目だけ戻す", "step": 6}, {"way": "帳票だけ戻す", "step": 6}],
+     "added": 66,
+     "stoppedSteps": [
+      {"branch": "入金の一覧", "value": 96},
+      {"branch": "会計へ渡す数の書き出し", "value": 36},
+      {"branch": "棚卸の画面", "value": 36},
+      {"branch": "棚卸の差異の直し", "value": 12},
+      {"branch": "倉庫の追加", "value": 36},
+      {"branch": "スマホでの受注の確認", "value": 24},
+      {"branch": "取引先と商品", "value": 704},
+      {"branch": "伝票の写し方", "value": 704},
+      {"branch": "文字化けの直し", "value": 0},
+      {"branch": "残高の写し方", "value": 96}
+     ],
+     "unguarded": 0,
+     "nextStarts": [
+      {"branch": "受注の追加", "step": 7},
+      {"branch": "夜のまとめ取込", "step": 7},
+      {"branch": "帳票の追加", "step": 7},
+      {"branch": "入金と会計の追加", "step": 7},
+      {"branch": "倉庫の移動", "step": 7}
+     ]
+    },
+    {
+     "name": "要らない道だけやめる",
+     "keepUntil": [{"way": "全部を戻す", "step": 6}, {"way": "2回目だけ戻す", "step": 6}, {"way": "帳票だけ戻す", "step": 0}],
+     "added": 60,
+     "stoppedSteps": [
+      {"branch": "入金の一覧", "value": 96},
+      {"branch": "会計へ渡す数の書き出し", "value": 36},
+      {"branch": "棚卸の画面", "value": 36},
+      {"branch": "棚卸の差異の直し", "value": 12},
+      {"branch": "倉庫の追加", "value": 36},
+      {"branch": "スマホでの受注の確認", "value": 24},
+      {"branch": "取引先と商品", "value": 704},
+      {"branch": "伝票の写し方", "value": 704},
+      {"branch": "文字化けの直し", "value": 0},
+      {"branch": "残高の写し方", "value": 96}
+     ],
+     "unguarded": 0,
+     "nextStarts": [
+      {"branch": "受注の追加", "step": 7},
+      {"branch": "夜のまとめ取込", "step": 7},
+      {"branch": "帳票の追加", "step": 7},
+      {"branch": "入金と会計の追加", "step": 7},
+      {"branch": "倉庫の移動", "step": 7}
+     ]
+    },
+    {
+     "name": "月の締めの後にやめる",
+     "keepUntil": [{"way": "全部を戻す", "step": 3}, {"way": "2回目だけ戻す", "step": 3}, {"way": "帳票だけ戻す", "step": 0}],
+     "added": 30,
+     "stoppedSteps": [
+      {"branch": "入金の一覧", "value": 96},
+      {"branch": "会計へ渡す数の書き出し", "value": 36},
+      {"branch": "棚卸の画面", "value": 36},
+      {"branch": "棚卸の差異の直し", "value": 12},
+      {"branch": "倉庫の追加", "value": 36},
+      {"branch": "スマホでの受注の確認", "value": 24},
+      {"branch": "取引先と商品", "value": 704},
+      {"branch": "伝票の写し方", "value": 704},
+      {"branch": "文字化けの直し", "value": 0},
+      {"branch": "残高の写し方", "value": 96}
+     ],
+     "unguarded": 24,
+     "nextStarts": [
+      {"branch": "受注の追加", "step": 4},
+      {"branch": "夜のまとめ取込", "step": 4},
+      {"branch": "帳票の追加", "step": 4},
+      {"branch": "入金と会計の追加", "step": 4},
+      {"branch": "倉庫の移動", "step": 4}
+     ],
+     "chosen": true
+    },
+    {
+     "name": "2回目の道もいまやめる",
+     "keepUntil": [{"way": "全部を戻す", "step": 3}, {"way": "2回目だけ戻す", "step": 0}, {"way": "帳票だけ戻す", "step": 0}],
+     "added": 21,
+     "stoppedSteps": [
+      {"branch": "入金の一覧", "value": 138},
+      {"branch": "会計へ渡す数の書き出し", "value": 36},
+      {"branch": "棚卸の画面", "value": 36},
+      {"branch": "棚卸の差異の直し", "value": 12},
+      {"branch": "倉庫の追加", "value": 36},
+      {"branch": "スマホでの受注の確認", "value": 24},
+      {"branch": "取引先と商品", "value": 704},
+      {"branch": "伝票の写し方", "value": 704},
+      {"branch": "文字化けの直し", "value": 0},
+      {"branch": "残高の写し方", "value": 192}
+     ],
+     "unguarded": 24,
+     "nextStarts": [
+      {"branch": "受注の追加", "step": 4},
+      {"branch": "夜のまとめ取込", "step": 4},
+      {"branch": "帳票の追加", "step": 4},
+      {"branch": "入金と会計の追加", "step": 4},
+      {"branch": "倉庫の移動", "step": 4}
+     ]
+    },
+    {
+     "name": "全部を戻す道を先に",
+     "keepUntil": [{"way": "全部を戻す", "step": 1}, {"way": "2回目だけ戻す", "step": 3}, {"way": "帳票だけ戻す", "step": 0}],
+     "added": 22,
+     "stoppedSteps": [
+      {"branch": "入金の一覧", "value": 96},
+      {"branch": "会計へ渡す数の書き出し", "value": 36},
+      {"branch": "棚卸の画面", "value": 36},
+      {"branch": "棚卸の差異の直し", "value": 12},
+      {"branch": "倉庫の追加", "value": 36},
+      {"branch": "スマホでの受注の確認", "value": 24},
+      {"branch": "取引先と商品", "value": 1332},
+      {"branch": "伝票の写し方", "value": 704},
+      {"branch": "文字化けの直し", "value": 0},
+      {"branch": "残高の写し方", "value": 96}
+     ],
+     "unguarded": 111,
+     "nextStarts": [
+      {"branch": "受注の追加", "step": 2},
+      {"branch": "夜のまとめ取込", "step": 2},
+      {"branch": "帳票の追加", "step": 2},
+      {"branch": "入金と会計の追加", "step": 4},
+      {"branch": "倉庫の移動", "step": 4}
+     ]
+    },
+    {
+     "name": "全部いまやめる",
+     "keepUntil": [{"way": "全部を戻す", "step": 0}, {"way": "2回目だけ戻す", "step": 0}, {"way": "帳票だけ戻す", "step": 0}],
+     "added": 0,
+     "stoppedSteps": [
+      {"branch": "入金の一覧", "value": 138},
+      {"branch": "会計へ渡す数の書き出し", "value": 36},
+      {"branch": "棚卸の画面", "value": 36},
+      {"branch": "棚卸の差異の直し", "value": 12},
+      {"branch": "倉庫の追加", "value": 36},
+      {"branch": "スマホでの受注の確認", "value": 24},
+      {"branch": "取引先と商品", "value": 1332},
+      {"branch": "伝票の写し方", "value": 1710},
+      {"branch": "文字化けの直し", "value": 0},
+      {"branch": "残高の写し方", "value": 192}
+     ],
+     "unguarded": 407,
+     "nextStarts": [
+      {"branch": "受注の追加", "step": 1},
+      {"branch": "夜のまとめ取込", "step": 1},
+      {"branch": "帳票の追加", "step": 1},
+      {"branch": "入金と会計の追加", "step": 1},
+      {"branch": "倉庫の移動", "step": 1}
+     ]
+    }
+   ],
+   "tasks": [
+    {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "受注と帳票の製造",
+     "counts": {"total": 220, "done": 217, "doing": 0, "ready": 0, "waiting": 3},
+     "children": [
+      {
+       "title": "受注まわり",
+       "counts": {"total": 150, "done": 147, "doing": 0, "ready": 0, "waiting": 3},
+       "children": [{"title": "夜のまとめ取込", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}]
+      },
+      {
+       "title": "帳票",
+       "children": [
+        {"title": "得意先へ出す帳票", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "入金の一覧", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "会計へ渡す数の書き出し", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "在庫と共通の製造",
+     "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "共通部品", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "在庫の受け払い", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}, "byHand": 2},
+      {"title": "棚卸の画面", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "棚卸の差異の直し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "倉庫の追加", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "顧客からの追加要望",
+     "counts": {"total": 90, "done": 90, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "受注の画面の使いやすさ", "counts": {"total": 43, "done": 43, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "注文の催促と知らせ", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}, "byHand": 3},
+      {"title": "取引先ごとの帳票の見た目", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}, "byHand": 1},
+      {"title": "スマホでの受注の確認", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "データ移行",
+     "counts": {"total": 329, "done": 329, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "取引先と商品", "counts": {"total": 87, "done": 87, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "過去の伝票",
+       "children": [
+        {"title": "伝票の写し方", "counts": {"total": 213, "done": 213, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "文字化けの直し", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}, "byHand": 1},
+        {"title": "残高の写し方", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      }
+     ]
+    },
+    {"title": "テスト", "counts": {"total": 378, "done": 378, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "切替と教育",
+     "counts": {"total": 125, "done": 97, "doing": 2, "ready": 7, "waiting": 19},
+     "children": [
+      {"title": "本番の切替", "counts": {"total": 54, "done": 54, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "教育", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "使い始めた後の確かめ",
+       "children": [
+        {"title": "毎日の受注と出荷を見る", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "帳票を1か月分比べる", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "過去の伝票を探して使う",
+         "counts": {"total": 5, "done": 3, "doing": 2, "ready": 0, "waiting": 0},
+         "children": [{"title": "古い伝票を探す", "counts": {"total": 2, "done": 0, "doing": 2, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "スマホで受注を確かめる",
+         "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0},
+         "children": [{"title": "外から受注を見る", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}}]
+        },
+        {
+         "title": "月の締めを1回通す",
+         "counts": {"total": 9, "done": 0, "doing": 0, "ready": 3, "waiting": 6},
+         "children": [
+          {"title": "請求を締める", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "入金と会計の数を合わせる", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 2}
+         ]
+        },
+        {
+         "title": "棚卸を1回通す",
+         "counts": {"total": 8, "done": 0, "doing": 0, "ready": 2, "waiting": 6},
+         "children": [
+          {"title": "棚卸の準備", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "数える・差を直す", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 5}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "古いほうの残り",
+       "children": [
+        {
+         "title": "古いほうの本体",
+         "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3},
+         "upkeep": 3,
+         "children": [{"title": "古いほうの本体を止める", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}]
+        },
+        {
+         "title": "書き写しの控え",
+         "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1},
+         "upkeep": 4,
+         "children": [{"title": "控えをやめる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}]
+        },
+        {
+         "title": "売上を渡すつなぎ",
+         "counts": {"total": 6, "done": 5, "doing": 0, "ready": 0, "waiting": 1},
+         "upkeep": 2,
+         "children": [{"title": "売上のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}]
+        },
+        {
+         "title": "取引先の変更を渡すつなぎ",
+         "counts": {"total": 3, "done": 2, "doing": 0, "ready": 0, "waiting": 1},
+         "upkeep": 1,
+         "children": [{"title": "取引先のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}]
+        },
+        {
+         "title": "帳票へ渡すつなぎ",
+         "counts": {"total": 4, "done": 3, "doing": 0, "ready": 0, "waiting": 1},
+         "upkeep": 1,
+         "children": [{"title": "帳票のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}]
+        }
+       ]
+      },
+      {
+       "title": "戻り道",
+       "children": [
+        {"title": "全部を戻す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "2回目だけ戻す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "帳票だけ戻す", "counts": {"total": 0, "done": 0, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "過去の伝票だけ残して戻す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "次の版",
+     "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106},
+     "children": [
+      {"title": "受注の追加", "counts": {"total": 40, "done": 0, "doing": 0, "ready": 0, "waiting": 40}},
+      {"title": "帳票の追加", "counts": {"total": 18, "done": 0, "doing": 0, "ready": 0, "waiting": 18}},
+      {"title": "入金と会計の追加", "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}},
+      {"title": "倉庫の移動", "counts": {"total": 26, "done": 0, "doing": 0, "ready": 0, "waiting": 26}}
+     ]
+    }
+   ],
+   "links": [
+    {"from": "請求を締める", "to": "入金と会計の数を合わせる", "kind": "precedes"},
+    {"from": "棚卸の準備", "to": "数える・差を直す", "kind": "precedes"},
+    {"from": "過去の伝票を探して使う", "to": "控えをやめる", "kind": "precedes"},
+    {"from": "過去の伝票を探して使う", "to": "売上のつなぎをなくす", "kind": "precedes"},
+    {"from": "過去の伝票を探して使う", "to": "取引先のつなぎをなくす", "kind": "precedes"},
+    {"from": "過去の伝票を探して使う", "to": "帳票のつなぎをなくす", "kind": "precedes"},
+    {"from": "スマホで受注を確かめる", "to": "控えをやめる", "kind": "precedes"},
+    {"from": "スマホで受注を確かめる", "to": "売上のつなぎをなくす", "kind": "precedes"},
+    {"from": "スマホで受注を確かめる", "to": "取引先のつなぎをなくす", "kind": "precedes"},
+    {"from": "スマホで受注を確かめる", "to": "帳票のつなぎをなくす", "kind": "precedes"},
+    {"from": "月の締めを1回通す", "to": "控えをやめる", "kind": "precedes"},
+    {"from": "月の締めを1回通す", "to": "売上のつなぎをなくす", "kind": "precedes"},
+    {"from": "月の締めを1回通す", "to": "取引先のつなぎをなくす", "kind": "precedes"},
+    {"from": "月の締めを1回通す", "to": "帳票のつなぎをなくす", "kind": "precedes"},
+    {"from": "棚卸を1回通す", "to": "控えをやめる", "kind": "precedes"},
+    {"from": "棚卸を1回通す", "to": "売上のつなぎをなくす", "kind": "precedes"},
+    {"from": "棚卸を1回通す", "to": "取引先のつなぎをなくす", "kind": "precedes"},
+    {"from": "棚卸を1回通す", "to": "帳票のつなぎをなくす", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "古いほうの本体を止める", "kind": "precedes"},
+    {"from": "売上のつなぎをなくす", "to": "古いほうの本体を止める", "kind": "precedes"},
+    {"from": "取引先のつなぎをなくす", "to": "古いほうの本体を止める", "kind": "precedes"},
+    {"from": "帳票のつなぎをなくす", "to": "古いほうの本体を止める", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "受注の追加", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "夜のまとめ取込", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "帳票の追加", "kind": "precedes"},
+    {"from": "帳票のつなぎをなくす", "to": "帳票の追加", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "入金と会計の追加", "kind": "precedes"},
+    {"from": "売上のつなぎをなくす", "to": "入金と会計の追加", "kind": "precedes"},
+    {"from": "取引先のつなぎをなくす", "to": "入金と会計の追加", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "倉庫の移動", "kind": "precedes"},
+    {"from": "売上のつなぎをなくす", "to": "倉庫の移動", "kind": "precedes"},
+    {"from": "取引先のつなぎをなくす", "to": "倉庫の移動", "kind": "precedes"},
+    {"from": "共通部品", "to": "受注まわり", "kind": "needs"},
+    {"from": "共通部品", "to": "在庫の受け払い", "kind": "needs"},
+    {"from": "取引先と商品", "to": "受注まわり", "kind": "needs"},
+    {"from": "取引先と商品", "to": "入金の一覧", "kind": "needs"},
+    {"from": "伝票の写し方", "to": "受注まわり", "kind": "needs"},
+    {"from": "文字化けの直し", "to": "伝票の写し方", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "受注まわり", "kind": "needs"},
+    {"from": "受注まわり", "to": "在庫の受け払い", "kind": "needs"},
+    {"from": "受注まわり", "to": "得意先へ出す帳票", "kind": "needs"},
+    {"from": "受注まわり", "to": "入金の一覧", "kind": "needs"},
+    {"from": "残高の写し方", "to": "入金の一覧", "kind": "needs"},
+    {"from": "入金の一覧", "to": "会計へ渡す数の書き出し", "kind": "needs"},
+    {"from": "得意先へ出す帳票", "to": "取引先ごとの帳票の見た目", "kind": "needs"},
+    {"from": "受注まわり", "to": "受注の画面の使いやすさ", "kind": "needs"},
+    {"from": "受注まわり", "to": "注文の催促と知らせ", "kind": "needs"},
+    {"from": "受注まわり", "to": "スマホでの受注の確認", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "棚卸の画面", "kind": "needs"},
+    {"from": "棚卸の画面", "to": "棚卸の差異の直し", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "倉庫の追加", "kind": "needs"},
+    {"from": "毎日の受注と出荷を見る", "to": "受注まわり", "kind": "verifies"},
+    {"from": "毎日の受注と出荷を見る", "to": "共通部品", "kind": "verifies"},
+    {"from": "毎日の受注と出荷を見る", "to": "在庫の受け払い", "kind": "verifies"},
+    {"from": "毎日の受注と出荷を見る", "to": "受注の画面の使いやすさ", "kind": "verifies"},
+    {"from": "毎日の受注と出荷を見る", "to": "注文の催促と知らせ", "kind": "verifies"},
+    {"from": "帳票を1か月分比べる", "to": "得意先へ出す帳票", "kind": "verifies"},
+    {"from": "帳票を1か月分比べる", "to": "取引先ごとの帳票の見た目", "kind": "verifies"},
+    {"from": "過去の伝票を探して使う", "to": "伝票の写し方", "kind": "verifies"},
+    {"from": "過去の伝票を探して使う", "to": "文字化けの直し", "kind": "verifies"},
+    {"from": "スマホで受注を確かめる", "to": "スマホでの受注の確認", "kind": "verifies"},
+    {"from": "月の締めを1回通す", "to": "取引先と商品", "kind": "verifies"},
+    {"from": "月の締めを1回通す", "to": "入金の一覧", "kind": "verifies"},
+    {"from": "月の締めを1回通す", "to": "会計へ渡す数の書き出し", "kind": "verifies"},
+    {"from": "月の締めを1回通す", "to": "残高の写し方", "kind": "verifies"},
+    {"from": "棚卸を1回通す", "to": "棚卸の画面", "kind": "verifies"},
+    {"from": "棚卸を1回通す", "to": "棚卸の差異の直し", "kind": "verifies"},
+    {"from": "棚卸を1回通す", "to": "倉庫の追加", "kind": "verifies"},
+    {"from": "全部を戻す", "to": "共通部品", "kind": "covers"},
+    {"from": "全部を戻す", "to": "取引先と商品", "kind": "covers"},
+    {"from": "全部を戻す", "to": "文字化けの直し", "kind": "covers"},
+    {"from": "全部を戻す", "to": "残高の写し方", "kind": "covers"},
+    {"from": "2回目だけ戻す", "to": "残高の写し方", "kind": "covers"},
+    {"from": "2回目だけ戻す", "to": "棚卸の画面", "kind": "covers"},
+    {"from": "2回目だけ戻す", "to": "倉庫の追加", "kind": "covers"},
+    {"from": "2回目だけ戻す", "to": "スマホでの受注の確認", "kind": "covers"},
+    {"from": "帳票だけ戻す", "to": "得意先へ出す帳票", "kind": "covers"},
+    {"from": "全部を戻す", "to": "古いほうの本体", "kind": "uses"},
+    {"from": "全部を戻す", "to": "書き写しの控え", "kind": "uses"},
+    {"from": "2回目だけ戻す", "to": "古いほうの本体", "kind": "uses"},
+    {"from": "2回目だけ戻す", "to": "売上を渡すつなぎ", "kind": "uses"},
+    {"from": "2回目だけ戻す", "to": "取引先の変更を渡すつなぎ", "kind": "uses"},
+    {"from": "帳票だけ戻す", "to": "古いほうの本体", "kind": "uses"},
+    {"from": "帳票だけ戻す", "to": "帳票へ渡すつなぎ", "kind": "uses"}
+   ]
+  },
+  {
+   "name": "月の締めの後にやめると決めた直後",
+   "screens": ["screen-5.drawio.svg"],
+   "tasks": [
+    {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "受注と帳票の製造",
+     "counts": {"total": 220, "done": 217, "doing": 0, "ready": 0, "waiting": 3},
+     "children": [
+      {
+       "title": "受注まわり",
+       "counts": {"total": 150, "done": 147, "doing": 0, "ready": 0, "waiting": 3},
+       "children": [{"title": "夜のまとめ取込", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}]
+      },
+      {
+       "title": "帳票",
+       "children": [
+        {"title": "得意先へ出す帳票", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "入金の一覧", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "会計へ渡す数の書き出し", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "在庫と共通の製造",
+     "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "共通部品", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "在庫の受け払い", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}, "byHand": 2},
+      {"title": "棚卸の画面", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "棚卸の差異の直し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "倉庫の追加", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "顧客からの追加要望",
+     "counts": {"total": 90, "done": 90, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "受注の画面の使いやすさ", "counts": {"total": 43, "done": 43, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "注文の催促と知らせ", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}, "byHand": 3},
+      {"title": "取引先ごとの帳票の見た目", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}, "byHand": 1},
+      {"title": "スマホでの受注の確認", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "データ移行",
+     "counts": {"total": 329, "done": 329, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "取引先と商品", "counts": {"total": 87, "done": 87, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "過去の伝票",
+       "children": [
+        {"title": "伝票の写し方", "counts": {"total": 213, "done": 213, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "文字化けの直し", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}, "byHand": 1},
+        {"title": "残高の写し方", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      }
+     ]
+    },
+    {"title": "テスト", "counts": {"total": 378, "done": 378, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "切替と教育",
+     "counts": {"total": 155, "done": 97, "doing": 2, "ready": 18, "waiting": 38},
+     "children": [
+      {"title": "本番の切替", "counts": {"total": 54, "done": 54, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "教育", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "使い始めた後の確かめ",
+       "children": [
+        {"title": "毎日の受注と出荷を見る", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "帳票を1か月分比べる", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "過去の伝票を探して使う",
+         "counts": {"total": 5, "done": 3, "doing": 2, "ready": 0, "waiting": 0},
+         "children": [{"title": "古い伝票を探す", "counts": {"total": 2, "done": 0, "doing": 2, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "スマホで受注を確かめる",
+         "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0},
+         "children": [{"title": "外から受注を見る", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}}]
+        },
+        {
+         "title": "月の締めを1回通す",
+         "counts": {"total": 9, "done": 0, "doing": 0, "ready": 3, "waiting": 6},
+         "children": [
+          {"title": "請求を締める", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "入金と会計の数を合わせる", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 2}
+         ]
+        },
+        {
+         "title": "棚卸を1回通す",
+         "counts": {"total": 8, "done": 0, "doing": 0, "ready": 2, "waiting": 6},
+         "children": [
+          {"title": "棚卸の準備", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "数える・差を直す", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 5}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "古いほうの残り",
+       "children": [
+        {
+         "title": "古いほうの本体",
+         "counts": {"total": 12, "done": 0, "doing": 0, "ready": 3, "waiting": 9},
+         "upkeep": 3,
+         "children": [
+          {"title": "1段目の世話", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "2段目と3段目の世話", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 2},
+          {"title": "古いほうの本体を止める", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+         ]
+        },
+        {
+         "title": "書き写しの控え",
+         "counts": {"total": 13, "done": 0, "doing": 0, "ready": 4, "waiting": 9},
+         "upkeep": 4,
+         "children": [
+          {"title": "1段目の書き写し", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}},
+          {"title": "2段目と3段目の書き写し", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}, "steps": 2},
+          {"title": "控えをやめる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
+         ]
+        },
+        {
+         "title": "売上を渡すつなぎ",
+         "counts": {"total": 12, "done": 5, "doing": 0, "ready": 2, "waiting": 5},
+         "upkeep": 2,
+         "children": [
+          {"title": "1段目の世話", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "2段目と3段目の世話", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "steps": 2},
+          {"title": "売上のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
+         ]
+        },
+        {
+         "title": "取引先の変更を渡すつなぎ",
+         "counts": {"total": 6, "done": 2, "doing": 0, "ready": 1, "waiting": 3},
+         "upkeep": 1,
+         "children": [
+          {"title": "1段目の世話", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 1, "waiting": 0}},
+          {"title": "2段目と3段目の世話", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}, "steps": 2},
+          {"title": "取引先のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
+         ]
+        },
+        {
+         "title": "帳票へ渡すつなぎ",
+         "counts": {"total": 4, "done": 3, "doing": 0, "ready": 1, "waiting": 0},
+         "upkeep": 1,
+         "children": [{"title": "帳票のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 1, "waiting": 0}}]
+        }
+       ]
+      },
+      {
+       "title": "戻り道",
+       "children": [
+        {"title": "全部を戻す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "2回目だけ戻す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "帳票だけ戻す", "counts": {"total": 0, "done": 0, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "過去の伝票だけ残して戻す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "次の版",
+     "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106},
+     "children": [
+      {"title": "受注の追加", "counts": {"total": 40, "done": 0, "doing": 0, "ready": 0, "waiting": 40}},
+      {"title": "帳票の追加", "counts": {"total": 18, "done": 0, "doing": 0, "ready": 0, "waiting": 18}},
+      {"title": "入金と会計の追加", "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}},
+      {"title": "倉庫の移動", "counts": {"total": 26, "done": 0, "doing": 0, "ready": 0, "waiting": 26}}
+     ]
+    }
+   ],
+   "links": [
+    {"from": "請求を締める", "to": "入金と会計の数を合わせる", "kind": "precedes"},
+    {"from": "棚卸の準備", "to": "数える・差を直す", "kind": "precedes"},
+    {"from": "月の締めを1回通す", "to": "控えをやめる", "kind": "precedes"},
+    {"from": "月の締めを1回通す", "to": "売上のつなぎをなくす", "kind": "precedes"},
+    {"from": "月の締めを1回通す", "to": "取引先のつなぎをなくす", "kind": "precedes"},
+    {"from": "古いほうの本体 › 1段目の世話", "to": "古いほうの本体 › 2段目と3段目の世話", "kind": "precedes"},
+    {"from": "書き写しの控え › 1段目の書き写し", "to": "書き写しの控え › 2段目と3段目の書き写し", "kind": "precedes"},
+    {"from": "売上を渡すつなぎ › 1段目の世話", "to": "売上を渡すつなぎ › 2段目と3段目の世話", "kind": "precedes"},
+    {"from": "取引先の変更を渡すつなぎ › 1段目の世話", "to": "取引先の変更を渡すつなぎ › 2段目と3段目の世話", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "古いほうの本体を止める", "kind": "precedes"},
+    {"from": "売上のつなぎをなくす", "to": "古いほうの本体を止める", "kind": "precedes"},
+    {"from": "取引先のつなぎをなくす", "to": "古いほうの本体を止める", "kind": "precedes"},
+    {"from": "帳票のつなぎをなくす", "to": "古いほうの本体を止める", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "受注の追加", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "夜のまとめ取込", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "帳票の追加", "kind": "precedes"},
+    {"from": "帳票のつなぎをなくす", "to": "帳票の追加", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "入金と会計の追加", "kind": "precedes"},
+    {"from": "売上のつなぎをなくす", "to": "入金と会計の追加", "kind": "precedes"},
+    {"from": "取引先のつなぎをなくす", "to": "入金と会計の追加", "kind": "precedes"},
+    {"from": "控えをやめる", "to": "倉庫の移動", "kind": "precedes"},
+    {"from": "売上のつなぎをなくす", "to": "倉庫の移動", "kind": "precedes"},
+    {"from": "取引先のつなぎをなくす", "to": "倉庫の移動", "kind": "precedes"},
+    {"from": "共通部品", "to": "受注まわり", "kind": "needs"},
+    {"from": "共通部品", "to": "在庫の受け払い", "kind": "needs"},
+    {"from": "取引先と商品", "to": "受注まわり", "kind": "needs"},
+    {"from": "取引先と商品", "to": "入金の一覧", "kind": "needs"},
+    {"from": "伝票の写し方", "to": "受注まわり", "kind": "needs"},
+    {"from": "文字化けの直し", "to": "伝票の写し方", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "受注まわり", "kind": "needs"},
+    {"from": "受注まわり", "to": "在庫の受け払い", "kind": "needs"},
+    {"from": "受注まわり", "to": "得意先へ出す帳票", "kind": "needs"},
+    {"from": "受注まわり", "to": "入金の一覧", "kind": "needs"},
+    {"from": "残高の写し方", "to": "入金の一覧", "kind": "needs"},
+    {"from": "入金の一覧", "to": "会計へ渡す数の書き出し", "kind": "needs"},
+    {"from": "得意先へ出す帳票", "to": "取引先ごとの帳票の見た目", "kind": "needs"},
+    {"from": "受注まわり", "to": "受注の画面の使いやすさ", "kind": "needs"},
+    {"from": "受注まわり", "to": "注文の催促と知らせ", "kind": "needs"},
+    {"from": "受注まわり", "to": "スマホでの受注の確認", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "棚卸の画面", "kind": "needs"},
+    {"from": "棚卸の画面", "to": "棚卸の差異の直し", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "倉庫の追加", "kind": "needs"},
+    {"from": "毎日の受注と出荷を見る", "to": "受注まわり", "kind": "verifies"},
+    {"from": "毎日の受注と出荷を見る", "to": "共通部品", "kind": "verifies"},
+    {"from": "毎日の受注と出荷を見る", "to": "在庫の受け払い", "kind": "verifies"},
+    {"from": "毎日の受注と出荷を見る", "to": "受注の画面の使いやすさ", "kind": "verifies"},
+    {"from": "毎日の受注と出荷を見る", "to": "注文の催促と知らせ", "kind": "verifies"},
+    {"from": "帳票を1か月分比べる", "to": "得意先へ出す帳票", "kind": "verifies"},
+    {"from": "帳票を1か月分比べる", "to": "取引先ごとの帳票の見た目", "kind": "verifies"},
+    {"from": "過去の伝票を探して使う", "to": "伝票の写し方", "kind": "verifies"},
+    {"from": "過去の伝票を探して使う", "to": "文字化けの直し", "kind": "verifies"},
+    {"from": "スマホで受注を確かめる", "to": "スマホでの受注の確認", "kind": "verifies"},
+    {"from": "月の締めを1回通す", "to": "取引先と商品", "kind": "verifies"},
+    {"from": "月の締めを1回通す", "to": "入金の一覧", "kind": "verifies"},
+    {"from": "月の締めを1回通す", "to": "会計へ渡す数の書き出し", "kind": "verifies"},
+    {"from": "月の締めを1回通す", "to": "残高の写し方", "kind": "verifies"},
+    {"from": "棚卸を1回通す", "to": "棚卸の画面", "kind": "verifies"},
+    {"from": "棚卸を1回通す", "to": "棚卸の差異の直し", "kind": "verifies"},
+    {"from": "棚卸を1回通す", "to": "倉庫の追加", "kind": "verifies"},
+    {"from": "全部を戻す", "to": "共通部品", "kind": "covers"},
+    {"from": "全部を戻す", "to": "取引先と商品", "kind": "covers"},
+    {"from": "全部を戻す", "to": "文字化けの直し", "kind": "covers"},
+    {"from": "全部を戻す", "to": "残高の写し方", "kind": "covers"},
+    {"from": "2回目だけ戻す", "to": "残高の写し方", "kind": "covers"},
+    {"from": "2回目だけ戻す", "to": "棚卸の画面", "kind": "covers"},
+    {"from": "2回目だけ戻す", "to": "倉庫の追加", "kind": "covers"},
+    {"from": "2回目だけ戻す", "to": "スマホでの受注の確認", "kind": "covers"},
+    {"from": "帳票だけ戻す", "to": "得意先へ出す帳票", "kind": "covers"},
+    {"from": "全部を戻す", "to": "古いほうの本体", "kind": "uses"},
+    {"from": "全部を戻す", "to": "書き写しの控え", "kind": "uses"},
+    {"from": "2回目だけ戻す", "to": "古いほうの本体", "kind": "uses"},
+    {"from": "2回目だけ戻す", "to": "売上を渡すつなぎ", "kind": "uses"},
+    {"from": "2回目だけ戻す", "to": "取引先の変更を渡すつなぎ", "kind": "uses"},
+    {"from": "帳票だけ戻す", "to": "古いほうの本体", "kind": "uses"},
+    {"from": "帳票だけ戻す", "to": "帳票へ渡すつなぎ", "kind": "uses"}
+   ]
+  }
+ ]
+}
