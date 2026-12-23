@@ -1,0 +1,3205 @@
+{
+ "examples": [
+  {
+   "name": "つなぎの確かめで合わない所が見つかった所。戻す先を決める前",
+   "screens": [
+    "screen-1.drawio.svg",
+    "screen-2.drawio.svg",
+    "screen-3.drawio.svg",
+    "screen-4.drawio.svg"
+   ],
+   "sendCases": [
+    {
+     "mismatch": "枠の区切り",
+     "way": "渡した側へ戻す",
+     "stream": "検査の製造",
+     "fix": 2,
+     "read": 0,
+     "recheck": 2,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 4
+      },
+      {
+       "test": "診察の流れ",
+       "week": 6
+      },
+      {
+       "test": "検査の流れ",
+       "week": 7
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "枠の区切り",
+     "way": "受け取った側へ戻す",
+     "stream": "受付の製造",
+     "fix": 2,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "枠の区切り",
+     "way": "もとの上位が直す",
+     "stream": "受付の製造",
+     "fix": 2,
+     "read": 1,
+     "recheck": 2,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 4
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "枠の区切り",
+     "way": "テストで見る",
+     "stream": "検査の製造",
+     "fix": 2,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 6
+      },
+      {
+       "test": "検査の流れ",
+       "week": 7
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "急ぎの印",
+     "way": "渡した側へ戻す",
+     "stream": "診察の製造",
+     "fix": 3,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "急ぎの印",
+     "way": "受け取った側へ戻す",
+     "stream": "検査の製造",
+     "fix": 1,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 4
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "急ぎの印",
+     "way": "もとの上位が直す",
+     "stream": "診察の製造",
+     "fix": 1,
+     "read": 1,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "急ぎの印",
+     "way": "テストで見る",
+     "stream": "検査の製造",
+     "fix": 1,
+     "read": 0,
+     "recheck": 0,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "値の単位",
+     "way": "渡した側へ戻す",
+     "stream": "検査の製造",
+     "fix": 2,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 4
+      },
+      {
+       "test": "診察の流れ",
+       "week": 6
+      },
+      {
+       "test": "検査の流れ",
+       "week": 7
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "値の単位",
+     "way": "受け取った側へ戻す",
+     "stream": "薬の製造",
+     "fix": 1,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "値の単位",
+     "way": "もとの上位が直す",
+     "stream": "診察の製造",
+     "fix": 1,
+     "read": 1,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "値の単位",
+     "way": "テストで見る",
+     "stream": "薬の製造",
+     "fix": 1,
+     "read": 0,
+     "recheck": 0,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "済みの時刻",
+     "way": "渡した側へ戻す",
+     "stream": "検査の製造",
+     "fix": 2,
+     "read": 0,
+     "recheck": 2,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 4
+      },
+      {
+       "test": "診察の流れ",
+       "week": 6
+      },
+      {
+       "test": "検査の流れ",
+       "week": 7
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "済みの時刻",
+     "way": "受け取った側へ戻す",
+     "stream": "会計の製造",
+     "fix": 1,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 7
+      }
+     ]
+    },
+    {
+     "mismatch": "済みの時刻",
+     "way": "もとの上位が直す",
+     "stream": "診察の製造",
+     "fix": 1,
+     "read": 1,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "済みの時刻",
+     "way": "テストで見る",
+     "stream": "会計の製造",
+     "fix": 1,
+     "read": 0,
+     "recheck": 0,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "薬の番号の桁",
+     "way": "渡した側へ戻す",
+     "stream": "薬の製造",
+     "fix": 1,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "薬の番号の桁",
+     "way": "受け取った側へ戻す",
+     "stream": "会計の製造",
+     "fix": 3,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 5
+      },
+      {
+       "test": "会計の流れ",
+       "week": 8
+      }
+     ]
+    },
+    {
+     "mismatch": "薬の番号の桁",
+     "way": "もとの上位が直す",
+     "stream": "診察の製造",
+     "fix": 1,
+     "read": 1,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "薬の番号の桁",
+     "way": "テストで見る",
+     "stream": "薬の製造",
+     "fix": 1,
+     "read": 0,
+     "recheck": 0,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "mismatch": "同じ日の回数",
+     "way": "渡した側へ戻す",
+     "stream": "検査の製造",
+     "fix": 2,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 4
+      },
+      {
+       "test": "診察の流れ",
+       "week": 6
+      },
+      {
+       "test": "検査の流れ",
+       "week": 7
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 7
+      }
+     ]
+    },
+    {
+     "mismatch": "同じ日の回数",
+     "way": "受け取った側へ戻す",
+     "stream": "会計の製造",
+     "fix": 3,
+     "read": 0,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 6
+      },
+      {
+       "test": "会計の流れ",
+       "week": 8
+      }
+     ]
+    },
+    {
+     "mismatch": "同じ日の回数",
+     "way": "もとの上位が直す",
+     "stream": "会計の製造",
+     "fix": 2,
+     "read": 1,
+     "recheck": 1,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 6
+      },
+      {
+       "test": "会計の流れ",
+       "week": 8
+      }
+     ]
+    },
+    {
+     "mismatch": "同じ日の回数",
+     "way": "テストで見る",
+     "stream": "検査の製造",
+     "fix": 2,
+     "read": 0,
+     "recheck": 0,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    }
+   ],
+   "wayCases": [
+    {
+     "name": "全部を渡した側へ",
+     "ways": [
+      {
+       "mismatch": "枠の区切り",
+       "way": "渡した側へ戻す"
+      },
+      {
+       "mismatch": "急ぎの印",
+       "way": "渡した側へ戻す"
+      },
+      {
+       "mismatch": "値の単位",
+       "way": "渡した側へ戻す"
+      },
+      {
+       "mismatch": "済みの時刻",
+       "way": "渡した側へ戻す"
+      },
+      {
+       "mismatch": "薬の番号の桁",
+       "way": "渡した側へ戻す"
+      },
+      {
+       "mismatch": "同じ日の回数",
+       "way": "渡した側へ戻す"
+      }
+     ],
+     "added": 20,
+     "stopped": 0,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 7
+      },
+      {
+       "test": "診察の流れ",
+       "week": 9
+      },
+      {
+       "test": "検査の流れ",
+       "week": 10
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 7
+      }
+     ]
+    },
+    {
+     "name": "全部を受け取った側へ",
+     "ways": [
+      {
+       "mismatch": "枠の区切り",
+       "way": "受け取った側へ戻す"
+      },
+      {
+       "mismatch": "急ぎの印",
+       "way": "受け取った側へ戻す"
+      },
+      {
+       "mismatch": "値の単位",
+       "way": "受け取った側へ戻す"
+      },
+      {
+       "mismatch": "済みの時刻",
+       "way": "受け取った側へ戻す"
+      },
+      {
+       "mismatch": "薬の番号の桁",
+       "way": "受け取った側へ戻す"
+      },
+      {
+       "mismatch": "同じ日の回数",
+       "way": "受け取った側へ戻す"
+      }
+     ],
+     "added": 17,
+     "stopped": 0,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 4
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 8
+      },
+      {
+       "test": "会計の流れ",
+       "week": 10
+      }
+     ]
+    },
+    {
+     "name": "全部をもとの上位が直す",
+     "ways": [
+      {
+       "mismatch": "枠の区切り",
+       "way": "もとの上位が直す"
+      },
+      {
+       "mismatch": "急ぎの印",
+       "way": "もとの上位が直す"
+      },
+      {
+       "mismatch": "値の単位",
+       "way": "もとの上位が直す"
+      },
+      {
+       "mismatch": "済みの時刻",
+       "way": "もとの上位が直す"
+      },
+      {
+       "mismatch": "薬の番号の桁",
+       "way": "もとの上位が直す"
+      },
+      {
+       "mismatch": "同じ日の回数",
+       "way": "もとの上位が直す"
+      }
+     ],
+     "added": 21,
+     "stopped": 0,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 4
+      },
+      {
+       "test": "診察の流れ",
+       "week": 9
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 6
+      },
+      {
+       "test": "会計の流れ",
+       "week": 8
+      }
+     ]
+    },
+    {
+     "name": "全部をテストで見る",
+     "ways": [
+      {
+       "mismatch": "枠の区切り",
+       "way": "テストで見る"
+      },
+      {
+       "mismatch": "急ぎの印",
+       "way": "テストで見る"
+      },
+      {
+       "mismatch": "値の単位",
+       "way": "テストで見る"
+      },
+      {
+       "mismatch": "済みの時刻",
+       "way": "テストで見る"
+      },
+      {
+       "mismatch": "薬の番号の桁",
+       "way": "テストで見る"
+      },
+      {
+       "mismatch": "同じ日の回数",
+       "way": "テストで見る"
+      }
+     ],
+     "added": 9,
+     "stopped": 38,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 6
+      },
+      {
+       "test": "検査の流れ",
+       "week": 8
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "name": "テストで見るのは1つだけ",
+     "ways": [
+      {
+       "mismatch": "枠の区切り",
+       "way": "受け取った側へ戻す"
+      },
+      {
+       "mismatch": "急ぎの印",
+       "way": "渡した側へ戻す"
+      },
+      {
+       "mismatch": "値の単位",
+       "way": "受け取った側へ戻す"
+      },
+      {
+       "mismatch": "済みの時刻",
+       "way": "もとの上位が直す"
+      },
+      {
+       "mismatch": "薬の番号の桁",
+       "way": "渡した側へ戻す"
+      },
+      {
+       "mismatch": "同じ日の回数",
+       "way": "テストで見る"
+      }
+     ],
+     "added": 16,
+     "stopped": 5,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 7
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 5
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ]
+    },
+    {
+     "name": "2つをテストで見て、4つを直す",
+     "ways": [
+      {
+       "mismatch": "枠の区切り",
+       "way": "受け取った側へ戻す"
+      },
+      {
+       "mismatch": "急ぎの印",
+       "way": "テストで見る"
+      },
+      {
+       "mismatch": "値の単位",
+       "way": "受け取った側へ戻す"
+      },
+      {
+       "mismatch": "済みの時刻",
+       "way": "もとの上位が直す"
+      },
+      {
+       "mismatch": "薬の番号の桁",
+       "way": "渡した側へ戻す"
+      },
+      {
+       "mismatch": "同じ日の回数",
+       "way": "テストで見る"
+      }
+     ],
+     "added": 13,
+     "stopped": 8,
+     "startWeeks": [
+      {
+       "test": "予約の流れ",
+       "week": 3
+      },
+      {
+       "test": "診察の流れ",
+       "week": 5
+      },
+      {
+       "test": "検査の流れ",
+       "week": 6
+      },
+      {
+       "test": "薬の流れ",
+       "week": 4
+      },
+      {
+       "test": "会計の流れ",
+       "week": 6
+      }
+     ],
+     "chosen": true
+    }
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {
+      "total": 84,
+      "done": 84,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "設計",
+     "counts": {
+      "total": 156,
+      "done": 156,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "受付の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 118,
+      "done": 113,
+      "doing": 0,
+      "ready": 5,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "予約",
+       "counts": {
+        "total": 56,
+        "done": 55,
+        "doing": 0,
+        "ready": 1,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "予約の画面",
+         "counts": {
+          "total": 34,
+          "done": 34,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "予約の変更",
+         "counts": {
+          "total": 22,
+          "done": 21,
+          "doing": 0,
+          "ready": 1,
+          "waiting": 0
+         },
+         "children": [
+          {
+           "title": "空き枠を返す",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "枠を仮に押さえる",
+           "status": "done"
+          },
+          {
+           "title": "予約を取り直す",
+           "status": "done"
+          },
+          {
+           "title": "枠の区切り",
+           "turn": 1,
+           "status": "todo"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "受付の窓口",
+       "counts": {
+        "total": 62,
+        "done": 58,
+        "doing": 0,
+        "ready": 4,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "受付の案内",
+         "counts": {
+          "total": 24,
+          "done": 24,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "children": [
+          {
+           "title": "案内の番号",
+           "status": "done"
+          },
+          {
+           "title": "番号の知らせ",
+           "stream": "会計の製造",
+           "status": "done"
+          }
+         ]
+        },
+        {
+         "title": "呼び出しの表示",
+         "turn": 1,
+         "counts": {
+          "total": 17,
+          "done": 15,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "問診の入力",
+         "turn": 2,
+         "counts": {
+          "total": 21,
+          "done": 19,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "診察の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 172,
+      "done": 163,
+      "doing": 0,
+      "ready": 9,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "診察の記録",
+       "counts": {
+        "total": 78,
+        "done": 74,
+        "doing": 0,
+        "ready": 4,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "記録の入力",
+         "counts": {
+          "total": 37,
+          "done": 37,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "記録の検索",
+         "turn": 2,
+         "counts": {
+          "total": 18,
+          "done": 14,
+          "doing": 0,
+          "ready": 4,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "病名の記録",
+         "counts": {
+          "total": 23,
+          "done": 23,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "children": [
+          {
+           "title": "病名を選ぶ",
+           "status": "done"
+          },
+          {
+           "title": "病名の番号",
+           "stream": "会計の製造",
+           "status": "done"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "指示を出す",
+       "counts": {
+        "total": 63,
+        "done": 59,
+        "doing": 0,
+        "ready": 4,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "検査の依頼",
+         "counts": {
+          "total": 31,
+          "done": 28,
+          "doing": 0,
+          "ready": 3,
+          "waiting": 0
+         },
+         "children": [
+          {
+           "title": "依頼を出す",
+           "status": "done"
+          },
+          {
+           "title": "依頼を受ける",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "検査値を返す",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "薬の量を見直す",
+           "stream": "薬の製造",
+           "status": "done"
+          },
+          {
+           "title": "済みを知らせる",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "依頼の取り消し",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "検査の点数",
+           "stream": "会計の製造",
+           "status": "done"
+          },
+          {
+           "title": "急ぎの印",
+           "turn": 2,
+           "status": "todo"
+          },
+          {
+           "title": "値の単位",
+           "turn": 3,
+           "status": "todo"
+          },
+          {
+           "title": "済みの時刻",
+           "turn": 4,
+           "status": "todo"
+          }
+         ]
+        },
+        {
+         "title": "処方の記録",
+         "counts": {
+          "total": 32,
+          "done": 31,
+          "doing": 0,
+          "ready": 1,
+          "waiting": 0
+         },
+         "children": [
+          {
+           "title": "処方を書く",
+           "status": "done"
+          },
+          {
+           "title": "薬の番号を付ける",
+           "stream": "薬の製造",
+           "status": "done"
+          },
+          {
+           "title": "薬の点数",
+           "stream": "会計の製造",
+           "status": "done"
+          },
+          {
+           "title": "薬の番号の桁",
+           "turn": 5,
+           "status": "todo"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "紹介状",
+       "turn": 1,
+       "counts": {
+        "total": 31,
+        "done": 30,
+        "doing": 0,
+        "ready": 1,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "紹介状を書く",
+         "status": "done"
+        },
+        {
+         "title": "紹介状を受ける",
+         "stream": "受付の製造",
+         "status": "done"
+        },
+        {
+         "title": "紹介状のつなぎの確かめ",
+         "status": "todo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "検査の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 131,
+      "done": 120,
+      "doing": 0,
+      "ready": 11,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "検体の受け取り",
+       "counts": {
+        "total": 36,
+        "done": 36,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "検体の番号",
+         "status": "done"
+        },
+        {
+         "title": "番号の印刷",
+         "stream": "受付の製造",
+         "status": "done"
+        }
+       ]
+      },
+      {
+       "title": "検査の予約",
+       "turn": 1,
+       "counts": {
+        "total": 29,
+        "done": 23,
+        "doing": 0,
+        "ready": 6,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "検査の結果",
+       "counts": {
+        "total": 66,
+        "done": 61,
+        "doing": 0,
+        "ready": 5,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "結果の一覧",
+         "turn": 2,
+         "counts": {
+          "total": 27,
+          "done": 24,
+          "doing": 0,
+          "ready": 3,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "画像の表示",
+         "turn": 3,
+         "counts": {
+          "total": 39,
+          "done": 37,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "薬の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 97,
+      "done": 95,
+      "doing": 0,
+      "ready": 2,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "薬の受け渡し",
+       "counts": {
+        "total": 41,
+        "done": 41,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "渡す順番",
+         "status": "done"
+        },
+        {
+         "title": "順番の表示",
+         "stream": "受付の製造",
+         "status": "done"
+        }
+       ]
+      },
+      {
+       "title": "お薬手帳",
+       "turn": 1,
+       "counts": {
+        "total": 25,
+        "done": 24,
+        "doing": 0,
+        "ready": 1,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "手帳を読む",
+         "status": "done"
+        },
+        {
+         "title": "手帳から記録へ",
+         "stream": "診察の製造",
+         "status": "done"
+        },
+        {
+         "title": "お薬手帳のつなぎの確かめ",
+         "status": "todo"
+        }
+       ]
+      },
+      {
+       "title": "在庫の確かめ",
+       "turn": 2,
+       "counts": {
+        "total": 31,
+        "done": 30,
+        "doing": 0,
+        "ready": 1,
+        "waiting": 0
+       }
+      }
+     ]
+    },
+    {
+     "title": "会計の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 143,
+      "done": 130,
+      "doing": 0,
+      "ready": 13,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "会計の集計",
+       "counts": {
+        "total": 34,
+        "done": 33,
+        "doing": 0,
+        "ready": 1,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "検査の回数を渡す",
+         "stream": "検査の製造",
+         "status": "done"
+        },
+        {
+         "title": "日ごとの集計",
+         "status": "done"
+        },
+        {
+         "title": "同じ日の回数",
+         "turn": 6,
+         "status": "todo"
+        }
+       ]
+      },
+      {
+       "title": "診療費の計算",
+       "turn": 2,
+       "counts": {
+        "total": 45,
+        "done": 44,
+        "doing": 0,
+        "ready": 1,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "点数を足す",
+         "status": "done"
+        },
+        {
+         "title": "診察の点数",
+         "stream": "診察の製造",
+         "status": "done"
+        },
+        {
+         "title": "診療費の計算のつなぎの確かめ",
+         "status": "todo"
+        }
+       ]
+      },
+      {
+       "title": "保険の確かめ",
+       "counts": {
+        "total": 28,
+        "done": 28,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "保険の番号",
+         "status": "done"
+        },
+        {
+         "title": "番号の入力",
+         "stream": "受付の製造",
+         "status": "done"
+        }
+       ]
+      },
+      {
+       "title": "会計の窓口",
+       "counts": {
+        "total": 36,
+        "done": 25,
+        "doing": 0,
+        "ready": 11,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "薬の代金",
+         "turn": 1,
+         "counts": {
+          "total": 19,
+          "done": 12,
+          "doing": 0,
+          "ready": 7,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "領収書",
+         "turn": 3,
+         "counts": {
+          "total": 17,
+          "done": 13,
+          "doing": 0,
+          "ready": 4,
+          "waiting": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "データの移行",
+     "counts": {
+      "total": 88,
+      "done": 88,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "テスト",
+     "counts": {
+      "total": 276,
+      "done": 34,
+      "doing": 2,
+      "ready": 14,
+      "waiting": 226
+     },
+     "children": [
+      {
+       "title": "予約の流れ",
+       "counts": {
+        "total": 31,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 31
+       },
+       "children": [
+        {
+         "title": "予約の取り直し",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 3
+         }
+        }
+       ]
+      },
+      {
+       "title": "診察の流れ",
+       "counts": {
+        "total": 58,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 58
+       },
+       "children": [
+        {
+         "title": "薬の見直し",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 3
+         }
+        }
+       ]
+      },
+      {
+       "title": "検査の流れ",
+       "counts": {
+        "total": 46,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 46
+       },
+       "children": [
+        {
+         "title": "急ぎの検査",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 3
+         }
+        },
+        {
+         "title": "検査の後の会計",
+         "counts": {
+          "total": 16,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 16
+         }
+        }
+       ]
+      },
+      {
+       "title": "薬の流れ",
+       "counts": {
+        "total": 37,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 37
+       },
+       "children": [
+        {
+         "title": "薬の会計",
+         "counts": {
+          "total": 8,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 8
+         }
+        }
+       ]
+      },
+      {
+       "title": "会計の流れ",
+       "counts": {
+        "total": 54,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 54
+       },
+       "children": [
+        {
+         "title": "同じ日の検査",
+         "counts": {
+          "total": 5,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 5
+         }
+        }
+       ]
+      },
+      {
+       "title": "端末の動き",
+       "counts": {
+        "total": 28,
+        "done": 12,
+        "doing": 2,
+        "ready": 14,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "移したデータの確かめ",
+       "counts": {
+        "total": 22,
+        "done": 22,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       }
+      }
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {
+      "total": 52,
+      "done": 8,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 44
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "空き枠を返す",
+     "to": [
+      "予約を取り直す",
+      "枠を仮に押さえる"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "枠の区切り",
+     "to": "空き枠を返す",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "枠の区切り",
+     "to": "予約を取り直す",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "枠の区切り",
+     "to": "予約の取り直し",
+     "kind": "precedes"
+    },
+    {
+     "from": "依頼を出す",
+     "to": [
+      "依頼を受ける"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "急ぎの印",
+     "to": "依頼を出す",
+     "kind": "touches",
+     "fixCount": 3
+    },
+    {
+     "from": "急ぎの印",
+     "to": "依頼を受ける",
+     "kind": "touches",
+     "fixCount": 1
+    },
+    {
+     "from": "急ぎの印",
+     "to": "急ぎの検査",
+     "kind": "precedes"
+    },
+    {
+     "from": "検査値を返す",
+     "to": [
+      "薬の量を見直す"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "値の単位",
+     "to": "検査値を返す",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "値の単位",
+     "to": "薬の量を見直す",
+     "kind": "touches",
+     "fixCount": 1
+    },
+    {
+     "from": "値の単位",
+     "to": "薬の見直し",
+     "kind": "precedes"
+    },
+    {
+     "from": "済みを知らせる",
+     "to": [
+      "検査の点数",
+      "依頼の取り消し"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "済みの時刻",
+     "to": "済みを知らせる",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "済みの時刻",
+     "to": "検査の点数",
+     "kind": "touches",
+     "fixCount": 1
+    },
+    {
+     "from": "済みの時刻",
+     "to": "検査の後の会計",
+     "kind": "precedes"
+    },
+    {
+     "from": "薬の番号を付ける",
+     "to": [
+      "薬の点数"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "薬の番号の桁",
+     "to": "薬の番号を付ける",
+     "kind": "touches",
+     "fixCount": 1
+    },
+    {
+     "from": "薬の番号の桁",
+     "to": "薬の点数",
+     "kind": "touches",
+     "fixCount": 3
+    },
+    {
+     "from": "薬の番号の桁",
+     "to": "薬の会計",
+     "kind": "precedes"
+    },
+    {
+     "from": "検査の回数を渡す",
+     "to": [
+      "日ごとの集計"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "同じ日の回数",
+     "to": "検査の回数を渡す",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "同じ日の回数",
+     "to": "日ごとの集計",
+     "kind": "touches",
+     "fixCount": 3
+    },
+    {
+     "from": "同じ日の回数",
+     "to": "同じ日の検査",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "呼び出しの表示",
+      "検査の予約"
+     ],
+     "to": "予約の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "問診の入力",
+      "紹介状のつなぎの確かめ",
+      "記録の検索",
+      "結果の一覧"
+     ],
+     "to": "診察の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "画像の表示"
+     ],
+     "to": "検査の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "お薬手帳のつなぎの確かめ",
+      "在庫の確かめ",
+      "薬の代金"
+     ],
+     "to": "薬の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "診療費の計算のつなぎの確かめ",
+      "領収書"
+     ],
+     "to": "会計の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": "テスト",
+     "to": "切替と教育",
+     "kind": "precedes"
+    }
+   ]
+  },
+  {
+   "name": "戻し方を決めてから1週後",
+   "screens": [
+    "screen-5.drawio.svg"
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {
+      "total": 84,
+      "done": 84,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "設計",
+     "counts": {
+      "total": 156,
+      "done": 156,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "受付の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 120,
+      "done": 115,
+      "doing": 1,
+      "ready": 4,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "予約",
+       "counts": {
+        "total": 58,
+        "done": 57,
+        "doing": 1,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "予約の画面",
+         "counts": {
+          "total": 34,
+          "done": 34,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "予約の変更",
+         "counts": {
+          "total": 24,
+          "done": 23,
+          "doing": 1,
+          "ready": 0,
+          "waiting": 0
+         },
+         "children": [
+          {
+           "title": "空き枠を返す",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "枠を仮に押さえる",
+           "status": "done"
+          },
+          {
+           "title": "予約を取り直す",
+           "status": "done"
+          },
+          {
+           "title": "枠の区切り",
+           "turn": 1,
+           "children": [
+            {
+             "title": "取り直しの区切り",
+             "status": "done"
+            },
+            {
+             "title": "区切りの表示",
+             "status": "done"
+            },
+            {
+             "title": "区切りを確かめ直す",
+             "status": "doing"
+            }
+           ],
+           "counts": {
+            "total": 3,
+            "done": 2,
+            "doing": 1,
+            "ready": 0,
+            "waiting": 0
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "受付の窓口",
+       "counts": {
+        "total": 62,
+        "done": 58,
+        "doing": 0,
+        "ready": 4,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "受付の案内",
+         "counts": {
+          "total": 24,
+          "done": 24,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "children": [
+          {
+           "title": "案内の番号",
+           "status": "done"
+          },
+          {
+           "title": "番号の知らせ",
+           "stream": "会計の製造",
+           "status": "done"
+          }
+         ]
+        },
+        {
+         "title": "呼び出しの表示",
+         "turn": 1,
+         "counts": {
+          "total": 17,
+          "done": 15,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "問診の入力",
+         "turn": 2,
+         "counts": {
+          "total": 21,
+          "done": 19,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "診察の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 176,
+      "done": 167,
+      "doing": 1,
+      "ready": 6,
+      "waiting": 2
+     },
+     "children": [
+      {
+       "title": "診察の記録",
+       "counts": {
+        "total": 78,
+        "done": 74,
+        "doing": 0,
+        "ready": 4,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "記録の入力",
+         "counts": {
+          "total": 37,
+          "done": 37,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "記録の検索",
+         "turn": 2,
+         "counts": {
+          "total": 18,
+          "done": 14,
+          "doing": 0,
+          "ready": 4,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "病名の記録",
+         "counts": {
+          "total": 23,
+          "done": 23,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "children": [
+          {
+           "title": "病名を選ぶ",
+           "status": "done"
+          },
+          {
+           "title": "病名の番号",
+           "stream": "会計の製造",
+           "status": "done"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "指示を出す",
+       "counts": {
+        "total": 67,
+        "done": 63,
+        "doing": 1,
+        "ready": 1,
+        "waiting": 2
+       },
+       "children": [
+        {
+         "title": "検査の依頼",
+         "counts": {
+          "total": 34,
+          "done": 31,
+          "doing": 1,
+          "ready": 0,
+          "waiting": 2
+         },
+         "children": [
+          {
+           "title": "依頼を出す",
+           "status": "done"
+          },
+          {
+           "title": "依頼を受ける",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "検査値を返す",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "薬の量を見直す",
+           "stream": "薬の製造",
+           "status": "done"
+          },
+          {
+           "title": "済みを知らせる",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "依頼の取り消し",
+           "stream": "検査の製造",
+           "status": "done"
+          },
+          {
+           "title": "検査の点数",
+           "stream": "会計の製造",
+           "status": "done"
+          },
+          {
+           "title": "急ぎの印",
+           "turn": 2,
+           "children": [
+            {
+             "title": "急ぎの印を読む",
+             "stream": "検査の製造",
+             "status": "todo"
+            }
+           ],
+           "counts": {
+            "total": 1,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 1
+           }
+          },
+          {
+           "title": "値の単位",
+           "turn": 3,
+           "children": [
+            {
+             "title": "単位をそろえて読む",
+             "stream": "薬の製造",
+             "status": "done"
+            },
+            {
+             "title": "単位を確かめ直す",
+             "status": "done"
+            }
+           ],
+           "counts": {
+            "total": 2,
+            "done": 2,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 0
+           }
+          },
+          {
+           "title": "済みの時刻",
+           "turn": 4,
+           "children": [
+            {
+             "title": "点数の作りを読む",
+             "status": "done"
+            },
+            {
+             "title": "時刻の受け取り",
+             "status": "doing"
+            },
+            {
+             "title": "時刻を確かめ直す",
+             "status": "todo"
+            }
+           ],
+           "counts": {
+            "total": 3,
+            "done": 1,
+            "doing": 1,
+            "ready": 0,
+            "waiting": 1
+           }
+          }
+         ]
+        },
+        {
+         "title": "処方の記録",
+         "counts": {
+          "total": 33,
+          "done": 32,
+          "doing": 0,
+          "ready": 1,
+          "waiting": 0
+         },
+         "children": [
+          {
+           "title": "処方を書く",
+           "status": "done"
+          },
+          {
+           "title": "薬の番号を付ける",
+           "stream": "薬の製造",
+           "status": "done"
+          },
+          {
+           "title": "薬の点数",
+           "stream": "会計の製造",
+           "status": "done"
+          },
+          {
+           "title": "薬の番号の桁",
+           "turn": 5,
+           "children": [
+            {
+             "title": "番号の桁をそろえる",
+             "stream": "薬の製造",
+             "status": "done"
+            },
+            {
+             "title": "桁を確かめ直す",
+             "status": "todo"
+            }
+           ],
+           "counts": {
+            "total": 2,
+            "done": 1,
+            "doing": 0,
+            "ready": 1,
+            "waiting": 0
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "紹介状",
+       "turn": 1,
+       "counts": {
+        "total": 31,
+        "done": 30,
+        "doing": 0,
+        "ready": 1,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "紹介状を書く",
+         "status": "done"
+        },
+        {
+         "title": "紹介状を受ける",
+         "stream": "受付の製造",
+         "status": "done"
+        },
+        {
+         "title": "紹介状のつなぎの確かめ",
+         "status": "todo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "検査の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 131,
+      "done": 122,
+      "doing": 1,
+      "ready": 8,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "検体の受け取り",
+       "counts": {
+        "total": 36,
+        "done": 36,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "検体の番号",
+         "status": "done"
+        },
+        {
+         "title": "番号の印刷",
+         "stream": "受付の製造",
+         "status": "done"
+        }
+       ]
+      },
+      {
+       "title": "検査の予約",
+       "turn": 1,
+       "counts": {
+        "total": 29,
+        "done": 25,
+        "doing": 1,
+        "ready": 3,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "検査の結果",
+       "counts": {
+        "total": 66,
+        "done": 61,
+        "doing": 0,
+        "ready": 5,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "結果の一覧",
+         "turn": 2,
+         "counts": {
+          "total": 27,
+          "done": 24,
+          "doing": 0,
+          "ready": 3,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "画像の表示",
+         "turn": 3,
+         "counts": {
+          "total": 39,
+          "done": 37,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "薬の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 97,
+      "done": 95,
+      "doing": 1,
+      "ready": 1,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "薬の受け渡し",
+       "counts": {
+        "total": 41,
+        "done": 41,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "渡す順番",
+         "status": "done"
+        },
+        {
+         "title": "順番の表示",
+         "stream": "受付の製造",
+         "status": "done"
+        }
+       ]
+      },
+      {
+       "title": "お薬手帳",
+       "turn": 1,
+       "counts": {
+        "total": 25,
+        "done": 24,
+        "doing": 1,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "手帳を読む",
+         "status": "done"
+        },
+        {
+         "title": "手帳から記録へ",
+         "stream": "診察の製造",
+         "status": "done"
+        },
+        {
+         "title": "お薬手帳のつなぎの確かめ",
+         "status": "doing"
+        }
+       ]
+      },
+      {
+       "title": "在庫の確かめ",
+       "turn": 2,
+       "counts": {
+        "total": 31,
+        "done": 30,
+        "doing": 0,
+        "ready": 1,
+        "waiting": 0
+       }
+      }
+     ]
+    },
+    {
+     "title": "会計の製造",
+     "doneIn4Weeks": 8,
+     "counts": {
+      "total": 144,
+      "done": 132,
+      "doing": 1,
+      "ready": 9,
+      "waiting": 2
+     },
+     "children": [
+      {
+       "title": "会計の集計",
+       "counts": {
+        "total": 35,
+        "done": 33,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 2
+       },
+       "children": [
+        {
+         "title": "検査の回数を渡す",
+         "stream": "検査の製造",
+         "status": "done"
+        },
+        {
+         "title": "日ごとの集計",
+         "status": "done"
+        },
+        {
+         "title": "同じ日の回数",
+         "turn": 6,
+         "children": [
+          {
+           "title": "回数の数え方",
+           "stream": "検査の製造",
+           "status": "todo"
+          },
+          {
+           "title": "取り消した分の回数",
+           "stream": "検査の製造",
+           "status": "todo"
+          }
+         ],
+         "counts": {
+          "total": 2,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 2
+         }
+        }
+       ]
+      },
+      {
+       "title": "診療費の計算",
+       "turn": 2,
+       "counts": {
+        "total": 45,
+        "done": 44,
+        "doing": 0,
+        "ready": 1,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "点数を足す",
+         "status": "done"
+        },
+        {
+         "title": "診察の点数",
+         "stream": "診察の製造",
+         "status": "done"
+        },
+        {
+         "title": "診療費の計算のつなぎの確かめ",
+         "status": "todo"
+        }
+       ]
+      },
+      {
+       "title": "保険の確かめ",
+       "counts": {
+        "total": 28,
+        "done": 28,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "保険の番号",
+         "status": "done"
+        },
+        {
+         "title": "番号の入力",
+         "stream": "受付の製造",
+         "status": "done"
+        }
+       ]
+      },
+      {
+       "title": "会計の窓口",
+       "counts": {
+        "total": 36,
+        "done": 27,
+        "doing": 1,
+        "ready": 8,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "薬の代金",
+         "turn": 1,
+         "counts": {
+          "total": 19,
+          "done": 14,
+          "doing": 1,
+          "ready": 4,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "領収書",
+         "turn": 3,
+         "counts": {
+          "total": 17,
+          "done": 13,
+          "doing": 0,
+          "ready": 4,
+          "waiting": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "データの移行",
+     "counts": {
+      "total": 88,
+      "done": 88,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "テスト",
+     "counts": {
+      "total": 276,
+      "done": 34,
+      "doing": 2,
+      "ready": 14,
+      "waiting": 226
+     },
+     "children": [
+      {
+       "title": "予約の流れ",
+       "counts": {
+        "total": 31,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 31
+       },
+       "children": [
+        {
+         "title": "予約の取り直し",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 3
+         }
+        }
+       ]
+      },
+      {
+       "title": "診察の流れ",
+       "counts": {
+        "total": 58,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 58
+       },
+       "children": [
+        {
+         "title": "薬の見直し",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 3
+         }
+        }
+       ]
+      },
+      {
+       "title": "検査の流れ",
+       "counts": {
+        "total": 46,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 46
+       },
+       "children": [
+        {
+         "title": "急ぎの検査",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 3
+         }
+        },
+        {
+         "title": "検査の後の会計",
+         "counts": {
+          "total": 16,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 16
+         }
+        }
+       ]
+      },
+      {
+       "title": "薬の流れ",
+       "counts": {
+        "total": 37,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 37
+       },
+       "children": [
+        {
+         "title": "薬の会計",
+         "counts": {
+          "total": 8,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 8
+         }
+        }
+       ]
+      },
+      {
+       "title": "会計の流れ",
+       "counts": {
+        "total": 54,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 54
+       },
+       "children": [
+        {
+         "title": "同じ日の検査",
+         "counts": {
+          "total": 5,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 5
+         }
+        }
+       ]
+      },
+      {
+       "title": "端末の動き",
+       "counts": {
+        "total": 28,
+        "done": 12,
+        "doing": 2,
+        "ready": 14,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "移したデータの確かめ",
+       "counts": {
+        "total": 22,
+        "done": 22,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       }
+      }
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {
+      "total": 52,
+      "done": 8,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 44
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "空き枠を返す",
+     "to": [
+      "予約を取り直す",
+      "枠を仮に押さえる"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "枠の区切り",
+     "to": "空き枠を返す",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "枠の区切り",
+     "to": "予約を取り直す",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "枠の区切り",
+     "to": "予約の取り直し",
+     "kind": "precedes"
+    },
+    {
+     "from": "枠の区切り",
+     "to": "予約を取り直す",
+     "kind": "changes"
+    },
+    {
+     "from": "枠の区切り",
+     "to": "予約の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "取り直しの区切り",
+      "区切りの表示"
+     ],
+     "to": "区切りを確かめ直す",
+     "kind": "precedes"
+    },
+    {
+     "from": "依頼を出す",
+     "to": [
+      "依頼を受ける"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "急ぎの印",
+     "to": "依頼を出す",
+     "kind": "touches",
+     "fixCount": 3
+    },
+    {
+     "from": "急ぎの印",
+     "to": "依頼を受ける",
+     "kind": "touches",
+     "fixCount": 1
+    },
+    {
+     "from": "急ぎの印",
+     "to": "急ぎの検査",
+     "kind": "precedes"
+    },
+    {
+     "from": "急ぎの印",
+     "to": "依頼を受ける",
+     "kind": "changes"
+    },
+    {
+     "from": "検査の流れ",
+     "to": "急ぎの印",
+     "kind": "startsAfter"
+    },
+    {
+     "from": "検査値を返す",
+     "to": [
+      "薬の量を見直す"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "値の単位",
+     "to": "検査値を返す",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "値の単位",
+     "to": "薬の量を見直す",
+     "kind": "touches",
+     "fixCount": 1
+    },
+    {
+     "from": "値の単位",
+     "to": "薬の見直し",
+     "kind": "precedes"
+    },
+    {
+     "from": "値の単位",
+     "to": "薬の量を見直す",
+     "kind": "changes"
+    },
+    {
+     "from": "値の単位",
+     "to": "診察の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": "単位をそろえて読む",
+     "to": "単位を確かめ直す",
+     "kind": "precedes"
+    },
+    {
+     "from": "済みを知らせる",
+     "to": [
+      "検査の点数",
+      "依頼の取り消し"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "済みの時刻",
+     "to": "済みを知らせる",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "済みの時刻",
+     "to": "検査の点数",
+     "kind": "touches",
+     "fixCount": 1
+    },
+    {
+     "from": "済みの時刻",
+     "to": "検査の後の会計",
+     "kind": "precedes"
+    },
+    {
+     "from": "済みの時刻",
+     "to": "検査の点数",
+     "kind": "changes"
+    },
+    {
+     "from": "済みの時刻",
+     "to": "検査の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "点数の作りを読む",
+      "時刻の受け取り"
+     ],
+     "to": "時刻を確かめ直す",
+     "kind": "precedes"
+    },
+    {
+     "from": "薬の番号を付ける",
+     "to": [
+      "薬の点数"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "薬の番号の桁",
+     "to": "薬の番号を付ける",
+     "kind": "touches",
+     "fixCount": 1
+    },
+    {
+     "from": "薬の番号の桁",
+     "to": "薬の点数",
+     "kind": "touches",
+     "fixCount": 3
+    },
+    {
+     "from": "薬の番号の桁",
+     "to": "薬の会計",
+     "kind": "precedes"
+    },
+    {
+     "from": "薬の番号の桁",
+     "to": "薬の番号を付ける",
+     "kind": "changes"
+    },
+    {
+     "from": "薬の番号の桁",
+     "to": "薬の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": "番号の桁をそろえる",
+     "to": "桁を確かめ直す",
+     "kind": "precedes"
+    },
+    {
+     "from": "検査の回数を渡す",
+     "to": [
+      "日ごとの集計"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "同じ日の回数",
+     "to": "検査の回数を渡す",
+     "kind": "touches",
+     "fixCount": 2
+    },
+    {
+     "from": "同じ日の回数",
+     "to": "日ごとの集計",
+     "kind": "touches",
+     "fixCount": 3
+    },
+    {
+     "from": "同じ日の回数",
+     "to": "同じ日の検査",
+     "kind": "precedes"
+    },
+    {
+     "from": "同じ日の回数",
+     "to": "検査の回数を渡す",
+     "kind": "changes"
+    },
+    {
+     "from": "会計の流れ",
+     "to": "同じ日の回数",
+     "kind": "startsAfter"
+    },
+    {
+     "from": [
+      "呼び出しの表示",
+      "検査の予約"
+     ],
+     "to": "予約の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "問診の入力",
+      "紹介状のつなぎの確かめ",
+      "記録の検索",
+      "結果の一覧"
+     ],
+     "to": "診察の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "画像の表示"
+     ],
+     "to": "検査の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "お薬手帳のつなぎの確かめ",
+      "在庫の確かめ",
+      "薬の代金"
+     ],
+     "to": "薬の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "診療費の計算のつなぎの確かめ",
+      "領収書"
+     ],
+     "to": "会計の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": "テスト",
+     "to": "切替と教育",
+     "kind": "precedes"
+    }
+   ]
+  }
+ ]
+}
