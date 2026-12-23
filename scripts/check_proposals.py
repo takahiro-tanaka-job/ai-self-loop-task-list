@@ -17,7 +17,7 @@ PROPOSALS = ROOT / "proposals"
 APPROACHES = ROOT / "approaches"
 SCREEN = re.compile(r"screen-(\d+)\.drawio\.svg")
 HEADINGS = ["狙い", "画面", "データ構造", "集計と表示の決まり", "操作", "弱い点"]
-APPROACH_HEADINGS = ["狙い", "全体の形", "フレームワーク", "パーツ群", "組み立て", "確かめたこと", "ほかの方式との違い", "弱い点"]
+APPROACH_HEADINGS = ["狙い", "全体の形", "共通ライブラリ", "パーツ群", "組み立て", "確かめたこと", "ほかの方式との違い", "弱い点"]
 # 実装コードは置かない（オーナーの依頼、2026-12-22）
 FORBIDDEN = ["src", "docs", "e2e", "package.json", "index.html"]
 # どの案の data.json にもある、説明の要らないキー
@@ -166,7 +166,7 @@ def check_folder(folder: Path, number: int, index: str) -> list[str]:
 
 
 def check_approach(folder: Path) -> list[str]:
-    """実装方式の案。md が1つだけで、フレームワーク・パーツ・テストのコードが載っていることを見る。
+    """実装方式の案。md が1つだけで、共通ライブラリ・パーツ・テストのコードが載っていることを見る。
 
     コードが動くことは scripts/try-approach.mjs で確かめる。
     """
@@ -184,7 +184,7 @@ def check_approach(folder: Path) -> list[str]:
         elif f"](specs/{spec.name})" not in text:
             errors.append(f"README.md から specs/{spec.name} へのリンクがない")
     for label, ok in {
-        "framework/ のコード": any(f.startswith("framework/") for f in files),
+        "library/ のコード": any(f.startswith("library/") for f in files),
         "parts/ のコード": any(f.startswith("parts/") for f in files),
         "テスト": any(".test." in f for f in files),
     }.items():

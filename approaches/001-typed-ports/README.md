@@ -1,15 +1,15 @@
-# 001 差し込み口の型でつなぐ
+# 001 引数と戻り値の型でつなぐ
 
 ## 狙い
 
 アプリを作る人が、**ほかのパーツを知らない小さいパーツ**だけを作り、最後に1か所でつないで1つのアプリにするための方式です。
 
-この案で確かめたいことは1つです。パーツが「受け取る口」と「出す口」だけを持ち、組み立ての1ファイルだけがそれをつなぐ形で、上位のタスクを動かせるボードまで作れるか。
+この案で確かめたいことは1つです。パーツを「引数を受け取り、値とメソッドを返す関数」か「Props を受け取る React コンポーネント」だけにし、組み立ての1ファイルだけがそれをつなぐ形で、上位のタスクを動かせるボードまで作れるか。
 
 決まりは3つだけです。
 
-1. パーツは、ほかのパーツを import しない。import してよいのは、`framework/value` と React だけ。
-2. 要るものは、全部「受け取る口」から受け取る。`localStorage` のような外の物も同じ。
+1. パーツは、ほかのパーツを import しない。import してよいのは、`library/value` と React だけ。
+2. 要るものは、全部引数か Props で受け取る。`localStorage` のような外部の物も同じ。
 3. つなぐのは `assemble.ts` だけ。
 
 ## 全体の形
@@ -18,17 +18,17 @@
 flowchart TB
   subgraph A["組み立て（assemble.ts）"]
     direction LR
-    W["どの口とどの口をつなぐか"]
+    W["どの戻り値を、どの引数・Props に渡すか"]
   end
   subgraph P["パーツ群（parts/）"]
     direction LR
-    L["見た目のないパーツ<br/>受け取る口 → 出す口 の関数"]
-    V["見た目のパーツ<br/>ふつうの React コンポーネント"]
+    L["非UI のパーツ<br/>引数 → 戻り値 の関数"]
+    V["UI のパーツ<br/>ふつうの React コンポーネント"]
   end
-  subgraph F["フレームワーク（framework/）"]
+  subgraph F["共通ライブラリ（library/）"]
     direction LR
-    VAL["value.ts<br/>変わる値"]
-    APP["app.ts<br/>置く・つなぐ・図にする"]
+    VAL["value.ts<br/>読み取り専用の値 Value"]
+    APP["app.ts<br/>登録・接続・図の出力"]
   end
   A --> P
   A --> APP
@@ -39,24 +39,24 @@ flowchart TB
 
 | 登場するもの | 形 | 知っているもの |
 | --- | --- | --- |
-| 見た目のないパーツ | `(受け取る口) => 出す口` の関数 | `Value`（変わる値）だけ |
-| 見た目のパーツ | React コンポーネント。props が受け取る口 | React だけ。フレームワークも知らない |
-| 組み立て | パーツを置いて、口をつなぐ1ファイル | 全部のパーツ |
+| 非UI のパーツ | `(引数) => 戻り値` の関数。戻り値は、値とメソッドのオブジェクト | `Value`（読み取りと購読だけができる store）だけ |
+| UI のパーツ | ふつうの React コンポーネント。Props で受け取り、操作は `onMove` のようなコールバックで知らせる | React だけ。共通ライブラリも知らない |
+| 組み立て | パーツを登録し、戻り値を別のパーツの引数や Props に渡す1ファイル | 全部のパーツ |
 
-Zustand を import するのはフレームワークだけです。パーツは、状態が Zustand で動いていることを知りません。
+Zustand を import するのは共通ライブラリだけです。パーツは、状態が Zustand で動いていることを知りません。
 
 共通の「タスク」の型も置きません。どのパーツも、自分が使う項目だけを自分のファイルに書きます。TypeScript は形が合えばつなげるので、`title` を使わない「下の件数」は `title` を知らないまま、`title` を持つタスクを受け取れます。
 
-## フレームワーク
+## 共通ライブラリ
 
 2ファイル、合わせて115行です。
 
-**`framework/value.ts`** 変わる値。Zustand の store から、読むほうと書くほうを分けたもの
+**`library/value.ts`** Zustand の store を、読み取り専用の `Value` と、更新する関数に分ける
 
 ```ts
 import { createStore, type StoreApi } from 'zustand/vanilla'
 
-/** 変わる値。中を書き換える方法は付いていない。 */
+/** 読み取り専用の store。読むことと購読だけができ、更新はできない。 */
 export type Value<T> = Pick<StoreApi<T>, 'getState' | 'getInitialState' | 'subscribe'>
 
 /** 値と、それを書き換える関数を作る。 */
@@ -65,7 +65,7 @@ export function state<T>(first: T): { value: Value<T>; set: (next: T) => void } 
   return { value: store, set: (next) => store.setState(next, true) }
 }
 
-/** ほかの値から計算する値。元が変わったときだけ計算し直す。 */
+/** ほかの値から計算する値（派生状態）。元の値が変わったときだけ再計算する。 */
 export function derive<From extends unknown[], T>(
   sources: { [I in keyof From]: Value<From[I]> },
   make: (...now: From) => T,
@@ -98,16 +98,16 @@ export function derive<From extends unknown[], T>(
 }
 ```
 
-**`framework/app.ts`** パーツを置き、口をつなぎ、つながりを記録する
+**`library/app.ts`** パーツを登録し、引数と Props に値を渡し、依存関係を記録する
 
 ```ts
 import { createElement, type ComponentType } from 'react'
 import { useStore } from 'zustand'
 import { derive, type Value } from './value'
 
-/** 線をつなぐ相手は、値そのものか、その型の「変わる値」。 */
+/** Props に渡せるのは、値そのものか、その型の Value。 */
 type Wires<Props> = { [K in keyof Props]?: Props[K] | Value<Props[K]> }
-/** 相手にない口へつないだら、型の間違いにする。 */
+/** コンポーネントにない Props を渡したら、型エラーにする。 */
 type OnlyKnown<Props, W> = { [K in Exclude<keyof W, keyof Props>]: never }
 
 const isValue = (x: unknown): x is Value<unknown> =>
@@ -130,7 +130,7 @@ export function createApp() {
   }
 
   return {
-    /** 見た目のないパーツを置く。 */
+    /** 非UI のパーツを登録する。 */
     use<Needs extends object, Gives extends object>(
       name: string,
       part: (needs: Needs) => Gives,
@@ -142,7 +142,7 @@ export function createApp() {
       return gives
     },
 
-    /** 見た目のパーツを置く。つながなかった口は、使う側が渡す props として残る。 */
+    /** UI のパーツを登録する。ここで渡さなかった Props は、使う側が渡す Props として残る。 */
     show<Props extends object, W extends Wires<Props>>(
       name: string,
       View: ComponentType<Props>,
@@ -163,7 +163,7 @@ export function createApp() {
       return Connected
     },
 
-    /** いまのつながりを、Mermaid の図にする。 */
+    /** 依存関係を、Mermaid の図にする。 */
     diagram(): string {
       const ids = new Map([...names].map((name, i) => [name, `p${i + 1}`]))
       return [
@@ -176,24 +176,24 @@ export function createApp() {
 }
 ```
 
-`use` は、パーツの関数を呼んで結果を返すだけです。後に置いたパーツは、先に置いたパーツが返した変数しか使えないので、ぐるぐる回るつなぎ方は書けません。
+`use` は、パーツの関数を呼んで結果を返すだけです。後に登録したパーツは、先に登録したパーツの戻り値しか使えないので、循環する依存は書けません。
 
-`show` は、`Value` をつないだ口には、いまの中身を渡します。値が変わればコンポーネントを描き直します。つながなかった口は props として残ります。下の組み立てでは、内側のボードの `rootId` を残し、外側のボードがカードごとに渡しています。
+`show` は、Props に `Value` を渡すと購読し、いまの値を Props に入れます。値が変わればコンポーネントを再レンダリングします。渡さなかった Props は、そのまま残ります。下の組み立てでは、内側のボードの `rootId` を残し、外側のボードがカードごとに渡しています。
 
 ## パーツ群
 
-8個です。見た目のないものが5個、見た目のものが3個。
+8個です。非UI のものが5個、UI のものが3個。
 
-| パーツ | 受け取る口 | 出す口 |
+| パーツ | 引数（UI は Props） | 戻り値 |
 | --- | --- | --- |
-| `saved-value` 覚えておく | `key` `first` `storage` | `value` `set` |
-| `move-branch` 枝を動かす | `items` `save` | `move` |
+| `saved-value` 状態の永続化 | `key` `first` `storage` | `value` `set` |
+| `move-branch` 枝を動かすアクション | `items` `save` | `move` |
 | `count-below` 下の件数を数える | `items` | `counts` |
 | `branch-rows` 枝を行に並べる | `items` `counts` | `rows` |
 | `status-columns` 状態の列に分ける | `items` `counts` | `columnsOf` |
-| `BranchList` 枝の一覧 | `rows` `pickedId` `onPick` | （見た目） |
-| `Board` 列とカード | `rootId` `columnsOf` `onMove` `Inside` | （見た目） |
-| `TwoPanes` 左右に並べる | `Left` `Right` | （見た目） |
+| `BranchList` 枝の一覧 | `rows` `pickedId` `onPick` | （UI） |
+| `Board` 列とカード | `rootId` `columnsOf` `onMove` `Inside` | （UI） |
+| `TwoPanes` 左右に並べる | `Left` `Right` | （UI） |
 
 ### 種類ごとの仕様書
 
@@ -201,18 +201,18 @@ export function createApp() {
 
 | 種類 | 役割 | 代表の仕様書 | 同じ種類のパーツ |
 | --- | --- | --- | --- |
-| 覚える | 値を持ち、閉じても残す | [saved-value](specs/saved-value.md) | （これだけ） |
-| 操作する | 決まりに沿って値を書き換える | [move-branch](specs/move-branch.md) | （これだけ） |
-| 計算する | ほかの値から、新しい値を作る | [count-below](specs/count-below.md) | `branch-rows` `status-columns` |
-| 見せる | 値を画面に出し、操作を受け付ける | [Board](specs/board.md) | `BranchList` |
-| 並べる | ほかの見た目の置き場所を決める | [TwoPanes](specs/two-panes.md) | （これだけ） |
+| 状態（永続化） | state を持ち、`localStorage` に保存する | [saved-value](specs/saved-value.md) | （これだけ） |
+| アクション | 決まりに沿って state を更新する | [move-branch](specs/move-branch.md) | （これだけ） |
+| 派生状態 | ほかの state から計算する | [count-below](specs/count-below.md) | `branch-rows` `status-columns` |
+| Presentational コンポーネント | Props を表示し、操作をコールバックで知らせる | [Board](specs/board.md) | `BranchList` |
+| レイアウトコンポーネント | 子コンポーネントの配置を決める | [TwoPanes](specs/two-panes.md) | （これだけ） |
 
-### 見た目のないパーツ
+### 非UI のパーツ
 
 **`parts/saved-value.ts`**
 
 ```ts
-import { state } from '../framework/value'
+import { state } from '../library/value'
 
 type Needs<T> = { key: string; first: T; storage: Pick<Storage, 'getItem' | 'setItem'> }
 
@@ -227,7 +227,7 @@ export function savedValue<T>({ key, first, storage }: Needs<T>) {
 **`parts/move-branch.ts`**
 
 ```ts
-import type { Value } from '../framework/value'
+import type { Value } from '../library/value'
 
 type Status = 'todo' | 'doing' | 'done'
 type Item = { id: string; parentId: string | null; status: Status }
@@ -253,7 +253,7 @@ export function moveBranch<T extends Item>({ items, save }: Needs<T>) {
 **`parts/count-below.ts`**
 
 ```ts
-import { derive, type Value } from '../framework/value'
+import { derive, type Value } from '../library/value'
 
 type Item = { id: string; parentId: string | null; status: 'todo' | 'doing' | 'done' }
 type Count = { todo: number; doing: number; done: number }
@@ -278,7 +278,7 @@ export function countBelow({ items }: { items: Value<Item[]> }) {
 **`parts/branch-rows.ts`**
 
 ```ts
-import { derive, type Value } from '../framework/value'
+import { derive, type Value } from '../library/value'
 
 type Item = { id: string; parentId: string | null; title: string }
 type Count = { todo: number; doing: number; done: number }
@@ -303,7 +303,7 @@ export function branchRows({ items, counts }: Needs) {
 **`parts/status-columns.ts`**
 
 ```ts
-import { derive, type Value } from '../framework/value'
+import { derive, type Value } from '../library/value'
 
 type Item = { id: string; parentId: string | null; title: string }
 type Count = { todo: number; doing: number; done: number }
@@ -333,7 +333,7 @@ export function statusColumns({ items, counts }: Needs) {
 }
 ```
 
-### 見た目のパーツ
+### UI のパーツ
 
 **`parts/BranchList.tsx`**
 
@@ -370,7 +370,7 @@ type Props<Id extends string> = {
   rootId: string
   columnsOf: (rootId: string) => Column<Id>[]
   onMove: (cardId: string, to: Id) => void
-  /** 上位のカードの中に出すもの。つながなければ何も出ない。 */
+  /** 上位のカードの中に出すもの。渡さなければ何も出ない。 */
   Inside?: ComponentType<{ rootId: string }>
 }
 
@@ -427,7 +427,7 @@ export function TwoPanes({ Left, Right }: { Left: ComponentType; Right: Componen
 **`assemble.ts`**
 
 ```ts
-import { createApp } from './framework/app'
+import { createApp } from './library/app'
 import { Board } from './parts/Board'
 import { BranchList } from './parts/BranchList'
 import { branchRows } from './parts/branch-rows'
@@ -443,7 +443,7 @@ type Status = Task['status']
 export function assemble(first: Task[], storage: Pick<Storage, 'getItem' | 'setItem'>) {
   const app = createApp()
 
-  // 覚えておくもの
+  // 状態
   const tasks = app.use('タスクの保存', savedValue<Task[]>, { key: 'tasks', first, storage })
   const picked = app.use('選んだ枝の保存', savedValue<string>, { key: 'picked', first: first[0]!.id, storage })
 
@@ -453,7 +453,7 @@ export function assemble(first: Task[], storage: Pick<Storage, 'getItem' | 'setI
   const { rows } = app.use('枝の行', branchRows, { items: tasks.value, counts })
   const { columnsOf } = app.use('状態の列', statusColumns, { items: tasks.value, counts })
 
-  // 見た目。同じ Board を、外側と内側の2か所で使う
+  // UI。同じ Board を、外側と内側の2か所で使う
   const Summary = app.show('サマリー', BranchList, { rows, pickedId: picked.value, onPick: picked.set })
   const Inside = app.show('内側のボード', Board<Status>, { columnsOf, onMove: move })
   const Outside = app.show('外側のボード', Board<Status>, { columnsOf, onMove: move, rootId: picked.value, Inside })
@@ -542,17 +542,17 @@ export const example: Task[] = LINES.map(([depth, title, status], i) => {
 
 `node scripts/try-approach.mjs approaches/001-typed-ports /tmp/try` で、このファイルのコードを取り出し、型の確認・下の9つのテスト・ビルドが通りました（React 19.3.1、Zustand 5.1.1、Vite 8.4.5、TypeScript 7.1.2、Vitest 5.1.2）。
 
-- **パーツは独立している。** 8個のパーツの import は、`react` と `framework/value` だけだった。
-- **つなぎ間違いは、書いた時点で分かる。** 型の違う口・つなぎ忘れ・相手にない口・残した口の渡し忘れの4つが、型の間違いになった。
+- **パーツは独立している。** 8個のパーツの import は、`react` と `library/value` だけだった。
+- **つなぎ間違いは、コンパイル時に分かる。** 引数の型の違い・引数の渡し忘れ・コンポーネントにない Props・残した Props の渡し忘れの4つが、型エラーになった。
 - **上位のタスクを動かせる。** 上位のカードを動かすと下の作業が全部動き、内側のボードで動かすと外側のカードとサマリーの件数が合った。
-- **1つだけで確かめられる。** 「下の件数」は値を1つ、`Board` は props を渡すだけで、ほかのパーツもフレームワークの `createApp` も要らなかった。
-- **React Compiler が効く。** 3つの見た目のパーツと、フレームワークがつなぐコンポーネントの、4つとも変換された。
+- **1つだけで確かめられる。** 「下の件数」は値を1つ、`Board` は props を渡すだけで、ほかのパーツも共通ライブラリの `createApp` も要らなかった。
+- **React Compiler が効く。** 3つの UI のパーツと、共通ライブラリがつなぐコンポーネントの、4つとも変換された。
 - **1,102件でも動く。** 作った例（1,102件、サマリー240行、カード56枚）を Chromium で開き、内側のカードを20回動かした。押してから次の描画までの真ん中の値は17ミリ秒、CPU を4分の1に遅くすると39ミリ秒だった。
 
 作りながら分かったこと：
 
-- タスクを書き換えるパーツは、型を `T extends Item` と書く必要があった。自分の知っている項目だけの型で受けると、保存する口に `title` のないタスクを渡すことになり、型の間違いになる。読むだけのパーツには要らない。
-- `storage` も口にしたので、テストで `localStorage` の代わりを渡すだけで済んだ。
+- タスクを書き換えるパーツは、型を `T extends Item` と書く必要があった。自分の知っている項目だけの型で受けると、`save` に `title` のないタスクを渡すことになり、型エラーになる。読むだけのパーツには要らない。
+- `storage` も引数にしたので、テストで `localStorage` のモックを渡すだけで済んだ。
 
 **`app.test.tsx`**
 
@@ -561,8 +561,8 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, expect, test, vi } from 'vitest'
 import { assemble } from './assemble'
 import { example } from './example'
-import { createApp } from './framework/app'
-import { derive, state } from './framework/value'
+import { createApp } from './library/app'
+import { derive, state } from './library/value'
 import { Board } from './parts/Board'
 import { countBelow } from './parts/count-below'
 
@@ -575,13 +575,13 @@ function memory() {
 const branch = (name: RegExp) => within(screen.getByRole('navigation')).getByRole('button', { name })
 const columnOf = (title: string) => screen.getByRole('article', { name: title }).closest('section')?.ariaLabel
 
-test('パーツは、フレームワークと React のほかを import していない', () => {
+test('パーツは、共通ライブラリと React のほかを import していない', () => {
   const files = import.meta.glob<string>('./parts/*', { query: '?raw', import: 'default', eager: true })
   const imports = Object.entries(files).flatMap(([file, text]) =>
     [...text.matchAll(/(?:from|import)\s*\(?'([^']+)'/g)].map((m) => `${file} ${m[1]}`),
   )
   expect(Object.keys(files)).toHaveLength(8)
-  expect(imports.filter((x) => !/ (react|\.\.\/framework\/value)$/.test(x))).toEqual([])
+  expect(imports.filter((x) => !/ (react|\.\.\/library\/value)$/.test(x))).toEqual([])
 })
 
 test('上位のカードを動かすと、下の作業が動き、サマリーの件数も変わる', () => {
@@ -624,7 +624,7 @@ test('計算のパーツは、値を1つ渡すだけで確かめられる', () =
   expect(countBelow({ items: items.value }).counts.getState().get('a')).toEqual({ todo: 1, doing: 0, done: 1 })
 })
 
-test('見た目のパーツは、フレームワークなしで props を渡すだけで確かめられる', () => {
+test('UI のパーツは、共通ライブラリなしで props を渡すだけで確かめられる', () => {
   const onMove = vi.fn()
   const card = { id: 'x', title: '作業', note: '', upper: false }
   const columns = [
@@ -646,21 +646,21 @@ test('同じ元から分かれた2つの値をまた合わせても、食い違�
   expect(seen).toEqual([[2, 4]])
 })
 
-test('つなぎ間違いは、型の間違いになる', () => {
+test('つなぎ間違いは、型エラーになる', () => {
   const app = createApp()
   const words = state(['a'])
-  // @ts-expect-error 作業の一覧の口に、文字の一覧はつなげない
+  // @ts-expect-error 作業の一覧の引数に、文字の一覧は渡せない
   void (() => app.use('件数', countBelow, { items: words.value }))
-  // @ts-expect-error 要る口をつないでいない
+  // @ts-expect-error 必須の引数を渡していない
   void (() => app.use('件数', countBelow, {}))
-  // @ts-expect-error 相手にない口
+  // @ts-expect-error コンポーネントにない Props
   void (() => app.show('ボード', Board<string>, { onMoved: () => {} }))
   const Open = app.show('ボード', Board<string>, { columnsOf: () => [] })
-  // @ts-expect-error つながなかった口（onMove）を渡していない
+  // @ts-expect-error 残した Props（onMove）を渡していない
   void (<Open rootId="r" />)
 })
 
-test('つながりの図が、組み立てからできる', () => {
+test('依存関係の図が、組み立てからできる', () => {
   const text = assemble(example, memory()).diagram()
   expect(text).toContain('-->|Inside|')
 })
@@ -670,26 +670,28 @@ test('つながりの図が、組み立てからできる', () => {
 
 | 方式 | パーツが知っているもの | この案との違い |
 | --- | --- | --- |
-| 1つの store を、みんなが直接読む | store の形の全部 | パーツを別のアプリへ持って行くと、store も付いてくる。この案は、口さえ合えばつなげる |
-| ふつうの React（親が props で渡す） | 自分の props だけ | 見た目のパーツは同じ。この案は、状態・計算・保存も同じ「口」でそろえ、親ではなく1か所でつなぐ |
+| 1つの store を、みんなが直接読む | store の形の全部 | パーツを別のアプリへ持って行くと、store も付いてくる。この案は、型さえ合えばつなげる |
+| ふつうの React（親が props で渡す） | 自分の props だけ | UI のパーツは同じ。この案は、状態・計算・保存も「引数と戻り値」の関数にそろえ、親コンポーネントではなく1か所でつなぐ |
 | Module Federation などのマイクロフロントエンド | 読み込む相手の名前 | 別々にビルドして公開するための仕組み。この案は、1つのビルドの中でパーツを小さくする |
 
-正直に言うと、`use` がなくても、パーツの関数を順に呼べば同じアプリは作れます。フレームワークが足しているのは、変わる値を見た目のパーツの props へ届けること、つなぎ間違いを型で止めること、つながりの図を出すことの3つです。
+正直に言うと、`use` がなくても、パーツの関数を順に呼べば同じアプリは作れます。共通ライブラリが足しているのは、`Value` を購読して UI のパーツの Props に渡すこと、つなぎ間違いを型で止めること、依存関係の図を出すことの3つです。
 
 ## 弱い点とオーナーの指摘
 
 弱い点：
 
-- **1件動かすと、一覧の全部を配り直す。** 「下の件数」から先は毎回全件を計算し直す。1,102件では間に合ったが、件数に比例して重くなる見込み。→ A-003（#239）で試す。
+- **1件動かすと、全件を再計算し、UI も再レンダリングする。** 「下の件数」から先は毎回全件を計算し直す。1,102件では間に合ったが、件数に比例して重くなる見込み。→ A-003（#239）で試す。
 - **入れ子の深さが、組み立てで決まる。** いまは外側と内側の2段。もう1段見せるには `assemble.ts` に1行足す。枝ごとに違う深さまでは開けない。→ A-004（#240）で試す。
-- **パーツを足すたびに、組み立てを直す。** パーツが増えると `assemble.ts` が長くなる。→ A-002（#238）で、線を引かない方式と比べる。
+- **パーツを足すたびに、組み立てを直す。** パーツが増えると `assemble.ts` が長くなる。→ A-002（#238）で、依存を明示しない方式と比べる。
 - 同じ形の型（件数の `Count` など）を、使うパーツがそれぞれ書いている。独立の代わりに、項目名を変えるときは全部を直す。
-- 図に出るのは、パーツが出した物を別のパーツへ渡した線だけ。`localStorage` のような外の物は出ない。受け取った物をそのまま出すパーツがあると、元のパーツの名前が消える。
-- 途中でパーツを外す方法がない。`saved-value` は、アプリを閉じるまで値を見続ける。
-- 保存先がいっぱいで書けないと、値は変わるのに画面が古いまま残る（[saved-value の仕様書](specs/saved-value.md)を書くときに見つけた）。
+- 図に出るのは、パーツの戻り値を別のパーツへ渡した線だけ。`localStorage` のような外部の物は出ない。引数をそのまま返すパーツがあると、元のパーツの名前が消える。
+- 途中でパーツを外す方法がない。`saved-value` は、アプリを閉じるまでstore を購読し続ける。
+- `setItem` が失敗する（容量不足など）と、state は変わるのに再レンダリングされない（[saved-value の仕様書](specs/saved-value.md)を書くときに見つけた）。
 - 保存したデータが壊れていたり、形が古かったりすると開けない。
 - 例のアプリは、方式を確かめるための小さいもの。カードはボタンで動かし、ドラッグはできない。
 
 オーナーの指摘：
 
+- 2026-12-23：「受け取る口」「出す口」は分かりづらい。読む人は React のプロなので、React で使われている表現にする。→ どの案も、引数・戻り値・Props・コールバック・派生状態など、React と TypeScript の用語に直した。案の名前も「差し込み口の型でつなぐ」から変えた（フォルダ名はそのまま）。
+- 2026-12-23：「フレームワーク」という呼び名を改める。→ どの案も「共通ライブラリ・パーツ群・組み立て」と呼ぶようにした。
 - 2026-12-23：種類別に、代表的なパーツ1つの仕様書を md で個別に作る。→ `specs/` に5つ作った。

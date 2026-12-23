@@ -2,14 +2,14 @@
 
 ## 狙い
 
-アプリを作る人が、1,000件を超えるタスクでも、**動かした所だけを描き直すパーツ**を作れるようにするための方式です。
+アプリを作る人が、1,000件を超えるタスクでも、**動かした所だけを再レンダリングするパーツ**を作れるようにするための方式です。
 
-この案で確かめたいことは1つです。パーツどうしは線も出来事も持たず、真ん中に置いた「タスクの表」の、読みたい項目と書きたい項目だけを宣言する形にすると、描き直しの範囲とパーツの独立がどうなるか。[001](../001-typed-ports/README.md) と [002](../002-event-stream/README.md) は、タスクが1件変わると一覧の全部を配り直していました。
+この案で確かめたいことは1つです。パーツどうしは引数の受け渡しもイベントも使わず、真ん中に置いた「タスクの表」の、読みたい項目と書きたい項目だけを宣言する形にすると、再レンダリングの範囲とパーツの独立がどうなるか。[001](../001-typed-ports/README.md) と [002](../002-event-stream/README.md) は、タスクが1件変わると全件を再計算し、UI も再レンダリングしていました。
 
 決まりは3つだけです。
 
-1. パーツは、ほかのパーツを import しない。import してよいのは、`framework/table` と React だけ。
-2. パーツは、使う項目の名前と型だけを自分のファイルに書く。その項目を誰が作り、誰が書くかは知らない。
+1. パーツは、ほかのパーツを import しない。import してよいのは、`library/table` と React だけ。
+2. パーツは、使う項目の名前と型だけを自分のファイルに書く。どのパーツがその項目を作り、書くかは知らない。
 3. ほかの項目から計算できるもの（件数・上位の状態・ボードの列）も、表の項目として足す。
 
 結果を先に書くと、**下の作業を1件動かす速さは、11,020件で 001・002 の3倍あまりになりました。上位をまとめて動かす速さはあまり変わらず、開くときと枝を選ぶときは遅くなりました**（[確かめたこと](#確かめたこと)）。
@@ -29,45 +29,45 @@ flowchart LR
     F["はじめからある項目<br/>parentId / title / status / picked"]
     G["足した項目<br/>count / state / columns"]
   end
-  subgraph V["見た目のパーツ"]
+  subgraph V["UI のパーツ"]
     direction TB
     B["ボード"]
     M["枝の一覧"]
   end
   L <-->|読む・足す| T
-  T -->|要るマスだけ読む| V
+  T -->|要るセルだけ読む| V
   B -->|state に書く| T
   M -->|picked に書く| T
-  T <-->|書かれたマスだけ| D["保存のパーツ"]
+  T <-->|書かれたセルだけ| D["保存のパーツ"]
 ```
 
 | 登場するもの | 形 | 知っているもの |
 | --- | --- | --- |
 | 計算するパーツ | 表を受け取り、1行分の計算（と、書かれたときの書き方）を返す関数 | 自分が使う項目の名前と型だけ |
-| 見た目のパーツ | 表を props で受け取る、ふつうの React コンポーネント | 同上。マスは `useCell` で読む |
-| 保存のパーツ | 1マスを読む・書く関数の組 | 表の中身は知らない |
-| 組み立て | 表に項目を足し、画面に見た目のパーツを置く | 全部のパーツ |
+| UI のパーツ | 表を Props で受け取る、ふつうの React コンポーネント | 同上。セルは `useCell` で読む |
+| 保存のパーツ | 1セルを読む・書く関数の組 | 表の中身は知らない |
+| 組み立て | 表に項目を足し、画面に UI のパーツを置く | 全部のパーツ |
 
-表の「マス」は、1つのタスクの1つの項目です。計算するマスは、計算の途中で読んだマスを覚えていて、そのどれかが変わったときだけ計算し直します。
+表の「セル」は、1つのタスクの1つの項目です。計算するセルは、計算の途中で読んだセルを依存先として記録し、そのどれかが変わったときだけ再計算します（signals や computed と呼ばれる仕組みと同じです）。
 
 **「動かす」という命令はありません。** ボードは、上位のカードの `state` に「終わった」と書くだけです。`state` を足したパーツが、それを下の作業の `status` へ書き直します。
 
-## フレームワーク
+## 共通ライブラリ
 
 2ファイル、合わせて168行です。001（115行）、002（126行）より長くなりました。
 
-**`framework/cell.ts`** 表の1マス。読んだマスを覚え、変わったものだけを計算し直す
+**`library/cell.ts`** 表の1セル。依存先を自動で記録し、変わったものだけを再計算する
 
 ```ts
 import { shallow } from 'zustand/vanilla/shallow'
 import { createStore, type StoreApi } from 'zustand/vanilla'
 
-/** 表の1マス。make があれば、ほかのマスから計算する。 */
+/** 表の1セル。make があれば、ほかのセルから計算する。 */
 export type Cell<T> = {
   value: T
   make?: () => T
   save?: (now: T) => void
-  /** 画面が読んだマスにだけ作る。 */
+  /** 画面が読んだセルにだけ作る。 */
   store?: StoreApi<T>
   from: Set<Cell<any>>
   users: Set<Cell<any>>
@@ -85,7 +85,7 @@ const blank = () => ({ from: new Set<Cell<any>>(), users: new Set<Cell<any>>(), 
 export const written = <T>(value: T, save: (now: T) => void): Cell<T> => ({ ...blank(), value, save, stale: false })
 export const computed = <T>(make: () => T): Cell<T> => ({ ...blank(), value: undefined as T, make, stale: true })
 
-/** 古くなったマスを計算し直す。読んだマスがどれも変わっていなければ、計算しない。 */
+/** 古くなったセルを再計算する。読んだセルがどれも変わっていなければ、計算しない。 */
 function refresh<T>(cell: Cell<T>) {
   if (!cell.stale || !cell.make) return
   const changed = (used: Cell<any>) => (refresh(used), used.changedAt > cell.madeAt)
@@ -108,7 +108,7 @@ function refresh<T>(cell: Cell<T>) {
   cell.stale = false
 }
 
-/** マスを読む。計算の途中なら、どのマスを読んだかを覚える。 */
+/** セルを読む。計算の途中なら、どのセルを読んだかを依存先として記録する。 */
 export function read<T>(cell: Cell<T>): T {
   refresh(cell)
   if (reader) {
@@ -156,14 +156,14 @@ export function together(work: () => void) {
 }
 ```
 
-**`framework/table.ts`** マスを項目ごとにまとめ、パーツに見せる形にする
+**`library/table.ts`** セルを項目ごとにまとめ、パーツに見せる形にする
 
 ```ts
 import { useStore } from 'zustand'
 import type { StoreApi } from 'zustand/vanilla'
 import { computed, read, storeOf, together, write, written, type Cell } from './cell'
 
-/** 読める項目。行の id を渡すと、その行のマスだけを読む。 */
+/** 読める項目。行の id を渡すと、その行のセルだけを読む。 */
 export type Column<T, Key = string> = { get: (key: Key) => T; store: (key: Key) => StoreApi<T> }
 /** 書ける項目。 */
 export type Open<T> = Column<T> & { set: (id: string, value: T) => void }
@@ -228,16 +228,16 @@ export function createTable<Row extends { id: string }>(first: Row[], keep: Keep
   return tableOf(Object.fromEntries(sources) as Sources)
 }
 
-/** 1マスを読み、そのマスが変わったときだけ描き直す。 */
+/** 1セルを読み、そのセルが変わったときだけ再レンダリングする。 */
 export function useCell<T, Key>(column: Column<T, Key>, key: Key): T {
   return useStore(column.store(key))
 }
 ```
 
-- **読んだだけで、つながる。** `count` の計算が `status` のマスを読めば、そのマスが変わったときに計算し直します。どのマスを読むかを、別に書く必要はありません。
-- **計算しても同じ値なら、そこで止まる。** 件数が変わっても `state` が「進行中」のままなら、その上位が入っている列は計算し直しません。
+- **読んだだけで、依存関係になる。** `count` の計算が `status` のセルを読めば、そのセルが変わったときに再計算します。どのセルを読むかを、別に書く必要はありません。
+- **計算しても同じ値なら、そこで止まる。** 件数が変わっても `state` が「進行中」のままなら、その上位が入っている列は再計算しません。
 - **1回の書き込みは、まとめて届ける。** 上位の `state` に書いて下の作業が100件変わっても、画面と保存先に届くのは、全部書き終わってからです。
-- **画面が読むマスは、Zustand の store になる。** `useCell` は、1マス分の store を Zustand の `useStore` で読みます。
+- **画面が読むセルは、Zustand の store になる。** `useCell` は、1セル分の store を Zustand の `useStore` で読みます。
 
 パーツが宣言するのは、項目の3つの型です。
 
@@ -256,18 +256,18 @@ export function useCell<T, Key>(column: Column<T, Key>, key: Key): T {
 | `count-below` 下の件数を数える | `parentId` `status` | 項目 `count` を足す |
 | `branch-state` 上位にもある状態 | `parentId` `status` `count` | 項目 `state` を足す。書かれたら `status` に書く |
 | `status-columns` 状態の列に分ける | `parentId` `state` | 項目 `columns` を足す |
-| `saved-cells` 覚えておく | （書かれたマス） | なし |
+| `saved-cells` 状態の永続化 | （書かれたセル） | なし |
 | `BranchList` 枝の一覧 | `parentId` `title` `count` `picked` | `picked` に書く |
 | `Board` 列とカード | `parentId` `title` `count` `state` `columns` `picked` | `state` に書く |
 
 足す項目の名前は、パーツではなく組み立てが決めます。
 
-### 見た目のないパーツ
+### 非UI のパーツ
 
 **`parts/count-below.ts`**
 
 ```ts
-import type { Column, Source } from '../framework/table'
+import type { Column, Source } from '../library/table'
 
 type Status = 'todo' | 'doing' | 'done'
 type Count = { todo: number; doing: number; done: number }
@@ -289,7 +289,7 @@ export function countBelow({ parentId, status }: Needs, own: (id: string) => Cou
 **`parts/branch-state.ts`**
 
 ```ts
-import type { Column, Open, Source } from '../framework/table'
+import type { Column, Open, Source } from '../library/table'
 
 type Status = 'todo' | 'doing' | 'done'
 type Count = { todo: number; doing: number; done: number }
@@ -318,7 +318,7 @@ export function branchState({ parentId, status, count }: Needs) {
 **`parts/status-columns.ts`**
 
 ```ts
-import type { Column, Source } from '../framework/table'
+import type { Column, Source } from '../library/table'
 
 type Status = 'todo' | 'doing' | 'done'
 type Needs = { parentId: Source<string | null>; state: Column<Status> }
@@ -340,7 +340,7 @@ export function statusColumns({ parentId, state }: Needs) {
 ```ts
 type Needs = { key: string; storage: Pick<Storage, 'getItem' | 'setItem'> }
 
-/** 書かれたマスだけを、1マスずつ覚えておく。 */
+/** 書かれたセルだけを、1セルずつ保存する。 */
 export function savedCells({ key, storage }: Needs) {
   const place = (name: string, id: string) => `${key}/${name}/${id}`
   return {
@@ -353,12 +353,12 @@ export function savedCells({ key, storage }: Needs) {
 }
 ```
 
-### 見た目のパーツ
+### UI のパーツ
 
 **`parts/BranchList.tsx`**
 
 ```tsx
-import { useCell, type Column, type Source } from '../framework/table'
+import { useCell, type Column, type Source } from '../library/table'
 
 type Needs = {
   parentId: Source<string | null>
@@ -409,7 +409,7 @@ export function BranchList({ table }: { table: Needs }) {
 
 ```tsx
 import { memo } from 'react'
-import { useCell, type Column, type Open, type Source } from '../framework/table'
+import { useCell, type Column, type Open, type Source } from '../library/table'
 
 type Status = 'todo' | 'doing' | 'done'
 type Needs = {
@@ -421,7 +421,7 @@ type Needs = {
   picked: Source<boolean>
 }
 
-/** 同じ列のほかのカードが動いても描き直さないように、memo で包む。 */
+/** 同じ列のほかのカードが動いても再レンダリングしないように、memo で包む。 */
 const Card = memo(function Card({ table, id, levels }: { table: Needs; id: string; levels: number }) {
   const title = useCell(table.title, id)
   const { todo, doing, done } = useCell(table.count, id)
@@ -474,7 +474,7 @@ export function Board({ table, levels }: { table: Needs; levels: number }) {
 **`assemble.tsx`**
 
 ```tsx
-import { createTable } from './framework/table'
+import { createTable } from './library/table'
 import { Board } from './parts/Board'
 import { BranchList } from './parts/BranchList'
 import { branchState } from './parts/branch-state'
@@ -503,7 +503,7 @@ export function assemble(first: Task[], storage: Pick<Storage, 'getItem' | 'setI
 }
 ```
 
-`add` は、そこまでに足した項目しかパーツに渡しません。`count` より先に `state` を足すと、型の間違いになります。
+`add` は、そこまでに足した項目しかパーツに渡しません。`count` より先に `state` を足すと、型エラーになります。
 
 選んだ枝も、別の場所には置かず、表の `picked` という項目にしました。
 
@@ -572,19 +572,19 @@ export const example: Task[] = LINES.map(([depth, title, status], i) => {
 
 ### そのほか
 
-- **描き直すのは、変わった作業とその上位だけ。** 「入力の確認」を「これから」に動かすと、描き直したのは5行（動かした枝、その下で変わった作業2件、上位の2件）だけだった。
-- **ただし、上位のカードが列を移ると、その中は作り直しになる。** 内側のカードを動かして、外側のカードの状態も変わったときは、となりの内側のカードも描き直した。
-- **React Compiler だけでは足りなかった。** 見た目のコンポーネントは6つとも変換されたが、列のカードの並びが変わると、動いていないカードも描き直した。カードを React の `memo` で包むと止まった。
-- **パーツは独立している。** 6種類のパーツの import は、`react` と `framework/table` だけだった。
-- **合わないパーツは、型の間違いになる。** まだない項目を読む・型が違う・同じ名前の項目を2回足す・計算する項目に書く・合わない値を書く、の5つを確かめた。
+- **再レンダリングするのは、変わった作業とその上位だけ。** 「入力の確認」を「これから」に動かすと、再レンダリングしたのは5行（動かした枝、その下で変わった作業2件、上位の2件）だけだった。
+- **ただし、上位のカードが列を移ると、その中は再マウントされる。** 内側のカードを動かして、外側のカードの状態も変わったときは、となりの内側のカードも再レンダリングした。
+- **React Compiler だけでは足りなかった。** UI のコンポーネントは6つとも変換されたが、列のカードの並びが変わると、動いていないカードも再レンダリングした。カードを React の `memo` で包むと止まった。
+- **パーツは独立している。** 6種類のパーツの import は、`react` と `library/table` だけだった。
+- **合わないパーツは、型エラーになる。** まだない項目を読む・型が違う・同じ名前の項目を2回足す・計算する項目に書く・合わない値を書く、の5つを確かめた。
 - **間に入る変更は、001 と同じくらい楽だった。** 動かす前に「動かしますか」と確かめるパーツを、`state` を読んで別の項目 `asked` を足す形で作った。前からあるファイルで直したのは、組み立ての +4 −2 だけ（001 も +4 −2、002 は前からあるパーツも直した）。断ると、画面も保存も変わらなかった。
 - **サマリーを外すのは、組み立ての2行だけ。** 残りの型の確認が通った。
-- **保存も、書いたマスだけになった。** 枝を選んで作業を1件動かすと、`localStorage` に増えたのは3つ（選びを外した行・選んだ行・動かした作業）だった。Chromium で開き直しても、選んだ枝と件数が残っていた。
+- **保存も、書いたセルだけになった。** 枝を選んで作業を1件動かすと、`localStorage` に増えたのは3つ（選びを外した行・選んだ行・動かした作業）だった。Chromium で開き直しても、選んだ枝と件数が残っていた。
 
 作りながら分かったこと：
 
 - 命令をなくせたのは、`state` を「読むと下から決まり、書くと下へ届く」項目にできたから。001 の「枝を動かす」と「状態を決める」が、1つのパーツにまとまった。
-- 選んだ枝を項目にすると、枝の一覧で描き直すのは、選びを外した行と選んだ行だけで済む見込み（数えてはいない）。そのかわり「選べるのは1つだけ」を、書く側のパーツが守ることになった。
+- 選んだ枝を項目にすると、枝の一覧で再レンダリングするのは、選びを外した行と選んだ行だけで済む見込み（数えてはいない）。そのかわり「選べるのは1つだけ」を、書く側のパーツが守ることになった。
 
 **`app.test.tsx`**
 
@@ -593,14 +593,14 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, expect, test, vi } from 'vitest'
 import { assemble } from './assemble'
 import { example } from './example'
-import { computed, read, storeOf, together, write, written } from './framework/cell'
-import * as table from './framework/table'
-import { createTable, type Column, type Open } from './framework/table'
+import { computed, read, storeOf, together, write, written } from './library/cell'
+import * as table from './library/table'
+import { createTable, type Column, type Open } from './library/table'
 import { branchState } from './parts/branch-state'
 import { countBelow } from './parts/count-below'
 
 // 画面のどのパーツが、どの行の項目を読み直したかを数える
-vi.mock('./framework/table', { spy: true })
+vi.mock('./library/table', { spy: true })
 afterEach(cleanup)
 
 function memory() {
@@ -612,13 +612,13 @@ const columnOf = (title: string) => screen.getByRole('article', { name: title })
 const idOf = (title: string) => example.find((t) => t.title === title)!.id
 const titleOf = (id: unknown) => example.find((t) => t.id === id)?.title
 
-test('パーツは、フレームワークと React のほかを import していない', () => {
+test('パーツは、共通ライブラリと React のほかを import していない', () => {
   const files = import.meta.glob<string>('./parts/*', { query: '?raw', import: 'default', eager: true })
   const imports = Object.entries(files).flatMap(([file, text]) =>
     [...text.matchAll(/(?:from|import)\s*\(?'([^']+)'/g)].map((m) => `${file} ${m[1]}`),
   )
   expect(Object.keys(files)).toHaveLength(6)
-  expect(imports.filter((x) => !/ (react|\.\.\/framework\/table)$/.test(x))).toEqual([])
+  expect(imports.filter((x) => !/ (react|\.\.\/library\/table)$/.test(x))).toEqual([])
 })
 
 test('上位のカードを動かすと、下の作業が動き、サマリーの件数も変わる', () => {
@@ -645,7 +645,7 @@ test('上位を進行中にしても、済んだ作業は戻らない', () => {
   expect(table.count.get(idOf('受注の受付'))).toEqual({ todo: 0, doing: 2, done: 2 })
 })
 
-test('選んだ枝にボードが絞られ、作り直しても残っている。保存するのは書いたマスだけ', () => {
+test('選んだ枝にボードが絞られ、作り直しても残っている。保存するのは書いたセルだけ', () => {
   const storage = memory()
   const first = assemble(example, storage)
   render(<first.Screen />)
@@ -662,7 +662,7 @@ test('選んだ枝にボードが絞られ、作り直しても残っている�
   expect(screen.queryByRole('article', { name: '古いデータの移行' })).toBeNull()
 })
 
-test('動かしたとき、描き直すのは、変わった作業とその上位だけ', () => {
+test('動かしたとき、再レンダリングするのは、変わった作業とその上位だけ', () => {
   const { Screen } = assemble(example, memory())
   render(<Screen />)
   const useCell = vi.mocked(table.useCell)
@@ -674,7 +674,7 @@ test('動かしたとき、描き直すのは、変わった作業とその上�
   expect(drawnBy('入力の確認をこれからへ')).toEqual(
     ['受注システムの入れ替え', '受注の受付', '入力の確認', '必須の項目', '在庫との照合'].sort(),
   )
-  // 上位のカードが列を移ると、その中のボードは作り直される
+  // 上位のカードが列を移ると、その中のボードは再マウントされる
   expect(drawnBy('受注の移行を進行中へ')).toEqual(
     ['受注システムの入れ替え', '古いデータの移行', '受注の移行', '取引先の移行'].sort(),
   )
@@ -690,7 +690,7 @@ test('計算のパーツは、小さい表を1つ作るだけで確かめられ�
   expect(columns.count.get('a')).toEqual({ todo: 1, doing: 0, done: 1 })
 })
 
-test('続けて書いても、届くのは最後の値が1回だけ。変わらない計算の先は、計算し直さない', () => {
+test('続けて書いても、届くのは最後の値が1回だけ。変わらない計算の先は、再計算しない', () => {
   const n = written(1, () => {})
   const odd = computed(() => read(n) % 2)
   const label = vi.fn(() => (read(odd) ? '奇数' : '偶数'))
@@ -709,7 +709,7 @@ test('続けて書いても、届くのは最後の値が1回だけ。変わら�
   expect(seen.mock.calls).toEqual([['偶数', '奇数']])
 })
 
-test('表に合わないパーツは、型の間違いになる', () => {
+test('表に合わないパーツは、型エラーになる', () => {
   const { columns, add } = createTable(example, { load: (_name, _id, first) => first, save: () => {} })
   // @ts-expect-error 表に count がまだない
   void (() => add('state', branchState))
@@ -729,8 +729,8 @@ test('表に合わないパーツは、型の間違いになる', () => {
 
 | 方式 | パーツが知っているもの | この案との違い |
 | --- | --- | --- |
-| [001 差し込み口の型でつなぐ](../001-typed-ports/README.md) | 自分の口だけ | 001 は一覧をまるごと口に流す。口の名前はパーツごとに自由で、組み立てが合わせる。この案は、項目の名前を全部のパーツでそろえる代わりに、線を引かず、マスの単位で届く |
-| [002 出来事を流してつなぐ](../002-event-stream/README.md) | 出来事の名前 | 002 は「起きたこと」を流す。この案にあるのは「いまの値」だけで、何が起きたかは残らない |
+| [001 引数と戻り値の型でつなぐ](../001-typed-ports/README.md) | 自分の引数・Props と戻り値だけ | 001 は一覧をまるごと引数で渡す。引数の名前はパーツごとに自由で、組み立てが合わせる。この案は、項目の名前を全部のパーツでそろえる代わりに、つなぐ記述が要らず、セルの単位で届く |
+| [002 イベントでつなぐ](../002-event-stream/README.md) | イベントの名前 | 002 は「起きたこと」をイベントで発行する。この案にあるのは「いまの値」だけで、何が起きたかは残らない |
 | 1つの store を、みんなが直接読む | store の形の全部 | この案のパーツは、使う項目だけを宣言するので、その項目がある別の表にもそのまま置ける。計算した値も、はじめからある値と同じに読める |
 | 表計算ソフト | セルの場所 | 考え方は近い。この案は、場所ではなく項目の名前と行の id で読む |
 
@@ -740,16 +740,18 @@ test('表に合わないパーツは、型の間違いになる', () => {
 
 弱い点：
 
-- **行が増えたり減ったりしない。** 表の行は、開いたときに決まる。タスクを足す・消すパーツは、いまのフレームワークでは作れない。→ A-006（#245）で試す。
+- **行が増えたり減ったりしない。** 表の行は、開いたときに決まる。タスクを足す・消すパーツは、いまの共通ライブラリでは作れない。→ A-006（#245）で試す。
 - **「何が起きたか」が残らない。** 002 で足した「動かした記録」は、この案では作っていない。表には作業の行しかなく、順番のある記録の置き場所がないため、表をもう1つ置くなどの工夫が要る見込み。
 - **開くときと、枝を選ぶときは遅くなった。** 枝の一覧が、下に何もない作業の分もコンポーネントを作る（何も描かない）。これが主な理由という見込みで、確かめてはいない。
-- **項目の名前が、みんなの約束になる。** `count` の意味や形を変えると、読むパーツを全部直す。001 のように、組み立てで口の名前を合わせることはできない。
-- **誰が書いたかを、たどりにくい。** `status` に書けるパーツは、いくつでも置ける。どれが書いたかは、名前で検索しないと分からない。001・002 にあった、つながりの図を出す機能もない。
-- **フレームワークが難しい。** 読んだマスを覚えて計算し直す `cell.ts` は、001・002 のどのコードよりも読みにくい。間違えると、古い値が残る。
+- **項目の名前が、全部のパーツの共通の約束になる。** `count` の意味や形を変えると、読むパーツを全部直す。001 のように、組み立てで引数の名前を合わせることはできない。
+- **誰が書いたかを、たどりにくい。** `status` に書けるパーツは、いくつでも置ける。どれが書いたかは、名前で検索しないと分からない。001・002 にあった、依存関係の図を出す機能もない。
+- **共通ライブラリが難しい。** 依存先を記録して再計算する `cell.ts` は、001・002 のどのコードよりも読みにくい。間違えると、古い値が残る。
 - **「選べるのは1つだけ」を、表は守らない。** 別のパーツも `picked` に書くと、2つ選ばれることがある。
-- **一度読んだマスは、消えない。** 画面から外れた後も、変わるたびに計算し直す。→ A-006（#245）で試す。
-- `memo` を付け忘れても間違いは出ず、描き直しが増えるだけ。
-- 書いたマスだけを保存するので、残りは元のデータに頼る。元のデータの id が変わると、保存した分が別の作業に付くことがある。
-- 見た目のパーツも、フレームワークの `useCell` を使う。001 では、ふつうの props だけで済んだ。
+- **一度読んだセルは、消えない。** 画面から外れた後も、変わるたびに再計算する。→ A-006（#245）で試す。
+- `memo` を付け忘れても間違いは出ず、再レンダリングが増えるだけ。
+- 書いたセルだけを保存するので、残りは元のデータに頼る。元のデータの id が変わると、保存した分が別の作業に付くことがある。
+- UI のパーツも、共通ライブラリの `useCell` を使う。001 では、ふつうの props だけで済んだ。
 
-オーナーの指摘：まだない。
+オーナーの指摘：
+
+- 2026-12-23：呼び名と用語を、001 と同じように React で使われている表現に直す。→ 直した。
