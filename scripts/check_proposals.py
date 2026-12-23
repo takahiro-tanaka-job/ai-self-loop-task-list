@@ -171,12 +171,18 @@ def check_approach(folder: Path) -> list[str]:
     コードが動くことは scripts/try-approach.mjs で確かめる。
     """
     found = {p.name for p in folder.iterdir()}
-    errors = [f"決まっていないファイルがある: {name}" for name in sorted(found - {"README.md"})]
+    errors = [f"決まっていないファイルがある: {name}" for name in sorted(found - {"README.md", "specs"})]
     if "README.md" not in found:
         return errors + ["README.md がない"]
     errors += check_readme(folder / "README.md", APPROACH_HEADINGS)
     text = (folder / "README.md").read_text(encoding="utf-8")
     files = re.findall(r"^\*\*`([^`\n]+\.tsx?)`\*\*[^\n]*\n+```tsx?\n", text, re.M)
+    # パーツの仕様書（なくてもよい）
+    for spec in sorted((folder / "specs").glob("*")):
+        if spec.suffix != ".md":
+            errors.append(f"決まっていないファイルがある: specs/{spec.name}")
+        elif f"](specs/{spec.name})" not in text:
+            errors.append(f"README.md から specs/{spec.name} へのリンクがない")
     for label, ok in {
         "framework/ のコード": any(f.startswith("framework/") for f in files),
         "parts/ のコード": any(f.startswith("parts/") for f in files),
