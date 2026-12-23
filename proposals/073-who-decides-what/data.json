@@ -1,0 +1,1000 @@
+{
+ "examples": [
+  {
+   "name": "階層を分ける前。週の始め",
+   "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+   "wayCases": [
+    {
+     "name": "全部を上位の集まりで",
+     "top": [
+      "前の住所の書き方",
+      "転入の受付の締め時間",
+      "転出をさかのぼる日数",
+      "転出の控えの中身",
+      "名前に使う文字の範囲",
+      "届出の写しを残す年数",
+      "世帯を分けるときの番号",
+      "世帯主が空のときの扱い",
+      "載せる項目の並び",
+      "手数料をなしにする人",
+      "印影の大きさ",
+      "登録をやめるきっかけ",
+      "古い戸籍を画像で出すか",
+      "続柄の書き方",
+      "分けて納める回数",
+      "申告の締め日",
+      "土地の分け方",
+      "共有の持ち主の並び",
+      "建て替えの始まりの日",
+      "口座の引き落とし日",
+      "払いすぎを返す順",
+      "催促を送る日",
+      "納付書の大きさ",
+      "子の年の数え方",
+      "保育の点数の付け方",
+      "認定の期限の延ばし方",
+      "調べる人の分け方",
+      "所得の段の分け方",
+      "払い先の変え方",
+      "手当が重なるとき",
+      "今の様子を聞く月",
+      "受付番号の付け方",
+      "本人を確かめる書類",
+      "予約の枠の長さ",
+      "お金の受け取り方",
+      "領収の書き方"
+     ],
+     "upper": [],
+     "returns": false,
+     "meetings": [
+      ["手当が重なるとき", "土地の分け方", "受付番号の付け方", "領収の書き方"],
+      ["古い戸籍を画像で出すか", "世帯を分けるときの番号", "分けて納める回数", "所得の段の分け方"],
+      ["印影の大きさ", "認定の期限の延ばし方", "名前に使う文字の範囲", "予約の枠の長さ"],
+      ["載せる項目の並び", "催促を送る日", "子の年の数え方", "口座の引き落とし日"],
+      ["転出をさかのぼる日数", "前の住所の書き方", "共有の持ち主の並び", "本人を確かめる書類"],
+      ["世帯主が空のときの扱い", "続柄の書き方", "お金の受け取り方", "今の様子を聞く月"],
+      ["払い先の変え方", "申告の締め日", "届出の写しを残す年数", "手数料をなしにする人"],
+      ["納付書の大きさ", "登録をやめるきっかけ", "転出の控えの中身", "調べる人の分け方"],
+      ["払いすぎを返す順", "保育の点数の付け方", "転入の受付の締め時間", "建て替えの始まりの日"]
+     ],
+     "mismatches": 0,
+     "otherUpper": 0,
+     "redo": 0,
+     "makingEnds": [
+      {"task": "届出の製造", "week": 10},
+      {"task": "証明の製造", "week": 9},
+      {"task": "税の製造", "week": 10},
+      {"task": "福祉の製造", "week": 10},
+      {"task": "窓口の製造", "week": 8}
+     ],
+     "testEnd": 14
+    },
+    {
+     "name": "上位のタスクごとに任せる",
+     "top": [],
+     "upper": [
+      "前の住所の書き方",
+      "転入の受付の締め時間",
+      "転出をさかのぼる日数",
+      "転出の控えの中身",
+      "名前に使う文字の範囲",
+      "届出の写しを残す年数",
+      "世帯を分けるときの番号",
+      "世帯主が空のときの扱い",
+      "載せる項目の並び",
+      "手数料をなしにする人",
+      "印影の大きさ",
+      "登録をやめるきっかけ",
+      "古い戸籍を画像で出すか",
+      "続柄の書き方",
+      "分けて納める回数",
+      "申告の締め日",
+      "土地の分け方",
+      "共有の持ち主の並び",
+      "建て替えの始まりの日",
+      "口座の引き落とし日",
+      "払いすぎを返す順",
+      "催促を送る日",
+      "納付書の大きさ",
+      "子の年の数え方",
+      "保育の点数の付け方",
+      "認定の期限の延ばし方",
+      "調べる人の分け方",
+      "所得の段の分け方",
+      "払い先の変え方",
+      "手当が重なるとき",
+      "今の様子を聞く月",
+      "受付番号の付け方",
+      "本人を確かめる書類",
+      "予約の枠の長さ",
+      "お金の受け取り方",
+      "領収の書き方"
+     ],
+     "returns": false,
+     "meetings": [],
+     "mismatches": 11,
+     "otherUpper": 11,
+     "redo": 57,
+     "makingEnds": [
+      {"task": "届出の製造", "week": 6},
+      {"task": "証明の製造", "week": 7},
+      {"task": "税の製造", "week": 7},
+      {"task": "福祉の製造", "week": 7},
+      {"task": "窓口の製造", "week": 8}
+     ],
+     "testEnd": 12
+    },
+    {
+     "name": "全部を枝に任せる",
+     "top": [],
+     "upper": [],
+     "returns": false,
+     "meetings": [],
+     "mismatches": 20,
+     "otherUpper": 11,
+     "redo": 79,
+     "makingEnds": [
+      {"task": "届出の製造", "week": 7},
+      {"task": "証明の製造", "week": 8},
+      {"task": "税の製造", "week": 8},
+      {"task": "福祉の製造", "week": 8},
+      {"task": "窓口の製造", "week": 9}
+     ],
+     "testEnd": 13
+    },
+    {
+     "name": "大きい所だけ上位の集まり",
+     "top": ["前の住所の書き方", "名前に使う文字の範囲", "世帯を分けるときの番号", "古い戸籍を画像で出すか", "土地の分け方", "口座の引き落とし日", "払いすぎを返す順", "保育の点数の付け方", "所得の段の分け方", "お金の受け取り方"],
+     "upper": [],
+     "returns": false,
+     "meetings": [["土地の分け方", "古い戸籍を画像で出すか", "世帯を分けるときの番号", "所得の段の分け方"], ["名前に使う文字の範囲", "口座の引き落とし日", "前の住所の書き方", "お金の受け取り方"], ["払いすぎを返す順", "保育の点数の付け方"]],
+     "mismatches": 13,
+     "otherUpper": 5,
+     "redo": 45,
+     "makingEnds": [
+      {"task": "届出の製造", "week": 6},
+      {"task": "証明の製造", "week": 7},
+      {"task": "税の製造", "week": 7},
+      {"task": "福祉の製造", "week": 7},
+      {"task": "窓口の製造", "week": 8}
+     ],
+     "testEnd": 12
+    },
+    {
+     "name": "響く範囲で分ける",
+     "top": ["前の住所の書き方", "名前に使う文字の範囲", "手数料をなしにする人", "口座の引き落とし日", "所得の段の分け方", "受付番号の付け方", "本人を確かめる書類", "お金の受け取り方"],
+     "upper": ["世帯を分けるときの番号", "世帯主が空のときの扱い", "登録をやめるきっかけ", "続柄の書き方", "分けて納める回数", "払いすぎを返す順", "子の年の数え方", "払い先の変え方", "手当が重なるとき", "領収の書き方"],
+     "returns": false,
+     "meetings": [["受付番号の付け方", "所得の段の分け方", "名前に使う文字の範囲", "口座の引き落とし日"], ["前の住所の書き方", "本人を確かめる書類", "お金の受け取り方", "手数料をなしにする人"]],
+     "mismatches": 3,
+     "otherUpper": 3,
+     "redo": 22,
+     "makingEnds": [
+      {"task": "届出の製造", "week": 6},
+      {"task": "証明の製造", "week": 6},
+      {"task": "税の製造", "week": 7},
+      {"task": "福祉の製造", "week": 7},
+      {"task": "窓口の製造", "week": 8}
+     ],
+     "testEnd": 12
+    },
+    {
+     "name": "使われている7つも上位へ",
+     "top": [
+      "前の住所の書き方",
+      "転出をさかのぼる日数",
+      "名前に使う文字の範囲",
+      "世帯を分けるときの番号",
+      "載せる項目の並び",
+      "手数料をなしにする人",
+      "続柄の書き方",
+      "口座の引き落とし日",
+      "納付書の大きさ",
+      "認定の期限の延ばし方",
+      "所得の段の分け方",
+      "今の様子を聞く月",
+      "受付番号の付け方",
+      "本人を確かめる書類",
+      "お金の受け取り方"
+     ],
+     "upper": ["世帯主が空のときの扱い", "登録をやめるきっかけ", "分けて納める回数", "払いすぎを返す順", "子の年の数え方", "払い先の変え方", "手当が重なるとき", "領収の書き方"],
+     "returns": false,
+     "meetings": [
+      ["受付番号の付け方", "世帯を分けるときの番号", "所得の段の分け方", "認定の期限の延ばし方"],
+      ["名前に使う文字の範囲", "載せる項目の並び", "口座の引き落とし日", "転出をさかのぼる日数"],
+      ["前の住所の書き方", "本人を確かめる書類", "続柄の書き方", "お金の受け取り方"],
+      ["今の様子を聞く月", "手数料をなしにする人", "納付書の大きさ"]
+     ],
+     "mismatches": 0,
+     "otherUpper": 0,
+     "redo": 0,
+     "makingEnds": [
+      {"task": "届出の製造", "week": 6},
+      {"task": "証明の製造", "week": 6},
+      {"task": "税の製造", "week": 6},
+      {"task": "福祉の製造", "week": 6},
+      {"task": "窓口の製造", "week": 6}
+     ],
+     "testEnd": 10
+    },
+    {
+     "name": "分けて、広がれば戻す",
+     "top": ["前の住所の書き方", "名前に使う文字の範囲", "手数料をなしにする人", "口座の引き落とし日", "所得の段の分け方", "受付番号の付け方", "本人を確かめる書類", "お金の受け取り方"],
+     "upper": ["世帯を分けるときの番号", "世帯主が空のときの扱い", "登録をやめるきっかけ", "続柄の書き方", "分けて納める回数", "払いすぎを返す順", "子の年の数え方", "払い先の変え方", "手当が重なるとき", "領収の書き方"],
+     "returns": true,
+     "meetings": [
+      ["受付番号の付け方", "所得の段の分け方", "名前に使う文字の範囲", "口座の引き落とし日"],
+      ["世帯を分けるときの番号", "転出をさかのぼる日数", "前の住所の書き方", "本人を確かめる書類"],
+      ["お金の受け取り方", "手数料をなしにする人", "納付書の大きさ"]
+     ],
+     "mismatches": 0,
+     "otherUpper": 0,
+     "redo": 0,
+     "makingEnds": [
+      {"task": "届出の製造", "week": 6},
+      {"task": "証明の製造", "week": 6},
+      {"task": "税の製造", "week": 6},
+      {"task": "福祉の製造", "week": 6},
+      {"task": "窓口の製造", "week": 6}
+     ],
+     "testEnd": 10,
+     "chosen": true
+    }
+   ],
+   "sizeCases": [
+    {
+     "name": "全部を上位の集まりで",
+     "ends": [{"perMeeting": 2, "testEnd": 23}, {"perMeeting": 3, "testEnd": 17}, {"perMeeting": 4, "testEnd": 14}, {"perMeeting": 6, "testEnd": 11}]
+    },
+    {
+     "name": "大きい所だけ上位の集まり",
+     "ends": [{"perMeeting": 2, "testEnd": 12}, {"perMeeting": 3, "testEnd": 12}, {"perMeeting": 4, "testEnd": 12}, {"perMeeting": 6, "testEnd": 12}]
+    },
+    {
+     "name": "使われている7つも上位へ",
+     "ends": [{"perMeeting": 2, "testEnd": 13}, {"perMeeting": 3, "testEnd": 10}, {"perMeeting": 4, "testEnd": 10}, {"perMeeting": 6, "testEnd": 10}]
+    },
+    {
+     "name": "分けて、広がれば戻す",
+     "ends": [{"perMeeting": 2, "testEnd": 11}, {"perMeeting": 3, "testEnd": 10}, {"perMeeting": 4, "testEnd": 10}, {"perMeeting": 6, "testEnd": 10}]
+    }
+   ],
+   "useCases": [
+    {"decision": "転出をさかのぼる日数", "result": "14日より前も受ける", "widens": true, "testEndIfMissed": 11},
+    {"decision": "世帯を分けるときの番号", "result": "枝番を付ける", "widens": true, "testEndIfMissed": 11},
+    {"decision": "載せる項目の並び", "result": "並びだけ変わる", "widens": false},
+    {"decision": "続柄の書き方", "result": "言い方は同じ", "widens": false},
+    {"decision": "納付書の大きさ", "result": "横に長くする", "widens": true, "testEndIfMissed": 12},
+    {"decision": "認定の期限の延ばし方", "result": "延ばす月だけ変わる", "widens": false},
+    {"decision": "今の様子を聞く月", "result": "聞く月だけ変わる", "widens": false}
+   ],
+   "allCases": [
+    {"name": "見張らない", "late": 126, "worst": 3, "topMin": 8, "topMax": 8, "meetingsMin": 2, "meetingsMax": 2},
+    {"name": "7つとも先に上位へ", "late": 0, "worst": 0, "topMin": 15, "topMax": 15, "meetingsMin": 4, "meetingsMax": 4},
+    {"name": "広がれば戻す", "late": 0, "worst": 0, "topMin": 8, "topMax": 15, "meetingsMin": 2, "meetingsMax": 4}
+   ],
+   "tasks": [
+    {
+     "title": "開発の全体",
+     "perMeeting": 4,
+     "counts": {"total": 1104, "done": 641, "doing": 0, "ready": 127, "waiting": 336},
+     "children": [
+      {"title": "要件定義", "counts": {"total": 66, "done": 66, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "設計", "counts": {"total": 152, "done": 152, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "届出の製造",
+       "perWeek": 10,
+       "perMeeting": 3,
+       "counts": {"total": 147, "done": 85, "doing": 0, "ready": 27, "waiting": 35},
+       "children": [
+        {
+         "title": "引っ越し",
+         "perMeeting": 2,
+         "counts": {"total": 72, "done": 40, "doing": 0, "ready": 11, "waiting": 21},
+         "children": [
+          {
+           "title": "転入",
+           "counts": {"total": 42, "done": 22, "doing": 0, "ready": 9, "waiting": 11},
+           "children": [
+            {"title": "前の住所の書き方", "status": "todo"},
+            {"title": "転入の受付の締め時間", "status": "todo"},
+            {"title": "転入の画面を直す", "turn": 1, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+            {"title": "受付番号を出す", "turn": 2, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "同じ世帯に入れる", "turn": 4, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "前の住所を入れる", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+            {"title": "受付の時間で止める", "turn": 15, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
+           ]
+          },
+          {
+           "title": "転出",
+           "counts": {"total": 30, "done": 18, "doing": 0, "ready": 2, "waiting": 10},
+           "children": [
+            {"title": "転出をさかのぼる日数", "status": "todo"},
+            {"title": "転出の控えの中身", "status": "todo"},
+            {"title": "転出の日を直す", "turn": 7, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "代わりの人を確かめる", "turn": 9, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "残る人を移す", "turn": 12, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "控えを刷る", "turn": 14, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+           ]
+          }
+         ]
+        },
+        {
+         "title": "出生と婚姻",
+         "perMeeting": 2,
+         "counts": {"total": 39, "done": 24, "doing": 0, "ready": 8, "waiting": 7},
+         "children": [
+          {"title": "名前に使う文字の範囲", "status": "todo"},
+          {"title": "届出の写しを残す年数", "status": "todo"},
+          {"title": "名前の文字をそろえる", "turn": 5, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+          {"title": "婚姻の画面を直す", "turn": 6, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+          {"title": "写しをしまう", "turn": 13, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
+         ]
+        },
+        {
+         "title": "世帯",
+         "perMeeting": 2,
+         "counts": {"total": 36, "done": 21, "doing": 0, "ready": 8, "waiting": 7},
+         "children": [
+          {"title": "世帯を分けるときの番号", "status": "todo"},
+          {"title": "世帯主が空のときの扱い", "status": "todo"},
+          {"title": "世帯の変わりを渡す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "世帯を分ける", "turn": 3, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+          {"title": "世帯主を決める", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "世帯の一覧を足す", "turn": 11, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "証明の製造",
+       "perWeek": 9,
+       "perMeeting": 3,
+       "counts": {"total": 138, "done": 80, "doing": 0, "ready": 23, "waiting": 35},
+       "children": [
+        {
+         "title": "住民票",
+         "perMeeting": 2,
+         "counts": {"total": 57, "done": 34, "doing": 0, "ready": 8, "waiting": 15},
+         "children": [
+          {"title": "載せる項目の並び", "status": "todo"},
+          {"title": "手数料をなしにする人", "status": "todo"},
+          {"title": "写しの画面を直す", "turn": 1, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+          {"title": "受付番号で呼ぶ", "turn": 2, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "並びを変える", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "住所の欄を直す", "turn": 8, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "続柄をそろえる", "turn": 12, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "転出の人を外す", "turn": 14, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "手数料を計算する", "turn": 15, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+         ]
+        },
+        {
+         "title": "印鑑",
+         "perMeeting": 2,
+         "counts": {"total": 32, "done": 17, "doing": 0, "ready": 7, "waiting": 8},
+         "children": [
+          {"title": "印影の大きさ", "status": "todo"},
+          {"title": "登録をやめるきっかけ", "status": "todo"},
+          {"title": "印影を読み込む", "turn": 4, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "印鑑の画面を直す", "turn": 6, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+          {"title": "登録の前に確かめる", "turn": 9, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "登録を消す", "turn": 13, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+         ]
+        },
+        {
+         "title": "戸籍",
+         "perMeeting": 2,
+         "counts": {"total": 49, "done": 29, "doing": 0, "ready": 8, "waiting": 12},
+         "children": [
+          {"title": "古い戸籍を画像で出すか", "status": "todo"},
+          {"title": "続柄の書き方", "status": "todo"},
+          {"title": "画像で出す", "turn": 3, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+          {"title": "戸籍の文字を直す", "turn": 7, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+          {"title": "続柄を出す", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "戸籍の一覧を足す", "turn": 11, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "税の製造",
+       "perWeek": 12,
+       "perMeeting": 3,
+       "counts": {"total": 195, "done": 117, "doing": 0, "ready": 32, "waiting": 46},
+       "children": [
+        {
+         "title": "住民税",
+         "perMeeting": 2,
+         "counts": {"total": 60, "done": 38, "doing": 0, "ready": 10, "waiting": 12},
+         "children": [
+          {"title": "分けて納める回数", "status": "todo"},
+          {"title": "申告の締め日", "status": "todo"},
+          {"title": "住んでいた日を数える", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "税の画面を直す", "turn": 1, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+          {"title": "回数を分ける", "turn": 3, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "所得を渡す", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "送り先を直す", "turn": 9, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "締め日で止める", "turn": 14, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "返す額を出す", "turn": 17, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
+         ]
+        },
+        {
+         "title": "固定資産",
+         "perMeeting": 2,
+         "counts": {"total": 76, "done": 52, "doing": 0, "ready": 10, "waiting": 14},
+         "children": [
+          {
+           "title": "土地",
+           "counts": {"total": 39, "done": 29, "doing": 0, "ready": 2, "waiting": 8},
+           "children": [
+            {"title": "土地の分け方", "status": "todo"},
+            {"title": "共有の持ち主の並び", "status": "todo"},
+            {"title": "土地を分ける", "turn": 2, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "持ち主を並べる", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+           ]
+          },
+          {
+           "title": "家屋",
+           "counts": {"total": 37, "done": 23, "doing": 0, "ready": 8, "waiting": 6},
+           "children": [
+            {"title": "建て替えの始まりの日", "status": "todo"},
+            {"title": "家屋の画面を直す", "turn": 7, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+            {"title": "持ち主を合わせる", "turn": 11, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "建て替えを入れる", "turn": 18, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+           ]
+          }
+         ]
+        },
+        {
+         "title": "納付",
+         "perMeeting": 2,
+         "counts": {"total": 59, "done": 27, "doing": 0, "ready": 12, "waiting": 20},
+         "children": [
+          {"title": "口座の引き落とし日", "status": "todo"},
+          {"title": "払いすぎを返す順", "status": "todo"},
+          {"title": "催促を送る日", "status": "todo"},
+          {"title": "納付書の大きさ", "status": "todo"},
+          {"title": "納付書を分ける", "turn": 4, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "催促を送る", "turn": 6, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "引き落としを頼む", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+          {"title": "入金を合わせる", "turn": 12, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "納付の一覧を足す", "turn": 13, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+          {"title": "納付書を刷る", "turn": 15, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "払いすぎを返す", "turn": 16, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "福祉の製造",
+       "perWeek": 11,
+       "perMeeting": 3,
+       "counts": {"total": 165, "done": 95, "doing": 0, "ready": 29, "waiting": 41},
+       "children": [
+        {
+         "title": "子ども",
+         "perMeeting": 2,
+         "counts": {"total": 51, "done": 30, "doing": 0, "ready": 9, "waiting": 12},
+         "children": [
+          {"title": "子の年の数え方", "status": "todo"},
+          {"title": "保育の点数の付け方", "status": "todo"},
+          {"title": "親子を確かめる", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "保育の画面を直す", "turn": 1, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+          {"title": "子の手当を合わせる", "turn": 3, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "年を数える", "turn": 7, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "子の名前を直す", "turn": 9, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "点数を付ける", "turn": 17, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}}
+         ]
+        },
+        {
+         "title": "介護",
+         "perMeeting": 2,
+         "counts": {"total": 69, "done": 41, "doing": 0, "ready": 11, "waiting": 17},
+         "children": [
+          {
+           "title": "認定",
+           "counts": {"total": 33, "done": 18, "doing": 0, "ready": 9, "waiting": 6},
+           "children": [
+            {"title": "認定の期限の延ばし方", "status": "todo"},
+            {"title": "調べる人の分け方", "status": "todo"},
+            {"title": "期限を延ばす", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "認定の画面を直す", "turn": 6, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+            {"title": "調べる人を決める", "turn": 16, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+           ]
+          },
+          {
+           "title": "給付",
+           "counts": {"total": 36, "done": 23, "doing": 0, "ready": 2, "waiting": 11},
+           "children": [
+            {"title": "所得の段の分け方", "status": "todo"},
+            {"title": "払い先の変え方", "status": "todo"},
+            {"title": "段を計算する", "turn": 4, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "保険料を引く", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "払い先を変える", "turn": 13, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+           ]
+          }
+         ]
+        },
+        {
+         "title": "手当",
+         "perMeeting": 2,
+         "counts": {"total": 45, "done": 24, "doing": 0, "ready": 9, "waiting": 12},
+         "children": [
+          {"title": "手当が重なるとき", "status": "todo"},
+          {"title": "今の様子を聞く月", "status": "todo"},
+          {"title": "世帯の所得をまとめる", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "重なりを止める", "turn": 2, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "年で止める", "turn": 8, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "手当の一覧を足す", "turn": 11, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+          {"title": "今の様子を聞く", "turn": 12, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "払い先を合わせる", "turn": 14, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "証明を省く", "turn": 15, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "窓口の製造",
+       "perWeek": 6,
+       "perMeeting": 3,
+       "counts": {"total": 85, "done": 46, "doing": 0, "ready": 16, "waiting": 23},
+       "children": [
+        {
+         "title": "受付",
+         "perMeeting": 2,
+         "counts": {"total": 34, "done": 19, "doing": 0, "ready": 7, "waiting": 8},
+         "children": [
+          {"title": "受付番号の付け方", "status": "todo"},
+          {"title": "本人を確かめる書類", "status": "todo"},
+          {"title": "証明を渡す画面", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "呼び出しの画面を直す", "turn": 1, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+          {"title": "領収を渡す", "turn": 3, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "番号を付ける", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "書類を確かめる", "turn": 9, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+         ]
+        },
+        {
+         "title": "予約",
+         "perMeeting": 2,
+         "counts": {"total": 21, "done": 11, "doing": 0, "ready": 7, "waiting": 3},
+         "children": [
+          {"title": "予約の枠の長さ", "status": "todo"},
+          {"title": "調べる日の予約", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "枠を作る", "turn": 4, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "予約の画面を直す", "turn": 6, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "支払い",
+         "perMeeting": 2,
+         "counts": {"total": 30, "done": 16, "doing": 0, "ready": 2, "waiting": 12},
+         "children": [
+          {"title": "お金の受け取り方", "status": "todo"},
+          {"title": "領収の書き方", "status": "todo"},
+          {"title": "納付書を読み取る", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "領収を刷る", "turn": 2, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "引き落としを受ける", "turn": 7, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "受け取り方を足す", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+          {"title": "手数料を受け取る", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+         ]
+        }
+       ]
+      },
+      {"title": "結合テスト", "perWeek": 30, "counts": {"total": 120, "done": 0, "doing": 0, "ready": 0, "waiting": 120}},
+      {"title": "切替と教育", "counts": {"total": 36, "done": 0, "doing": 0, "ready": 0, "waiting": 36}}
+     ]
+    }
+   ],
+   "links": [
+    {"kind": "changes", "from": "前の住所の書き方", "to": ["前の住所を入れる", "住所の欄を直す", "送り先を直す"]},
+    {"kind": "changes", "from": "転入の受付の締め時間", "to": ["受付の時間で止める"]},
+    {"kind": "changes", "from": "転出をさかのぼる日数", "to": ["転出の日を直す"]},
+    {"kind": "changes", "from": "転出の控えの中身", "to": ["控えを刷る"]},
+    {"kind": "changes", "from": "名前に使う文字の範囲", "to": ["名前の文字をそろえる", "戸籍の文字を直す", "子の名前を直す"]},
+    {"kind": "changes", "from": "届出の写しを残す年数", "to": ["写しをしまう"]},
+    {"kind": "changes", "from": "世帯を分けるときの番号", "to": ["世帯を分ける", "同じ世帯に入れる"]},
+    {"kind": "changes", "from": "世帯主が空のときの扱い", "to": ["世帯主を決める", "残る人を移す"]},
+    {"kind": "changes", "from": "載せる項目の並び", "to": ["並びを変える"]},
+    {"kind": "changes", "from": "手数料をなしにする人", "to": ["手数料を計算する", "手数料を受け取る", "証明を省く"]},
+    {"kind": "changes", "from": "印影の大きさ", "to": ["印影を読み込む"]},
+    {"kind": "changes", "from": "登録をやめるきっかけ", "to": ["登録を消す", "転出の人を外す"]},
+    {"kind": "changes", "from": "古い戸籍を画像で出すか", "to": ["画像で出す"]},
+    {"kind": "changes", "from": "続柄の書き方", "to": ["続柄を出す", "続柄をそろえる"]},
+    {"kind": "changes", "from": "分けて納める回数", "to": ["回数を分ける", "納付書を分ける"]},
+    {"kind": "changes", "from": "申告の締め日", "to": ["締め日で止める"]},
+    {"kind": "changes", "from": "土地の分け方", "to": ["土地を分ける"]},
+    {"kind": "changes", "from": "共有の持ち主の並び", "to": ["持ち主を並べる", "持ち主を合わせる"]},
+    {"kind": "changes", "from": "建て替えの始まりの日", "to": ["建て替えを入れる"]},
+    {"kind": "changes", "from": "口座の引き落とし日", "to": ["引き落としを頼む", "保険料を引く", "引き落としを受ける"]},
+    {"kind": "changes", "from": "払いすぎを返す順", "to": ["払いすぎを返す", "返す額を出す"]},
+    {"kind": "changes", "from": "催促を送る日", "to": ["催促を送る"]},
+    {"kind": "changes", "from": "納付書の大きさ", "to": ["納付書を刷る"]},
+    {"kind": "changes", "from": "子の年の数え方", "to": ["年を数える", "年で止める"]},
+    {"kind": "changes", "from": "保育の点数の付け方", "to": ["点数を付ける"]},
+    {"kind": "changes", "from": "認定の期限の延ばし方", "to": ["期限を延ばす"]},
+    {"kind": "changes", "from": "調べる人の分け方", "to": ["調べる人を決める"]},
+    {"kind": "changes", "from": "所得の段の分け方", "to": ["段を計算する", "所得を渡す"]},
+    {"kind": "changes", "from": "払い先の変え方", "to": ["払い先を変える", "払い先を合わせる"]},
+    {"kind": "changes", "from": "手当が重なるとき", "to": ["重なりを止める", "子の手当を合わせる"]},
+    {"kind": "changes", "from": "今の様子を聞く月", "to": ["今の様子を聞く"]},
+    {"kind": "changes", "from": "受付番号の付け方", "to": ["番号を付ける", "受付番号を出す", "受付番号で呼ぶ"]},
+    {"kind": "changes", "from": "本人を確かめる書類", "to": ["書類を確かめる", "登録の前に確かめる", "代わりの人を確かめる"]},
+    {"kind": "changes", "from": "予約の枠の長さ", "to": ["枠を作る"]},
+    {"kind": "changes", "from": "お金の受け取り方", "to": ["受け取り方を足す", "入金を合わせる"]},
+    {"kind": "changes", "from": "領収の書き方", "to": ["領収を刷る", "領収を渡す"]},
+    {"kind": "uses", "from": "住んでいた日を数える", "to": "転出の日を直す"},
+    {"kind": "uses", "from": "世帯の所得をまとめる", "to": "世帯を分ける"},
+    {"kind": "uses", "from": "証明を渡す画面", "to": "並びを変える"},
+    {"kind": "uses", "from": "親子を確かめる", "to": "続柄を出す"},
+    {"kind": "uses", "from": "納付書を読み取る", "to": "納付書を刷る"},
+    {"kind": "uses", "from": "調べる日の予約", "to": "期限を延ばす"},
+    {"kind": "uses", "from": "世帯の変わりを渡す", "to": "今の様子を聞く"},
+    {"kind": "precedes", "from": ["届出の製造", "証明の製造", "税の製造", "福祉の製造", "窓口の製造"], "to": "結合テスト"},
+    {"kind": "precedes", "from": "結合テスト", "to": "切替と教育"}
+   ]
+  },
+  {
+   "name": "分けてから1週後",
+   "screens": ["screen-5.drawio.svg"],
+   "tasks": [
+    {
+     "title": "開発の全体",
+     "perMeeting": 4,
+     "counts": {"total": 1104, "done": 716, "doing": 5, "ready": 178, "waiting": 205},
+     "children": [
+      {"title": "要件定義", "counts": {"total": 66, "done": 66, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "設計", "counts": {"total": 152, "done": 152, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "届出の製造",
+       "perWeek": 10,
+       "perMeeting": 3,
+       "counts": {"total": 147, "done": 99, "doing": 1, "ready": 29, "waiting": 18},
+       "children": [
+        {
+         "title": "引っ越し",
+         "perMeeting": 2,
+         "counts": {"total": 72, "done": 48, "doing": 1, "ready": 9, "waiting": 14},
+         "children": [
+          {
+           "title": "転入",
+           "counts": {"total": 42, "done": 29, "doing": 1, "ready": 3, "waiting": 9},
+           "children": [
+            {"title": "前の住所の書き方", "decider": "開発の全体", "status": "todo"},
+            {"title": "転入の受付の締め時間", "decider": "引っ越し", "status": "todo"},
+            {"title": "転入の画面を直す", "turn": 1, "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "受付番号を出す", "turn": 2, "counts": {"total": 2, "done": 0, "doing": 1, "ready": 1, "waiting": 0}},
+            {"title": "同じ世帯に入れる", "turn": 4, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "前の住所を入れる", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+            {"title": "受付の時間で止める", "turn": 15, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
+           ]
+          },
+          {
+           "title": "転出",
+           "counts": {"total": 30, "done": 19, "doing": 0, "ready": 6, "waiting": 5},
+           "children": [
+            {"title": "転出をさかのぼる日数", "decider": "開発の全体", "status": "todo"},
+            {"title": "転出の控えの中身", "decider": "引っ越し", "status": "done"},
+            {"title": "転出の日を直す", "turn": 7, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "代わりの人を確かめる", "turn": 9, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "残る人を移す", "turn": 12, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+            {"title": "控えを刷る", "turn": 14, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}}
+           ]
+          }
+         ]
+        },
+        {
+         "title": "出生と婚姻",
+         "perMeeting": 2,
+         "counts": {"total": 39, "done": 29, "doing": 0, "ready": 10, "waiting": 0},
+         "children": [
+          {"title": "名前に使う文字の範囲", "decider": "開発の全体", "status": "done"},
+          {"title": "届出の写しを残す年数", "decider": "出生と婚姻", "status": "done"},
+          {"title": "名前の文字をそろえる", "turn": 5, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+          {"title": "婚姻の画面を直す", "turn": 6, "counts": {"total": 6, "done": 3, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "写しをしまう", "turn": 13, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "世帯",
+         "perMeeting": 2,
+         "counts": {"total": 36, "done": 22, "doing": 0, "ready": 10, "waiting": 4},
+         "children": [
+          {"title": "世帯を分けるときの番号", "decider": "開発の全体", "status": "todo"},
+          {"title": "世帯主が空のときの扱い", "decider": "届出の製造", "status": "done"},
+          {"title": "世帯の変わりを渡す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "世帯を分ける", "turn": 3, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+          {"title": "世帯主を決める", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "世帯の一覧を足す", "turn": 11, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "証明の製造",
+       "perWeek": 9,
+       "perMeeting": 3,
+       "counts": {"total": 138, "done": 94, "doing": 1, "ready": 35, "waiting": 8},
+       "children": [
+        {
+         "title": "住民票",
+         "perMeeting": 2,
+         "counts": {"total": 57, "done": 41, "doing": 1, "ready": 9, "waiting": 6},
+         "children": [
+          {"title": "載せる項目の並び", "decider": "住民票", "status": "done"},
+          {"title": "手数料をなしにする人", "decider": "開発の全体", "status": "todo"},
+          {"title": "写しの画面を直す", "turn": 1, "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "受付番号で呼ぶ", "turn": 2, "counts": {"total": 2, "done": 0, "doing": 1, "ready": 1, "waiting": 0}},
+          {"title": "並びを変える", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "住所の欄を直す", "turn": 8, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "続柄をそろえる", "turn": 12, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "転出の人を外す", "turn": 14, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "手数料を計算する", "turn": 15, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+         ]
+        },
+        {
+         "title": "印鑑",
+         "perMeeting": 2,
+         "counts": {"total": 32, "done": 22, "doing": 0, "ready": 8, "waiting": 2},
+         "children": [
+          {"title": "印影の大きさ", "decider": "印鑑", "status": "done"},
+          {"title": "登録をやめるきっかけ", "decider": "証明の製造", "status": "done"},
+          {"title": "印影を読み込む", "turn": 4, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "印鑑の画面を直す", "turn": 6, "counts": {"total": 5, "done": 3, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "登録の前に確かめる", "turn": 9, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "登録を消す", "turn": 13, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "戸籍",
+         "perMeeting": 2,
+         "counts": {"total": 49, "done": 31, "doing": 0, "ready": 18, "waiting": 0},
+         "children": [
+          {"title": "古い戸籍を画像で出すか", "decider": "戸籍", "status": "done"},
+          {"title": "続柄の書き方", "decider": "証明の製造", "status": "done"},
+          {"title": "画像で出す", "turn": 3, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+          {"title": "戸籍の文字を直す", "turn": 7, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}},
+          {"title": "続柄を出す", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "戸籍の一覧を足す", "turn": 11, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "税の製造",
+       "perWeek": 12,
+       "perMeeting": 3,
+       "counts": {"total": 195, "done": 136, "doing": 1, "ready": 47, "waiting": 11},
+       "children": [
+        {
+         "title": "住民税",
+         "perMeeting": 2,
+         "counts": {"total": 60, "done": 48, "doing": 0, "ready": 10, "waiting": 2},
+         "children": [
+          {"title": "分けて納める回数", "decider": "税の製造", "status": "done"},
+          {"title": "申告の締め日", "decider": "住民税", "status": "done"},
+          {"title": "住んでいた日を数える", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "税の画面を直す", "turn": 1, "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "回数を分ける", "turn": 3, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "所得を渡す", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "送り先を直す", "turn": 9, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+          {"title": "締め日で止める", "turn": 14, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "返す額を出す", "turn": 17, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "固定資産",
+         "perMeeting": 2,
+         "counts": {"total": 76, "done": 58, "doing": 1, "ready": 14, "waiting": 3},
+         "children": [
+          {
+           "title": "土地",
+           "counts": {"total": 39, "done": 31, "doing": 1, "ready": 7, "waiting": 0},
+           "children": [
+            {"title": "土地の分け方", "decider": "固定資産", "status": "done"},
+            {"title": "共有の持ち主の並び", "decider": "固定資産", "status": "done"},
+            {"title": "土地を分ける", "turn": 2, "counts": {"total": 5, "done": 0, "doing": 1, "ready": 4, "waiting": 0}},
+            {"title": "持ち主を並べる", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}}
+           ]
+          },
+          {
+           "title": "家屋",
+           "counts": {"total": 37, "done": 27, "doing": 0, "ready": 7, "waiting": 3},
+           "children": [
+            {"title": "建て替えの始まりの日", "decider": "固定資産", "status": "todo"},
+            {"title": "家屋の画面を直す", "turn": 7, "counts": {"total": 7, "done": 4, "doing": 0, "ready": 3, "waiting": 0}},
+            {"title": "持ち主を合わせる", "turn": 11, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+            {"title": "建て替えを入れる", "turn": 18, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+           ]
+          }
+         ]
+        },
+        {
+         "title": "納付",
+         "perMeeting": 2,
+         "counts": {"total": 59, "done": 30, "doing": 0, "ready": 23, "waiting": 6},
+         "children": [
+          {"title": "口座の引き落とし日", "decider": "開発の全体", "status": "done"},
+          {"title": "払いすぎを返す順", "decider": "税の製造", "status": "done"},
+          {"title": "催促を送る日", "decider": "納付", "status": "done"},
+          {"title": "納付書の大きさ", "decider": "開発の全体", "status": "todo"},
+          {"title": "納付書を分ける", "turn": 4, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "催促を送る", "turn": 6, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "引き落としを頼む", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}},
+          {"title": "入金を合わせる", "turn": 12, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "納付の一覧を足す", "turn": 13, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+          {"title": "納付書を刷る", "turn": 15, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+          {"title": "払いすぎを返す", "turn": 16, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "福祉の製造",
+       "perWeek": 11,
+       "perMeeting": 3,
+       "counts": {"total": 165, "done": 114, "doing": 1, "ready": 48, "waiting": 2},
+       "children": [
+        {
+         "title": "子ども",
+         "perMeeting": 2,
+         "counts": {"total": 51, "done": 39, "doing": 0, "ready": 12, "waiting": 0},
+         "children": [
+          {"title": "子の年の数え方", "decider": "福祉の製造", "status": "done"},
+          {"title": "保育の点数の付け方", "decider": "子ども", "status": "done"},
+          {"title": "親子を確かめる", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "保育の画面を直す", "turn": 1, "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "子の手当を合わせる", "turn": 3, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "年を数える", "turn": 7, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "子の名前を直す", "turn": 9, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "点数を付ける", "turn": 17, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "介護",
+         "perMeeting": 2,
+         "counts": {"total": 69, "done": 49, "doing": 0, "ready": 20, "waiting": 0},
+         "children": [
+          {
+           "title": "認定",
+           "counts": {"total": 33, "done": 24, "doing": 0, "ready": 9, "waiting": 0},
+           "children": [
+            {"title": "認定の期限の延ばし方", "decider": "介護", "status": "done"},
+            {"title": "調べる人の分け方", "decider": "介護", "status": "done"},
+            {"title": "期限を延ばす", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+            {"title": "認定の画面を直す", "turn": 6, "counts": {"total": 7, "done": 4, "doing": 0, "ready": 3, "waiting": 0}},
+            {"title": "調べる人を決める", "turn": 16, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}}
+           ]
+          },
+          {
+           "title": "給付",
+           "counts": {"total": 36, "done": 25, "doing": 0, "ready": 11, "waiting": 0},
+           "children": [
+            {"title": "所得の段の分け方", "decider": "開発の全体", "status": "done"},
+            {"title": "払い先の変え方", "decider": "福祉の製造", "status": "done"},
+            {"title": "段を計算する", "turn": 4, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+            {"title": "保険料を引く", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+            {"title": "払い先を変える", "turn": 13, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}}
+           ]
+          }
+         ]
+        },
+        {
+         "title": "手当",
+         "perMeeting": 2,
+         "counts": {"total": 45, "done": 26, "doing": 1, "ready": 16, "waiting": 2},
+         "children": [
+          {"title": "手当が重なるとき", "decider": "福祉の製造", "status": "done"},
+          {"title": "今の様子を聞く月", "decider": "手当", "status": "done"},
+          {"title": "世帯の所得をまとめる", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "重なりを止める", "turn": 2, "counts": {"total": 3, "done": 0, "doing": 1, "ready": 2, "waiting": 0}},
+          {"title": "年で止める", "turn": 8, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "手当の一覧を足す", "turn": 11, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+          {"title": "今の様子を聞く", "turn": 12, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "払い先を合わせる", "turn": 14, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "証明を省く", "turn": 15, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "窓口の製造",
+       "perWeek": 6,
+       "perMeeting": 3,
+       "counts": {"total": 85, "done": 55, "doing": 1, "ready": 19, "waiting": 10},
+       "children": [
+        {
+         "title": "受付",
+         "perMeeting": 2,
+         "counts": {"total": 34, "done": 25, "doing": 0, "ready": 6, "waiting": 3},
+         "children": [
+          {"title": "受付番号の付け方", "decider": "開発の全体", "status": "done"},
+          {"title": "本人を確かめる書類", "decider": "開発の全体", "status": "todo"},
+          {"title": "証明を渡す画面", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "呼び出しの画面を直す", "turn": 1, "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "領収を渡す", "turn": 3, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "番号を付ける", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "書類を確かめる", "turn": 9, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+         ]
+        },
+        {
+         "title": "予約",
+         "perMeeting": 2,
+         "counts": {"total": 21, "done": 13, "doing": 0, "ready": 8, "waiting": 0},
+         "children": [
+          {"title": "予約の枠の長さ", "decider": "予約", "status": "done"},
+          {"title": "調べる日の予約", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "枠を作る", "turn": 4, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "予約の画面を直す", "turn": 6, "counts": {"total": 6, "done": 1, "doing": 0, "ready": 5, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "支払い",
+         "perMeeting": 2,
+         "counts": {"total": 30, "done": 17, "doing": 1, "ready": 5, "waiting": 7},
+         "children": [
+          {"title": "お金の受け取り方", "decider": "開発の全体", "status": "todo"},
+          {"title": "領収の書き方", "decider": "窓口の製造", "status": "done"},
+          {"title": "納付書を読み取る", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "領収を刷る", "turn": 2, "counts": {"total": 3, "done": 0, "doing": 1, "ready": 2, "waiting": 0}},
+          {"title": "引き落としを受ける", "turn": 7, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "受け取り方を足す", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+          {"title": "手数料を受け取る", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+         ]
+        }
+       ]
+      },
+      {"title": "結合テスト", "perWeek": 30, "counts": {"total": 120, "done": 0, "doing": 0, "ready": 0, "waiting": 120}},
+      {"title": "切替と教育", "counts": {"total": 36, "done": 0, "doing": 0, "ready": 0, "waiting": 36}}
+     ]
+    }
+   ],
+   "links": [
+    {"kind": "changes", "from": "前の住所の書き方", "to": ["前の住所を入れる", "住所の欄を直す", "送り先を直す"]},
+    {"kind": "changes", "from": "転入の受付の締め時間", "to": ["受付の時間で止める"]},
+    {"kind": "changes", "from": "転出をさかのぼる日数", "to": ["転出の日を直す", "住んでいた日を数える"]},
+    {"kind": "changes", "from": "転出の控えの中身", "to": ["控えを刷る"]},
+    {"kind": "changes", "from": "名前に使う文字の範囲", "to": ["名前の文字をそろえる", "戸籍の文字を直す", "子の名前を直す"]},
+    {"kind": "changes", "from": "届出の写しを残す年数", "to": ["写しをしまう"]},
+    {"kind": "changes", "from": "世帯を分けるときの番号", "to": ["世帯を分ける", "同じ世帯に入れる", "世帯の所得をまとめる"]},
+    {"kind": "changes", "from": "世帯主が空のときの扱い", "to": ["世帯主を決める", "残る人を移す"]},
+    {"kind": "changes", "from": "載せる項目の並び", "to": ["並びを変える"]},
+    {"kind": "changes", "from": "手数料をなしにする人", "to": ["手数料を計算する", "手数料を受け取る", "証明を省く"]},
+    {"kind": "changes", "from": "印影の大きさ", "to": ["印影を読み込む"]},
+    {"kind": "changes", "from": "登録をやめるきっかけ", "to": ["登録を消す", "転出の人を外す"]},
+    {"kind": "changes", "from": "古い戸籍を画像で出すか", "to": ["画像で出す"]},
+    {"kind": "changes", "from": "続柄の書き方", "to": ["続柄を出す", "続柄をそろえる"]},
+    {"kind": "changes", "from": "分けて納める回数", "to": ["回数を分ける", "納付書を分ける"]},
+    {"kind": "changes", "from": "申告の締め日", "to": ["締め日で止める"]},
+    {"kind": "changes", "from": "土地の分け方", "to": ["土地を分ける"]},
+    {"kind": "changes", "from": "共有の持ち主の並び", "to": ["持ち主を並べる", "持ち主を合わせる"]},
+    {"kind": "changes", "from": "建て替えの始まりの日", "to": ["建て替えを入れる"]},
+    {"kind": "changes", "from": "口座の引き落とし日", "to": ["引き落としを頼む", "保険料を引く", "引き落としを受ける"]},
+    {"kind": "changes", "from": "払いすぎを返す順", "to": ["払いすぎを返す", "返す額を出す"]},
+    {"kind": "changes", "from": "催促を送る日", "to": ["催促を送る"]},
+    {"kind": "changes", "from": "納付書の大きさ", "to": ["納付書を刷る", "納付書を読み取る"]},
+    {"kind": "changes", "from": "子の年の数え方", "to": ["年を数える", "年で止める"]},
+    {"kind": "changes", "from": "保育の点数の付け方", "to": ["点数を付ける"]},
+    {"kind": "changes", "from": "認定の期限の延ばし方", "to": ["期限を延ばす"]},
+    {"kind": "changes", "from": "調べる人の分け方", "to": ["調べる人を決める"]},
+    {"kind": "changes", "from": "所得の段の分け方", "to": ["段を計算する", "所得を渡す"]},
+    {"kind": "changes", "from": "払い先の変え方", "to": ["払い先を変える", "払い先を合わせる"]},
+    {"kind": "changes", "from": "手当が重なるとき", "to": ["重なりを止める", "子の手当を合わせる"]},
+    {"kind": "changes", "from": "今の様子を聞く月", "to": ["今の様子を聞く"]},
+    {"kind": "changes", "from": "受付番号の付け方", "to": ["番号を付ける", "受付番号を出す", "受付番号で呼ぶ"]},
+    {"kind": "changes", "from": "本人を確かめる書類", "to": ["書類を確かめる", "登録の前に確かめる", "代わりの人を確かめる"]},
+    {"kind": "changes", "from": "予約の枠の長さ", "to": ["枠を作る"]},
+    {"kind": "changes", "from": "お金の受け取り方", "to": ["受け取り方を足す", "入金を合わせる"]},
+    {"kind": "changes", "from": "領収の書き方", "to": ["領収を刷る", "領収を渡す"]},
+    {"kind": "uses", "from": "住んでいた日を数える", "to": "転出の日を直す"},
+    {"kind": "uses", "from": "世帯の所得をまとめる", "to": "世帯を分ける"},
+    {"kind": "uses", "from": "証明を渡す画面", "to": "並びを変える"},
+    {"kind": "uses", "from": "親子を確かめる", "to": "続柄を出す"},
+    {"kind": "uses", "from": "納付書を読み取る", "to": "納付書を刷る"},
+    {"kind": "uses", "from": "調べる日の予約", "to": "期限を延ばす"},
+    {"kind": "uses", "from": "世帯の変わりを渡す", "to": "今の様子を聞く"},
+    {"kind": "precedes", "from": ["届出の製造", "証明の製造", "税の製造", "福祉の製造", "窓口の製造"], "to": "結合テスト"},
+    {"kind": "precedes", "from": "結合テスト", "to": "切替と教育"}
+   ]
+  }
+ ]
+}
