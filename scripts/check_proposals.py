@@ -18,6 +18,13 @@ SCREEN = re.compile(r"screen-(\d+)\.drawio\.svg")
 HEADINGS = ["狙い", "画面", "データ構造", "集計と表示の決まり", "操作", "弱い点"]
 # 実装コードは置かない（オーナーの依頼、2026-12-22）
 FORBIDDEN = ["src", "docs", "e2e", "package.json", "index.html"]
+# どの案の data.json にもある、説明の要らないキー
+COMMON_KEYS = set(
+    "examples name screens tasks title children status links from to kind"
+    " total done doing stuck ready waiting todo".split()
+)
+# 表に書かなくてよい、どの案にもある項目
+COMMON_FIELDS = set("id title fromId toId kind taskId at item before".split())
 
 
 def inflate(text: str) -> str:
@@ -82,7 +89,7 @@ def check_counts(task: dict, errors: list[str]) -> dict[str, int]:
         if status not in ("todo", "doing", "done"):
             errors.append(f"{name}: 子も件数もないのに status がない")
         return {"total": 1, status: 1}
-    if counts["done"] + counts["doing"] > counts["total"] or counts["stuck"] > counts["doing"]:
+    if counts["done"] + counts["doing"] > counts["total"] or counts.get("stuck", 0) > counts["doing"]:
         errors.append(f"{name}: 件数の内訳が合わない")
     if "ready" in counts and counts["total"] != sum(counts[k] for k in ("done", "doing", "ready", "waiting")):
         errors.append(f"{name}: 件数の内訳が合わない")
@@ -104,7 +111,40 @@ def check_data(path: Path, screens: list[str]) -> list[str]:
                 check_counts(task, errors)
         return errors
     except (ValueError, KeyError, TypeError, AttributeError) as e:
-        return [f"DATA.md の「例のデータ」の形になっていない: {e!r}"]
+        return [f"例のデータの形になっていない: {e!r}"]
+
+
+def keys_in(value: object) -> set[str]:
+    if isinstance(value, dict):
+        return set(value) | {k for v in value.values() for k in keys_in(v)}
+    if isinstance(value, list):
+        return {k for v in value for k in keys_in(v)}
+    return set()
+
+
+def check_structure(readme: str, data: str | None) -> list[str]:
+    """案ごとのデータ構造に、使う項目だけがあることを確かめる。
+
+    図の項目は全部「使う場所」の表に出ていること、data.json のキーは全部説明があることを見る。
+    """
+    section = re.search(r"^## データ構造[^\n]*\n(.*?)(?=^## |\Z)", readme, re.S | re.M)
+    if section is None:
+        return []  # 見出しの抜けは check_readme が出す
+    text = section[1]
+    diagram = re.search(r"```mermaid\nerDiagram\n(.*?)```", text, re.S)
+    if diagram is None:
+        return ["「データ構造」に、この案の erDiagram がない"]
+    fields = set(re.findall(r"^    [\w\[\]]+ (\w+)", diagram[1], re.M)) - COMMON_FIELDS
+    rows = "\n".join(re.findall(r"^\|(.+?)\|", text, re.M))
+    errors = [f"{f} の使う場所が表にない（使わないなら消す）" for f in sorted(fields - set(re.findall(r"\w+", rows)))]
+    if data is not None:
+        try:
+            keys = keys_in(json.loads(data)) - COMMON_KEYS
+        except ValueError:
+            return errors  # 読めないことは check_data が出す
+        named = set(re.findall(r"\w+", " ".join(re.findall(r"`[^`\n]+`", text))))
+        errors += [f"data.json の {k} の説明がない（使わないなら消す）" for k in sorted(keys - named)]
+    return errors
 
 
 def check_readme(path: Path) -> list[str]:
@@ -114,6 +154,8 @@ def check_readme(path: Path) -> list[str]:
 
 def main() -> int:
     errors = [f"{name}: 実装コードは置かない" for name in FORBIDDEN if (ROOT / name).exists()]
+    if (PROPOSALS / "DATA.md").exists():
+        errors.append("proposals/DATA.md: 共通のデータ構造は置かない（案ごとの README.md に書く）")
     folders = sorted(p for p in PROPOSALS.iterdir() if p.is_dir())
     index = (PROPOSALS / "README.md").read_text(encoding="utf-8")
     if not folders:
@@ -139,6 +181,8 @@ def main() -> int:
             continue
         errors += [f"{label}/README.md: {e}" for e in check_readme(folder / "README.md")]
         text = (folder / "README.md").read_text(encoding="utf-8")
+        data = (folder / "data.json").read_text(encoding="utf-8") if "data.json" in found else None
+        errors += [f"{label}/README.md: {e}" for e in check_structure(text, data)]
         if "data.json" in found:
             errors += [f"{label}/data.json: {e}" for e in check_data(folder / "data.json", screens)]
             if "](data.json)" not in text:

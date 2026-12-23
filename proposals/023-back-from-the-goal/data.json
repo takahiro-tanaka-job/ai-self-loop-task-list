@@ -1961,38 +1961,31 @@
               "children": [
                 {
                   "title": "締め日の判定",
-                  "status": "done",
-                  "doneDaysAgo": 0
+                  "status": "done"
                 },
                 {
                   "title": "請求額の集計",
-                  "status": "done",
-                  "doneDaysAgo": 0
+                  "status": "done"
                 },
                 {
                   "title": "請求のまとめ方",
-                  "status": "done",
-                  "doneDaysAgo": 0
+                  "status": "done"
                 },
                 {
                   "title": "消費税の計算",
-                  "status": "done",
-                  "doneDaysAgo": 0
+                  "status": "done"
                 },
                 {
                   "title": "前月の繰り越し",
-                  "status": "done",
-                  "doneDaysAgo": 0
+                  "status": "done"
                 },
                 {
                   "title": "締めのやり直し",
-                  "status": "done",
-                  "doneDaysAgo": 0
+                  "status": "done"
                 },
                 {
                   "title": "締めの取消",
-                  "status": "done",
-                  "doneDaysAgo": 0
+                  "status": "done"
                 }
               ]
             },

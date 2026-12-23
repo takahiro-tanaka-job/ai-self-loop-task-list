@@ -187,7 +187,6 @@
       "total": 58,
       "done": 58,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -198,7 +197,6 @@
       "total": 21,
       "done": 21,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -209,7 +207,6 @@
       "total": 74,
       "done": 74,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -220,7 +217,6 @@
         "total": 26,
         "done": 26,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -231,7 +227,6 @@
         "total": 14,
         "done": 14,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -242,7 +237,6 @@
         "total": 19,
         "done": 19,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -253,7 +247,6 @@
         "total": 15,
         "done": 15,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -266,7 +259,6 @@
       "total": 32,
       "done": 32,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -277,7 +269,6 @@
       "total": 27,
       "done": 27,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -288,7 +279,6 @@
         "total": 9,
         "done": 9,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -299,7 +289,6 @@
         "total": 10,
         "done": 10,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -316,7 +305,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -329,7 +317,6 @@
       "total": 36,
       "done": 36,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -340,7 +327,6 @@
       "total": 19,
       "done": 19,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -351,7 +337,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -362,7 +347,6 @@
         "total": 11,
         "done": 11,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -389,7 +373,6 @@
       "total": 96,
       "done": 79,
       "doing": 4,
-      "stuck": 0,
       "ready": 13,
       "waiting": 0
      },
@@ -400,7 +383,6 @@
         "total": 31,
         "done": 31,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -411,7 +393,6 @@
         "total": 24,
         "done": 21,
         "doing": 2,
-        "stuck": 0,
         "ready": 1,
         "waiting": 0
        }
@@ -422,7 +403,6 @@
         "total": 12,
         "done": 12,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -439,7 +419,6 @@
         "total": 18,
         "done": 4,
         "doing": 2,
-        "stuck": 0,
         "ready": 12,
         "waiting": 0
        }
@@ -450,7 +429,6 @@
         "total": 11,
         "done": 11,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -463,7 +441,6 @@
       "total": 66,
       "done": 41,
       "doing": 6,
-      "stuck": 0,
       "ready": 19,
       "waiting": 0
      },
@@ -474,7 +451,6 @@
         "total": 13,
         "done": 13,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -489,7 +465,6 @@
           "total": 8,
           "done": 8,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -518,7 +493,6 @@
         "total": 17,
         "done": 17,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -529,7 +503,6 @@
           "total": 4,
           "done": 4,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -540,7 +513,6 @@
           "total": 5,
           "done": 5,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -555,7 +527,6 @@
           "total": 6,
           "done": 6,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -572,7 +543,6 @@
         "total": 12,
         "done": 5,
         "doing": 2,
-        "stuck": 0,
         "ready": 5,
         "waiting": 0
        },
@@ -583,7 +553,6 @@
           "total": 5,
           "done": 5,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -594,7 +563,6 @@
           "total": 4,
           "done": 0,
           "doing": 2,
-          "stuck": 0,
           "ready": 2,
           "waiting": 0
          }
@@ -605,7 +573,6 @@
           "total": 3,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 3,
           "waiting": 0
          }
@@ -618,7 +585,6 @@
         "total": 14,
         "done": 3,
         "doing": 2,
-        "stuck": 0,
         "ready": 9,
         "waiting": 0
        },
@@ -629,7 +595,6 @@
           "total": 7,
           "done": 3,
           "doing": 2,
-          "stuck": 0,
           "ready": 2,
           "waiting": 0
          }
@@ -640,7 +605,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 6,
           "waiting": 0
          },
@@ -683,7 +647,6 @@
         "total": 10,
         "done": 3,
         "doing": 2,
-        "stuck": 0,
         "ready": 5,
         "waiting": 0
        },
@@ -694,7 +657,6 @@
           "total": 7,
           "done": 3,
           "doing": 1,
-          "stuck": 0,
           "ready": 3,
           "waiting": 0
          },
@@ -705,7 +667,6 @@
             "total": 2,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 2,
             "waiting": 0
            },
@@ -729,7 +690,6 @@
           "total": 3,
           "done": 0,
           "doing": 1,
-          "stuck": 0,
           "ready": 2,
           "waiting": 0
          }
@@ -744,7 +704,6 @@
       "total": 55,
       "done": 33,
       "doing": 3,
-      "stuck": 0,
       "ready": 19,
       "waiting": 0
      },
@@ -755,7 +714,6 @@
         "total": 23,
         "done": 7,
         "doing": 3,
-        "stuck": 0,
         "ready": 13,
         "waiting": 0
        }
@@ -766,7 +724,6 @@
         "total": 14,
         "done": 14,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -777,7 +734,6 @@
         "total": 18,
         "done": 12,
         "doing": 0,
-        "stuck": 0,
         "ready": 6,
         "waiting": 0
        },
@@ -788,7 +744,6 @@
           "total": 4,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 4,
           "waiting": 0
          },
@@ -816,7 +771,6 @@
             "total": 2,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 2,
             "waiting": 0
            },
@@ -844,7 +798,6 @@
       "total": 83,
       "done": 37,
       "doing": 8,
-      "stuck": 0,
       "ready": 6,
       "waiting": 32
      },
@@ -855,7 +808,6 @@
         "total": 27,
         "done": 25,
         "doing": 2,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -896,7 +848,6 @@
         "total": 31,
         "done": 7,
         "doing": 4,
-        "stuck": 0,
         "ready": 4,
         "waiting": 16
        },
@@ -907,11 +858,9 @@
           "total": 15,
           "done": 7,
           "doing": 4,
-          "stuck": 0,
           "ready": 4,
           "waiting": 0
          },
-         "checkedDaysAgo": 11,
          "children": [
           {
            "title": "取り込みの控え",
@@ -919,7 +868,6 @@
             "total": 2,
             "done": 1,
             "doing": 1,
-            "stuck": 0,
             "ready": 0,
             "waiting": 0
            },
@@ -931,8 +879,7 @@
             },
             {
              "title": "控えの照会",
-             "status": "doing",
-             "startedDaysAgo": 5
+             "status": "doing"
             }
            ]
           },
@@ -942,7 +889,6 @@
             "total": 3,
             "done": 0,
             "doing": 1,
-            "stuck": 0,
             "ready": 2,
             "waiting": 0
            },
@@ -950,8 +896,7 @@
            "children": [
             {
              "title": "振込名の長さ",
-             "status": "doing",
-             "startedDaysAgo": 2
+             "status": "doing"
             },
             {
              "title": "日付の形の違い",
@@ -961,8 +906,7 @@
              "title": "文字の種類",
              "status": "todo"
             }
-           ],
-           "checkedDaysAgo": 1
+           ]
           }
          ]
         },
@@ -972,7 +916,6 @@
           "total": 16,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 16
          }
@@ -985,7 +928,6 @@
         "total": 18,
         "done": 5,
         "doing": 2,
-        "stuck": 0,
         "ready": 1,
         "waiting": 10
        },
@@ -996,7 +938,6 @@
           "total": 11,
           "done": 5,
           "doing": 2,
-          "stuck": 0,
           "ready": 1,
           "waiting": 3
          },
@@ -1007,22 +948,13 @@
             "total": 4,
             "done": 0,
             "doing": 1,
-            "stuck": 0,
             "ready": 0,
             "waiting": 3
            },
-           "changes": [
-            {
-             "item": "parentId",
-             "before": "請求と入金の製造 › 督促 › 督促の対象",
-             "daysAgo": 8
-            }
-           ],
            "children": [
             {
              "title": "延滞の日数",
-             "status": "doing",
-             "startedDaysAgo": 3
+             "status": "doing"
             },
             {
              "title": "遅れの利息",
@@ -1046,7 +978,6 @@
           "total": 7,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 7
          }
@@ -1090,7 +1021,6 @@
         "total": 7,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 1,
         "waiting": 6
        }
@@ -1103,7 +1033,6 @@
       "total": 49,
       "done": 21,
       "doing": 2,
-      "stuck": 0,
       "ready": 4,
       "waiting": 22
      },
@@ -1114,7 +1043,6 @@
         "total": 11,
         "done": 2,
         "doing": 0,
-        "stuck": 0,
         "ready": 4,
         "waiting": 5
        },
@@ -1125,7 +1053,6 @@
           "total": 6,
           "done": 2,
           "doing": 0,
-          "stuck": 0,
           "ready": 4,
           "waiting": 0
          },
@@ -1136,7 +1063,6 @@
             "total": 3,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 3,
             "waiting": 0
            },
@@ -1173,7 +1099,6 @@
           "total": 5,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 5
          }
@@ -1186,7 +1111,6 @@
         "total": 21,
         "done": 19,
         "doing": 2,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -1223,7 +1147,6 @@
         "total": 17,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 17
        },
@@ -1234,7 +1157,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 6
          }
@@ -1245,7 +1167,6 @@
           "total": 5,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 5
          }
@@ -1256,7 +1177,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 6
          }
@@ -1271,7 +1191,6 @@
       "total": 41,
       "done": 31,
       "doing": 4,
-      "stuck": 0,
       "ready": 6,
       "waiting": 0
      },
@@ -1282,7 +1201,6 @@
         "total": 23,
         "done": 17,
         "doing": 2,
-        "stuck": 0,
         "ready": 4,
         "waiting": 0
        },
@@ -1308,7 +1226,6 @@
           "total": 3,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 3,
           "waiting": 0
          }
@@ -1321,7 +1238,6 @@
         "total": 18,
         "done": 14,
         "doing": 2,
-        "stuck": 0,
         "ready": 2,
         "waiting": 0
        }
@@ -1334,7 +1250,6 @@
       "total": 22,
       "done": 10,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 12
      },
@@ -1345,7 +1260,6 @@
         "total": 12,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 12
        }
@@ -1356,7 +1270,6 @@
         "total": 10,
         "done": 10,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -1383,7 +1296,6 @@
       "total": 31,
       "done": 13,
       "doing": 2,
-      "stuck": 0,
       "ready": 16,
       "waiting": 0
      },
@@ -1394,7 +1306,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -1405,7 +1316,6 @@
         "total": 23,
         "done": 5,
         "doing": 2,
-        "stuck": 0,
         "ready": 16,
         "waiting": 0
        },
@@ -1416,7 +1326,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 6,
           "waiting": 0
          },
@@ -1449,7 +1358,6 @@
             "total": 3,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 3,
             "waiting": 0
            },
@@ -1481,7 +1389,6 @@
       "total": 34,
       "done": 34,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -1498,7 +1405,6 @@
       "total": 110,
       "done": 14,
       "doing": 5,
-      "stuck": 0,
       "ready": 91,
       "waiting": 0
      }
@@ -1509,7 +1415,6 @@
       "total": 14,
       "done": 4,
       "doing": 2,
-      "stuck": 0,
       "ready": 8,
       "waiting": 0
      }
@@ -1520,7 +1425,6 @@
       "total": 28,
       "done": 25,
       "doing": 3,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -1531,7 +1435,6 @@
       "total": 166,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 166
      },
@@ -1542,7 +1445,6 @@
         "total": 48,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 48
        },
@@ -1553,7 +1455,6 @@
           "total": 20,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 20
          }
@@ -1564,7 +1465,6 @@
           "total": 16,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 16
          }
@@ -1575,7 +1475,6 @@
           "total": 12,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 12
          }
@@ -1588,7 +1487,6 @@
         "total": 36,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 36
        },
@@ -1599,7 +1497,6 @@
           "total": 21,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 21
          }
@@ -1610,7 +1507,6 @@
           "total": 15,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 15
          }
@@ -1623,7 +1519,6 @@
         "total": 33,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 33
        },
@@ -1634,7 +1529,6 @@
           "total": 18,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 18
          }
@@ -1645,7 +1539,6 @@
           "total": 15,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 15
          }
@@ -1658,7 +1551,6 @@
         "total": 28,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 28
        },
@@ -1669,7 +1561,6 @@
           "total": 12,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 12
          }
@@ -1680,7 +1571,6 @@
           "total": 9,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 9
          }
@@ -1691,7 +1581,6 @@
           "total": 7,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 7
          }
@@ -1704,7 +1593,6 @@
         "total": 9,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 9
        },
@@ -1716,7 +1604,6 @@
           "total": 5,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 5
          },
@@ -1749,7 +1636,6 @@
           "total": 4,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 4
          },
@@ -1780,7 +1666,6 @@
         "total": 6,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        },
@@ -1845,7 +1730,6 @@
         "total": 6,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        }
@@ -1858,7 +1742,6 @@
       "total": 30,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 30
      },
@@ -1869,7 +1752,6 @@
         "total": 16,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 16
        }
@@ -1880,7 +1762,6 @@
         "total": 14,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 14
        }
@@ -1893,7 +1774,6 @@
       "total": 66,
       "done": 0,
       "doing": 1,
-      "stuck": 0,
       "ready": 3,
       "waiting": 62
      },
@@ -1904,7 +1784,6 @@
         "total": 8,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 8
        }
@@ -1915,7 +1794,6 @@
         "total": 18,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 18
        }
@@ -1926,7 +1804,6 @@
         "total": 10,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 10
        }
@@ -1937,7 +1814,6 @@
         "total": 12,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 12
        }
@@ -1948,7 +1824,6 @@
         "total": 7,
         "done": 0,
         "doing": 1,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        },
@@ -1956,8 +1831,7 @@
        "children": [
         {
          "title": "単価の登録の手順",
-         "status": "doing",
-         "startedDaysAgo": 4
+         "status": "doing"
         },
         {
          "title": "単価の見直しの日",
@@ -1991,7 +1865,6 @@
         "total": 5,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 5
        },
@@ -2025,12 +1898,10 @@
         "total": 3,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 3,
         "waiting": 0
        },
        "addedDaysAgo": 15,
-       "checkedDaysAgo": 9,
        "children": [
         {
          "title": "記録の探し方",
@@ -2067,7 +1938,6 @@
         "total": 3,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 3
        }
@@ -2080,7 +1950,6 @@
       "total": 29,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 29
      }
@@ -2091,7 +1960,6 @@
       "total": 19,
       "done": 9,
       "doing": 2,
-      "stuck": 0,
       "ready": 0,
       "waiting": 8
      },
@@ -2102,7 +1970,6 @@
         "total": 13,
         "done": 9,
         "doing": 2,
-        "stuck": 0,
         "ready": 0,
         "waiting": 2
        },
@@ -2140,7 +2007,6 @@
           "total": 2,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 2
          }
@@ -2153,7 +2019,6 @@
         "total": 6,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        }
@@ -2166,7 +2031,6 @@
       "total": 15,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 15
      },
@@ -2177,12 +2041,9 @@
         "total": 7,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 7
-       },
-       "endsHere": true,
-       "checkedDaysAgo": 1
+       }
       },
       {
        "title": "問い合わせの窓口",
@@ -2190,12 +2051,9 @@
         "total": 5,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 5
-       },
-       "endsHere": true,
-       "checkedDaysAgo": 1
+       }
       },
       {
        "title": "切替の夜の連絡体制",
@@ -2203,7 +2061,6 @@
         "total": 3,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 3
        },
@@ -2231,7 +2088,6 @@
       "total": 23,
       "done": 23,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -2242,7 +2098,6 @@
         "total": 9,
         "done": 9,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -2291,7 +2146,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -2308,7 +2162,6 @@
         "total": 6,
         "done": 6,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -2402,7 +2255,6 @@
      "except": [
       "在庫と引当の製造 › 棚卸 › 棚卸の登録"
      ],
-     "checkedDaysAgo": 36,
      "waiting": 0
     },
     {
@@ -2436,7 +2288,6 @@
      "except": [
       "帳票 › 棚卸の表 › 表の様式"
      ],
-     "checkedDaysAgo": 36,
      "waiting": 5
     },
     {
@@ -2464,7 +2315,6 @@
      "except": [
       "請求と入金の製造 › 入金の消込 › 入金データの取り込み"
      ],
-     "checkedDaysAgo": 36,
      "waiting": 16
     },
     {
@@ -2474,7 +2324,6 @@
      "except": [
       "請求と入金の製造 › 督促 › 督促状の様式"
      ],
-     "checkedDaysAgo": 36,
      "waiting": 7
     },
     {
@@ -2533,7 +2382,6 @@
       "出荷の製造 › 運送会社との連携 › 荷物の追跡 › 追跡の番号",
       "出荷の製造 › 運送会社との連携 › 荷物の追跡 › 追跡の画面"
      ],
-     "checkedDaysAgo": 1,
      "waiting": 48
     },
     {
@@ -2557,7 +2405,6 @@
       "本番の環境 › 構築 › 監視の設定 › 応答の監視",
       "本番の環境 › 構築 › 監視の設定 › 知らせる先の登録"
      ],
-     "checkedDaysAgo": 1,
      "waiting": 30
     },
     {
@@ -2570,42 +2417,36 @@
      "from": "結合テスト › 受注から出荷まで",
      "to": "受け入れの確認 › 受注と出荷の操作",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 8
     },
     {
      "from": "結合テスト › 受注から出荷まで",
      "to": "受け入れの確認 › 受注と出荷の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 18
     },
     {
      "from": "結合テスト › 外部との接続",
      "to": "受け入れの確認 › 受注と出荷の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 18
     },
     {
      "from": "結合テスト › 在庫と引当",
      "to": "受け入れの確認 › 在庫の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 10
     },
     {
      "from": "結合テスト › 請求と入金",
      "to": "受け入れの確認 › 請求と入金の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 12
     },
     {
      "from": "結合テスト › 外部との接続",
      "to": "受け入れの確認 › 請求と入金の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 12
     },
     {
@@ -2636,7 +2477,6 @@
      "from": "受け入れの確認 › 受注と出荷の操作",
      "to": "利用者の教育 › 説明会",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 6
     },
     {
@@ -2812,7 +2652,6 @@
      "from": "出荷の製造 › 運送会社との連携 › 荷物の追跡",
      "to": "受け入れの確認 › 受注と出荷の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 33,
      "waiting": 18
     },
     {
@@ -2844,35 +2683,30 @@
      "from": "結合テスト › 得意先ごとの単価",
      "to": "受け入れの確認 › 得意先ごとの単価の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 6
     },
     {
      "from": "結合テスト › 請求と入金",
      "to": "受け入れの確認 › 夜間の締めの業務",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 5
     },
     {
      "from": "請求と入金の製造 › 入金の消込",
      "to": "請求と入金の製造 › 督促 › 督促状の様式 › 督促の金額の計算",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 3
     },
     {
      "from": "結合テスト › 帳票の出力形式",
      "to": "受け入れの確認 › 請求と入金の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 12
     },
     {
      "from": "運用の引き継ぎ › 切替の夜の連絡体制",
      "to": "切替",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 29
     },
     {
@@ -2882,119 +2716,96 @@
       "請求と入金の製造 › 払いすぎの返金 › 返金の決め方"
      ],
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 6
     },
     {
      "from": "請求と入金の製造 › 払いすぎの返金",
      "to": "結合テスト › 払いすぎの返金",
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 6
     },
     {
      "from": "外部との接続の製造 › 銀行との接続 › 返金の振込",
      "to": "結合テスト › 払いすぎの返金",
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 6
     },
     {
      "from": "結合テスト › 払いすぎの返金",
      "to": "受け入れの確認 › 返金の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 3
     },
     {
      "from": "請求と入金の製造 › 払いすぎの返金",
      "to": "利用者の教育 › 手引き › 返金の手引き",
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 2
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 全額の返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金額の計算",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 全額の返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金の登録",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 全額の返金",
      "to": "外部との接続の製造 › 銀行との接続 › 返金の振込 › 振込データの作成",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 一部の返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金額の計算",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 一部の返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 消込への戻し",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 振込の失敗",
      "to": "外部との接続の製造 › 銀行との接続 › 返金の振込 › 振込の結果の受け取り",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 振込の失敗",
      "to": "外部との接続の製造 › 銀行との接続 › 返金の振込 › 振込できないときの戻し",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 返金の取り消し",
      "to": "請求と入金の製造 › 払いすぎの返金 › 取り消しの処理",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 月をまたぐ返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 繰り越しへの反映",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 見つけもれの確認",
      "to": "請求と入金の製造 › 払いすぎの返金 › 払いすぎの見つけ方",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 返金の業務 › 返金の受け付け",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金の登録",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 返金の業務 › 返金の承認",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金の決め方",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 返金の業務 › 得意先への連絡",
      "to": "外部との接続の製造 › 銀行との接続 › 返金の振込 › 振込の結果の受け取り",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "本番の環境 › 構築 › 監視の設定 › 夜間処理の監視",
@@ -3034,7 +2845,6 @@
       "total": 58,
       "done": 58,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -3045,7 +2855,6 @@
       "total": 21,
       "done": 21,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -3056,7 +2865,6 @@
       "total": 74,
       "done": 74,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -3067,7 +2875,6 @@
         "total": 26,
         "done": 26,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3078,7 +2885,6 @@
         "total": 14,
         "done": 14,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3089,7 +2895,6 @@
         "total": 19,
         "done": 19,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3100,7 +2905,6 @@
         "total": 15,
         "done": 15,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3113,7 +2917,6 @@
       "total": 32,
       "done": 32,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -3124,7 +2927,6 @@
       "total": 27,
       "done": 27,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -3135,7 +2937,6 @@
         "total": 9,
         "done": 9,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3146,7 +2947,6 @@
         "total": 10,
         "done": 10,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -3163,7 +2963,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3176,7 +2975,6 @@
       "total": 36,
       "done": 36,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -3187,7 +2985,6 @@
       "total": 19,
       "done": 19,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -3198,7 +2995,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3209,7 +3005,6 @@
         "total": 11,
         "done": 11,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -3236,7 +3031,6 @@
       "total": 96,
       "done": 79,
       "doing": 4,
-      "stuck": 0,
       "ready": 13,
       "waiting": 0
      },
@@ -3247,7 +3041,6 @@
         "total": 31,
         "done": 31,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3258,7 +3051,6 @@
         "total": 24,
         "done": 21,
         "doing": 2,
-        "stuck": 0,
         "ready": 1,
         "waiting": 0
        }
@@ -3269,7 +3061,6 @@
         "total": 12,
         "done": 12,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -3286,7 +3077,6 @@
         "total": 18,
         "done": 4,
         "doing": 2,
-        "stuck": 0,
         "ready": 12,
         "waiting": 0
        }
@@ -3297,7 +3087,6 @@
         "total": 11,
         "done": 11,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3310,7 +3099,6 @@
       "total": 66,
       "done": 41,
       "doing": 6,
-      "stuck": 0,
       "ready": 19,
       "waiting": 0
      },
@@ -3321,7 +3109,6 @@
         "total": 13,
         "done": 13,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -3336,7 +3123,6 @@
           "total": 8,
           "done": 8,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -3365,7 +3151,6 @@
         "total": 17,
         "done": 17,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -3376,7 +3161,6 @@
           "total": 4,
           "done": 4,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -3387,7 +3171,6 @@
           "total": 5,
           "done": 5,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -3402,7 +3185,6 @@
           "total": 6,
           "done": 6,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -3419,7 +3201,6 @@
         "total": 12,
         "done": 5,
         "doing": 2,
-        "stuck": 0,
         "ready": 5,
         "waiting": 0
        },
@@ -3430,7 +3211,6 @@
           "total": 5,
           "done": 5,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -3441,7 +3221,6 @@
           "total": 4,
           "done": 0,
           "doing": 2,
-          "stuck": 0,
           "ready": 2,
           "waiting": 0
          }
@@ -3452,7 +3231,6 @@
           "total": 3,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 3,
           "waiting": 0
          }
@@ -3465,7 +3243,6 @@
         "total": 14,
         "done": 3,
         "doing": 2,
-        "stuck": 0,
         "ready": 9,
         "waiting": 0
        },
@@ -3476,7 +3253,6 @@
           "total": 7,
           "done": 3,
           "doing": 2,
-          "stuck": 0,
           "ready": 2,
           "waiting": 0
          }
@@ -3487,7 +3263,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 6,
           "waiting": 0
          },
@@ -3530,7 +3305,6 @@
         "total": 10,
         "done": 3,
         "doing": 2,
-        "stuck": 0,
         "ready": 5,
         "waiting": 0
        },
@@ -3541,7 +3315,6 @@
           "total": 7,
           "done": 3,
           "doing": 1,
-          "stuck": 0,
           "ready": 3,
           "waiting": 0
          },
@@ -3552,7 +3325,6 @@
             "total": 2,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 2,
             "waiting": 0
            },
@@ -3576,7 +3348,6 @@
           "total": 3,
           "done": 0,
           "doing": 1,
-          "stuck": 0,
           "ready": 2,
           "waiting": 0
          }
@@ -3591,7 +3362,6 @@
       "total": 55,
       "done": 33,
       "doing": 3,
-      "stuck": 0,
       "ready": 19,
       "waiting": 0
      },
@@ -3602,7 +3372,6 @@
         "total": 23,
         "done": 7,
         "doing": 3,
-        "stuck": 0,
         "ready": 13,
         "waiting": 0
        }
@@ -3613,7 +3382,6 @@
         "total": 14,
         "done": 14,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -3624,7 +3392,6 @@
         "total": 18,
         "done": 12,
         "doing": 0,
-        "stuck": 0,
         "ready": 6,
         "waiting": 0
        },
@@ -3635,7 +3402,6 @@
           "total": 4,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 4,
           "waiting": 0
          },
@@ -3663,7 +3429,6 @@
             "total": 2,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 2,
             "waiting": 0
            },
@@ -3691,7 +3456,6 @@
       "total": 83,
       "done": 37,
       "doing": 8,
-      "stuck": 0,
       "ready": 6,
       "waiting": 32
      },
@@ -3702,7 +3466,6 @@
         "total": 27,
         "done": 25,
         "doing": 2,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -3743,7 +3506,6 @@
         "total": 31,
         "done": 7,
         "doing": 4,
-        "stuck": 0,
         "ready": 4,
         "waiting": 16
        },
@@ -3754,11 +3516,9 @@
           "total": 15,
           "done": 7,
           "doing": 4,
-          "stuck": 0,
           "ready": 4,
           "waiting": 0
          },
-         "checkedDaysAgo": 11,
          "children": [
           {
            "title": "取り込みの控え",
@@ -3766,7 +3526,6 @@
             "total": 2,
             "done": 1,
             "doing": 1,
-            "stuck": 0,
             "ready": 0,
             "waiting": 0
            },
@@ -3778,8 +3537,7 @@
             },
             {
              "title": "控えの照会",
-             "status": "doing",
-             "startedDaysAgo": 5
+             "status": "doing"
             }
            ]
           },
@@ -3789,7 +3547,6 @@
             "total": 3,
             "done": 0,
             "doing": 1,
-            "stuck": 0,
             "ready": 2,
             "waiting": 0
            },
@@ -3797,8 +3554,7 @@
            "children": [
             {
              "title": "振込名の長さ",
-             "status": "doing",
-             "startedDaysAgo": 2
+             "status": "doing"
             },
             {
              "title": "日付の形の違い",
@@ -3808,8 +3564,7 @@
              "title": "文字の種類",
              "status": "todo"
             }
-           ],
-           "checkedDaysAgo": 1
+           ]
           }
          ]
         },
@@ -3819,7 +3574,6 @@
           "total": 16,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 16
          }
@@ -3832,7 +3586,6 @@
         "total": 18,
         "done": 5,
         "doing": 2,
-        "stuck": 0,
         "ready": 1,
         "waiting": 10
        },
@@ -3843,7 +3596,6 @@
           "total": 11,
           "done": 5,
           "doing": 2,
-          "stuck": 0,
           "ready": 1,
           "waiting": 3
          },
@@ -3854,22 +3606,13 @@
             "total": 4,
             "done": 0,
             "doing": 1,
-            "stuck": 0,
             "ready": 0,
             "waiting": 3
            },
-           "changes": [
-            {
-             "item": "parentId",
-             "before": "請求と入金の製造 › 督促 › 督促の対象",
-             "daysAgo": 8
-            }
-           ],
            "children": [
             {
              "title": "延滞の日数",
-             "status": "doing",
-             "startedDaysAgo": 3
+             "status": "doing"
             },
             {
              "title": "遅れの利息",
@@ -3893,7 +3636,6 @@
           "total": 7,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 7
          }
@@ -3937,7 +3679,6 @@
         "total": 7,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 1,
         "waiting": 6
        }
@@ -3950,7 +3691,6 @@
       "total": 49,
       "done": 21,
       "doing": 2,
-      "stuck": 0,
       "ready": 4,
       "waiting": 22
      },
@@ -3961,7 +3701,6 @@
         "total": 11,
         "done": 2,
         "doing": 0,
-        "stuck": 0,
         "ready": 4,
         "waiting": 5
        },
@@ -3972,7 +3711,6 @@
           "total": 6,
           "done": 2,
           "doing": 0,
-          "stuck": 0,
           "ready": 4,
           "waiting": 0
          },
@@ -3983,7 +3721,6 @@
             "total": 3,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 3,
             "waiting": 0
            },
@@ -4020,7 +3757,6 @@
           "total": 5,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 5
          }
@@ -4033,7 +3769,6 @@
         "total": 21,
         "done": 19,
         "doing": 2,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -4070,7 +3805,6 @@
         "total": 17,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 17
        },
@@ -4081,7 +3815,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 6
          }
@@ -4092,7 +3825,6 @@
           "total": 5,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 5
          }
@@ -4103,7 +3835,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 6
          }
@@ -4118,7 +3849,6 @@
       "total": 41,
       "done": 31,
       "doing": 4,
-      "stuck": 0,
       "ready": 6,
       "waiting": 0
      },
@@ -4129,7 +3859,6 @@
         "total": 23,
         "done": 17,
         "doing": 2,
-        "stuck": 0,
         "ready": 4,
         "waiting": 0
        },
@@ -4155,7 +3884,6 @@
           "total": 3,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 3,
           "waiting": 0
          }
@@ -4168,7 +3896,6 @@
         "total": 18,
         "done": 14,
         "doing": 2,
-        "stuck": 0,
         "ready": 2,
         "waiting": 0
        }
@@ -4181,7 +3908,6 @@
       "total": 22,
       "done": 10,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 12
      },
@@ -4192,7 +3918,6 @@
         "total": 12,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 12
        }
@@ -4203,7 +3928,6 @@
         "total": 10,
         "done": 10,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -4230,7 +3954,6 @@
       "total": 31,
       "done": 13,
       "doing": 2,
-      "stuck": 0,
       "ready": 16,
       "waiting": 0
      },
@@ -4241,7 +3964,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -4252,7 +3974,6 @@
         "total": 23,
         "done": 5,
         "doing": 2,
-        "stuck": 0,
         "ready": 16,
         "waiting": 0
        },
@@ -4263,7 +3984,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 6,
           "waiting": 0
          },
@@ -4296,7 +4016,6 @@
             "total": 3,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 3,
             "waiting": 0
            },
@@ -4328,7 +4047,6 @@
       "total": 34,
       "done": 34,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -4345,7 +4063,6 @@
       "total": 110,
       "done": 14,
       "doing": 5,
-      "stuck": 0,
       "ready": 91,
       "waiting": 0
      }
@@ -4356,7 +4073,6 @@
       "total": 14,
       "done": 4,
       "doing": 2,
-      "stuck": 0,
       "ready": 8,
       "waiting": 0
      }
@@ -4367,7 +4083,6 @@
       "total": 28,
       "done": 25,
       "doing": 3,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -4378,7 +4093,6 @@
       "total": 172,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 172
      },
@@ -4389,7 +4103,6 @@
         "total": 48,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 48
        },
@@ -4400,7 +4113,6 @@
           "total": 20,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 20
          }
@@ -4411,7 +4123,6 @@
           "total": 16,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 16
          }
@@ -4422,7 +4133,6 @@
           "total": 12,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 12
          }
@@ -4435,7 +4145,6 @@
         "total": 36,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 36
        },
@@ -4446,7 +4155,6 @@
           "total": 21,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 21
          }
@@ -4457,7 +4165,6 @@
           "total": 15,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 15
          }
@@ -4470,7 +4177,6 @@
         "total": 33,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 33
        },
@@ -4481,7 +4187,6 @@
           "total": 18,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 18
          }
@@ -4492,7 +4197,6 @@
           "total": 15,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 15
          }
@@ -4505,7 +4209,6 @@
         "total": 28,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 28
        },
@@ -4516,7 +4219,6 @@
           "total": 12,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 12
          }
@@ -4527,7 +4229,6 @@
           "total": 9,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 9
          }
@@ -4538,7 +4239,6 @@
           "total": 7,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 7
          }
@@ -4551,7 +4251,6 @@
         "total": 9,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 9
        },
@@ -4563,7 +4262,6 @@
           "total": 5,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 5
          },
@@ -4596,7 +4294,6 @@
           "total": 4,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 4
          },
@@ -4627,7 +4324,6 @@
         "total": 6,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        },
@@ -4692,7 +4388,6 @@
         "total": 6,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        }
@@ -4730,7 +4425,6 @@
         "total": 6,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        }
@@ -4743,7 +4437,6 @@
       "total": 30,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 30
      },
@@ -4754,7 +4447,6 @@
         "total": 16,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 16
        }
@@ -4765,7 +4457,6 @@
         "total": 14,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 14
        }
@@ -4778,7 +4469,6 @@
       "total": 69,
       "done": 0,
       "doing": 1,
-      "stuck": 0,
       "ready": 3,
       "waiting": 65
      },
@@ -4789,7 +4479,6 @@
         "total": 8,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 8
        }
@@ -4800,7 +4489,6 @@
         "total": 18,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 18
        }
@@ -4811,7 +4499,6 @@
         "total": 10,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 10
        }
@@ -4822,7 +4509,6 @@
         "total": 12,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 12
        }
@@ -4833,7 +4519,6 @@
         "total": 7,
         "done": 0,
         "doing": 1,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        },
@@ -4841,8 +4526,7 @@
        "children": [
         {
          "title": "単価の登録の手順",
-         "status": "doing",
-         "startedDaysAgo": 4
+         "status": "doing"
         },
         {
          "title": "単価の見直しの日",
@@ -4876,7 +4560,6 @@
         "total": 5,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 5
        },
@@ -4910,12 +4593,10 @@
         "total": 3,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 3,
         "waiting": 0
        },
        "addedDaysAgo": 15,
-       "checkedDaysAgo": 9,
        "children": [
         {
          "title": "記録の探し方",
@@ -4952,7 +4633,6 @@
         "total": 3,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 3
        }
@@ -4978,7 +4658,6 @@
         "total": 3,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 3
        }
@@ -4991,7 +4670,6 @@
       "total": 29,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 29
      }
@@ -5002,7 +4680,6 @@
       "total": 19,
       "done": 9,
       "doing": 2,
-      "stuck": 0,
       "ready": 0,
       "waiting": 8
      },
@@ -5013,7 +4690,6 @@
         "total": 13,
         "done": 9,
         "doing": 2,
-        "stuck": 0,
         "ready": 0,
         "waiting": 2
        },
@@ -5051,7 +4727,6 @@
           "total": 2,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 2
          }
@@ -5064,7 +4739,6 @@
         "total": 6,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        }
@@ -5077,7 +4751,6 @@
       "total": 15,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 15
      },
@@ -5088,12 +4761,9 @@
         "total": 7,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 7
-       },
-       "endsHere": true,
-       "checkedDaysAgo": 1
+       }
       },
       {
        "title": "問い合わせの窓口",
@@ -5101,12 +4771,9 @@
         "total": 5,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 5
-       },
-       "endsHere": true,
-       "checkedDaysAgo": 1
+       }
       },
       {
        "title": "切替の夜の連絡体制",
@@ -5114,7 +4781,6 @@
         "total": 3,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 3
        },
@@ -5142,7 +4808,6 @@
       "total": 23,
       "done": 23,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -5153,7 +4818,6 @@
         "total": 9,
         "done": 9,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -5202,7 +4866,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -5219,7 +4882,6 @@
         "total": 6,
         "done": 6,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -5313,7 +4975,6 @@
      "except": [
       "在庫と引当の製造 › 棚卸 › 棚卸の登録"
      ],
-     "checkedDaysAgo": 36,
      "waiting": 0
     },
     {
@@ -5347,7 +5008,6 @@
      "except": [
       "帳票 › 棚卸の表 › 表の様式"
      ],
-     "checkedDaysAgo": 36,
      "waiting": 5
     },
     {
@@ -5375,7 +5035,6 @@
      "except": [
       "請求と入金の製造 › 入金の消込 › 入金データの取り込み"
      ],
-     "checkedDaysAgo": 36,
      "waiting": 16
     },
     {
@@ -5385,7 +5044,6 @@
      "except": [
       "請求と入金の製造 › 督促 › 督促状の様式"
      ],
-     "checkedDaysAgo": 36,
      "waiting": 7
     },
     {
@@ -5444,7 +5102,6 @@
       "出荷の製造 › 運送会社との連携 › 荷物の追跡 › 追跡の番号",
       "出荷の製造 › 運送会社との連携 › 荷物の追跡 › 追跡の画面"
      ],
-     "checkedDaysAgo": 1,
      "waiting": 48
     },
     {
@@ -5468,7 +5125,6 @@
       "本番の環境 › 構築 › 監視の設定 › 応答の監視",
       "本番の環境 › 構築 › 監視の設定 › 知らせる先の登録"
      ],
-     "checkedDaysAgo": 1,
      "waiting": 30
     },
     {
@@ -5481,42 +5137,36 @@
      "from": "結合テスト › 受注から出荷まで",
      "to": "受け入れの確認 › 受注と出荷の操作",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 8
     },
     {
      "from": "結合テスト › 受注から出荷まで",
      "to": "受け入れの確認 › 受注と出荷の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 18
     },
     {
      "from": "結合テスト › 外部との接続",
      "to": "受け入れの確認 › 受注と出荷の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 18
     },
     {
      "from": "結合テスト › 在庫と引当",
      "to": "受け入れの確認 › 在庫の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 10
     },
     {
      "from": "結合テスト › 請求と入金",
      "to": "受け入れの確認 › 請求と入金の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 12
     },
     {
      "from": "結合テスト › 外部との接続",
      "to": "受け入れの確認 › 請求と入金の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 12
     },
     {
@@ -5547,7 +5197,6 @@
      "from": "受け入れの確認 › 受注と出荷の操作",
      "to": "利用者の教育 › 説明会",
      "kind": "precedes",
-     "checkedDaysAgo": 36,
      "waiting": 6
     },
     {
@@ -5723,7 +5372,6 @@
      "from": "出荷の製造 › 運送会社との連携 › 荷物の追跡",
      "to": "受け入れの確認 › 受注と出荷の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 33,
      "waiting": 18
     },
     {
@@ -5755,35 +5403,30 @@
      "from": "結合テスト › 得意先ごとの単価",
      "to": "受け入れの確認 › 得意先ごとの単価の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 6
     },
     {
      "from": "結合テスト › 請求と入金",
      "to": "受け入れの確認 › 夜間の締めの業務",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 5
     },
     {
      "from": "請求と入金の製造 › 入金の消込",
      "to": "請求と入金の製造 › 督促 › 督促状の様式 › 督促の金額の計算",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 3
     },
     {
      "from": "結合テスト › 帳票の出力形式",
      "to": "受け入れの確認 › 請求と入金の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 12
     },
     {
      "from": "運用の引き継ぎ › 切替の夜の連絡体制",
      "to": "切替",
      "kind": "precedes",
-     "checkedDaysAgo": 1,
      "waiting": 29
     },
     {
@@ -5793,119 +5436,96 @@
       "請求と入金の製造 › 払いすぎの返金 › 返金の決め方"
      ],
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 6
     },
     {
      "from": "請求と入金の製造 › 払いすぎの返金",
      "to": "結合テスト › 払いすぎの返金",
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 6
     },
     {
      "from": "外部との接続の製造 › 銀行との接続 › 返金の振込",
      "to": "結合テスト › 払いすぎの返金",
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 6
     },
     {
      "from": "結合テスト › 払いすぎの返金",
      "to": "受け入れの確認 › 返金の業務",
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 3
     },
     {
      "from": "請求と入金の製造 › 払いすぎの返金",
      "to": "利用者の教育 › 手引き › 返金の手引き",
      "kind": "precedes",
-     "checkedDaysAgo": 0,
-     "addedDaysAgo": 0,
      "waiting": 2
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 全額の返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金額の計算",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 全額の返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金の登録",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 全額の返金",
      "to": "外部との接続の製造 › 銀行との接続 › 返金の振込 › 振込データの作成",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 一部の返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金額の計算",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 一部の返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 消込への戻し",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 振込の失敗",
      "to": "外部との接続の製造 › 銀行との接続 › 返金の振込 › 振込の結果の受け取り",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 振込の失敗",
      "to": "外部との接続の製造 › 銀行との接続 › 返金の振込 › 振込できないときの戻し",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 返金の取り消し",
      "to": "請求と入金の製造 › 払いすぎの返金 › 取り消しの処理",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 月をまたぐ返金",
      "to": "請求と入金の製造 › 払いすぎの返金 › 繰り越しへの反映",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 払いすぎの返金 › 見つけもれの確認",
      "to": "請求と入金の製造 › 払いすぎの返金 › 払いすぎの見つけ方",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 返金の業務 › 返金の受け付け",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金の登録",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 返金の業務 › 返金の承認",
      "to": "請求と入金の製造 › 払いすぎの返金 › 返金の決め方",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 返金の業務 › 得意先への連絡",
      "to": "外部との接続の製造 › 銀行との接続 › 返金の振込 › 振込の結果の受け取り",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "本番の環境 › 構築 › 監視の設定 › 夜間処理の監視",
@@ -5935,107 +5555,88 @@
      "from": "顧客からの追加要望 › 受注の一括取り込み",
      "to": "結合テスト › 受注の一括取り込み",
      "kind": "precedes",
-     "addedDaysAgo": 0,
-     "checkedDaysAgo": 0,
      "waiting": 0
     },
     {
      "from": "結合テスト › 受注の一括取り込み",
      "to": "受け入れの確認 › 一括取り込みの業務",
      "kind": "precedes",
-     "addedDaysAgo": 0,
-     "checkedDaysAgo": 0,
      "waiting": 3
     },
     {
      "from": "結合テスト › 受注の一括取り込み",
      "to": "顧客からの追加要望 › 受注の一括取り込み",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 一括取り込みの業務",
      "to": "顧客からの追加要望 › 受注の一括取り込み",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 一括取り込みの業務 › 受け取る形の確かめ",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 取り込む形式を決める",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 受注の一括取り込み › 正しい形の取り込み",
      "to": "顧客からの追加要望 › 受注の一括取り込み › ファイルの読み取り",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 受注の一括取り込み › 件数の多い取り込み",
      "to": "顧客からの追加要望 › 受注の一括取り込み › ファイルの読み取り",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 受注の一括取り込み › 正しい形の取り込み",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 得意先と品目の照合",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 受注の一括取り込み › 誤りの行があるとき",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 誤りの行の表示",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 一括取り込みの業務 › 誤りの行の直し方",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 誤りの行の表示",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 受注の一括取り込み › 重なった注文",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 重なった注文の検出",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 受注の一括取り込み › 正しい形の取り込み",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 受注への登録",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 一括取り込みの業務 › 取り込んだ受注の確かめ方",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 受注への登録",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 受注の一括取り込み › 取り消したとき",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 取り込みの取り消し",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "結合テスト › 受注の一括取り込み › 途中で止まったとき",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 途中で止まったときの再開",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 一括取り込みの業務 › 取り込んだ受注の確かめ方",
      "to": "顧客からの追加要望 › 受注の一括取り込み › 取り込んだ結果の一覧",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "受け入れの確認 › 請求と入金の業務",
      "to": "顧客からの追加要望 › 帳票の出力形式",
-     "kind": "verifies",
-     "addedDaysAgo": 0
+     "kind": "verifies"
     },
     {
      "from": "本番の環境 › 構築 › 監視の設定 › 夜間処理の監視",

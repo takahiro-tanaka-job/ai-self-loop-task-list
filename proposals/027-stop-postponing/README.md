@@ -38,19 +38,63 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 変更の記録（`item: deadline`） | 期限を送った回数と日、期限の経路 |
-| 先行と後続のつながり（`precedes`） | いまの期限、次に送れる先、始められる件数、切替の前に残る件数 |
-| 待たずに進む作業（`precedes` の `skipIds`） | 後で片付ける作業を見分ける |
-| 親子関係（深さは自由） | 残った元と期限のまとまり、ボードの段 |
-| 子のない作業の状態と着手した日 | ボードの列、停滞 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+    date removedAt "消した日。ふつうは空"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes"
+    string[] skipIds "from の下のうち、待たずに進む作業"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "deadline"
+    string before "前の期限のタスクの id"
+  }
+```
 
-新しい種類のデータは増やしていない。期限を移したときに、前の期限を「変更の記録」に残すようにした。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 残った元と期限のまとまり、ボードの段 | `children` の入れ子 |
+| `status` | ボードの列、始められる件数 | `status` |
+| `startedAt` | 停滞の判定と日数 | `startedDaysAgo` |
+| `removedAt` | 「やめる」と決めた作業 | — |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：いまの期限、次に送れる先、始められる件数、切替の前に残る件数 | `kind` |
+| `skipIds` | 後で片付ける作業を見分ける | `skip` |
+| `item: deadline`（変更の記録） | 期限を送った回数と日、期限の経路 | `changes` |
+
+### 期限の記録の決まり
+
+- 期限を移したときは、前の期限のタスクの `id` を「変更の記録」に `item: deadline` で残す。初めて期限を付けたときは残さない。
+- 片付けるのをやめるときは、作業を消す（`removedAt`）。外れるつながりと、それを待っていた作業を先に見せる。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。024 の「期限を移す前」と同じ計画（1,125件、後で片付ける46件）で、件数とつながりは変えていない。期限を送った記録50回分（`changes`）と、画面3の下書き（`deadlineDecisions`）は、この案のために足した。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `unnamedTasks`：名前を付けていない作業の件数。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。`task` は変えたタスク。`after` は、読みやすくするために足した、変えた後の値。
+- `finishBefore`：残した作業（`task`）を、どのタスクの前（`before`）に片付けるか。
+- `deadlineDecisions`：何度も送った作業をどうするかの下書き。`choice` は `finish`（片付ける）/ `send`（もう一度送る）/ `drop`（やめる）。`send` は `to` に新しい期限を書く。
 
 ## 集計と表示の決まり
 

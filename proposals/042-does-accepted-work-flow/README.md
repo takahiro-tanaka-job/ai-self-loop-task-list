@@ -38,18 +38,55 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 受けると決めた日（`decidedAt`） | 週ごとに受けた件数、受けてからの日数 |
-| 着手した日・完了した日（`startedAt` / `doneAt`） | 週ごとに終わった件数、進行中と止まっている件数、終わる速さ |
-| 足した日（`createdAt`） | 未定の枝を選ぶ |
-| 先行と後続（`precedes`） | 先行待ち、前の上位のタスク待ち、テストが待つ上位のタスク |
-| 検証（`verifies`） | 未定の枝と一緒に動く、確かめる作業 |
-| 親子関係（深さは自由） | 上位のタスクごとの件数、ボードの段 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+    date doneAt "完了した日"
+    date createdAt "足した日"
+    date decidedAt "後から足した作業を、受けるか後に回すと決めた日。下の枝にも効く"
+    date plannedAt "始めの計画を決めた日。下の枝にも効く"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes / verifies / reworks"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "status"
+    string before "分ける前の状態"
+  }
+```
 
-保存する項目は足していない。速さも週の数も、日付から毎回求める。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 上位のタスクごとの件数、ボードの段 | `children` の入れ子 |
+| `status` | 件数、ボードの列 | `status` |
+| `startedAt` | 進行中と止まっている件数、着手までの日数 | `startedDaysAgo` |
+| `doneAt` | 週ごとに終わった件数、終わる速さ、終わるまでの日数 | `doneDaysAgo` |
+| `createdAt` | 後から足した作業、未定の枝を選ぶ | `addedDaysAgo` |
+| `decidedAt` | 週ごとに受けた件数、受けてからの日数 | `decidedDaysAgo` |
+| `plannedAt` | 始めの計画と、後から足した作業を分ける | `plannedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：先行待ち、前の上位のタスク待ち、テストが待つ上位のタスク | `kind` |
+| `verifies` | from が to の正しさを確かめる。使う場所：未定の枝と一緒に動く、確かめる作業 | `kind` |
+| `reworks` | from で見つかった問題を、to で直す。使う場所：見つかった直しを、受けた作業から除く | `kind` |
+| `item: status`（変更の記録） | 分けただけの作業を、受けた作業から除く | `changes` |
+
+速さも週の数も、日付から毎回求める。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。031 の4週後（1,204件）で、031 の1,180件から次を変えた。
 
@@ -57,6 +94,17 @@
 - 未定の枝を4つ（作業18件、確かめる作業6件）足した。
 - 031 で名前のなかった作業の一部に名前を付け、12月26日より後に受けた枝には、着手と完了の日を付けた。どちらもこの案のために作った。
 - 031 にあった週ごとの件数（`weekly`）は、使わないので省いた。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `waitsFor`：待っている相手。
+- `links`：つながり。`from` と `to` はタスクの名前。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。`task` は変えたタスク。`after` は、読みやすくするために足した、変えた後の値。
+- `sinceFourWeeksAgo`：4週前からの変化の件数。`done` 完了した。使う上位のタスクだけに書く。
+- `weeks`：週の区切りの日。
+- `intakeDecisions`：後から足した作業を受けるかの下書き。`tasks` は決める作業か枝、`with` はつられた確認。`choice` は `accept`（受ける）/ `later`（後に回す）/ `drop`（やめる）。`later` は `to` に移す先を書く。
+- `intakeCases`：比べる受け方。`accept` は受ける枝で、残りの未定の枝は次の版へ回す。`chosen` は選んだ受け方で、`intakeDecisions` と同じ中身。
 
 ## 集計と表示の決まり
 

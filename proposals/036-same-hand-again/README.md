@@ -38,17 +38,60 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 親子関係（深さは自由） | 上位のタスクごとの件数、分ける前の作業へのたどり、ボードの段 |
-| 着手・完了・足した・消した日 | 週ごとの困りごと |
-| 変更の記録（`deadline`、`status`） | 送った手、分けた手 |
-| 受けるか決めた日（`decidedAt`） | 受けると決めた手 |
-| 線を付けた日（`createdAt`） | 線を付けた手 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+    date doneAt "完了した日"
+    date createdAt "足した日"
+    date removedAt "消した日。ふつうは空"
+    boolean endsHere "後ろに続くものはないと決めた印。下の枝にも効く"
+    date decidedAt "後から足した作業を、受けるか後に回すと決めた日。下の枝にも効く"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes"
+    string[] skipIds "from の下のうち、待たずに進む作業"
+    date createdAt "線を付けた日"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "deadline / status"
+    string before "前の期限のタスクの id、分ける前の状態"
+  }
+```
 
-保存する項目は足していない。続いた週も打った手も、毎回求める。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 上位のタスクごとの件数、分ける前の作業へのたどり、ボードの段 | `children` の入れ子 |
+| `status` | 残り、ボードの列 | `status` |
+| `startedAt` | 週ごとの困りごと、停滞の日数 | `startedDaysAgo` |
+| `doneAt` | 週ごとの困りごと | `doneDaysAgo` |
+| `createdAt` | 週ごとの困りごと | `addedDaysAgo` |
+| `removedAt` | 週ごとの困りごと | `removed` の `removedDaysAgo` |
+| `endsHere` | 線の抜けから除く | `endsHere` |
+| `decidedAt` | 受けると決めた手 | `decidedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：線の抜け、次を止めている作業、期限 | `kind` |
+| `skipIds` | 後で片付ける作業を見分ける | `skip` |
+| `createdAt`（つながり） | 線を付けた手 | `addedDaysAgo` |
+| `item: deadline`（変更の記録） | 送った手 | `changes` |
+| `item: status`（変更の記録） | 分けた手 | `changes` |
+
+続いた週も打った手も、毎回求める。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。033 の計画（1,126件、残り214件）を4週進めた形で、作業は1,132件、残りは122件。033 から次を変えた。
 
@@ -56,6 +99,16 @@
 - 新しい要望を2件、受け入れの確認を1件足した。
 - 名前のなかった作業のうち3件に名前を付けた。
 - 画面3の下書きを `nextHands` に入れた。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `unnamedTasks`：名前を付けていない作業の件数。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。`task` は変えたタスク。`after` は、読みやすくするために足した、変えた後の値。
+- `removed`：消したタスク。`parent` は元の親。
+- `finishBefore`：残した作業（`task`）を、どのタスクの前（`before`）に片付けるか。
+- `nextHands`：続いている困りごとに次に打つ手の下書き。`choice` は `finish`（片付ける）/ `split`（分ける）/ `send`（期限を送る）/ `link`（線を付ける）/ `accept`（受ける）/ `drop`（やめる）。
 
 ## 集計と表示の決まり
 

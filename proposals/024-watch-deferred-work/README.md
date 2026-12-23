@@ -38,18 +38,52 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 先行と後続のつながり（`precedes`） | 片付ける期限、順番の残り、待っている件数 |
-| 待たずに進む作業（`precedes` の `skipIds`） | 後で片付ける作業を見分ける |
-| 親子関係（深さは自由） | 残った元と期限のまとまり、ボードの段 |
-| 子のない作業の状態と着手した日 | 停滞・進行中・着手できる・先行待ち、ボードの列 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes"
+    string[] skipIds "from の下のうち、待たずに進む作業"
+  }
+```
 
-保存する項目は増やしていない。`DATA.md` には、求める値として「後で片付ける作業」「片付ける期限」「順番の残り」「手前の分も足した件数」を、決まりとして期限の移し方を足した。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 残った元と期限のまとまり、ボードの段 | `children` の入れ子 |
+| `status` | 進行中・着手できる・先行待ち、ボードの列 | `status` |
+| `startedAt` | 停滞の判定と日数 | `startedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：片付ける期限、順番の残り、待っている件数 | `kind` |
+| `skipIds` | 後で片付ける作業を見分ける | `skip` |
+
+### 期限を移す決まり
+
+- 後で片付ける作業は、完了していない作業のうち、`skipIds` に入っているか、親から引き継いだ `precedes` がなく、別の上位のタスクへ自分から付けた `precedes` だけで待たれているもの。その to が片付ける期限になる。
+- 期限を移すときは、その `precedes` の to だけを付け替える。親から引き継いだ線のうち、新しい期限より手前のタスクを待たせるものがあれば、その `skipIds` にも作業を入れる。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。021 と同じ計画が先へ進んだ後として、この案のために作った（上位のタスク16、1,125件）。4画面とも期限を移す前のデータで、画面3の下書きは `moveDeadlines` に入れた。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `unnamedTasks`：名前を付けていない作業の件数。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。
+- `finishBefore`：残した作業（`task`）を、どのタスクの前（`before`）に片付けるか。
+- `moveDeadlines`：片付ける期限を移す下書き。`from` が今の期限、`to` が新しい期限。
 
 ## 集計と表示の決まり
 

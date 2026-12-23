@@ -3172,62 +3172,6 @@
      "after": null
     },
     {
-     "daysAgo": 112,
-     "task": "受注の分納",
-     "item": "parentId",
-     "before": "受注と帳票の製造 › 受注まわり",
-     "after": "次の版"
-    },
-    {
-     "daysAgo": 112,
-     "task": "分けた出荷の在庫",
-     "item": "parentId",
-     "before": "テスト › 確認の実施 › 在庫と引当",
-     "after": "次の版"
-    },
-    {
-     "daysAgo": 112,
-     "task": "受注の分納を確かめる",
-     "item": "parentId",
-     "before": "テスト › 確認の実施",
-     "after": "次の版"
-    },
-    {
-     "daysAgo": 99,
-     "task": "受注の予約",
-     "item": "parentId",
-     "before": "受注と帳票の製造 › 受注まわり",
-     "after": "次の版"
-    },
-    {
-     "daysAgo": 99,
-     "task": "受注の予約を確かめる",
-     "item": "parentId",
-     "before": "テスト › 確認の実施",
-     "after": "次の版"
-    },
-    {
-     "daysAgo": 98,
-     "task": "取引先用の画面",
-     "item": "parentId",
-     "before": "顧客からの追加要望",
-     "after": "次の版"
-    },
-    {
-     "daysAgo": 98,
-     "task": "取引先用の画面を確かめる",
-     "item": "parentId",
-     "before": "テスト › 確認の実施",
-     "after": "次の版"
-    },
-    {
-     "daysAgo": 92,
-     "task": "棚の番号の貼り替え",
-     "item": "parentId",
-     "before": "在庫と共通の製造",
-     "after": "次の版"
-    },
-    {
      "daysAgo": 91,
      "task": "受注の伝票の写し方",
      "item": "status",
@@ -3240,20 +3184,6 @@
      "item": "status",
      "before": "todo",
      "after": null
-    },
-    {
-     "daysAgo": 72,
-     "task": "売上の見通し",
-     "item": "parentId",
-     "before": "顧客からの追加要望",
-     "after": "次の版"
-    },
-    {
-     "daysAgo": 72,
-     "task": "売上の見通しを確かめる",
-     "item": "parentId",
-     "before": "テスト › 確認の実施",
-     "after": "次の版"
     },
     {
      "daysAgo": 69,
@@ -3270,13 +3200,6 @@
      "after": null
     },
     {
-     "daysAgo": 62,
-     "task": "5年より前の伝票",
-     "item": "parentId",
-     "before": "データ移行 › 過去の伝票",
-     "after": "次の版"
-    },
-    {
      "daysAgo": 61,
      "task": "切替の手順",
      "item": "status",
@@ -3291,20 +3214,6 @@
      "after": null
     },
     {
-     "daysAgo": 45,
-     "task": "受注の自動の振り分け",
-     "item": "parentId",
-     "before": "受注と帳票の製造 › 受注まわり",
-     "after": "次の版"
-    },
-    {
-     "daysAgo": 45,
-     "task": "受注の自動の振り分けを確かめる",
-     "item": "parentId",
-     "before": "テスト › 確認の実施",
-     "after": "次の版"
-    },
-    {
      "daysAgo": 43,
      "task": "残高の写し方",
      "item": "status",
@@ -3317,111 +3226,6 @@
      "item": "status",
      "before": "todo",
      "after": null
-    },
-    {
-     "daysAgo": 38,
-     "task": "古いサーバーの片付け",
-     "item": "parentId",
-     "before": "切替と教育 › 本番の切替",
-     "after": "次の版"
-    }
-   ],
-   "removed": [
-    {
-     "title": "海外の取引の要件",
-     "path": "要件定義",
-     "removedDaysAgo": 198,
-     "counts": {
-      "total": 2,
-      "done": 0,
-      "doing": 0,
-      "stuck": 0,
-      "ready": 2,
-      "waiting": 0
-     }
-    },
-    {
-     "title": "代理店の受注",
-     "path": "受注と帳票の製造 › 受注まわり",
-     "addedDaysAgo": 122,
-     "removedDaysAgo": 112,
-     "counts": {
-      "total": 6,
-      "done": 0,
-      "doing": 0,
-      "stuck": 0,
-      "ready": 6,
-      "waiting": 0
-     }
-    },
-    {
-     "title": "代理店の受注を確かめる",
-     "path": "テスト › 確認の実施",
-     "addedDaysAgo": 120,
-     "removedDaysAgo": 112,
-     "counts": {
-      "total": 3,
-      "done": 0,
-      "doing": 0,
-      "stuck": 0,
-      "ready": 3,
-      "waiting": 0
-     }
-    },
-    {
-     "title": "代理店の請求を通す",
-     "path": "テスト › 確認の実施 › 請求と入金",
-     "removedDaysAgo": 112,
-     "counts": {
-      "total": 3,
-      "done": 0,
-      "doing": 0,
-      "stuck": 0,
-      "ready": 3,
-      "waiting": 0
-     }
-    },
-    {
-     "title": "帳票の色の選び方",
-     "path": "受注と帳票の製造 › 帳票",
-     "addedDaysAgo": 78,
-     "removedDaysAgo": 73,
-     "counts": {
-      "total": 4,
-      "done": 0,
-      "doing": 0,
-      "stuck": 0,
-      "ready": 4,
-      "waiting": 0
-     }
-    },
-    {
-     "title": "帳票の色の選び方を確かめる",
-     "path": "テスト › 確認の実施",
-     "addedDaysAgo": 77,
-     "removedDaysAgo": 73,
-     "counts": {
-      "total": 1,
-      "done": 0,
-      "doing": 0,
-      "stuck": 0,
-      "ready": 1,
-      "waiting": 0
-     }
-    },
-    {
-     "title": "画面の着せ替え",
-     "path": "顧客からの追加要望",
-     "addedDaysAgo": 74,
-     "removedDaysAgo": 70,
-     "counts": {
-      "total": 3,
-      "done": 0,
-      "doing": 0,
-      "stuck": 0,
-      "ready": 3,
-      "waiting": 0
-     }
     }
    ],
    "intakeDecisions": [

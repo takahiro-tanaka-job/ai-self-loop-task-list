@@ -488,17 +488,6 @@
         {"from": "試しの画面を使ってもらう", "to": ["戻ると入力が消える", "単位が出ない", "並び順が変わる", "長い名前が切れる"], "kind": "reworks"}
       ],
       "changes": [
-        {"daysAgo": 6, "task": "製造", "item": "title", "before": "製造", "after": "受注と帳票の製造"},
-        {"daysAgo": 6, "task": "在庫引当の作り直し", "item": "parentId", "before": "製造", "after": "在庫と共通の製造"},
-        {"daysAgo": 6, "task": "共通部品", "item": "parentId", "before": "製造", "after": "在庫と共通の製造"},
-        {"daysAgo": 6, "task": "開発環境の更新", "item": "parentId", "before": "製造", "after": "在庫と共通の製造"},
-        {"daysAgo": 6, "task": "命名規則の見直し", "item": "parentId", "before": "製造", "after": "在庫と共通の製造"},
-        {"daysAgo": 6, "task": "定期の受注", "item": "parentId", "before": "受注まわり", "after": "顧客からの追加要望"},
-        {"daysAgo": 6, "task": "結合の確認", "item": "title", "before": "結合の確認", "after": "確認の実施"},
-        {"daysAgo": 6, "task": "画面の応答", "item": "parentId", "before": "性能の確認", "after": "確認の実施"},
-        {"daysAgo": 6, "task": "夜間処理の時間", "item": "parentId", "before": "性能の確認", "after": "確認の実施"},
-        {"daysAgo": 6, "task": "同時の接続", "item": "parentId", "before": "性能の確認", "after": "確認の実施"},
-        {"daysAgo": 6, "task": "サーバーの調達", "item": "parentId", "before": null, "after": "切替と教育"},
         {"daysAgo": 24, "task": "請求書の見出し", "item": "status", "before": "todo", "after": null},
         {"daysAgo": 16, "task": "明細の並び", "item": "status", "before": "todo", "after": null},
         {"daysAgo": 9, "task": "端数の処理", "item": "status", "before": "todo", "after": null},
@@ -506,7 +495,6 @@
         {"daysAgo": 15, "task": "スマホでの受注の確認", "item": "status", "before": "todo", "after": null},
         {"daysAgo": 5, "task": "お知らせの出し分け", "item": "status", "before": "todo", "after": null}
       ],
-      "removed": [{"title": "性能の確認", "path": "テスト", "removedDaysAgo": 6}],
       "weeks": ["10/27", "11/3", "11/10", "11/17", "11/24", "12/1", "12/8", "12/15", "12/22"]
     }
   ]

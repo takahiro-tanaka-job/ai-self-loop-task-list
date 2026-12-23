@@ -38,16 +38,64 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 親子関係（深さは自由） | 上位のタスクごとの件数、近くの別の作業を探す範囲、ボードの段 |
-| 着手・完了・足した・消した日、受けるか決めた日 | 週ごとの困りごと、消したときの手 |
-| 線（`precedes`）と、付けた日 | 線の抜け、先で待つ件数 |
-| 差し戻し（`reworks`）と見直し（`revisits`） | 直し待ちと、やり直しで戻った理由 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+    date doneAt "完了した日"
+    date createdAt "足した日"
+    date removedAt "消した日。ふつうは空"
+    boolean endsHere "後ろに続くものはないと決めた印。下の枝にも効く"
+    date decidedAt "後から足した作業を、受けるか後に回すと決めた日。下の枝にも効く"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes / reworks / revisits"
+    string[] skipIds "from の下のうち、待たずに進む作業。precedes だけが持つ"
+    string decision "open（未定）/ redo（やり直す）/ keep（そのまま）。revisits だけが持つ"
+    date createdAt "線を付けた日。precedes だけが持つ"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "deadline / status"
+    string before "前の期限のタスクの id、分ける前の状態"
+  }
+```
 
-保存する項目は足していない。戻ってきたかどうかも、消したときの手も、毎回求める。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 上位のタスクごとの件数、近くの別の作業を探す範囲、ボードの段 | `children` の入れ子 |
+| `status` | 残り、ボードの列 | `status` |
+| `startedAt` | 週ごとの困りごと、停滞の日数 | `startedDaysAgo` |
+| `doneAt` | 週ごとの困りごと、終わった手 | `doneDaysAgo` |
+| `createdAt` | 週ごとの困りごと | `addedDaysAgo` |
+| `removedAt` | 週ごとの困りごと、やめた手 | `removed` の `removedDaysAgo` |
+| `endsHere` | 線の抜けから除く | `endsHere` |
+| `decidedAt` | 受けると決めた手、受けた後に止まった理由 | `decidedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：線の抜け、先で待つ件数、期限 | `kind` |
+| `reworks` | from で見つかった問題を、to で直す。使う場所：直し待ち | `kind` |
+| `revisits` | from を直したので、to の済んだ作業をやり直すかを決める。使う場所：やり直しで戻った理由 | `kind` |
+| `skipIds` | 後で片付ける作業を見分ける | `skip` |
+| `decision` | やり直しで戻ったかどうか | `decision` |
+| `createdAt`（つながり） | 線を付けた手 | `addedDaysAgo` |
+| `item: deadline`（変更の記録） | 週ごとの期限 | `changes` |
+| `item: status`（変更の記録） | 分ける前の作業の週を引き継ぐ | `changes` |
+
+戻ってきたかどうかも、消したときの手も、毎回求める。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。036 の計画（1,132件、残り122件）を4週進めた形で、作業は1,134件、残りは92件。036 から次を変えた。
 
@@ -56,6 +104,16 @@
 - 直しを2件、要望を1件、受け入れの確認を1件、移す残高を1件足した。
 - 直しに合わせて、差し戻しの線を2本と、見直しの線を1本付けた。
 - 画面3の下書きを `returnEndings` に入れた。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `unnamedTasks`：名前を付けていない作業の件数。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。`task` は変えたタスク。`after` は、読みやすくするために足した、変えた後の値。
+- `removed`：消したタスク。`parent` は元の親。
+- `finishBefore`：残した作業（`task`）を、どのタスクの前（`before`）に片付けるか。
+- `returnEndings`：戻ってきた困りごとの終え方の下書き。`choice` は `finish`（片付ける）/ `link`（上のタスクに線を付ける。`addLinks` は足す線）/ `accept`（受けるだけ）/ `split`（分ける）/ `drop`（やめる）。
 
 ## 集計と表示の決まり
 

@@ -38,18 +38,70 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 線や印を確かめた日（`checkedAt`） | 決めた後の変化だけを探す。「このままでよい」を次の変化まで出さない |
-| 足した日（`createdAt`）、変更の記録（`parentId` / `status`） | 足した枝、移した枝、細かく分けただけの枝 |
-| 引き継がない枝（`exceptIds`）と、待たずに進む作業（`skipIds`） | 待たなくてよい枝、待たずに進む作業 |
-| 後ろに続くものはない印（`endsHere`） | 後ろなしの印 |
-| 先行と後続、検証のつながり（`precedes`、`verifies`） | 待つ相手がない枝、待たれていない枝、案の根拠、前と後の件数 |
-| 親子関係（深さは自由） | 上位のタスクごとの件数、隣の枝、ボードの段 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+    date createdAt "足した日"
+    boolean endsHere "後ろに続くものはないと決めた印。下の枝にも効く"
+    date checkedAt "待つ相手や印が今のままでよいと確かめた日。下の枝にも効く"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes / verifies"
+    string[] exceptIds "to の下のうち、この線を引き継がない枝。precedes だけが持つ"
+    string[] skipIds "from の下のうち、待たずに進む作業。precedes だけが持つ"
+    date checkedAt "線を決めたか、確かめた日。precedes だけが持つ"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "parentId / status"
+    string before "前の親、分ける前の状態"
+  }
+```
 
-保存する項目として、`checkedAt` をつながりとタスクに足した。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 上位のタスクごとの件数、隣の枝、ボードの段 | `children` の入れ子 |
+| `status` | 件数、もう始められる作業、ボードの列 | `status` |
+| `startedAt` | 先走りの日数 | `startedDaysAgo` |
+| `createdAt` | 決めた後に足した枝 | `addedDaysAgo` |
+| `endsHere` | 後ろなしの印 | `endsHere` |
+| `checkedAt` | 「このままでよい」を次の変化まで出さない | `checkedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：待つ相手がない枝、待たれていない枝、前と後の件数 | `kind` |
+| `verifies` | from が to の正しさを確かめる。使う場所：案の根拠 | `kind` |
+| `exceptIds` | 待たなくてよい枝 | `except` |
+| `skipIds` | 待たずに進む作業 | `skip` |
+| `checkedAt`（つながり） | 決めた後の変化だけを探す | `checkedDaysAgo` |
+| `item: parentId`（変更の記録） | 決めた後に移した枝 | `changes` |
+| `item: status`（変更の記録） | 細かく分けただけの枝 | `changes` |
+
+### 前の決めを見直す決まり
+
+決めた後に足した枝や移した枝に、前の決めが合っているかを確かめる。
+
+- 線を絞ったとき、`exceptIds` や `skipIds` を変えたときは、その `precedes` の `checkedAt` をその日にする。`endsHere` を付けたときは、そのタスクの `checkedAt` をその日にする。
+- 決め直すときは、変わった枝だけを直す。
+  - 待つ相手がない枝と、待たれていない枝には、`precedes` を足す。
+  - `exceptIds` の枝の下に入った枝には、元の相手を待つ `precedes` を足す。`exceptIds` は変えない。
+  - `skipIds` の作業を分けた後、その下に足した枝も待たずに進む。戻すときは、`skipIds` を、分けたときにできた子に置き換える。
+  - `endsHere` の下に足した枝から外へ `precedes` を付けるときは、上の印を外し、続くもののない下の枝に付け直す。
+- このままでよいときは、`checkedAt` だけをその日にする。線や例外の決めならその `precedes` に、待つ相手や待たせる相手のない枝ならその枝に付ける。
+- 下書きに重ね、先行待ち・着手できる・選んだタスクに要る残り・並びの長さを見てから、まとめて反映する。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。029 の「下書きの6本を反映した後」（1,174件）から5週進めた1,224件で、この案のために次を作った。
 
@@ -57,6 +109,13 @@
 - 後から足した45件、分けて増えた5件、移した4件。
 - 029 にはなかった決めとして、「荷物の追跡」と「監視の設定」を待たずに進む作業にした。どちらも名前のなかった作業に名前を付けたもの。
 - 「運用の引き継ぎ」の下の2つの枝の名前。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。
+- `decisionReviews`：前の決めを見直す下書き。`task` は見直す枝。`kind` は `noWait`（待つ相手がない）/ `notAwaited`（待たれていない）/ `except` / `skip` / `endsHere`。`choice` は `fix`（決め直す）/ `keep`（このまま）。`addLinks` は足す線、`skip` と `endsHere` は置き換えた後の値。
 
 ## 集計と表示の決まり
 

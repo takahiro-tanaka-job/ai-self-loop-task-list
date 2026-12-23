@@ -161,7 +161,6 @@
       "tasks": [
         {
           "title": "要件定義",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 64,
             "done": 64,
@@ -173,7 +172,6 @@
         },
         {
           "title": "基本設計",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 98,
             "done": 98,
@@ -185,14 +183,12 @@
         },
         {
           "title": "受注と帳票の製造",
-          "plannedDaysAgo": 238,
           "unnamed": {
             "done": 200
           },
           "children": [
             {
               "title": "請求書の端数を直す",
-              "addedDaysAgo": 8,
               "children": [
                 {
                   "title": "端数の持ち方をそろえる",
@@ -215,14 +211,12 @@
               "title": "離れた島の運賃の表を直す",
               "status": "done",
               "startedDaysAgo": 6,
-              "doneDaysAgo": 1,
-              "addedDaysAgo": 7
+              "doneDaysAgo": 1
             }
           ]
         },
         {
           "title": "在庫と共通の製造",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 57,
             "done": 57,
@@ -234,7 +228,6 @@
         },
         {
           "title": "顧客からの追加要望",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 72,
             "done": 72,
@@ -246,7 +239,6 @@
         },
         {
           "title": "データ移行",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 310,
             "done": 310,
@@ -258,7 +250,6 @@
         },
         {
           "title": "テスト",
-          "plannedDaysAgo": 238,
           "children": [
             {
               "title": "テストの準備",
@@ -549,7 +540,6 @@
           "unnamed": {
             "done": 4
           },
-          "plannedDaysAgo": 238,
           "children": [
             {
               "title": "本番の切替",
@@ -994,16 +984,6 @@
           "kind": "precedes"
         },
         {
-          "from": "受注の分納を確かめる",
-          "to": "受注の分納",
-          "kind": "verifies"
-        },
-        {
-          "from": "売上の見通しを確かめる",
-          "to": "売上の見通し",
-          "kind": "verifies"
-        },
-        {
           "from": "月末の締めを通す",
           "to": "過去の伝票を読み比べる",
           "kind": "excludes",
@@ -1123,7 +1103,6 @@
       "tasks": [
         {
           "title": "要件定義",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 64,
             "done": 64,
@@ -1135,7 +1114,6 @@
         },
         {
           "title": "基本設計",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 98,
             "done": 98,
@@ -1147,14 +1125,12 @@
         },
         {
           "title": "受注と帳票の製造",
-          "plannedDaysAgo": 238,
           "unnamed": {
             "done": 200
           },
           "children": [
             {
               "title": "請求書の端数を直す",
-              "addedDaysAgo": 8,
               "children": [
                 {
                   "title": "端数の持ち方をそろえる",
@@ -1177,14 +1153,12 @@
               "title": "離れた島の運賃の表を直す",
               "status": "done",
               "startedDaysAgo": 6,
-              "doneDaysAgo": 1,
-              "addedDaysAgo": 7
+              "doneDaysAgo": 1
             }
           ]
         },
         {
           "title": "在庫と共通の製造",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 57,
             "done": 57,
@@ -1196,7 +1170,6 @@
         },
         {
           "title": "顧客からの追加要望",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 72,
             "done": 72,
@@ -1208,7 +1181,6 @@
         },
         {
           "title": "データ移行",
-          "plannedDaysAgo": 238,
           "counts": {
             "total": 310,
             "done": 310,
@@ -1220,7 +1192,6 @@
         },
         {
           "title": "テスト",
-          "plannedDaysAgo": 238,
           "children": [
             {
               "title": "テストの準備",
@@ -1531,7 +1502,6 @@
           "unnamed": {
             "done": 4
           },
-          "plannedDaysAgo": 238,
           "children": [
             {
               "title": "本番の切替",
@@ -1974,16 +1944,6 @@
             "送料が合う"
           ],
           "kind": "precedes"
-        },
-        {
-          "from": "受注の分納を確かめる",
-          "to": "受注の分納",
-          "kind": "verifies"
-        },
-        {
-          "from": "売上の見通しを確かめる",
-          "to": "売上の見通し",
-          "kind": "verifies"
         },
         {
           "from": "まとめて出荷の指示を確かめる",
