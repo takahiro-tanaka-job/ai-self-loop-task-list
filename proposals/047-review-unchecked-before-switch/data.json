@@ -1,0 +1,1562 @@
+{
+ "examples": [
+  {
+   "name": "案046の8週後（2027年11月9日）。決め直しは下書き",
+   "screens": [
+    "screen-1.drawio.svg",
+    "screen-2.drawio.svg",
+    "screen-3.drawio.svg"
+   ],
+   "reviewDrafts": [
+    {
+     "item": "取込の速さの直し",
+     "pick": "after",
+     "group": "before",
+     "checks": 2,
+     "steps": 1,
+     "place": "本番と同じ機器"
+    },
+    {
+     "item": "入金の一覧",
+     "pick": "before",
+     "group": "before",
+     "checks": 4,
+     "steps": 2
+    },
+    {
+     "item": "登録の画面の直し",
+     "pick": "keep",
+     "group": "keep",
+     "checks": 1,
+     "steps": 1
+    },
+    {
+     "item": "受注の画面の試し",
+     "pick": "keep",
+     "group": "keep",
+     "checks": 1,
+     "steps": 1
+    },
+    {
+     "item": "倉庫の追加",
+     "pick": "keep",
+     "group": "keep",
+     "checks": 2,
+     "steps": 1,
+     "place": "本番と同じ機器"
+    },
+    {
+     "item": "棚卸の差異の直し",
+     "pick": "keep",
+     "group": "keep",
+     "checks": 1,
+     "steps": 1,
+     "place": "本番と同じ機器"
+    },
+    {
+     "item": "旧処理との比較",
+     "pick": "keep",
+     "group": "keep",
+     "checks": 3,
+     "steps": 1
+    },
+    {
+     "item": "取引先ごとの帳票の見た目",
+     "pick": "before",
+     "group": "before",
+     "checks": 2,
+     "steps": 1
+    },
+    {
+     "item": "お知らせの出し分け",
+     "pick": "after",
+     "group": "before",
+     "checks": 2,
+     "steps": 1
+    },
+    {
+     "item": "スマホでの受注の確認",
+     "pick": "keep",
+     "group": "keep",
+     "checks": 2,
+     "steps": 1
+    },
+    {
+     "item": "検索の条件の保存",
+     "pick": "keep",
+     "group": "keep",
+     "checks": 1,
+     "steps": 1
+    },
+    {
+     "item": "試しの画面",
+     "pick": "keep",
+     "group": "keep",
+     "checks": 2,
+     "steps": 1
+    },
+    {
+     "item": "文字化けの直し",
+     "pick": "before",
+     "group": "before",
+     "checks": 2,
+     "steps": 2
+    },
+    {
+     "item": "残高の写し方",
+     "pick": "before",
+     "group": "before",
+     "checks": 2,
+     "steps": 2,
+     "place": "本番と同じ機器"
+    },
+    {
+     "item": "商品の写真",
+     "pick": "keep",
+     "group": "keep",
+     "checks": 1,
+     "steps": 1
+    }
+   ],
+   "reviewCases": [
+    {
+     "name": "全部このまま",
+     "before": 0,
+     "after": 0,
+     "left": 40,
+     "steps": 5,
+     "open": 20
+    },
+    {
+     "name": "変わった8か所を全部、切替の後に",
+     "before": 0,
+     "after": 17,
+     "left": 40,
+     "steps": 5,
+     "open": 0
+    },
+    {
+     "name": "上で選んだもの",
+     "before": 14,
+     "after": 0,
+     "left": 54,
+     "steps": 8,
+     "open": 0
+    },
+    {
+     "name": "変わった8か所を全部、切替の前に",
+     "before": 17,
+     "after": 0,
+     "left": 57,
+     "steps": 10,
+     "open": 0
+    },
+    {
+     "name": "15か所を全部、切替の前に",
+     "before": 28,
+     "after": 0,
+     "left": 68,
+     "steps": 10,
+     "open": 0
+    },
+    {
+     "name": "枝で2か所を直した後",
+     "before": 10,
+     "after": 4,
+     "left": 50,
+     "steps": 7,
+     "open": 0
+    }
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {
+      "total": 64,
+      "done": 64,
+      "doing": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "基本設計",
+     "counts": {
+      "total": 98,
+      "done": 98,
+      "doing": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "受注と帳票の製造",
+     "counts": {
+      "total": 210,
+      "done": 210,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "受注まわり",
+       "children": [
+        {
+         "title": "取込の速さの直し",
+         "counts": {
+          "total": 5,
+          "done": 5,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "trust",
+         "decidedAt": "2027-06-01",
+         "children": [
+          {
+           "title": "まとめて書き込む処理",
+           "counts": {
+            "total": 2,
+            "done": 2,
+            "doing": 0,
+            "stuck": 0
+           },
+           "reopenedAt": "2027-10-06"
+          }
+         ]
+        },
+        {
+         "title": "登録の画面の直し",
+         "counts": {
+          "total": 2,
+          "done": 2,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "skip",
+         "decidedAt": "2027-05-11"
+        },
+        {
+         "title": "受注の画面の試し",
+         "counts": {
+          "total": 1,
+          "done": 1,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "skip",
+         "decidedAt": "2027-04-20"
+        }
+       ]
+      },
+      {
+       "title": "帳票",
+       "children": [
+        {
+         "title": "入金の一覧",
+         "counts": {
+          "total": 29,
+          "done": 29,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "trust",
+         "decidedAt": "2027-06-09",
+         "children": [
+          {
+           "title": "振込の名前で探す",
+           "counts": {
+            "total": 3,
+            "done": 3,
+            "doing": 0,
+            "stuck": 0
+           },
+           "createdAt": "2027-10-25"
+          },
+          {
+           "title": "消し込みの印",
+           "counts": {
+            "total": 5,
+            "done": 5,
+            "doing": 0,
+            "stuck": 0
+           },
+           "reopenedAt": "2027-10-28"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "在庫と共通の製造",
+     "counts": {
+      "total": 58,
+      "done": 58,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "倉庫の追加",
+       "counts": {
+        "total": 4,
+        "done": 4,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "trust",
+       "decidedAt": "2027-06-29",
+       "children": [
+        {
+         "title": "新しい倉庫の引当",
+         "counts": {
+          "total": 2,
+          "done": 2,
+          "doing": 0,
+          "stuck": 0
+         },
+         "createdAt": "2027-10-18"
+        }
+       ]
+      },
+      {
+       "title": "棚卸の差異の直し",
+       "counts": {
+        "total": 2,
+        "done": 2,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "trust",
+       "decidedAt": "2027-07-20",
+       "children": [
+        {
+         "title": "差異の理由の選び方",
+         "counts": {
+          "total": 1,
+          "done": 1,
+          "doing": 0,
+          "stuck": 0
+         },
+         "reopenedAt": "2027-11-02"
+        }
+       ]
+      },
+      {
+       "title": "旧処理との比較",
+       "counts": {
+        "total": 6,
+        "done": 6,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-07-06"
+      }
+     ]
+    },
+    {
+     "title": "顧客からの追加要望",
+     "counts": {
+      "total": 84,
+      "done": 84,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "取引先ごとの帳票の見た目",
+       "counts": {
+        "total": 5,
+        "done": 5,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "trust",
+       "decidedAt": "2027-06-15",
+       "children": [
+        {
+         "title": "得意先の印の位置",
+         "counts": {
+          "total": 3,
+          "done": 3,
+          "doing": 0,
+          "stuck": 0
+         },
+         "reopenedAt": "2027-10-20"
+        }
+       ]
+      },
+      {
+       "title": "お知らせの出し分け",
+       "counts": {
+        "total": 5,
+        "done": 5,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-06-15",
+       "children": [
+        {
+         "title": "急ぎのお知らせ",
+         "counts": {
+          "total": 2,
+          "done": 2,
+          "doing": 0,
+          "stuck": 0
+         },
+         "createdAt": "2027-10-12"
+        }
+       ]
+      },
+      {
+       "title": "スマホでの受注の確認",
+       "counts": {
+        "total": 5,
+        "done": 5,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "trust",
+       "decidedAt": "2027-06-29"
+      },
+      {
+       "title": "検索の条件の保存",
+       "counts": {
+        "total": 2,
+        "done": 2,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-05-11"
+      },
+      {
+       "title": "試しの画面",
+       "counts": {
+        "total": 5,
+        "done": 5,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-04-20"
+      }
+     ]
+    },
+    {
+     "title": "データ移行",
+     "counts": {
+      "total": 317,
+      "done": 317,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "過去の伝票",
+       "children": [
+        {
+         "title": "文字化けの直し",
+         "counts": {
+          "total": 7,
+          "done": 7,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "skip",
+         "decidedAt": "2027-07-13",
+         "children": [
+          {
+           "title": "古い記号の置き換え",
+           "counts": {
+            "total": 3,
+            "done": 3,
+            "doing": 0,
+            "stuck": 0
+           },
+           "createdAt": "2027-09-28"
+          }
+         ]
+        },
+        {
+         "title": "残高の写し方",
+         "counts": {
+          "total": 10,
+          "done": 10,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "trust",
+         "decidedAt": "2027-07-20",
+         "children": [
+          {
+           "title": "前月からの繰り越し",
+           "counts": {
+            "total": 2,
+            "done": 2,
+            "doing": 0,
+            "stuck": 0
+           },
+           "reopenedAt": "2027-09-30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "商品の写真",
+       "counts": {
+        "total": 1,
+        "done": 1,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-07-13"
+      }
+     ]
+    },
+    {
+     "title": "テスト",
+     "counts": {
+      "total": 357,
+      "done": 317,
+      "doing": 9,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "在庫と引当",
+       "children": [
+        {
+         "title": "引当の決まり",
+         "place": "本番と同じ機器",
+         "children": [
+          {
+           "title": "引当の順番",
+           "counts": {
+            "total": 9,
+            "done": 0,
+            "doing": 9,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "足りない時の引当",
+           "counts": {
+            "total": 8,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "引当の取り消し",
+           "counts": {
+            "total": 5,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        },
+        {
+         "title": "棚卸",
+         "place": "本番と同じ機器",
+         "children": [
+          {
+           "title": "数を入れる",
+           "counts": {
+            "total": 8,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "差を直す",
+           "counts": {
+            "total": 6,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "移したデータの確かめ",
+       "children": [
+        {
+         "title": "金額の突き合わせ",
+         "counts": {
+          "total": 20,
+          "done": 20,
+          "doing": 0,
+          "stuck": 0
+         },
+         "doneAt": "2027-09-21"
+        }
+       ]
+      },
+      {
+       "title": "請求と入金",
+       "children": [
+        {
+         "title": "入金の消し込み",
+         "counts": {
+          "total": 30,
+          "done": 30,
+          "doing": 0,
+          "stuck": 0
+         },
+         "doneAt": "2027-10-15"
+        },
+        {
+         "title": "会計へ渡す数を確かめる",
+         "counts": {
+          "total": 5,
+          "done": 1,
+          "doing": 0,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "数を合わせる",
+           "counts": {
+            "total": 3,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "会計の担当と確かめる",
+           "counts": {
+            "total": 1,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "受注の流れ",
+       "children": [
+        {
+         "title": "受注から出荷まで",
+         "counts": {
+          "total": 33,
+          "done": 33,
+          "doing": 0,
+          "stuck": 0
+         },
+         "doneAt": "2027-10-01"
+        },
+        {
+         "title": "帳票の通し",
+         "counts": {
+          "total": 22,
+          "done": 22,
+          "doing": 0,
+          "stuck": 0
+         },
+         "doneAt": "2027-10-12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {
+      "total": 46,
+      "done": 4,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "本番の切替",
+       "counts": {
+        "total": 42,
+        "done": 0,
+        "doing": 0,
+        "stuck": 0
+       }
+      }
+     ]
+    },
+    {
+     "title": "次の版",
+     "counts": {
+      "total": 106,
+      "done": 0,
+      "doing": 0,
+      "stuck": 0
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "テスト",
+     "to": "本番の切替",
+     "kind": "precedes"
+    },
+    {
+     "from": "本番の切替",
+     "to": "次の版",
+     "kind": "precedes"
+    },
+    {
+     "from": "引当の順番",
+     "to": "足りない時の引当",
+     "kind": "precedes"
+    },
+    {
+     "from": "足りない時の引当",
+     "to": "引当の取り消し",
+     "kind": "precedes"
+    },
+    {
+     "from": "数を入れる",
+     "to": "差を直す",
+     "kind": "precedes"
+    },
+    {
+     "from": "数を合わせる",
+     "to": "会計の担当と確かめる",
+     "kind": "precedes"
+    },
+    {
+     "from": "受注から出荷まで",
+     "to": "取込の速さの直し",
+     "kind": "verifies"
+    },
+    {
+     "from": "入金の消し込み",
+     "to": "入金の一覧",
+     "kind": "verifies"
+    },
+    {
+     "from": "引当の決まり",
+     "to": "倉庫の追加",
+     "kind": "verifies"
+    },
+    {
+     "from": "棚卸",
+     "to": "棚卸の差異の直し",
+     "kind": "verifies"
+    },
+    {
+     "from": "帳票の通し",
+     "to": "取引先ごとの帳票の見た目",
+     "kind": "verifies"
+    },
+    {
+     "from": "受注から出荷まで",
+     "to": "スマホでの受注の確認",
+     "kind": "verifies"
+    },
+    {
+     "from": "金額の突き合わせ",
+     "to": "残高の写し方",
+     "kind": "verifies"
+    }
+   ]
+  },
+  {
+   "name": "決め直した直後",
+   "screens": [
+    "screen-4.drawio.svg"
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {
+      "total": 64,
+      "done": 64,
+      "doing": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "基本設計",
+     "counts": {
+      "total": 98,
+      "done": 98,
+      "doing": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "受注と帳票の製造",
+     "counts": {
+      "total": 210,
+      "done": 210,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "受注まわり",
+       "children": [
+        {
+         "title": "取込の速さの直し",
+         "counts": {
+          "total": 5,
+          "done": 5,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "trust",
+         "decidedAt": "2027-11-09",
+         "children": [
+          {
+           "title": "まとめて書き込む処理",
+           "counts": {
+            "total": 2,
+            "done": 2,
+            "doing": 0,
+            "stuck": 0
+           },
+           "reopenedAt": "2027-10-06"
+          }
+         ]
+        },
+        {
+         "title": "登録の画面の直し",
+         "counts": {
+          "total": 2,
+          "done": 2,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "skip",
+         "decidedAt": "2027-11-09"
+        },
+        {
+         "title": "受注の画面の試し",
+         "counts": {
+          "total": 1,
+          "done": 1,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "skip",
+         "decidedAt": "2027-11-09"
+        }
+       ]
+      },
+      {
+       "title": "帳票",
+       "children": [
+        {
+         "title": "入金の一覧",
+         "counts": {
+          "total": 29,
+          "done": 29,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "trust",
+         "decidedAt": "2027-11-09",
+         "children": [
+          {
+           "title": "振込の名前で探す",
+           "counts": {
+            "total": 3,
+            "done": 3,
+            "doing": 0,
+            "stuck": 0
+           },
+           "createdAt": "2027-10-25"
+          },
+          {
+           "title": "消し込みの印",
+           "counts": {
+            "total": 5,
+            "done": 5,
+            "doing": 0,
+            "stuck": 0
+           },
+           "reopenedAt": "2027-10-28"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "在庫と共通の製造",
+     "counts": {
+      "total": 58,
+      "done": 58,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "倉庫の追加",
+       "counts": {
+        "total": 4,
+        "done": 4,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "trust",
+       "decidedAt": "2027-11-09",
+       "children": [
+        {
+         "title": "新しい倉庫の引当",
+         "counts": {
+          "total": 2,
+          "done": 2,
+          "doing": 0,
+          "stuck": 0
+         },
+         "createdAt": "2027-10-18"
+        }
+       ]
+      },
+      {
+       "title": "棚卸の差異の直し",
+       "counts": {
+        "total": 2,
+        "done": 2,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "trust",
+       "decidedAt": "2027-11-09",
+       "children": [
+        {
+         "title": "差異の理由の選び方",
+         "counts": {
+          "total": 1,
+          "done": 1,
+          "doing": 0,
+          "stuck": 0
+         },
+         "reopenedAt": "2027-11-02"
+        }
+       ]
+      },
+      {
+       "title": "旧処理との比較",
+       "counts": {
+        "total": 6,
+        "done": 6,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-11-09"
+      }
+     ]
+    },
+    {
+     "title": "顧客からの追加要望",
+     "counts": {
+      "total": 84,
+      "done": 84,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "取引先ごとの帳票の見た目",
+       "counts": {
+        "total": 5,
+        "done": 5,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "trust",
+       "decidedAt": "2027-11-09",
+       "children": [
+        {
+         "title": "得意先の印の位置",
+         "counts": {
+          "total": 3,
+          "done": 3,
+          "doing": 0,
+          "stuck": 0
+         },
+         "reopenedAt": "2027-10-20"
+        }
+       ]
+      },
+      {
+       "title": "お知らせの出し分け",
+       "counts": {
+        "total": 5,
+        "done": 5,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-11-09",
+       "children": [
+        {
+         "title": "急ぎのお知らせ",
+         "counts": {
+          "total": 2,
+          "done": 2,
+          "doing": 0,
+          "stuck": 0
+         },
+         "createdAt": "2027-10-12"
+        }
+       ]
+      },
+      {
+       "title": "スマホでの受注の確認",
+       "counts": {
+        "total": 5,
+        "done": 5,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "trust",
+       "decidedAt": "2027-11-09"
+      },
+      {
+       "title": "検索の条件の保存",
+       "counts": {
+        "total": 2,
+        "done": 2,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-11-09"
+      },
+      {
+       "title": "試しの画面",
+       "counts": {
+        "total": 5,
+        "done": 5,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-11-09"
+      }
+     ]
+    },
+    {
+     "title": "データ移行",
+     "counts": {
+      "total": 317,
+      "done": 317,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "過去の伝票",
+       "children": [
+        {
+         "title": "文字化けの直し",
+         "counts": {
+          "total": 7,
+          "done": 7,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "skip",
+         "decidedAt": "2027-11-09",
+         "children": [
+          {
+           "title": "古い記号の置き換え",
+           "counts": {
+            "total": 3,
+            "done": 3,
+            "doing": 0,
+            "stuck": 0
+           },
+           "createdAt": "2027-09-28"
+          }
+         ]
+        },
+        {
+         "title": "残高の写し方",
+         "counts": {
+          "total": 10,
+          "done": 10,
+          "doing": 0,
+          "stuck": 0
+         },
+         "noCheck": "trust",
+         "decidedAt": "2027-11-09",
+         "children": [
+          {
+           "title": "前月からの繰り越し",
+           "counts": {
+            "total": 2,
+            "done": 2,
+            "doing": 0,
+            "stuck": 0
+           },
+           "reopenedAt": "2027-09-30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "商品の写真",
+       "counts": {
+        "total": 1,
+        "done": 1,
+        "doing": 0,
+        "stuck": 0
+       },
+       "noCheck": "skip",
+       "decidedAt": "2027-11-09"
+      }
+     ]
+    },
+    {
+     "title": "テスト",
+     "counts": {
+      "total": 367,
+      "done": 317,
+      "doing": 9,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "在庫と引当",
+       "children": [
+        {
+         "title": "引当の決まり",
+         "place": "本番と同じ機器",
+         "children": [
+          {
+           "title": "引当の順番",
+           "counts": {
+            "total": 9,
+            "done": 0,
+            "doing": 9,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "足りない時の引当",
+           "counts": {
+            "total": 8,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "引当の取り消し",
+           "counts": {
+            "total": 5,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        },
+        {
+         "title": "棚卸",
+         "place": "本番と同じ機器",
+         "children": [
+          {
+           "title": "数を入れる",
+           "counts": {
+            "total": 8,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "差を直す",
+           "counts": {
+            "total": 6,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "移したデータの確かめ",
+       "children": [
+        {
+         "title": "金額の突き合わせ",
+         "counts": {
+          "total": 20,
+          "done": 20,
+          "doing": 0,
+          "stuck": 0
+         },
+         "doneAt": "2027-09-21"
+        }
+       ]
+      },
+      {
+       "title": "請求と入金",
+       "children": [
+        {
+         "title": "入金の消し込み",
+         "counts": {
+          "total": 30,
+          "done": 30,
+          "doing": 0,
+          "stuck": 0
+         },
+         "doneAt": "2027-10-15"
+        },
+        {
+         "title": "会計へ渡す数を確かめる",
+         "counts": {
+          "total": 5,
+          "done": 1,
+          "doing": 0,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "数を合わせる",
+           "counts": {
+            "total": 3,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "会計の担当と確かめる",
+           "counts": {
+            "total": 1,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "受注の流れ",
+       "children": [
+        {
+         "title": "受注から出荷まで",
+         "counts": {
+          "total": 33,
+          "done": 33,
+          "doing": 0,
+          "stuck": 0
+         },
+         "doneAt": "2027-10-01"
+        },
+        {
+         "title": "帳票の通し",
+         "counts": {
+          "total": 22,
+          "done": 22,
+          "doing": 0,
+          "stuck": 0
+         },
+         "doneAt": "2027-10-12"
+        }
+       ]
+      },
+      {
+       "title": "見直しで足した確かめ",
+       "children": [
+        {
+         "title": "入金の一覧の確かめ",
+         "children": [
+          {
+           "title": "名前で探した結果を比べる",
+           "counts": {
+            "total": 3,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "消し込みの印を合わせる",
+           "counts": {
+            "total": 1,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        },
+        {
+         "title": "取引先ごとの帳票の見た目の確かめ",
+         "children": [
+          {
+           "title": "得意先ごとに刷って比べる",
+           "counts": {
+            "total": 2,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        },
+        {
+         "title": "文字化けの直しの確かめ",
+         "children": [
+          {
+           "title": "置き換えた伝票を選ぶ",
+           "counts": {
+            "total": 1,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "元の伝票と読み比べる",
+           "counts": {
+            "total": 1,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        },
+        {
+         "title": "残高の写し方の確かめ",
+         "children": [
+          {
+           "title": "繰り越しの額を書き出す",
+           "counts": {
+            "total": 1,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "元の残高と合わせる",
+           "counts": {
+            "total": 1,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ],
+         "place": "本番と同じ機器"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {
+      "total": 50,
+      "done": 4,
+      "doing": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "本番の切替",
+       "counts": {
+        "total": 42,
+        "done": 0,
+        "doing": 0,
+        "stuck": 0
+       }
+      },
+      {
+       "title": "切替の後の確かめ",
+       "children": [
+        {
+         "title": "取込の速さの直しの確かめ",
+         "children": [
+          {
+           "title": "多い件数で速さを測る",
+           "counts": {
+            "total": 2,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        },
+        {
+         "title": "お知らせの出し分けの確かめ",
+         "children": [
+          {
+           "title": "急ぎのお知らせが届くか",
+           "counts": {
+            "total": 2,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "次の版",
+     "counts": {
+      "total": 106,
+      "done": 0,
+      "doing": 0,
+      "stuck": 0
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "テスト",
+     "to": "本番の切替",
+     "kind": "precedes"
+    },
+    {
+     "from": "本番の切替",
+     "to": "次の版",
+     "kind": "precedes"
+    },
+    {
+     "from": "引当の順番",
+     "to": "足りない時の引当",
+     "kind": "precedes"
+    },
+    {
+     "from": "足りない時の引当",
+     "to": "引当の取り消し",
+     "kind": "precedes"
+    },
+    {
+     "from": "数を入れる",
+     "to": "差を直す",
+     "kind": "precedes"
+    },
+    {
+     "from": "数を合わせる",
+     "to": "会計の担当と確かめる",
+     "kind": "precedes"
+    },
+    {
+     "from": "受注から出荷まで",
+     "to": "取込の速さの直し",
+     "kind": "verifies"
+    },
+    {
+     "from": "入金の消し込み",
+     "to": "入金の一覧",
+     "kind": "verifies"
+    },
+    {
+     "from": "引当の決まり",
+     "to": "倉庫の追加",
+     "kind": "verifies"
+    },
+    {
+     "from": "棚卸",
+     "to": "棚卸の差異の直し",
+     "kind": "verifies"
+    },
+    {
+     "from": "帳票の通し",
+     "to": "取引先ごとの帳票の見た目",
+     "kind": "verifies"
+    },
+    {
+     "from": "受注から出荷まで",
+     "to": "スマホでの受注の確認",
+     "kind": "verifies"
+    },
+    {
+     "from": "金額の突き合わせ",
+     "to": "残高の写し方",
+     "kind": "verifies"
+    },
+    {
+     "from": "多い件数で速さを測る",
+     "to": "まとめて書き込む処理",
+     "kind": "verifies"
+    },
+    {
+     "from": "名前で探した結果を比べる",
+     "to": "消し込みの印を合わせる",
+     "kind": "precedes"
+    },
+    {
+     "from": "名前で探した結果を比べる",
+     "to": "振込の名前で探す",
+     "kind": "verifies"
+    },
+    {
+     "from": "消し込みの印を合わせる",
+     "to": "消し込みの印",
+     "kind": "verifies"
+    },
+    {
+     "from": "得意先ごとに刷って比べる",
+     "to": "得意先の印の位置",
+     "kind": "verifies"
+    },
+    {
+     "from": "急ぎのお知らせが届くか",
+     "to": "急ぎのお知らせ",
+     "kind": "verifies"
+    },
+    {
+     "from": "置き換えた伝票を選ぶ",
+     "to": "元の伝票と読み比べる",
+     "kind": "precedes"
+    },
+    {
+     "from": "元の伝票と読み比べる",
+     "to": "古い記号の置き換え",
+     "kind": "verifies"
+    },
+    {
+     "from": "繰り越しの額を書き出す",
+     "to": "元の残高と合わせる",
+     "kind": "precedes"
+    },
+    {
+     "from": "元の残高と合わせる",
+     "to": "前月からの繰り越し",
+     "kind": "verifies"
+    },
+    {
+     "from": "本番の切替",
+     "to": "切替の後の確かめ",
+     "kind": "precedes"
+    }
+   ]
+  }
+ ]
+}
