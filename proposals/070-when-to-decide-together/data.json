@@ -1,0 +1,435 @@
+{
+ "examples": [
+  {
+   "name": "集まりを置く前。067 で決めなかったときの置き方を分けた直後",
+   "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+   "replyWeek": 5,
+   "places": [
+    {"branch": "計算を速くする", "knownWeek": 2, "deadlineWeek": 2},
+    {"branch": "ファイルで受け渡す", "knownWeek": 5, "deadlineWeek": 3},
+    {"branch": "残り2年分を移す", "knownWeek": 1, "deadlineWeek": 6},
+    {"branch": "2回目の移す練習", "knownWeek": 2, "deadlineWeek": 7},
+    {"branch": "受け渡しの結果を見る画面", "knownWeek": 5, "deadlineWeek": 8},
+    {"branch": "計算し直して比べる", "knownWeek": 7, "deadlineWeek": 10},
+    {"branch": "結果の画面の教育", "knownWeek": 7, "deadlineWeek": 9}
+   ],
+   "meetingCases": [
+    {"name": "毎週集まる", "weeks": [1, 2, 3, 4, 5, 6, 7], "empty": 3, "missed": [], "skipped": 0, "wasted": 3, "switchWeek": 14},
+    {"name": "期限ごとに集まる", "weeks": [2, 3, 6, 7, 8], "empty": 1, "missed": [], "skipped": 0, "wasted": 5, "switchWeek": 14},
+    {"name": "2週ごとに集まる", "weeks": [2, 4, 6, 8], "empty": 1, "missed": [], "skipped": 0, "wasted": 5, "switchWeek": 14},
+    {"name": "3回にまとめる", "weeks": [2, 5, 7], "empty": 0, "missed": [], "skipped": 0, "wasted": 3, "switchWeek": 14, "chosen": true},
+    {"name": "2回にまとめる", "weeks": [2, 7], "empty": 0, "missed": ["結果の画面の教育"], "skipped": 3, "wasted": 6, "switchWeek": 14},
+    {
+     "name": "4週ごとに集まる",
+     "weeks": [4, 8],
+     "empty": 0,
+     "missed": ["計算を速くする", "結果の画面の教育"],
+     "skipped": 3,
+     "wasted": 10,
+     "switchWeek": 14
+    }
+   ],
+   "slipCases": [
+    {
+     "task": "1か月分の計画",
+     "slipWeeks": 2,
+     "switchWeek": 16,
+     "results": [
+      {"rule": "日付で決める", "weeks": [2, 5, 7], "missed": ["計算を速くする"]},
+      {"rule": "全部の結果がそろった後", "weeks": [4, 5, 7], "missed": ["計算を速くする"]},
+      {"rule": "狭い所の作業の後", "weeks": [4, 5, 7], "missed": ["計算を速くする"]}
+     ]
+    },
+    {
+     "task": "移す時間を計る",
+     "slipWeeks": 2,
+     "switchWeek": 14,
+     "results": [
+      {"rule": "日付で決める", "weeks": [2, 5, 7], "missed": []},
+      {"rule": "全部の結果がそろった後", "weeks": [4, 5, 7], "missed": ["計算を速くする"]},
+      {"rule": "狭い所の作業の後", "weeks": [2, 5, 7], "missed": []}
+     ]
+    },
+    {
+     "task": "1回目の移す練習",
+     "slipWeeks": 2,
+     "switchWeek": 14,
+     "results": [
+      {"rule": "日付で決める", "weeks": [2, 5, 7], "missed": []},
+      {"rule": "全部の結果がそろった後", "weeks": [4, 5, 7], "missed": ["計算を速くする"]},
+      {"rule": "狭い所の作業の後", "weeks": [2, 5, 7], "missed": []}
+     ]
+    },
+    {
+     "task": "1日分を試す",
+     "slipWeeks": 2,
+     "switchWeek": 15,
+     "results": [
+      {"rule": "日付で決める", "weeks": [2, 5, 7], "missed": ["結果の画面の教育"]},
+      {"rule": "全部の結果がそろった後", "weeks": [2, 7, 9], "missed": []},
+      {"rule": "狭い所の作業の後", "weeks": [2, 7, 9], "missed": []}
+     ]
+    },
+    {
+     "task": "まとめて計算する",
+     "slipWeeks": 2,
+     "switchWeek": 16,
+     "results": [
+      {"rule": "日付で決める", "weeks": [2, 5, 7], "missed": ["計算し直して比べる"]},
+      {"rule": "全部の結果がそろった後", "weeks": [2, 5, 9], "missed": []},
+      {"rule": "狭い所の作業の後", "weeks": [2, 5, 9], "missed": []}
+     ]
+    },
+    {
+     "task": "受け渡しの結果を見る画面",
+     "slipWeeks": 2,
+     "switchWeek": 14,
+     "results": [
+      {"rule": "日付で決める", "weeks": [2, 5, 7], "missed": ["結果の画面の教育"]},
+      {"rule": "全部の結果がそろった後", "weeks": [2, 5, 9], "missed": []},
+      {"rule": "狭い所の作業の後", "weeks": [2, 5, 9], "missed": []}
+     ]
+    }
+   ],
+   "tasks": [
+    {"title": "要件定義", "counts": {"total": 72, "done": 72, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 116, "done": 116, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "生産計画の製造", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}, "perWeek": 2},
+    {
+     "title": "現場の端末の製造",
+     "counts": {"total": 86, "done": 85, "doing": 1, "ready": 0, "waiting": 0},
+     "perWeek": 2,
+     "children": [
+      {
+       "title": "端末の納品",
+       "counts": {"total": 1, "done": 0, "doing": 1, "ready": 0, "waiting": 0},
+       "children": [{"title": "納品の返事をもらう", "status": "doing", "reply": true}]
+      }
+     ]
+    },
+    {
+     "title": "外部との接続",
+     "counts": {"total": 48, "done": 47, "doing": 1, "ready": 0, "waiting": 0},
+     "perWeek": 1.5,
+     "children": [
+      {
+       "title": "倉庫との接続",
+       "counts": {"total": 27, "done": 26, "doing": 1, "ready": 0, "waiting": 0},
+       "children": [{"title": "始まる日の返事をもらう", "status": "doing", "reply": true}]
+      }
+     ]
+    },
+    {"title": "購買と検収の製造", "counts": {"total": 79, "done": 79, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "品質の記録の製造", "counts": {"total": 62, "done": 62, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "在庫と入出庫の製造", "counts": {"total": 70, "done": 70, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "データ移行",
+     "counts": {"total": 134, "done": 118, "doing": 1, "ready": 3, "waiting": 12},
+     "perWeek": 8,
+     "children": [
+      {
+       "title": "移す練習",
+       "counts": {"total": 16, "done": 0, "doing": 1, "ready": 3, "waiting": 12},
+       "children": [
+        {"title": "移す時間を計る", "counts": {"total": 4, "done": 0, "doing": 1, "ready": 3, "waiting": 0}, "turn": 1},
+        {"title": "1回目の移す練習", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}, "turn": 2}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "テスト",
+     "counts": {"total": 236, "done": 79, "doing": 4, "ready": 93, "waiting": 60},
+     "children": [
+      {
+       "title": "生産計画の流れ",
+       "counts": {"total": 58, "done": 0, "doing": 1, "ready": 11, "waiting": 46},
+       "perWeek": 6,
+       "children": [
+        {"title": "1か月分の計画", "counts": {"total": 12, "done": 0, "doing": 1, "ready": 11, "waiting": 0}, "turn": 1},
+        {"title": "残りの計画を立てる", "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}, "turn": 2},
+        {"title": "計画を変える", "counts": {"total": 24, "done": 0, "doing": 0, "ready": 0, "waiting": 24}, "turn": 4}
+       ]
+      },
+      {
+       "title": "現場の実績",
+       "counts": {"total": 46, "done": 0, "doing": 1, "ready": 45, "waiting": 0},
+       "perWeek": 6,
+       "children": [
+        {"title": "始めと終わりの入力", "counts": {"total": 16, "done": 0, "doing": 1, "ready": 15, "waiting": 0}, "turn": 1},
+        {"title": "数と機械の入力", "counts": {"total": 30, "done": 0, "doing": 0, "ready": 30, "waiting": 0}, "turn": 2}
+       ]
+      },
+      {
+       "title": "外部とのやり取り",
+       "counts": {"total": 22, "done": 0, "doing": 1, "ready": 7, "waiting": 14},
+       "perWeek": 4,
+       "children": [
+        {"title": "取引先とのやり取り", "counts": {"total": 8, "done": 0, "doing": 1, "ready": 7, "waiting": 0}, "turn": 1},
+        {"title": "倉庫とのやり取り", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14}, "turn": 2}
+       ]
+      },
+      {"title": "在庫の動き", "counts": {"total": 31, "done": 0, "doing": 1, "ready": 30, "waiting": 0}, "perWeek": 6},
+      {"title": "購買と検収の流れ", "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "品質の記録", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "移したデータの確かめ", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {"total": 45, "done": 6, "doing": 1, "ready": 10, "waiting": 28},
+     "perWeek": 4,
+     "children": [
+      {
+       "title": "切替の準備",
+       "counts": {"total": 15, "done": 6, "doing": 1, "ready": 8, "waiting": 0},
+       "children": [{"title": "切替の段取り", "counts": {"total": 9, "done": 0, "doing": 1, "ready": 8, "waiting": 0}, "turn": 1}]
+      },
+      {
+       "title": "工場ごとに分けて切り替える",
+       "counts": {"total": 6, "done": 0, "doing": 0, "ready": 2, "waiting": 4},
+       "children": [
+        {"title": "分ける順番を決める", "status": "todo", "turn": 2},
+        {"title": "止める時間を決める", "status": "todo", "turn": 2},
+        {"title": "1つ目の工場だけの練習", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "turn": 5}
+       ]
+      },
+      {
+       "title": "教育",
+       "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14},
+       "children": [{"title": "現場の教育", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14}, "turn": 3}]
+      },
+      {
+       "title": "切替の本番",
+       "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10},
+       "children": [
+        {"title": "通しの練習", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "turn": 6},
+        {"title": "本番の切替", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "turn": 7}
+       ]
+      }
+     ]
+    }
+   ],
+   "undecided": [
+    {
+     "title": "計算を速くする",
+     "parent": "生産計画の製造",
+     "count": 9,
+     "children": [{"title": "呼び出しを減らす", "count": 5, "turn": 1}, {"title": "まとめて計算する", "count": 4, "turn": 2}]
+    },
+    {"title": "受け渡しの結果を見る画面", "parent": "現場の端末の製造", "count": 4, "turn": 2},
+    {
+     "title": "ファイルで受け渡す",
+     "parent": "外部との接続",
+     "count": 6,
+     "children": [{"title": "1日分を試す", "count": 3, "turn": 1}, {"title": "全部の種類を渡す", "count": 3, "turn": 2}]
+    },
+    {"title": "残り2年分を移す", "parent": "データ移行", "count": 16, "turn": 3},
+    {"title": "2回目の移す練習", "parent": "移す練習", "count": 12, "turn": 4},
+    {"title": "計算し直して比べる", "parent": "生産計画の流れ", "count": 6, "turn": 3},
+    {"title": "結果の画面の教育", "parent": "教育", "count": 3, "turn": 4}
+   ],
+   "links": [
+    {"from": "1か月分の計画", "to": "残りの計画を立てる", "kind": "precedes"},
+    {"from": ["残りの計画を立てる", "計算を速くする"], "to": "計画を変える", "kind": "precedes"},
+    {"from": "始めと終わりの入力", "to": "現場の教育", "kind": "precedes"},
+    {"from": "ファイルで受け渡す", "to": "倉庫とのやり取り", "kind": "precedes"},
+    {"from": "移す時間を計る", "to": "1回目の移す練習", "kind": "precedes"},
+    {"from": "残り2年分を移す", "to": "2回目の移す練習", "kind": "precedes"},
+    {"from": ["残り2年分を移す", "2回目の移す練習", "1回目の移す練習", "分ける順番を決める", "止める時間を決める"], "to": "1つ目の工場だけの練習", "kind": "precedes"},
+    {"from": ["1日分を試す"], "to": "全部の種類を渡す", "kind": "precedes"},
+    {"from": "呼び出しを減らす", "to": "まとめて計算する", "kind": "precedes"},
+    {
+     "from": ["生産計画の流れ", "現場の実績", "外部とのやり取り", "在庫の動き", "移す練習", "残り2年分を移す", "受け渡しの結果を見る画面", "切替の準備", "工場ごとに分けて切り替える", "教育"],
+     "to": "通しの練習",
+     "kind": "precedes"
+    },
+    {"from": "通しの練習", "to": "本番の切替", "kind": "precedes"},
+    {"from": "始まる日の返事をもらう", "to": "ファイルで受け渡す", "kind": "decides", "default": "go"},
+    {"from": "1日分を試す", "to": "受け渡しの結果を見る画面", "kind": "decides", "default": "stop"},
+    {"from": "受け渡しの結果を見る画面", "to": "結果の画面の教育", "kind": "decides", "default": "stop"},
+    {"from": "移す時間を計る", "to": "残り2年分を移す", "kind": "decides", "default": "stop"},
+    {"from": "1回目の移す練習", "to": "2回目の移す練習", "kind": "decides"},
+    {"from": "1か月分の計画", "to": "計算を速くする", "kind": "decides", "default": "go"},
+    {"from": "計算を速くする", "to": "計算し直して比べる", "kind": "decides", "default": "go"}
+   ]
+  },
+  {
+   "name": "3回の集まりを置いた直後",
+   "screens": ["screen-5.drawio.svg"],
+   "tasks": [
+    {"title": "要件定義", "counts": {"total": 72, "done": 72, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 116, "done": 116, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "生産計画の製造", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}, "perWeek": 2},
+    {
+     "title": "現場の端末の製造",
+     "counts": {"total": 86, "done": 85, "doing": 1, "ready": 0, "waiting": 0},
+     "perWeek": 2,
+     "children": [
+      {
+       "title": "端末の納品",
+       "counts": {"total": 1, "done": 0, "doing": 1, "ready": 0, "waiting": 0},
+       "children": [{"title": "納品の返事をもらう", "status": "doing", "reply": true}]
+      }
+     ]
+    },
+    {
+     "title": "外部との接続",
+     "counts": {"total": 48, "done": 47, "doing": 1, "ready": 0, "waiting": 0},
+     "perWeek": 1.5,
+     "children": [
+      {
+       "title": "倉庫との接続",
+       "counts": {"total": 27, "done": 26, "doing": 1, "ready": 0, "waiting": 0},
+       "children": [{"title": "始まる日の返事をもらう", "status": "doing", "reply": true}]
+      }
+     ]
+    },
+    {"title": "購買と検収の製造", "counts": {"total": 79, "done": 79, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "品質の記録の製造", "counts": {"total": 62, "done": 62, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "在庫と入出庫の製造", "counts": {"total": 70, "done": 70, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "データ移行",
+     "counts": {"total": 134, "done": 118, "doing": 1, "ready": 3, "waiting": 12},
+     "perWeek": 8,
+     "children": [
+      {
+       "title": "移す練習",
+       "counts": {"total": 16, "done": 0, "doing": 1, "ready": 3, "waiting": 12},
+       "children": [
+        {"title": "移す時間を計る", "counts": {"total": 4, "done": 0, "doing": 1, "ready": 3, "waiting": 0}, "turn": 1},
+        {"title": "1回目の移す練習", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}, "turn": 2}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "テスト",
+     "counts": {"total": 236, "done": 79, "doing": 4, "ready": 93, "waiting": 60},
+     "children": [
+      {
+       "title": "生産計画の流れ",
+       "counts": {"total": 58, "done": 0, "doing": 1, "ready": 11, "waiting": 46},
+       "perWeek": 6,
+       "children": [
+        {"title": "1か月分の計画", "counts": {"total": 12, "done": 0, "doing": 1, "ready": 11, "waiting": 0}, "turn": 1},
+        {"title": "残りの計画を立てる", "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}, "turn": 2},
+        {"title": "計画を変える", "counts": {"total": 24, "done": 0, "doing": 0, "ready": 0, "waiting": 24}, "turn": 4}
+       ]
+      },
+      {
+       "title": "現場の実績",
+       "counts": {"total": 46, "done": 0, "doing": 1, "ready": 45, "waiting": 0},
+       "perWeek": 6,
+       "children": [
+        {"title": "始めと終わりの入力", "counts": {"total": 16, "done": 0, "doing": 1, "ready": 15, "waiting": 0}, "turn": 1},
+        {"title": "数と機械の入力", "counts": {"total": 30, "done": 0, "doing": 0, "ready": 30, "waiting": 0}, "turn": 2}
+       ]
+      },
+      {
+       "title": "外部とのやり取り",
+       "counts": {"total": 22, "done": 0, "doing": 1, "ready": 7, "waiting": 14},
+       "perWeek": 4,
+       "children": [
+        {"title": "取引先とのやり取り", "counts": {"total": 8, "done": 0, "doing": 1, "ready": 7, "waiting": 0}, "turn": 1},
+        {"title": "倉庫とのやり取り", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14}, "turn": 2}
+       ]
+      },
+      {"title": "在庫の動き", "counts": {"total": 31, "done": 0, "doing": 1, "ready": 30, "waiting": 0}, "perWeek": 6},
+      {"title": "購買と検収の流れ", "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "品質の記録", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "移したデータの確かめ", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {"total": 48, "done": 6, "doing": 1, "ready": 10, "waiting": 31},
+     "perWeek": 4,
+     "children": [
+      {
+       "title": "切替の準備",
+       "counts": {"total": 15, "done": 6, "doing": 1, "ready": 8, "waiting": 0},
+       "children": [{"title": "切替の段取り", "counts": {"total": 9, "done": 0, "doing": 1, "ready": 8, "waiting": 0}, "turn": 1}]
+      },
+      {
+       "title": "工場ごとに分けて切り替える",
+       "counts": {"total": 6, "done": 0, "doing": 0, "ready": 2, "waiting": 4},
+       "children": [
+        {"title": "分ける順番を決める", "status": "todo", "turn": 2},
+        {"title": "止める時間を決める", "status": "todo", "turn": 2},
+        {"title": "1つ目の工場だけの練習", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "turn": 5}
+       ]
+      },
+      {
+       "title": "教育",
+       "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14},
+       "children": [{"title": "現場の教育", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14}, "turn": 3}]
+      },
+      {
+       "title": "切替の本番",
+       "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10},
+       "children": [
+        {"title": "通しの練習", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "turn": 6},
+        {"title": "本番の切替", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "turn": 7}
+       ]
+      },
+      {
+       "title": "決める集まり",
+       "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3},
+       "children": [{"title": "1回目の集まり", "status": "todo"}, {"title": "2回目の集まり", "status": "todo"}, {"title": "3回目の集まり", "status": "todo"}]
+      }
+     ]
+    }
+   ],
+   "undecided": [
+    {
+     "title": "計算を速くする",
+     "parent": "生産計画の製造",
+     "count": 9,
+     "children": [{"title": "呼び出しを減らす", "count": 5, "turn": 1}, {"title": "まとめて計算する", "count": 4, "turn": 2}]
+    },
+    {"title": "受け渡しの結果を見る画面", "parent": "現場の端末の製造", "count": 4, "turn": 2},
+    {
+     "title": "ファイルで受け渡す",
+     "parent": "外部との接続",
+     "count": 6,
+     "children": [{"title": "1日分を試す", "count": 3, "turn": 1}, {"title": "全部の種類を渡す", "count": 3, "turn": 2}]
+    },
+    {"title": "残り2年分を移す", "parent": "データ移行", "count": 16, "turn": 3},
+    {"title": "2回目の移す練習", "parent": "移す練習", "count": 12, "turn": 4},
+    {"title": "計算し直して比べる", "parent": "生産計画の流れ", "count": 6, "turn": 3},
+    {"title": "結果の画面の教育", "parent": "教育", "count": 3, "turn": 4}
+   ],
+   "links": [
+    {"from": "1か月分の計画", "to": "残りの計画を立てる", "kind": "precedes"},
+    {"from": ["残りの計画を立てる", "計算を速くする"], "to": "計画を変える", "kind": "precedes"},
+    {"from": "始めと終わりの入力", "to": "現場の教育", "kind": "precedes"},
+    {"from": "ファイルで受け渡す", "to": "倉庫とのやり取り", "kind": "precedes"},
+    {"from": "移す時間を計る", "to": "1回目の移す練習", "kind": "precedes"},
+    {"from": "残り2年分を移す", "to": "2回目の移す練習", "kind": "precedes"},
+    {"from": ["残り2年分を移す", "2回目の移す練習", "1回目の移す練習", "分ける順番を決める", "止める時間を決める"], "to": "1つ目の工場だけの練習", "kind": "precedes"},
+    {"from": ["1日分を試す"], "to": "全部の種類を渡す", "kind": "precedes"},
+    {"from": "呼び出しを減らす", "to": "まとめて計算する", "kind": "precedes"},
+    {
+     "from": ["生産計画の流れ", "現場の実績", "外部とのやり取り", "在庫の動き", "移す練習", "残り2年分を移す", "受け渡しの結果を見る画面", "切替の準備", "工場ごとに分けて切り替える", "教育"],
+     "to": "通しの練習",
+     "kind": "precedes"
+    },
+    {"from": "通しの練習", "to": "本番の切替", "kind": "precedes"},
+    {"from": "始まる日の返事をもらう", "to": "ファイルで受け渡す", "kind": "decides", "default": "go"},
+    {"from": "1日分を試す", "to": "受け渡しの結果を見る画面", "kind": "decides", "default": "stop"},
+    {"from": "受け渡しの結果を見る画面", "to": "結果の画面の教育", "kind": "decides", "default": "stop"},
+    {"from": "移す時間を計る", "to": "残り2年分を移す", "kind": "decides", "default": "stop"},
+    {"from": "1回目の移す練習", "to": "2回目の移す練習", "kind": "decides"},
+    {"from": "1か月分の計画", "to": "計算を速くする", "kind": "decides", "default": "go"},
+    {"from": "計算を速くする", "to": "計算し直して比べる", "kind": "decides", "default": "go"},
+    {"from": "1か月分の計画", "to": "1回目の集まり", "kind": "precedes"},
+    {"from": "1日分を試す", "to": "2回目の集まり", "kind": "precedes"},
+    {"from": ["まとめて計算する", "受け渡しの結果を見る画面"], "to": "3回目の集まり", "kind": "precedes"},
+    {"from": "1回目の集まり", "to": ["計算を速くする", "残り2年分を移す", "2回目の移す練習"], "kind": "settles"},
+    {"from": "2回目の集まり", "to": ["ファイルで受け渡す", "受け渡しの結果を見る画面"], "kind": "settles"},
+    {"from": "3回目の集まり", "to": ["計算し直して比べる", "結果の画面の教育"], "kind": "settles"}
+   ]
+  }
+ ]
+}
