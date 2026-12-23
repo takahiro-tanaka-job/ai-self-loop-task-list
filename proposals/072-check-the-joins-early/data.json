@@ -1,0 +1,1459 @@
+{
+ "examples": [
+  {
+   "name": "つなぎの確かめを始める前。早める組は下書き",
+   "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+   "dayCases": [
+    {
+     "pair": "座席の番号",
+     "ranges": [
+      {"first": 15, "last": 19, "late": 0},
+      {"first": 20, "last": 20, "late": 1},
+      {"first": 21, "last": 21, "late": 2},
+      {"first": 22, "last": 22, "late": 3},
+      {"first": 23, "last": 23, "late": 4}
+     ]
+    },
+    {
+     "pair": "座席の料金",
+     "ranges": [
+      {"first": 24, "last": 24, "late": 6}
+     ]
+    },
+    {
+     "pair": "変更の差額",
+     "ranges": [
+      {"first": 1, "last": 18, "late": 0},
+      {"first": 19, "last": 20, "late": 1}
+     ]
+    },
+    {
+     "pair": "切符の中身",
+     "ranges": [
+      {"first": 5, "last": 18, "late": 0},
+      {"first": 19, "last": 20, "late": 1}
+     ]
+    },
+    {
+     "pair": "窓口の料金",
+     "ranges": [
+      {"first": 12, "last": 12, "late": 0}
+     ]
+    },
+    {
+     "pair": "乗り越しの料金",
+     "ranges": [
+      {"first": 20, "last": 20, "late": 0}
+     ]
+    },
+    {
+     "pair": "会員の種類",
+     "ranges": [
+      {"first": 25, "last": 26, "late": 0},
+      {"first": 27, "last": 27, "late": 1},
+      {"first": 28, "last": 28, "late": 2},
+      {"first": 29, "last": 29, "late": 3},
+      {"first": 30, "last": 30, "late": 4}
+     ]
+    },
+    {
+     "pair": "割引の金額",
+     "ranges": [
+      {"first": 31, "last": 31, "late": 3}
+     ]
+    },
+    {
+     "pair": "乗った記録",
+     "ranges": [
+      {"first": 19, "last": 20, "late": 2},
+      {"first": 21, "last": 22, "late": 0}
+     ]
+    },
+    {
+     "pair": "カードの番号",
+     "ranges": [
+      {"first": 1, "last": 7, "late": 0}
+     ]
+    },
+    {
+     "pair": "払った額",
+     "ranges": [
+      {"first": 1, "last": 21, "late": 4},
+      {"first": 22, "last": 25, "late": 0}
+     ]
+    },
+    {
+     "pair": "ポイントの残り",
+     "ranges": [
+      {"first": 1, "last": 17, "late": 1},
+      {"first": 18, "last": 20, "late": 0},
+      {"first": 21, "last": 21, "late": 1},
+      {"first": 22, "last": 22, "late": 2},
+      {"first": 23, "last": 23, "late": 3},
+      {"first": 24, "last": 24, "late": 4},
+      {"first": 26, "last": 26, "late": 4}
+     ]
+    }
+   ],
+   "wayCases": [
+    {
+     "name": "枝が全部できてから",
+     "pairs": [
+      {"pair": "座席の番号", "way": "枝が全部できてから", "lateDays": 4},
+      {"pair": "座席の料金", "way": "枝が全部できてから", "lateDays": 6},
+      {"pair": "変更の差額", "way": "枝が全部できてから", "lateDays": 1},
+      {"pair": "切符の中身", "way": "枝が全部できてから", "lateDays": 1},
+      {"pair": "窓口の料金", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "乗り越しの料金", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "会員の種類", "way": "枝が全部できてから", "lateDays": 4},
+      {"pair": "割引の金額", "way": "枝が全部できてから", "lateDays": 3},
+      {"pair": "乗った記録", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "カードの番号", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "払った額", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "ポイントの残り", "way": "枝が全部できてから", "lateDays": 4}
+     ],
+     "checks": 12,
+     "testStarts": [
+      {"test": "予約の流れ", "day": 24, "worst": 30},
+      {"test": "発券の流れ", "day": 27, "worst": 33},
+      {"test": "料金の流れ", "day": 31, "worst": 36},
+      {"test": "改札の流れ", "day": 34, "worst": 39},
+      {"test": "会員の流れ", "day": 40, "worst": 45}
+     ],
+     "lateTwo": 52
+    },
+    {
+     "name": "できた組からすぐ",
+     "pairs": [
+      {"pair": "座席の番号", "way": "すぐ", "lateDays": 0},
+      {"pair": "座席の料金", "way": "すぐ", "lateDays": 5},
+      {"pair": "変更の差額", "way": "すぐ", "lateDays": 0},
+      {"pair": "切符の中身", "way": "すぐ", "lateDays": 0},
+      {"pair": "窓口の料金", "way": "すぐ", "lateDays": 0},
+      {"pair": "乗り越しの料金", "way": "すぐ", "lateDays": 0},
+      {"pair": "会員の種類", "way": "すぐ", "lateDays": 0},
+      {"pair": "割引の金額", "way": "すぐ", "lateDays": 3},
+      {"pair": "乗った記録", "way": "すぐ", "lateDays": 3},
+      {"pair": "カードの番号", "way": "すぐ", "lateDays": 1},
+      {"pair": "払った額", "way": "すぐ", "lateDays": 4},
+      {"pair": "ポイントの残り", "way": "すぐ", "lateDays": 1}
+     ],
+     "checks": 19,
+     "testStarts": [
+      {"test": "予約の流れ", "day": 24, "worst": 29},
+      {"test": "発券の流れ", "day": 27, "worst": 32},
+      {"test": "料金の流れ", "day": 31, "worst": 36},
+      {"test": "改札の流れ", "day": 34, "worst": 39},
+      {"test": "会員の流れ", "day": 40, "worst": 45}
+     ],
+     "lateTwo": 58
+    },
+    {
+     "name": "変わり終わってから",
+     "pairs": [
+      {"pair": "座席の番号", "way": "変わり終わってから", "lateDays": 0},
+      {"pair": "座席の料金", "way": "変わり終わってから", "lateDays": 5},
+      {"pair": "変更の差額", "way": "変わり終わってから", "lateDays": 1},
+      {"pair": "切符の中身", "way": "変わり終わってから", "lateDays": 0},
+      {"pair": "窓口の料金", "way": "すぐ", "lateDays": 0},
+      {"pair": "乗り越しの料金", "way": "変わり終わってから", "lateDays": 0},
+      {"pair": "会員の種類", "way": "すぐ", "lateDays": 0},
+      {"pair": "割引の金額", "way": "すぐ", "lateDays": 2},
+      {"pair": "乗った記録", "way": "変わり終わってから", "lateDays": 0},
+      {"pair": "カードの番号", "way": "変わり終わってから", "lateDays": 0},
+      {"pair": "払った額", "way": "変わり終わってから", "lateDays": 0},
+      {"pair": "ポイントの残り", "way": "変わり終わってから", "lateDays": 3}
+     ],
+     "checks": 12,
+     "testStarts": [
+      {"test": "予約の流れ", "day": 23, "worst": 29},
+      {"test": "発券の流れ", "day": 26, "worst": 32},
+      {"test": "料金の流れ", "day": 30, "worst": 35},
+      {"test": "改札の流れ", "day": 33, "worst": 38},
+      {"test": "会員の流れ", "day": 39, "worst": 44}
+     ],
+     "lateTwo": 39
+    },
+    {
+     "name": "期限のある5組を早める",
+     "pairs": [
+      {"pair": "座席の番号", "way": "変わり終わってから", "lateDays": 0},
+      {"pair": "座席の料金", "way": "枝が全部できてから", "lateDays": 5},
+      {"pair": "変更の差額", "way": "すぐ", "lateDays": 0},
+      {"pair": "切符の中身", "way": "すぐ", "lateDays": 0},
+      {"pair": "窓口の料金", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "乗り越しの料金", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "会員の種類", "way": "すぐ", "lateDays": 0},
+      {"pair": "割引の金額", "way": "枝が全部できてから", "lateDays": 2},
+      {"pair": "乗った記録", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "カードの番号", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "払った額", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "ポイントの残り", "way": "すぐ", "lateDays": 0}
+     ],
+     "checks": 15,
+     "testStarts": [
+      {"test": "予約の流れ", "day": 23, "worst": 29},
+      {"test": "発券の流れ", "day": 26, "worst": 32},
+      {"test": "料金の流れ", "day": 30, "worst": 35},
+      {"test": "改札の流れ", "day": 33, "worst": 38},
+      {"test": "会員の流れ", "day": 39, "worst": 44}
+     ],
+     "lateTwo": 32
+    },
+    {
+     "name": "選んで4組を早める",
+     "pairs": [
+      {"pair": "座席の番号", "way": "変わり終わってから", "lateDays": 0},
+      {"pair": "座席の料金", "way": "枝が全部できてから", "lateDays": 5},
+      {"pair": "変更の差額", "way": "すぐ", "lateDays": 0},
+      {"pair": "切符の中身", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "窓口の料金", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "乗り越しの料金", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "会員の種類", "way": "すぐ", "lateDays": 0},
+      {"pair": "割引の金額", "way": "枝が全部できてから", "lateDays": 2},
+      {"pair": "乗った記録", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "カードの番号", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "払った額", "way": "枝が全部できてから", "lateDays": 0},
+      {"pair": "ポイントの残り", "way": "すぐ", "lateDays": 0}
+     ],
+     "checks": 14,
+     "testStarts": [
+      {"test": "予約の流れ", "day": 23, "worst": 29},
+      {"test": "発券の流れ", "day": 26, "worst": 32},
+      {"test": "料金の流れ", "day": 30, "worst": 35},
+      {"test": "改札の流れ", "day": 33, "worst": 38},
+      {"test": "会員の流れ", "day": 39, "worst": 44}
+     ],
+     "lateTwo": 33,
+     "chosen": true
+    }
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {"total": 74, "done": 74, "doing": 0, "ready": 0, "waiting": 0}
+    },
+    {
+     "title": "設計",
+     "counts": {"total": 143, "done": 143, "doing": 0, "ready": 0, "waiting": 0}
+    },
+    {
+     "title": "予約の製造",
+     "counts": {"total": 139, "done": 110, "doing": 0, "ready": 19, "waiting": 10},
+     "children": [
+      {
+       "title": "座席",
+       "counts": {"total": 81, "done": 57, "doing": 0, "ready": 15, "waiting": 9},
+       "children": [
+        {
+         "title": "座席を取る",
+         "counts": {"total": 45, "done": 26, "doing": 0, "ready": 10, "waiting": 9},
+         "children": [
+          {
+           "title": "座席を押さえる",
+           "turn": 1,
+           "counts": {"total": 13, "done": 9, "doing": 0, "ready": 4, "waiting": 0}
+          },
+          {
+           "title": "座席の番号を刷る",
+           "stream": "発券の製造",
+           "turn": 5,
+           "counts": {"total": 6, "done": 4, "doing": 0, "ready": 0, "waiting": 2}
+          },
+          {
+           "title": "座席の料金を足す",
+           "stream": "料金の製造",
+           "turn": 5,
+           "counts": {"total": 11, "done": 6, "doing": 0, "ready": 0, "waiting": 5}
+          },
+          {
+           "title": "座席を図で選び直す",
+           "turn": 3,
+           "counts": {"total": 13, "done": 7, "doing": 0, "ready": 6, "waiting": 0}
+          },
+          {"title": "座席の番号のつなぎの確かめ", "fixCount": 4, "status": "todo"},
+          {"title": "座席の料金のつなぎの確かめ", "fixCount": 5, "status": "todo"}
+         ]
+        },
+        {
+         "title": "空席の検索",
+         "turn": 2,
+         "counts": {"total": 36, "done": 31, "doing": 0, "ready": 5, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "予約の変更",
+       "counts": {"total": 37, "done": 32, "doing": 0, "ready": 4, "waiting": 1},
+       "children": [
+        {
+         "title": "変更の差額を出す",
+         "stream": "料金の製造",
+         "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "差額を払い戻す",
+         "stream": "発券の製造",
+         "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "列車を取り直す",
+         "turn": 4,
+         "counts": {"total": 17, "done": 13, "doing": 0, "ready": 4, "waiting": 0}
+        },
+        {"title": "変更の差額のつなぎの確かめ", "fixCount": 3, "status": "todo"}
+       ]
+      },
+      {
+       "title": "予約の照会",
+       "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {
+         "title": "会員の予約を出す",
+         "stream": "会員の製造",
+         "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "照会の画面",
+         "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {"title": "会員の予約のつなぎの確かめ", "status": "done"}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "発券の製造",
+     "counts": {"total": 137, "done": 112, "doing": 0, "ready": 21, "waiting": 4},
+     "children": [
+      {
+       "title": "切符を刷る",
+       "counts": {"total": 40, "done": 30, "doing": 0, "ready": 9, "waiting": 1},
+       "children": [
+        {
+         "title": "切符の中身をそろえる",
+         "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "切符を読み取る",
+         "stream": "改札の製造",
+         "turn": 1,
+         "counts": {"total": 13, "done": 9, "doing": 0, "ready": 4, "waiting": 0}
+        },
+        {
+         "title": "切符の印を足す",
+         "turn": 6,
+         "counts": {"total": 10, "done": 5, "doing": 0, "ready": 5, "waiting": 0}
+        },
+        {"title": "切符の中身のつなぎの確かめ", "fixCount": 5, "status": "todo"}
+       ]
+      },
+      {
+       "title": "窓口",
+       "counts": {"total": 70, "done": 62, "doing": 0, "ready": 5, "waiting": 3},
+       "children": [
+        {
+         "title": "窓口で売る",
+         "counts": {"total": 43, "done": 35, "doing": 0, "ready": 5, "waiting": 3},
+         "children": [
+          {
+           "title": "窓口の料金を返す",
+           "stream": "料金の製造",
+           "turn": 1,
+           "counts": {"total": 7, "done": 4, "doing": 0, "ready": 3, "waiting": 0}
+          },
+          {
+           "title": "窓口で売る画面",
+           "turn": 4,
+           "counts": {"total": 24, "done": 22, "doing": 0, "ready": 0, "waiting": 2}
+          },
+          {
+           "title": "払い方を増やす",
+           "turn": 2,
+           "counts": {"total": 11, "done": 9, "doing": 0, "ready": 2, "waiting": 0}
+          },
+          {"title": "窓口の料金のつなぎの確かめ", "fixCount": 3, "status": "todo"}
+         ]
+        },
+        {
+         "title": "払い戻し",
+         "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "払い戻しの額を出す",
+           "stream": "料金の製造",
+           "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "払い戻しの受付",
+           "counts": {"total": 17, "done": 17, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {"title": "払い戻しの額のつなぎの確かめ", "status": "done"}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "切符の再発行",
+       "turn": 3,
+       "counts": {"total": 27, "done": 20, "doing": 0, "ready": 7, "waiting": 0}
+      }
+     ]
+    },
+    {
+     "title": "料金の製造",
+     "counts": {"total": 108, "done": 77, "doing": 0, "ready": 16, "waiting": 15},
+     "children": [
+      {
+       "title": "区間と特急の料金",
+       "counts": {"total": 53, "done": 40, "doing": 0, "ready": 7, "waiting": 6},
+       "children": [
+        {
+         "title": "区間の料金を出す",
+         "turn": 2,
+         "counts": {"total": 24, "done": 21, "doing": 0, "ready": 3, "waiting": 0}
+        },
+        {
+         "title": "乗り越しを精算する",
+         "stream": "改札の製造",
+         "turn": 4,
+         "counts": {"total": 12, "done": 7, "doing": 0, "ready": 0, "waiting": 5}
+        },
+        {
+         "title": "特急の料金を足す",
+         "turn": 3,
+         "counts": {"total": 16, "done": 12, "doing": 0, "ready": 4, "waiting": 0}
+        },
+        {"title": "乗り越しの料金のつなぎの確かめ", "fixCount": 4, "status": "todo"}
+       ]
+      },
+      {
+       "title": "割引",
+       "counts": {"total": 55, "done": 37, "doing": 0, "ready": 9, "waiting": 9},
+       "children": [
+        {
+         "title": "会員の割引",
+         "counts": {"total": 31, "done": 19, "doing": 0, "ready": 3, "waiting": 9},
+         "children": [
+          {
+           "title": "会員の種類を渡す",
+           "stream": "会員の製造",
+           "turn": 4,
+           "counts": {"total": 6, "done": 3, "doing": 0, "ready": 3, "waiting": 0}
+          },
+          {
+           "title": "割引を計算する",
+           "turn": 6,
+           "counts": {"total": 16, "done": 14, "doing": 0, "ready": 0, "waiting": 2}
+          },
+          {
+           "title": "割引を切符に出す",
+           "stream": "発券の製造",
+           "turn": 1,
+           "counts": {"total": 7, "done": 2, "doing": 0, "ready": 0, "waiting": 5}
+          },
+          {"title": "会員の種類のつなぎの確かめ", "fixCount": 3, "status": "todo"},
+          {"title": "割引の金額のつなぎの確かめ", "fixCount": 2, "status": "todo"}
+         ]
+        },
+        {
+         "title": "団体の料金",
+         "turn": 4,
+         "counts": {"total": 24, "done": 18, "doing": 0, "ready": 6, "waiting": 0}
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "改札の製造",
+     "counts": {"total": 120, "done": 98, "doing": 0, "ready": 17, "waiting": 5},
+     "children": [
+      {
+       "title": "駅の改札",
+       "counts": {"total": 80, "done": 65, "doing": 0, "ready": 11, "waiting": 4},
+       "children": [
+        {
+         "title": "入場と出場",
+         "counts": {"total": 40, "done": 32, "doing": 0, "ready": 4, "waiting": 4},
+         "children": [
+          {
+           "title": "入場を記録する",
+           "turn": 2,
+           "counts": {"total": 19, "done": 17, "doing": 0, "ready": 2, "waiting": 0}
+          },
+          {
+           "title": "乗った記録を見せる",
+           "stream": "会員の製造",
+           "turn": 3,
+           "counts": {"total": 8, "done": 5, "doing": 0, "ready": 0, "waiting": 3}
+          },
+          {
+           "title": "出場を記録に足す",
+           "turn": 5,
+           "counts": {"total": 12, "done": 10, "doing": 0, "ready": 2, "waiting": 0}
+          },
+          {"title": "乗った記録のつなぎの確かめ", "fixCount": 3, "status": "todo"}
+         ]
+        },
+        {
+         "title": "駅の機械の見張り",
+         "turn": 3,
+         "counts": {"total": 40, "done": 33, "doing": 0, "ready": 7, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "カードで乗る",
+       "counts": {"total": 40, "done": 33, "doing": 0, "ready": 6, "waiting": 1},
+       "children": [
+        {
+         "title": "カードの番号を渡す",
+         "stream": "会員の製造",
+         "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "カードで改札を通る",
+         "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "カードを取り替える",
+         "stream": "会員の製造",
+         "turn": 1,
+         "counts": {"total": 12, "done": 6, "doing": 0, "ready": 6, "waiting": 0}
+        },
+        {"title": "カードの番号のつなぎの確かめ", "fixCount": 2, "status": "todo"}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "会員の製造",
+     "counts": {"total": 102, "done": 88, "doing": 0, "ready": 12, "waiting": 2},
+     "children": [
+      {
+       "title": "ポイント",
+       "counts": {"total": 47, "done": 42, "doing": 0, "ready": 3, "waiting": 2},
+       "children": [
+        {
+         "title": "払った額を渡す",
+         "stream": "発券の製造",
+         "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "ポイントを付ける",
+         "counts": {"total": 15, "done": 15, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "ポイントで払う",
+         "stream": "発券の製造",
+         "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "期限の切れたポイント",
+         "turn": 5,
+         "counts": {"total": 11, "done": 8, "doing": 0, "ready": 3, "waiting": 0}
+        },
+        {"title": "払った額のつなぎの確かめ", "fixCount": 3, "status": "todo"},
+        {"title": "ポイントの残りのつなぎの確かめ", "fixCount": 4, "status": "todo"}
+       ]
+      },
+      {
+       "title": "会員の画面",
+       "turn": 2,
+       "counts": {"total": 34, "done": 25, "doing": 0, "ready": 9, "waiting": 0}
+      },
+      {
+       "title": "窓口での登録",
+       "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {
+         "title": "登録の受付",
+         "stream": "発券の製造",
+         "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "会員を登録する",
+         "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {"title": "登録の受付のつなぎの確かめ", "status": "done"}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "データの移行",
+     "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0}
+    },
+    {
+     "title": "テスト",
+     "counts": {"total": 172, "done": 0, "doing": 0, "ready": 0, "waiting": 172},
+     "children": [
+      {
+       "title": "予約の流れ",
+       "turn": 1,
+       "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15}
+      },
+      {
+       "title": "発券の流れ",
+       "turn": 2,
+       "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15}
+      },
+      {
+       "title": "料金の流れ",
+       "turn": 3,
+       "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15}
+      },
+      {
+       "title": "改札の流れ",
+       "turn": 4,
+       "counts": {"total": 30, "done": 0, "doing": 0, "ready": 0, "waiting": 30}
+      },
+      {
+       "title": "会員の流れ",
+       "turn": 5,
+       "counts": {"total": 35, "done": 0, "doing": 0, "ready": 0, "waiting": 35}
+      },
+      {
+       "title": "総合テスト",
+       "counts": {"total": 62, "done": 0, "doing": 0, "ready": 0, "waiting": 62}
+      }
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {"total": 47, "done": 6, "doing": 0, "ready": 0, "waiting": 41}
+    }
+   ],
+   "links": [
+    {"from": "座席を押さえる", "to": "座席の番号を刷る", "kind": "precedes"},
+    {"from": "座席を押さえる", "to": "座席の料金を足す", "kind": "precedes"},
+    {"from": "変更の差額を出す", "to": "差額を払い戻す", "kind": "precedes"},
+    {"from": "切符の中身をそろえる", "to": "切符を読み取る", "kind": "precedes"},
+    {"from": "窓口の料金を返す", "to": "窓口で売る画面", "kind": "precedes"},
+    {"from": "区間の料金を出す", "to": "乗り越しを精算する", "kind": "precedes"},
+    {"from": "会員の種類を渡す", "to": "割引を計算する", "kind": "precedes"},
+    {"from": "割引を計算する", "to": "割引を切符に出す", "kind": "precedes"},
+    {"from": "入場を記録する", "to": "乗った記録を見せる", "kind": "precedes"},
+    {"from": "カードの番号を渡す", "to": "カードで改札を通る", "kind": "precedes"},
+    {"from": "払った額を渡す", "to": "ポイントを付ける", "kind": "precedes"},
+    {"from": "ポイントを付ける", "to": "ポイントで払う", "kind": "precedes"},
+    {"from": "会員の予約を出す", "to": "照会の画面", "kind": "precedes"},
+    {"from": "払い戻しの額を出す", "to": "払い戻しの受付", "kind": "precedes"},
+    {"from": "登録の受付", "to": "会員を登録する", "kind": "precedes"},
+    {
+     "from": "座席の番号のつなぎの確かめ",
+     "to": ["座席を押さえる", "座席の番号を刷る"],
+     "kind": "verifies"
+    },
+    {"from": "座席を図で選び直す", "to": "座席を押さえる", "kind": "changes"},
+    {
+     "from": ["座席を押さえる", "座席の番号を刷る", "座席の料金を足す", "座席を図で選び直す"],
+     "to": "座席の番号のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "座席の料金のつなぎの確かめ",
+     "to": ["座席を押さえる", "座席の料金を足す"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["座席を押さえる", "座席の番号を刷る", "座席の料金を足す", "座席を図で選び直す"],
+     "to": "座席の料金のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "変更の差額のつなぎの確かめ",
+     "to": ["変更の差額を出す", "差額を払い戻す"],
+     "kind": "verifies"
+    },
+    {"from": "列車を取り直す", "to": "変更の差額を出す", "kind": "changes"},
+    {
+     "from": ["変更の差額を出す", "差額を払い戻す", "列車を取り直す"],
+     "to": "変更の差額のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "切符の中身のつなぎの確かめ",
+     "to": ["切符の中身をそろえる", "切符を読み取る"],
+     "kind": "verifies"
+    },
+    {"from": "切符の印を足す", "to": "切符の中身をそろえる", "kind": "changes"},
+    {
+     "from": ["切符の中身をそろえる", "切符を読み取る", "切符の印を足す"],
+     "to": "切符の中身のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "窓口の料金のつなぎの確かめ",
+     "to": ["窓口の料金を返す", "窓口で売る画面"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["窓口の料金を返す", "窓口で売る画面", "払い方を増やす"],
+     "to": "窓口の料金のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "乗り越しの料金のつなぎの確かめ",
+     "to": ["区間の料金を出す", "乗り越しを精算する"],
+     "kind": "verifies"
+    },
+    {"from": "特急の料金を足す", "to": "区間の料金を出す", "kind": "changes"},
+    {
+     "from": ["区間の料金を出す", "乗り越しを精算する", "特急の料金を足す"],
+     "to": "乗り越しの料金のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "会員の種類のつなぎの確かめ",
+     "to": ["会員の種類を渡す", "割引を計算する"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["会員の種類を渡す", "割引を計算する", "割引を切符に出す"],
+     "to": "会員の種類のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "割引の金額のつなぎの確かめ",
+     "to": ["割引を計算する", "割引を切符に出す"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["会員の種類を渡す", "割引を計算する", "割引を切符に出す"],
+     "to": "割引の金額のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "乗った記録のつなぎの確かめ",
+     "to": ["入場を記録する", "乗った記録を見せる"],
+     "kind": "verifies"
+    },
+    {"from": "出場を記録に足す", "to": "入場を記録する", "kind": "changes"},
+    {
+     "from": ["入場を記録する", "乗った記録を見せる", "出場を記録に足す"],
+     "to": "乗った記録のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "カードの番号のつなぎの確かめ",
+     "to": ["カードの番号を渡す", "カードで改札を通る"],
+     "kind": "verifies"
+    },
+    {"from": "カードを取り替える", "to": "カードの番号を渡す", "kind": "changes"},
+    {
+     "from": ["カードの番号を渡す", "カードで改札を通る", "カードを取り替える"],
+     "to": "カードの番号のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "払った額のつなぎの確かめ",
+     "to": ["払った額を渡す", "ポイントを付ける"],
+     "kind": "verifies"
+    },
+    {"from": "期限の切れたポイント", "to": "払った額を渡す", "kind": "changes"},
+    {
+     "from": ["払った額を渡す", "ポイントを付ける", "ポイントで払う", "期限の切れたポイント"],
+     "to": "払った額のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "ポイントの残りのつなぎの確かめ",
+     "to": ["ポイントを付ける", "ポイントで払う"],
+     "kind": "verifies"
+    },
+    {"from": "期限の切れたポイント", "to": "ポイントを付ける", "kind": "changes"},
+    {
+     "from": ["払った額を渡す", "ポイントを付ける", "ポイントで払う", "期限の切れたポイント"],
+     "to": "ポイントの残りのつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "会員の予約のつなぎの確かめ",
+     "to": ["会員の予約を出す", "照会の画面"],
+     "kind": "verifies"
+    },
+    {
+     "from": "払い戻しの額のつなぎの確かめ",
+     "to": ["払い戻しの額を出す", "払い戻しの受付"],
+     "kind": "verifies"
+    },
+    {
+     "from": "登録の受付のつなぎの確かめ",
+     "to": ["登録の受付", "会員を登録する"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["座席を取る", "予約の変更", "空席の検索"],
+     "to": "予約の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["切符を刷る", "窓口で売る", "切符の再発行"],
+     "to": "発券の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["区間と特急の料金", "会員の割引", "団体の料金"],
+     "to": "料金の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["入場と出場", "カードで乗る", "駅の機械の見張り"],
+     "to": "改札の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["ポイント", "会員の画面"],
+     "to": "会員の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["予約の製造", "発券の製造", "料金の製造", "改札の製造", "会員の製造", "予約の流れ", "発券の流れ", "料金の流れ", "改札の流れ", "会員の流れ"],
+     "to": "総合テスト",
+     "kind": "precedes"
+    },
+    {"from": "テスト", "to": "切替と教育", "kind": "precedes"}
+   ]
+  },
+  {
+   "name": "4組を早めると決めてから5日後",
+   "screens": ["screen-5.drawio.svg"],
+   "testStarts": [
+    {"test": "予約の流れ", "day": 18},
+    {"test": "発券の流れ", "day": 21},
+    {"test": "料金の流れ", "day": 26},
+    {"test": "改札の流れ", "day": 29},
+    {"test": "会員の流れ", "day": 35}
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {"total": 74, "done": 74, "doing": 0, "ready": 0, "waiting": 0}
+    },
+    {
+     "title": "設計",
+     "counts": {"total": 143, "done": 143, "doing": 0, "ready": 0, "waiting": 0}
+    },
+    {
+     "title": "予約の製造",
+     "counts": {"total": 140, "done": 115, "doing": 1, "ready": 21, "waiting": 3},
+     "children": [
+      {
+       "title": "座席",
+       "counts": {"total": 81, "done": 61, "doing": 1, "ready": 17, "waiting": 2},
+       "children": [
+        {
+         "title": "座席を取る",
+         "counts": {"total": 45, "done": 30, "doing": 0, "ready": 13, "waiting": 2},
+         "children": [
+          {
+           "title": "座席を押さえる",
+           "counts": {"total": 13, "done": 13, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "座席の番号を刷る",
+           "stream": "発券の製造",
+           "turn": 5,
+           "counts": {"total": 6, "done": 4, "doing": 0, "ready": 2, "waiting": 0}
+          },
+          {
+           "title": "座席の料金を足す",
+           "stream": "料金の製造",
+           "turn": 5,
+           "counts": {"total": 11, "done": 6, "doing": 0, "ready": 5, "waiting": 0}
+          },
+          {
+           "title": "座席を図で選び直す",
+           "turn": 3,
+           "counts": {"total": 13, "done": 7, "doing": 0, "ready": 6, "waiting": 0}
+          },
+          {"title": "座席の番号のつなぎの確かめ", "fixCount": 4, "status": "todo"},
+          {"title": "座席の料金のつなぎの確かめ", "fixCount": 5, "status": "todo"}
+         ]
+        },
+        {
+         "title": "空席の検索",
+         "turn": 2,
+         "counts": {"total": 36, "done": 31, "doing": 1, "ready": 4, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "予約の変更",
+       "counts": {"total": 38, "done": 33, "doing": 0, "ready": 4, "waiting": 1},
+       "children": [
+        {
+         "title": "変更の差額を出す",
+         "stream": "料金の製造",
+         "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "差額を払い戻す",
+         "stream": "発券の製造",
+         "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "列車を取り直す",
+         "turn": 4,
+         "counts": {"total": 17, "done": 13, "doing": 0, "ready": 4, "waiting": 0}
+        },
+        {"title": "変更の差額のつなぎの確かめ", "fixCount": 3, "status": "done"},
+        {"title": "変更の差額をもう一度確かめる", "status": "todo"}
+       ]
+      },
+      {
+       "title": "予約の照会",
+       "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {
+         "title": "会員の予約を出す",
+         "stream": "会員の製造",
+         "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "照会の画面",
+         "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {"title": "会員の予約のつなぎの確かめ", "status": "done"}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "発券の製造",
+     "counts": {"total": 137, "done": 120, "doing": 1, "ready": 14, "waiting": 2},
+     "children": [
+      {
+       "title": "切符を刷る",
+       "counts": {"total": 40, "done": 34, "doing": 0, "ready": 5, "waiting": 1},
+       "children": [
+        {
+         "title": "切符の中身をそろえる",
+         "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "切符を読み取る",
+         "stream": "改札の製造",
+         "counts": {"total": 13, "done": 13, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "切符の印を足す",
+         "turn": 6,
+         "counts": {"total": 10, "done": 5, "doing": 0, "ready": 5, "waiting": 0}
+        },
+        {"title": "切符の中身のつなぎの確かめ", "fixCount": 5, "status": "todo"}
+       ]
+      },
+      {
+       "title": "窓口",
+       "counts": {"total": 70, "done": 66, "doing": 1, "ready": 2, "waiting": 1},
+       "children": [
+        {
+         "title": "窓口で売る",
+         "counts": {"total": 43, "done": 39, "doing": 1, "ready": 2, "waiting": 1},
+         "children": [
+          {
+           "title": "窓口の料金を返す",
+           "stream": "料金の製造",
+           "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "窓口で売る画面",
+           "turn": 4,
+           "counts": {"total": 24, "done": 22, "doing": 0, "ready": 2, "waiting": 0}
+          },
+          {
+           "title": "払い方を増やす",
+           "turn": 2,
+           "counts": {"total": 11, "done": 10, "doing": 1, "ready": 0, "waiting": 0}
+          },
+          {"title": "窓口の料金のつなぎの確かめ", "fixCount": 3, "status": "todo"}
+         ]
+        },
+        {
+         "title": "払い戻し",
+         "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "払い戻しの額を出す",
+           "stream": "料金の製造",
+           "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "払い戻しの受付",
+           "counts": {"total": 17, "done": 17, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {"title": "払い戻しの額のつなぎの確かめ", "status": "done"}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "切符の再発行",
+       "turn": 3,
+       "counts": {"total": 27, "done": 20, "doing": 0, "ready": 7, "waiting": 0}
+      }
+     ]
+    },
+    {
+     "title": "料金の製造",
+     "counts": {"total": 108, "done": 79, "doing": 1, "ready": 13, "waiting": 15},
+     "children": [
+      {
+       "title": "区間と特急の料金",
+       "counts": {"total": 53, "done": 42, "doing": 1, "ready": 4, "waiting": 6},
+       "children": [
+        {
+         "title": "区間の料金を出す",
+         "turn": 2,
+         "counts": {"total": 24, "done": 23, "doing": 1, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "乗り越しを精算する",
+         "stream": "改札の製造",
+         "turn": 4,
+         "counts": {"total": 12, "done": 7, "doing": 0, "ready": 0, "waiting": 5}
+        },
+        {
+         "title": "特急の料金を足す",
+         "turn": 3,
+         "counts": {"total": 16, "done": 12, "doing": 0, "ready": 4, "waiting": 0}
+        },
+        {"title": "乗り越しの料金のつなぎの確かめ", "fixCount": 4, "status": "todo"}
+       ]
+      },
+      {
+       "title": "割引",
+       "counts": {"total": 55, "done": 37, "doing": 0, "ready": 9, "waiting": 9},
+       "children": [
+        {
+         "title": "会員の割引",
+         "counts": {"total": 31, "done": 19, "doing": 0, "ready": 3, "waiting": 9},
+         "children": [
+          {
+           "title": "会員の種類を渡す",
+           "stream": "会員の製造",
+           "turn": 4,
+           "counts": {"total": 6, "done": 3, "doing": 0, "ready": 3, "waiting": 0}
+          },
+          {
+           "title": "割引を計算する",
+           "turn": 6,
+           "counts": {"total": 16, "done": 14, "doing": 0, "ready": 0, "waiting": 2}
+          },
+          {
+           "title": "割引を切符に出す",
+           "stream": "発券の製造",
+           "turn": 1,
+           "counts": {"total": 7, "done": 2, "doing": 0, "ready": 0, "waiting": 5}
+          },
+          {"title": "会員の種類のつなぎの確かめ", "fixCount": 3, "status": "todo"},
+          {"title": "割引の金額のつなぎの確かめ", "fixCount": 2, "status": "todo"}
+         ]
+        },
+        {
+         "title": "団体の料金",
+         "turn": 4,
+         "counts": {"total": 24, "done": 18, "doing": 0, "ready": 6, "waiting": 0}
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "改札の製造",
+     "counts": {"total": 120, "done": 103, "doing": 1, "ready": 11, "waiting": 5},
+     "children": [
+      {
+       "title": "駅の改札",
+       "counts": {"total": 80, "done": 66, "doing": 1, "ready": 9, "waiting": 4},
+       "children": [
+        {
+         "title": "入場と出場",
+         "counts": {"total": 40, "done": 33, "doing": 1, "ready": 2, "waiting": 4},
+         "children": [
+          {
+           "title": "入場を記録する",
+           "turn": 2,
+           "counts": {"total": 19, "done": 18, "doing": 1, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "乗った記録を見せる",
+           "stream": "会員の製造",
+           "turn": 3,
+           "counts": {"total": 8, "done": 5, "doing": 0, "ready": 0, "waiting": 3}
+          },
+          {
+           "title": "出場を記録に足す",
+           "turn": 5,
+           "counts": {"total": 12, "done": 10, "doing": 0, "ready": 2, "waiting": 0}
+          },
+          {"title": "乗った記録のつなぎの確かめ", "fixCount": 3, "status": "todo"}
+         ]
+        },
+        {
+         "title": "駅の機械の見張り",
+         "turn": 3,
+         "counts": {"total": 40, "done": 33, "doing": 0, "ready": 7, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "カードで乗る",
+       "counts": {"total": 40, "done": 37, "doing": 0, "ready": 2, "waiting": 1},
+       "children": [
+        {
+         "title": "カードの番号を渡す",
+         "stream": "会員の製造",
+         "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "カードで改札を通る",
+         "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "カードを取り替える",
+         "stream": "会員の製造",
+         "turn": 1,
+         "counts": {"total": 12, "done": 10, "doing": 0, "ready": 2, "waiting": 0}
+        },
+        {"title": "カードの番号のつなぎの確かめ", "fixCount": 2, "status": "todo"}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "会員の製造",
+     "counts": {"total": 108, "done": 93, "doing": 1, "ready": 12, "waiting": 2},
+     "children": [
+      {
+       "title": "ポイント",
+       "counts": {"total": 53, "done": 47, "doing": 1, "ready": 3, "waiting": 2},
+       "children": [
+        {
+         "title": "払った額を渡す",
+         "stream": "発券の製造",
+         "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "ポイントを付ける",
+         "counts": {"total": 15, "done": 15, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "ポイントで払う",
+         "stream": "発券の製造",
+         "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "期限の切れたポイント",
+         "turn": 5,
+         "counts": {"total": 11, "done": 8, "doing": 0, "ready": 3, "waiting": 0}
+        },
+        {"title": "払った額のつなぎの確かめ", "fixCount": 3, "status": "todo"},
+        {"title": "ポイントの残りのつなぎの確かめ", "fixCount": 4, "status": "done"},
+        {"title": "残りの数え方をそろえる", "stream": "発券の製造", "status": "done"},
+        {"title": "残りの丸め方をそろえる", "stream": "発券の製造", "status": "done"},
+        {"title": "使った後の残りを出す", "stream": "発券の製造", "status": "done"},
+        {"title": "足りないときの知らせ", "stream": "発券の製造", "status": "done"},
+        {"title": "直した残りを確かめる", "status": "doing"},
+        {"title": "ポイントの残りをもう一度確かめる", "status": "todo"}
+       ]
+      },
+      {
+       "title": "会員の画面",
+       "turn": 2,
+       "counts": {"total": 34, "done": 25, "doing": 0, "ready": 9, "waiting": 0}
+      },
+      {
+       "title": "窓口での登録",
+       "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {
+         "title": "登録の受付",
+         "stream": "発券の製造",
+         "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {
+         "title": "会員を登録する",
+         "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}
+        },
+        {"title": "登録の受付のつなぎの確かめ", "status": "done"}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "データの移行",
+     "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0}
+    },
+    {
+     "title": "テスト",
+     "counts": {"total": 172, "done": 0, "doing": 0, "ready": 0, "waiting": 172},
+     "children": [
+      {
+       "title": "予約の流れ",
+       "turn": 1,
+       "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15}
+      },
+      {
+       "title": "発券の流れ",
+       "turn": 2,
+       "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15}
+      },
+      {
+       "title": "料金の流れ",
+       "turn": 3,
+       "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15}
+      },
+      {
+       "title": "改札の流れ",
+       "turn": 4,
+       "counts": {"total": 30, "done": 0, "doing": 0, "ready": 0, "waiting": 30}
+      },
+      {
+       "title": "会員の流れ",
+       "turn": 5,
+       "counts": {"total": 35, "done": 0, "doing": 0, "ready": 0, "waiting": 35}
+      },
+      {
+       "title": "総合テスト",
+       "counts": {"total": 62, "done": 0, "doing": 0, "ready": 0, "waiting": 62}
+      }
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {"total": 47, "done": 6, "doing": 0, "ready": 0, "waiting": 41}
+    }
+   ],
+   "links": [
+    {"from": "座席を押さえる", "to": "座席の番号を刷る", "kind": "precedes"},
+    {"from": "座席を押さえる", "to": "座席の料金を足す", "kind": "precedes"},
+    {"from": "変更の差額を出す", "to": "差額を払い戻す", "kind": "precedes"},
+    {"from": "切符の中身をそろえる", "to": "切符を読み取る", "kind": "precedes"},
+    {"from": "窓口の料金を返す", "to": "窓口で売る画面", "kind": "precedes"},
+    {"from": "区間の料金を出す", "to": "乗り越しを精算する", "kind": "precedes"},
+    {"from": "会員の種類を渡す", "to": "割引を計算する", "kind": "precedes"},
+    {"from": "割引を計算する", "to": "割引を切符に出す", "kind": "precedes"},
+    {"from": "入場を記録する", "to": "乗った記録を見せる", "kind": "precedes"},
+    {"from": "カードの番号を渡す", "to": "カードで改札を通る", "kind": "precedes"},
+    {"from": "払った額を渡す", "to": "ポイントを付ける", "kind": "precedes"},
+    {"from": "ポイントを付ける", "to": "ポイントで払う", "kind": "precedes"},
+    {"from": "会員の予約を出す", "to": "照会の画面", "kind": "precedes"},
+    {"from": "払い戻しの額を出す", "to": "払い戻しの受付", "kind": "precedes"},
+    {"from": "登録の受付", "to": "会員を登録する", "kind": "precedes"},
+    {
+     "from": "座席の番号のつなぎの確かめ",
+     "to": ["座席を押さえる", "座席の番号を刷る"],
+     "kind": "verifies"
+    },
+    {"from": "座席を図で選び直す", "to": "座席を押さえる", "kind": "changes"},
+    {
+     "from": ["座席を押さえる", "座席の番号を刷る", "座席を図で選び直す"],
+     "to": "座席の番号のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "座席の料金のつなぎの確かめ",
+     "to": ["座席を押さえる", "座席の料金を足す"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["座席を押さえる", "座席の番号を刷る", "座席の料金を足す", "座席を図で選び直す"],
+     "to": "座席の料金のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "変更の差額のつなぎの確かめ",
+     "to": ["変更の差額を出す", "差額を払い戻す"],
+     "kind": "verifies"
+    },
+    {"from": "列車を取り直す", "to": "変更の差額を出す", "kind": "changes"},
+    {
+     "from": ["変更の差額を出す", "差額を払い戻す"],
+     "to": "変更の差額のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "切符の中身のつなぎの確かめ",
+     "to": ["切符の中身をそろえる", "切符を読み取る"],
+     "kind": "verifies"
+    },
+    {"from": "切符の印を足す", "to": "切符の中身をそろえる", "kind": "changes"},
+    {
+     "from": ["切符の中身をそろえる", "切符を読み取る", "切符の印を足す"],
+     "to": "切符の中身のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "窓口の料金のつなぎの確かめ",
+     "to": ["窓口の料金を返す", "窓口で売る画面"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["窓口の料金を返す", "窓口で売る画面", "払い方を増やす"],
+     "to": "窓口の料金のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "乗り越しの料金のつなぎの確かめ",
+     "to": ["区間の料金を出す", "乗り越しを精算する"],
+     "kind": "verifies"
+    },
+    {"from": "特急の料金を足す", "to": "区間の料金を出す", "kind": "changes"},
+    {
+     "from": ["区間の料金を出す", "乗り越しを精算する", "特急の料金を足す"],
+     "to": "乗り越しの料金のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "会員の種類のつなぎの確かめ",
+     "to": ["会員の種類を渡す", "割引を計算する"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["会員の種類を渡す", "割引を計算する"],
+     "to": "会員の種類のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "割引の金額のつなぎの確かめ",
+     "to": ["割引を計算する", "割引を切符に出す"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["会員の種類を渡す", "割引を計算する", "割引を切符に出す"],
+     "to": "割引の金額のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "乗った記録のつなぎの確かめ",
+     "to": ["入場を記録する", "乗った記録を見せる"],
+     "kind": "verifies"
+    },
+    {"from": "出場を記録に足す", "to": "入場を記録する", "kind": "changes"},
+    {
+     "from": ["入場を記録する", "乗った記録を見せる", "出場を記録に足す"],
+     "to": "乗った記録のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "カードの番号のつなぎの確かめ",
+     "to": ["カードの番号を渡す", "カードで改札を通る"],
+     "kind": "verifies"
+    },
+    {"from": "カードを取り替える", "to": "カードの番号を渡す", "kind": "changes"},
+    {
+     "from": ["カードの番号を渡す", "カードで改札を通る", "カードを取り替える"],
+     "to": "カードの番号のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "払った額のつなぎの確かめ",
+     "to": ["払った額を渡す", "ポイントを付ける"],
+     "kind": "verifies"
+    },
+    {"from": "期限の切れたポイント", "to": "払った額を渡す", "kind": "changes"},
+    {
+     "from": ["払った額を渡す", "ポイントを付ける", "ポイントで払う", "期限の切れたポイント"],
+     "to": "払った額のつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "ポイントの残りのつなぎの確かめ",
+     "to": ["ポイントを付ける", "ポイントで払う"],
+     "kind": "verifies"
+    },
+    {"from": "期限の切れたポイント", "to": "ポイントを付ける", "kind": "changes"},
+    {
+     "from": ["ポイントを付ける", "ポイントで払う"],
+     "to": "ポイントの残りのつなぎの確かめ",
+     "kind": "precedes"
+    },
+    {
+     "from": "会員の予約のつなぎの確かめ",
+     "to": ["会員の予約を出す", "照会の画面"],
+     "kind": "verifies"
+    },
+    {
+     "from": "払い戻しの額のつなぎの確かめ",
+     "to": ["払い戻しの額を出す", "払い戻しの受付"],
+     "kind": "verifies"
+    },
+    {
+     "from": "登録の受付のつなぎの確かめ",
+     "to": ["登録の受付", "会員を登録する"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["変更の差額のつなぎの確かめ", "列車を取り直す"],
+     "to": "変更の差額をもう一度確かめる",
+     "kind": "precedes"
+    },
+    {
+     "from": "ポイントの残りのつなぎの確かめ",
+     "to": ["残りの数え方をそろえる", "残りの丸め方をそろえる", "使った後の残りを出す", "足りないときの知らせ"],
+     "kind": "precedes"
+    },
+    {
+     "from": ["残りの数え方をそろえる", "残りの丸め方をそろえる", "使った後の残りを出す", "足りないときの知らせ"],
+     "to": "直した残りを確かめる",
+     "kind": "precedes"
+    },
+    {
+     "from": ["直した残りを確かめる", "期限の切れたポイント"],
+     "to": "ポイントの残りをもう一度確かめる",
+     "kind": "precedes"
+    },
+    {
+     "from": "変更の差額をもう一度確かめる",
+     "to": ["変更の差額を出す", "差額を払い戻す"],
+     "kind": "verifies"
+    },
+    {
+     "from": "直した残りを確かめる",
+     "to": ["ポイントを付ける", "ポイントで払う"],
+     "kind": "verifies"
+    },
+    {
+     "from": "ポイントの残りをもう一度確かめる",
+     "to": ["ポイントを付ける", "ポイントで払う"],
+     "kind": "verifies"
+    },
+    {
+     "from": ["座席を取る", "予約の変更", "空席の検索"],
+     "to": "予約の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["切符を刷る", "窓口で売る", "切符の再発行"],
+     "to": "発券の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["区間と特急の料金", "会員の割引", "団体の料金"],
+     "to": "料金の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["入場と出場", "カードで乗る", "駅の機械の見張り"],
+     "to": "改札の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["ポイント", "会員の画面"],
+     "to": "会員の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": ["予約の製造", "発券の製造", "料金の製造", "改札の製造", "会員の製造", "予約の流れ", "発券の流れ", "料金の流れ", "改札の流れ", "会員の流れ"],
+     "to": "総合テスト",
+     "kind": "precedes"
+    },
+    {"from": "テスト", "to": "切替と教育", "kind": "precedes"}
+   ]
+  }
+ ]
+}
