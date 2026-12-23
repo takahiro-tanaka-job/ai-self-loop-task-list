@@ -17,7 +17,8 @@ PROPOSALS = ROOT / "proposals"
 APPROACHES = ROOT / "approaches"
 SCREEN = re.compile(r"screen-(\d+)\.drawio\.svg")
 HEADINGS = ["狙い", "画面", "データ構造", "集計と表示の決まり", "操作", "弱い点"]
-APPROACH_HEADINGS = ["狙い", "全体の形", "フレームワーク", "パーツ群", "組み立て", "確かめたこと", "ほかの方式との違い", "弱い点"]
+AIM_ITEMS = ["構成", "状態の持ち方", "データフロー", "依存の向き", "トレードオフ"]
+APPROACH_HEADINGS = ["狙い", "全体の形", "共通ライブラリ", "パーツ群", "組み立て", "確かめたこと", "ほかの方式との違い", "弱い点"]
 # 実装コードは置かない（オーナーの依頼、2026-12-22）
 FORBIDDEN = ["src", "docs", "e2e", "package.json", "index.html"]
 # どの案の data.json にもある、説明の要らないキー
@@ -166,7 +167,7 @@ def check_folder(folder: Path, number: int, index: str) -> list[str]:
 
 
 def check_approach(folder: Path) -> list[str]:
-    """実装方式の案。md が1つだけで、フレームワーク・パーツ・テストのコードが載っていることを見る。
+    """実装方式の案。md が1つだけで、共通ライブラリ・パーツ・テストのコードが載っていることを見る。
 
     コードが動くことは scripts/try-approach.mjs で確かめる。
     """
@@ -177,6 +178,16 @@ def check_approach(folder: Path) -> list[str]:
     errors += check_readme(folder / "README.md", APPROACH_HEADINGS)
     text = (folder / "README.md").read_text(encoding="utf-8")
     files = re.findall(r"^\*\*`([^`\n]+\.tsx?)`\*\*[^\n]*\n+```tsx?\n", text, re.M)
+    # 「狙い」は、どの案も同じ5項目で書く
+    aim = re.search(r"^## 狙い\n(.*?)(?=^## )", text, re.M | re.S)
+    errors += [f"「狙い」に「{x}」がない" for x in AIM_ITEMS if not aim or f"- **{x}**：" not in aim.group(1)]
+    # approaches/README.md の「注意事項」
+    for code in re.findall(r"^```tsx?\n(.*?)^```", text, re.M | re.S):
+        for line in code.splitlines():
+            if re.search(r"^\s*(export\s+)?(default\s+)?(declare\s+)?interface\s+\w", line):
+                errors.append(f"interface ではなく type を使う: {line.strip()}")
+            if re.search(r"\bfunction\b\s*\*?\s*\w*\s*[(<]", line):
+                errors.append(f"function ではなくアロー関数を使う: {line.strip()}")
     # パーツの仕様書（なくてもよい）
     for spec in sorted((folder / "specs").glob("*")):
         if spec.suffix != ".md":
@@ -184,7 +195,7 @@ def check_approach(folder: Path) -> list[str]:
         elif f"](specs/{spec.name})" not in text:
             errors.append(f"README.md から specs/{spec.name} へのリンクがない")
     for label, ok in {
-        "framework/ のコード": any(f.startswith("framework/") for f in files),
+        "library/ のコード": any(f.startswith("library/") for f in files),
         "parts/ のコード": any(f.startswith("parts/") for f in files),
         "テスト": any(".test." in f for f in files),
     }.items():
