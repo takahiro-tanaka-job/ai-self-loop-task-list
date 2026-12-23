@@ -1,0 +1,1451 @@
+{
+ "examples": [
+  {
+   "name": "案048と同じ日（2027年6月22日）。3つの枝を分け、残りは後で決める形の下書き",
+   "screens": [
+    "screen-1.drawio.svg",
+    "screen-2.drawio.svg",
+    "screen-3.drawio.svg"
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {
+      "total": 64,
+      "done": 64,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "基本設計",
+     "counts": {
+      "total": 98,
+      "done": 98,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "受注と帳票の製造",
+     "doneIn4Weeks": 7,
+     "counts": {
+      "total": 207,
+      "done": 191,
+      "doing": 4,
+      "ready": 10,
+      "waiting": 2,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "受注まわり",
+       "counts": {
+        "total": 148,
+        "done": 135,
+        "doing": 4,
+        "ready": 7,
+        "waiting": 2,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "納品の時間の指定",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 1,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "時間の区切り",
+           "status": "todo"
+          },
+          {
+           "title": "時間の画面",
+           "status": "todo"
+          },
+          {
+           "title": "時間の変更",
+           "status": "todo"
+          }
+         ]
+        },
+        {
+         "title": "納品の時間の指定（残り）",
+         "undecided": true,
+         "splitFrom": "納品の時間の指定",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 1,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "選べる時間の表",
+           "status": "todo"
+          },
+          {
+           "title": "運送の会社への連絡",
+           "status": "todo"
+          },
+          {
+           "title": "間に合わない注文",
+           "status": "todo"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "帳票",
+       "counts": {
+        "total": 58,
+        "done": 55,
+        "doing": 0,
+        "ready": 3,
+        "waiting": 0,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "請求書の写しの再発行",
+         "counts": {
+          "total": 1,
+          "done": 0,
+          "doing": 0,
+          "ready": 1,
+          "waiting": 0,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "再発行の印",
+           "status": "todo"
+          }
+         ]
+        },
+        {
+         "title": "請求書の写しの再発行（残り）",
+         "undecided": true,
+         "splitFrom": "請求書の写しの再発行",
+         "counts": {
+          "total": 2,
+          "done": 0,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 0,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "再発行の画面",
+           "status": "todo"
+          },
+          {
+           "title": "再発行の記録",
+           "status": "todo"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "在庫と共通の製造",
+     "doneIn4Weeks": 0,
+     "counts": {
+      "total": 61,
+      "done": 56,
+      "doing": 0,
+      "ready": 5,
+      "waiting": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "棚の並べ替え",
+       "counts": {
+        "total": 2,
+        "done": 0,
+        "doing": 0,
+        "ready": 2,
+        "waiting": 0,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "並べる決まり",
+         "status": "todo"
+        },
+        {
+         "title": "棚の表示",
+         "status": "todo"
+        }
+       ]
+      },
+      {
+       "title": "棚の並べ替え（残り）",
+       "undecided": true,
+       "splitFrom": "棚の並べ替え",
+       "counts": {
+        "total": 3,
+        "done": 0,
+        "doing": 0,
+        "ready": 3,
+        "waiting": 0,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "空いた棚の扱い",
+         "status": "todo"
+        },
+        {
+         "title": "並べ替えの記録",
+         "status": "todo"
+        },
+        {
+         "title": "元に戻す",
+         "status": "todo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "顧客からの追加要望",
+     "counts": {
+      "total": 82,
+      "done": 69,
+      "doing": 1,
+      "ready": 12,
+      "waiting": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "データ移行",
+     "counts": {
+      "total": 314,
+      "done": 310,
+      "doing": 0,
+      "ready": 4,
+      "waiting": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "テスト",
+     "counts": {
+      "total": 346,
+      "done": 63,
+      "doing": 4,
+      "ready": 44,
+      "waiting": 235,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "確認の実施",
+       "counts": {
+        "total": 301,
+        "done": 18,
+        "doing": 4,
+        "ready": 44,
+        "waiting": 235,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "在庫と引当",
+         "counts": {
+          "total": 64,
+          "done": 0,
+          "doing": 0,
+          "ready": 28,
+          "waiting": 36,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "在庫の数え方",
+           "counts": {
+            "total": 16,
+            "done": 0,
+            "doing": 0,
+            "ready": 16,
+            "waiting": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "引当の決まり",
+           "counts": {
+            "total": 22,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 22,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "棚卸",
+           "counts": {
+            "total": 14,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 14,
+            "stuck": 0
+           }
+          }
+         ]
+        },
+        {
+         "title": "受注の流れ",
+         "counts": {
+          "total": 73,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 73,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "受注から出荷まで",
+           "counts": {
+            "total": 33,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 33,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "変更と取消の通し",
+           "counts": {
+            "total": 18,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 18,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "帳票の通し",
+           "counts": {
+            "total": 22,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 22,
+            "stuck": 0
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {
+      "total": 46,
+      "done": 4,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 42,
+      "stuck": 0
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "受注と帳票の製造",
+     "to": "受注の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": "在庫と共通の製造",
+     "to": "在庫と引当",
+     "kind": "precedes"
+    },
+    {
+     "from": "在庫の数え方",
+     "to": "引当の決まり",
+     "kind": "precedes"
+    },
+    {
+     "from": "受注から出荷まで",
+     "to": "帳票の通し",
+     "kind": "precedes"
+    },
+    {
+     "from": "時間の区切り",
+     "to": [
+      "時間の変更",
+      "間に合わない注文"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "時間の画面",
+     "to": "受注から出荷まで",
+     "kind": "precedes"
+    },
+    {
+     "from": "時間の変更",
+     "to": "変更と取消の通し",
+     "kind": "precedes"
+    },
+    {
+     "from": "再発行の印",
+     "to": "帳票の通し",
+     "kind": "precedes"
+    },
+    {
+     "from": "並べる決まり",
+     "to": "引当の決まり",
+     "kind": "precedes"
+    },
+    {
+     "from": "棚の表示",
+     "to": "棚卸",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "時間の区切り",
+      "選べる時間の表",
+      "時間の変更"
+     ],
+     "to": "受注から出荷まで",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "時間の区切り",
+      "選べる時間の表",
+      "時間の画面",
+      "運送の会社への連絡"
+     ],
+     "to": "変更と取消の通し",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "納品の時間の指定",
+      "納品の時間の指定（残り）"
+     ],
+     "to": "帳票の通し",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "請求書の写しの再発行",
+      "請求書の写しの再発行（残り）"
+     ],
+     "to": [
+      "受注から出荷まで",
+      "変更と取消の通し"
+     ],
+     "kind": "free"
+    },
+    {
+     "from": "再発行の記録",
+     "to": "帳票の通し",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "棚の並べ替え",
+      "棚の並べ替え（残り）"
+     ],
+     "to": [
+      "在庫の数え方",
+      "受注の流れ"
+     ],
+     "kind": "free"
+    },
+    {
+     "from": [
+      "並べる決まり",
+      "空いた棚の扱い",
+      "元に戻す"
+     ],
+     "to": "棚卸",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "棚の表示",
+      "並べ替えの記録",
+      "元に戻す"
+     ],
+     "to": "引当の決まり",
+     "kind": "free"
+    },
+    {
+     "from": "空いた棚の扱い",
+     "to": "引当の決まり",
+     "kind": "risk"
+    },
+    {
+     "from": "並べ替えの記録",
+     "to": "棚卸",
+     "kind": "risk"
+    },
+    {
+     "from": "間に合わない注文",
+     "to": [
+      "受注から出荷まで",
+      "変更と取消の通し"
+     ],
+     "kind": "risk"
+    },
+    {
+     "from": "運送の会社への連絡",
+     "to": "受注から出荷まで",
+     "kind": "risk"
+    },
+    {
+     "from": "再発行の画面",
+     "to": "帳票の通し",
+     "kind": "risk"
+    }
+   ],
+   "answerCases": [
+    {
+     "item": null,
+     "accepted": 10,
+     "redo": 109,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 6
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 7
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "間に合わない注文",
+     "answer": "need",
+     "accepted": 11,
+     "redo": 91,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 7
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 7
+      },
+      {
+       "test": "帳票の通し",
+       "week": 8
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "間に合わない注文",
+     "answer": "no",
+     "accepted": 10,
+     "redo": 91,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 6
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 7
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "運送の会社への連絡",
+     "answer": "need",
+     "accepted": 11,
+     "redo": 109,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 7
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 8
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "運送の会社への連絡",
+     "answer": "no",
+     "accepted": 10,
+     "redo": 109,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 6
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 7
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "再発行の画面",
+     "answer": "need",
+     "accepted": 11,
+     "redo": 87,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 6
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 7
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "再発行の画面",
+     "answer": "no",
+     "accepted": 10,
+     "redo": 87,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 6
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 7
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "空いた棚の扱い",
+     "answer": "need",
+     "accepted": 11,
+     "redo": 87,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 6
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 7
+      },
+      {
+       "test": "引当の決まり",
+       "week": 2
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "空いた棚の扱い",
+     "answer": "no",
+     "accepted": 10,
+     "redo": 87,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 6
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 7
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "並べ替えの記録",
+     "answer": "need",
+     "accepted": 11,
+     "redo": 95,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 6
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 7
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    },
+    {
+     "item": "並べ替えの記録",
+     "answer": "no",
+     "accepted": 10,
+     "redo": 95,
+     "starts": [
+      {
+       "test": "受注から出荷まで",
+       "week": 6
+      },
+      {
+       "test": "変更と取消の通し",
+       "week": 6
+      },
+      {
+       "test": "帳票の通し",
+       "week": 7
+      },
+      {
+       "test": "引当の決まり",
+       "week": 1
+      },
+      {
+       "test": "棚卸",
+       "week": 2
+      }
+     ]
+    }
+   ],
+   "orderCases": [
+    {
+     "name": "関わるテストの多い作業から",
+     "chosen": false,
+     "redoAfter": [
+      109,
+      91,
+      58,
+      36,
+      14,
+      0
+     ],
+     "order": [
+      "間に合わない注文",
+      "運送の会社への連絡",
+      "空いた棚の扱い",
+      "再発行の画面",
+      "並べ替えの記録"
+     ]
+    },
+    {
+     "name": "関わるテストの少ない作業から",
+     "chosen": false,
+     "redoAfter": [
+      109,
+      95,
+      73,
+      51,
+      51,
+      0
+     ],
+     "order": [
+      "並べ替えの記録",
+      "空いた棚の扱い",
+      "再発行の画面",
+      "運送の会社への連絡",
+      "間に合わない注文"
+     ]
+    },
+    {
+     "name": "上位のタスクごとに5件とも",
+     "chosen": false,
+     "redoAfter": [
+      109,
+      87,
+      73,
+      55,
+      22,
+      0
+     ],
+     "order": [
+      "空いた棚の扱い",
+      "並べ替えの記録",
+      "間に合わない注文",
+      "運送の会社への連絡",
+      "再発行の画面"
+     ]
+    },
+    {
+     "name": "上位のタスクごとに、要るものだけ",
+     "chosen": true,
+     "redoAfter": [
+      87,
+      [
+       36,
+       69
+      ],
+      [
+       0,
+       36
+      ],
+      [
+       0,
+       14
+      ],
+      0
+     ]
+    },
+    {
+     "name": "聞かずに5件とも受ける",
+     "chosen": false,
+     "redoAfter": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "①「間に合わない注文」に「要る」と答えた直後",
+   "screens": [
+    "screen-4.drawio.svg"
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {
+      "total": 64,
+      "done": 64,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "基本設計",
+     "counts": {
+      "total": 98,
+      "done": 98,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "受注と帳票の製造",
+     "doneIn4Weeks": 7,
+     "counts": {
+      "total": 207,
+      "done": 191,
+      "doing": 4,
+      "ready": 10,
+      "waiting": 2,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "受注まわり",
+       "counts": {
+        "total": 148,
+        "done": 135,
+        "doing": 4,
+        "ready": 7,
+        "waiting": 2,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "納品の時間の指定",
+         "counts": {
+          "total": 5,
+          "done": 0,
+          "doing": 0,
+          "ready": 3,
+          "waiting": 2,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "時間の区切り",
+           "status": "todo"
+          },
+          {
+           "title": "時間の画面",
+           "status": "todo"
+          },
+          {
+           "title": "時間の変更",
+           "status": "todo"
+          },
+          {
+           "title": "間に合わない注文",
+           "status": "todo"
+          },
+          {
+           "title": "運送の会社への連絡",
+           "status": "todo"
+          }
+         ]
+        },
+        {
+         "title": "納品の時間の指定（残り）",
+         "undecided": true,
+         "splitFrom": "納品の時間の指定",
+         "counts": {
+          "total": 1,
+          "done": 0,
+          "doing": 0,
+          "ready": 1,
+          "waiting": 0,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "選べる時間の表",
+           "status": "todo"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "帳票",
+       "counts": {
+        "total": 58,
+        "done": 55,
+        "doing": 0,
+        "ready": 3,
+        "waiting": 0,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "請求書の写しの再発行",
+         "counts": {
+          "total": 2,
+          "done": 0,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 0,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "再発行の印",
+           "status": "todo"
+          },
+          {
+           "title": "再発行の画面",
+           "status": "todo"
+          }
+         ]
+        },
+        {
+         "title": "請求書の写しの再発行（残り）",
+         "undecided": true,
+         "splitFrom": "請求書の写しの再発行",
+         "counts": {
+          "total": 1,
+          "done": 0,
+          "doing": 0,
+          "ready": 1,
+          "waiting": 0,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "再発行の記録",
+           "status": "todo"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "在庫と共通の製造",
+     "doneIn4Weeks": 0,
+     "counts": {
+      "total": 61,
+      "done": 56,
+      "doing": 0,
+      "ready": 5,
+      "waiting": 0,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "棚の並べ替え",
+       "counts": {
+        "total": 2,
+        "done": 0,
+        "doing": 0,
+        "ready": 2,
+        "waiting": 0,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "並べる決まり",
+         "status": "todo"
+        },
+        {
+         "title": "棚の表示",
+         "status": "todo"
+        }
+       ]
+      },
+      {
+       "title": "棚の並べ替え（残り）",
+       "undecided": true,
+       "splitFrom": "棚の並べ替え",
+       "counts": {
+        "total": 3,
+        "done": 0,
+        "doing": 0,
+        "ready": 3,
+        "waiting": 0,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "空いた棚の扱い",
+         "status": "todo"
+        },
+        {
+         "title": "並べ替えの記録",
+         "status": "todo"
+        },
+        {
+         "title": "元に戻す",
+         "status": "todo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "顧客からの追加要望",
+     "counts": {
+      "total": 82,
+      "done": 69,
+      "doing": 1,
+      "ready": 12,
+      "waiting": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "データ移行",
+     "counts": {
+      "total": 314,
+      "done": 310,
+      "doing": 0,
+      "ready": 4,
+      "waiting": 0,
+      "stuck": 0
+     }
+    },
+    {
+     "title": "テスト",
+     "counts": {
+      "total": 346,
+      "done": 63,
+      "doing": 4,
+      "ready": 44,
+      "waiting": 235,
+      "stuck": 0
+     },
+     "children": [
+      {
+       "title": "確認の実施",
+       "counts": {
+        "total": 301,
+        "done": 18,
+        "doing": 4,
+        "ready": 44,
+        "waiting": 235,
+        "stuck": 0
+       },
+       "children": [
+        {
+         "title": "在庫と引当",
+         "counts": {
+          "total": 64,
+          "done": 0,
+          "doing": 0,
+          "ready": 28,
+          "waiting": 36,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "在庫の数え方",
+           "counts": {
+            "total": 16,
+            "done": 0,
+            "doing": 0,
+            "ready": 16,
+            "waiting": 0,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "引当の決まり",
+           "counts": {
+            "total": 22,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 22,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "棚卸",
+           "counts": {
+            "total": 14,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 14,
+            "stuck": 0
+           }
+          }
+         ]
+        },
+        {
+         "title": "受注の流れ",
+         "counts": {
+          "total": 73,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 73,
+          "stuck": 0
+         },
+         "children": [
+          {
+           "title": "受注から出荷まで",
+           "counts": {
+            "total": 33,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 33,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "変更と取消の通し",
+           "counts": {
+            "total": 18,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 18,
+            "stuck": 0
+           }
+          },
+          {
+           "title": "帳票の通し",
+           "counts": {
+            "total": 22,
+            "done": 0,
+            "doing": 0,
+            "ready": 0,
+            "waiting": 22,
+            "stuck": 0
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "切替と教育",
+     "counts": {
+      "total": 46,
+      "done": 4,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 42,
+      "stuck": 0
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "受注と帳票の製造",
+     "to": "受注の流れ",
+     "kind": "precedes"
+    },
+    {
+     "from": "在庫と共通の製造",
+     "to": "在庫と引当",
+     "kind": "precedes"
+    },
+    {
+     "from": "在庫の数え方",
+     "to": "引当の決まり",
+     "kind": "precedes"
+    },
+    {
+     "from": "受注から出荷まで",
+     "to": "帳票の通し",
+     "kind": "precedes"
+    },
+    {
+     "from": "時間の区切り",
+     "to": [
+      "時間の変更",
+      "間に合わない注文"
+     ],
+     "kind": "precedes"
+    },
+    {
+     "from": "時間の画面",
+     "to": "受注から出荷まで",
+     "kind": "precedes"
+    },
+    {
+     "from": "時間の変更",
+     "to": "変更と取消の通し",
+     "kind": "precedes"
+    },
+    {
+     "from": "再発行の印",
+     "to": "帳票の通し",
+     "kind": "precedes"
+    },
+    {
+     "from": "並べる決まり",
+     "to": "引当の決まり",
+     "kind": "precedes"
+    },
+    {
+     "from": "棚の表示",
+     "to": "棚卸",
+     "kind": "precedes"
+    },
+    {
+     "from": [
+      "時間の区切り",
+      "選べる時間の表",
+      "時間の変更"
+     ],
+     "to": "受注から出荷まで",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "時間の区切り",
+      "選べる時間の表",
+      "時間の画面",
+      "運送の会社への連絡"
+     ],
+     "to": "変更と取消の通し",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "納品の時間の指定",
+      "納品の時間の指定（残り）"
+     ],
+     "to": "帳票の通し",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "請求書の写しの再発行",
+      "請求書の写しの再発行（残り）"
+     ],
+     "to": [
+      "受注から出荷まで",
+      "変更と取消の通し"
+     ],
+     "kind": "free"
+    },
+    {
+     "from": "再発行の記録",
+     "to": "帳票の通し",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "棚の並べ替え",
+      "棚の並べ替え（残り）"
+     ],
+     "to": [
+      "在庫の数え方",
+      "受注の流れ"
+     ],
+     "kind": "free"
+    },
+    {
+     "from": [
+      "並べる決まり",
+      "空いた棚の扱い",
+      "元に戻す"
+     ],
+     "to": "棚卸",
+     "kind": "free"
+    },
+    {
+     "from": [
+      "棚の表示",
+      "並べ替えの記録",
+      "元に戻す"
+     ],
+     "to": "引当の決まり",
+     "kind": "free"
+    },
+    {
+     "from": "空いた棚の扱い",
+     "to": "引当の決まり",
+     "kind": "risk"
+    },
+    {
+     "from": "並べ替えの記録",
+     "to": "棚卸",
+     "kind": "risk"
+    },
+    {
+     "from": "間に合わない注文",
+     "to": [
+      "受注から出荷まで",
+      "変更と取消の通し"
+     ],
+     "kind": "precedes"
+    }
+   ]
+  }
+ ]
+}
