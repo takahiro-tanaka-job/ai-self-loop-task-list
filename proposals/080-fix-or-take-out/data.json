@@ -1,0 +1,596 @@
+{
+ "examples": [
+  {
+   "name": "直すか外すかを決める前",
+   "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+   "tasks": [
+    {
+     "title": "開発の全体",
+     "counts": {"total": 1197, "done": 845, "doing": 0, "ready": 129, "waiting": 223},
+     "children": [
+      {"title": "要件定義", "counts": {"total": 78, "done": 78, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "設計", "counts": {"total": 164, "done": 164, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "共通の部品の製造",
+       "perWeek": 6,
+       "counts": {"total": 105, "done": 105, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {
+         "title": "番号と表",
+         "counts": {"total": 55, "done": 55, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "番号と表の部品", "counts": {"total": 38, "done": 38, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "番号を持ち運ぶ", "turn": 2, "fixCount": 7, "undoCount": 3, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "プランを組み合わせる", "turn": 4, "fixCount": 9, "undoCount": 3, "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "問い合わせの種類を増やす", "turn": 6, "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "回線を2つ持つ", "turn": 8, "fixCount": 8, "undoCount": 3, "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "記録の形",
+         "counts": {"total": 50, "done": 50, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "記録の形の部品", "counts": {"total": 33, "done": 33, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "家族でまとめる", "turn": 1, "fixCount": 8, "undoCount": 3, "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "分割で払う", "turn": 3, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "使った量を日ごとに持つ", "turn": 5, "fixCount": 6, "undoCount": 2, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "請求先を分ける", "turn": 7, "fixCount": 7, "undoCount": 2, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "申し込みの製造",
+       "perWeek": 9,
+       "counts": {"total": 116, "done": 98, "doing": 0, "ready": 0, "waiting": 18},
+       "children": [
+        {"title": "契約者の記録", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "受付",
+         "counts": {"total": 60, "done": 60, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "新しく申し込む", "turn": 1, "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "家族を足す", "turn": 2, "counts": {"total": 17, "done": 17, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "本人を確かめる", "turn": 3, "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "プラン選び",
+         "counts": {"total": 17, "done": 12, "doing": 0, "ready": 0, "waiting": 5},
+         "children": [{"title": "プランを選ぶ", "turn": 4, "counts": {"total": 17, "done": 12, "doing": 0, "ready": 0, "waiting": 5}}]
+        },
+        {
+         "title": "取り消し",
+         "counts": {"total": 13, "done": 0, "doing": 0, "ready": 0, "waiting": 13},
+         "children": [{"title": "申し込みを取り消す", "turn": 5, "counts": {"total": 13, "done": 0, "doing": 0, "ready": 0, "waiting": 13}}]
+        }
+       ]
+      },
+      {
+       "title": "回線の製造",
+       "perWeek": 8,
+       "counts": {"total": 110, "done": 88, "doing": 0, "ready": 0, "waiting": 22},
+       "children": [
+        {"title": "回線の記録", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "開通",
+         "counts": {"total": 56, "done": 56, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "番号を割り当てる", "turn": 1, "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "回線を開く", "turn": 2, "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "回線を止める", "turn": 3, "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "交換",
+         "counts": {"total": 15, "done": 8, "doing": 0, "ready": 0, "waiting": 7},
+         "children": [{"title": "SIMを替える", "turn": 4, "counts": {"total": 15, "done": 8, "doing": 0, "ready": 0, "waiting": 7}}]
+        },
+        {
+         "title": "調べもの",
+         "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15},
+         "children": [{"title": "つながらない回線を調べる", "turn": 5, "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15}}]
+        }
+       ]
+      },
+      {
+       "title": "料金の製造",
+       "perWeek": 10,
+       "counts": {"total": 144, "done": 119, "doing": 0, "ready": 0, "waiting": 25},
+       "children": [
+        {"title": "プランの表", "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "使った量の記録", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "請求",
+         "counts": {"total": 73, "done": 64, "doing": 0, "ready": 0, "waiting": 9},
+         "children": [
+          {
+           "title": "毎月の請求",
+           "counts": {"total": 49, "done": 49, "doing": 0, "ready": 0, "waiting": 0},
+           "children": [
+            {"title": "毎月の料金を出す", "turn": 1, "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "割引を引く", "turn": 2, "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}}
+           ]
+          },
+          {"title": "請求書を出す", "turn": 4, "counts": {"total": 24, "done": 15, "doing": 0, "ready": 0, "waiting": 9}}
+         ]
+        },
+        {
+         "title": "お知らせ",
+         "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "使った量を知らせる", "turn": 3, "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "支払い",
+         "counts": {"total": 16, "done": 0, "doing": 0, "ready": 0, "waiting": 16},
+         "children": [{"title": "支払いの遅れを見る", "turn": 5, "counts": {"total": 16, "done": 0, "doing": 0, "ready": 0, "waiting": 16}}]
+        }
+       ]
+      },
+      {
+       "title": "店舗の製造",
+       "perWeek": 8,
+       "counts": {"total": 131, "done": 104, "doing": 0, "ready": 27, "waiting": 0},
+       "children": [
+        {"title": "端末の在庫", "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "端末",
+         "counts": {"total": 53, "done": 36, "doing": 0, "ready": 17, "waiting": 0},
+         "children": [
+          {"title": "端末を売る", "turn": 1, "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "端末を取り置く", "turn": 2, "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "下取りする", "turn": 5, "counts": {"total": 17, "done": 0, "doing": 0, "ready": 17, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "店の受付",
+         "counts": {"total": 20, "done": 20, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "店で申し込みを受ける", "turn": 3, "counts": {"total": 20, "done": 20, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "修理",
+         "counts": {"total": 18, "done": 8, "doing": 0, "ready": 10, "waiting": 0},
+         "children": [{"title": "修理を受ける", "turn": 4, "counts": {"total": 18, "done": 8, "doing": 0, "ready": 10, "waiting": 0}}]
+        },
+        {"title": "店の登録", "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "問い合わせの製造",
+       "perWeek": 7,
+       "counts": {"total": 115, "done": 89, "doing": 0, "ready": 18, "waiting": 8},
+       "children": [
+        {"title": "問い合わせの記録", "counts": {"total": 17, "done": 17, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "窓口",
+         "counts": {"total": 64, "done": 56, "doing": 0, "ready": 0, "waiting": 8},
+         "children": [
+          {"title": "電話を受ける", "turn": 1, "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "契約を見せる", "turn": 2, "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "請求の質問に答える", "turn": 3, "counts": {"total": 15, "done": 15, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "回線の故障を受ける", "turn": 4, "counts": {"total": 17, "done": 9, "doing": 0, "ready": 0, "waiting": 8}}
+         ]
+        },
+        {
+         "title": "よくある答え",
+         "counts": {"total": 18, "done": 0, "doing": 0, "ready": 18, "waiting": 0},
+         "children": [{"title": "答えを探す", "turn": 5, "counts": {"total": 18, "done": 0, "doing": 0, "ready": 18, "waiting": 0}}]
+        },
+        {"title": "担当の割り当て", "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "結合テスト",
+       "perWeek": 12,
+       "counts": {"total": 234, "done": 0, "doing": 0, "ready": 84, "waiting": 150},
+       "children": [
+        {"title": "テストの準備", "turn": 1, "counts": {"total": 84, "done": 0, "doing": 0, "ready": 84, "waiting": 0}},
+        {"title": "申し込みのテスト", "turn": 2, "counts": {"total": 34, "done": 0, "doing": 0, "ready": 0, "waiting": 34}},
+        {"title": "回線のテスト", "turn": 3, "counts": {"total": 30, "done": 0, "doing": 0, "ready": 0, "waiting": 30}},
+        {"title": "料金のテスト", "turn": 4, "counts": {"total": 38, "done": 0, "doing": 0, "ready": 0, "waiting": 38}},
+        {"title": "店舗のテスト", "turn": 5, "counts": {"total": 26, "done": 0, "doing": 0, "ready": 0, "waiting": 26}},
+        {"title": "問い合わせのテスト", "turn": 6, "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}}
+       ]
+      }
+     ]
+    }
+   ],
+   "links": [
+    {"kind": "needs", "from": "契約者の記録", "to": ["新しく申し込む", "家族を足す", "本人を確かめる", "プランを選ぶ", "申し込みを取り消す", "請求書を出す", "支払いの遅れを見る", "店で申し込みを受ける", "契約を見せる"]},
+    {"kind": "needs", "from": "回線の記録", "to": ["番号を割り当てる", "回線を開く", "回線を止める", "SIMを替える", "つながらない回線を調べる", "回線の故障を受ける"]},
+    {"kind": "needs", "from": "プランの表", "to": ["プランを選ぶ", "毎月の料金を出す", "割引を引く", "請求書を出す", "請求の質問に答える"]},
+    {"kind": "needs", "from": "使った量の記録", "to": ["つながらない回線を調べる", "毎月の料金を出す", "使った量を知らせる"]},
+    {"kind": "needs", "from": "端末の在庫", "to": ["端末を売る", "端末を取り置く", "店で申し込みを受ける", "修理を受ける", "下取りする"]},
+    {"kind": "needs", "from": "問い合わせの記録", "to": ["電話を受ける", "契約を見せる", "請求の質問に答える", "回線の故障を受ける", "答えを探す"]},
+    {"kind": "clashes", "from": "家族でまとめる", "to": ["契約者の記録"]},
+    {"kind": "clashes", "from": "番号を持ち運ぶ", "to": ["回線の記録"]},
+    {"kind": "changes", "from": "分割で払う", "to": ["端末の在庫"]},
+    {"kind": "clashes", "from": "プランを組み合わせる", "to": ["プランの表"]},
+    {"kind": "clashes", "from": "使った量を日ごとに持つ", "to": ["使った量の記録"]},
+    {"kind": "changes", "from": "問い合わせの種類を増やす", "to": ["問い合わせの記録"]},
+    {"kind": "clashes", "from": "請求先を分ける", "to": ["契約者の記録"]},
+    {"kind": "clashes", "from": "回線を2つ持つ", "to": ["回線の記録"]},
+    {"kind": "madeAfter", "from": ["家族でまとめる"], "to": "新しく申し込む", "count": 15},
+    {"kind": "madeAfter", "from": ["家族でまとめる"], "to": "家族を足す", "count": 17},
+    {"kind": "madeAfter", "from": ["家族でまとめる"], "to": "本人を確かめる", "count": 19},
+    {"kind": "madeAfter", "from": ["家族でまとめる", "プランを組み合わせる"], "to": "プランを選ぶ", "count": 3},
+    {"kind": "madeAfter", "from": ["家族でまとめる", "プランを組み合わせる", "請求先を分ける"], "to": "プランを選ぶ", "count": 9},
+    {"kind": "madeAfter", "from": ["番号を持ち運ぶ"], "to": "番号を割り当てる", "count": 3},
+    {"kind": "madeAfter", "from": ["番号を持ち運ぶ"], "to": "回線を開く", "count": 21},
+    {"kind": "madeAfter", "from": ["番号を持ち運ぶ"], "to": "回線を止める", "count": 16},
+    {"kind": "madeAfter", "from": ["番号を持ち運ぶ", "回線を2つ持つ"], "to": "SIMを替える", "count": 8},
+    {"kind": "madeAfter", "from": ["プランを組み合わせる"], "to": "割引を引く", "count": 19},
+    {"kind": "madeAfter", "from": ["使った量を日ごとに持つ"], "to": "使った量を知らせる", "count": 15},
+    {"kind": "madeAfter", "from": ["家族でまとめる", "プランを組み合わせる"], "to": "請求書を出す", "count": 5},
+    {"kind": "madeAfter", "from": ["家族でまとめる", "プランを組み合わせる", "請求先を分ける"], "to": "請求書を出す", "count": 10},
+    {"kind": "madeAfter", "from": ["家族でまとめる"], "to": "店で申し込みを受ける", "count": 20},
+    {"kind": "madeAfter", "from": ["家族でまとめる"], "to": "契約を見せる", "count": 14},
+    {"kind": "madeAfter", "from": ["プランを組み合わせる"], "to": "請求の質問に答える", "count": 15},
+    {"kind": "madeAfter", "from": ["番号を持ち運ぶ"], "to": "回線の故障を受ける", "count": 2},
+    {"kind": "madeAfter", "from": ["番号を持ち運ぶ", "回線を2つ持つ"], "to": "回線の故障を受ける", "count": 7},
+    {"kind": "precedes", "from": "申し込みの製造", "to": ["申し込みのテスト"]},
+    {"kind": "precedes", "from": "回線の製造", "to": ["回線のテスト"]},
+    {"kind": "precedes", "from": "料金の製造", "to": ["料金のテスト"]},
+    {"kind": "precedes", "from": "店舗の製造", "to": ["店舗のテスト"]},
+    {"kind": "precedes", "from": "問い合わせの製造", "to": ["問い合わせのテスト"]},
+    {"kind": "precedes", "from": "テストの準備", "to": ["申し込みのテスト"]}
+   ],
+   "plan": [
+    {"task": "申し込みの製造", "makingEnd": 2, "testStart": 8, "slack": 45},
+    {"task": "回線の製造", "makingEnd": 3, "testStart": 11, "slack": 56},
+    {"task": "料金の製造", "makingEnd": 3, "testStart": 14, "slack": 100},
+    {"task": "店舗の製造", "makingEnd": 4, "testStart": 18, "slack": 104},
+    {"task": "問い合わせの製造", "makingEnd": 4, "testStart": 21, "slack": 112}
+   ],
+   "singleCases": [
+    {"change": "家族でまとめる", "way": "fix", "redoByTask": [{"task": "申し込みの製造", "count": 9}], "redoCount": 9, "lateWeeks": 0},
+    {
+     "change": "家族でまとめる",
+     "way": "undo",
+     "redoByTask": [{"task": "申し込みの製造", "count": 63}, {"task": "料金の製造", "count": 15}, {"task": "店舗の製造", "count": 20}, {"task": "問い合わせの製造", "count": 14}],
+     "redoCount": 112,
+     "lateWeeks": 3
+    },
+    {"change": "番号を持ち運ぶ", "way": "fix", "redoByTask": [{"task": "回線の製造", "count": 16}], "redoCount": 16, "lateWeeks": 0},
+    {
+     "change": "番号を持ち運ぶ",
+     "way": "undo",
+     "redoByTask": [{"task": "回線の製造", "count": 48}, {"task": "問い合わせの製造", "count": 9}],
+     "redoCount": 57,
+     "lateWeeks": 0
+    },
+    {"change": "プランを組み合わせる", "way": "fix", "redoByTask": [{"task": "料金の製造", "count": 30}], "redoCount": 30, "lateWeeks": 0},
+    {
+     "change": "プランを組み合わせる",
+     "way": "undo",
+     "redoByTask": [{"task": "申し込みの製造", "count": 12}, {"task": "料金の製造", "count": 34}, {"task": "問い合わせの製造", "count": 15}],
+     "redoCount": 61,
+     "lateWeeks": 0
+    },
+    {"change": "使った量を日ごとに持つ", "way": "fix", "redoByTask": [{"task": "料金の製造", "count": 28}], "redoCount": 28, "lateWeeks": 0},
+    {"change": "使った量を日ごとに持つ", "way": "undo", "redoByTask": [{"task": "料金の製造", "count": 15}], "redoCount": 15, "lateWeeks": 0},
+    {
+     "change": "請求先を分ける",
+     "way": "fix",
+     "redoByTask": [{"task": "申し込みの製造", "count": 63}, {"task": "料金の製造", "count": 5}, {"task": "店舗の製造", "count": 20}, {"task": "問い合わせの製造", "count": 14}],
+     "redoCount": 102,
+     "lateWeeks": 4
+    },
+    {
+     "change": "請求先を分ける",
+     "way": "undo",
+     "redoByTask": [{"task": "申し込みの製造", "count": 9}, {"task": "料金の製造", "count": 10}],
+     "redoCount": 19,
+     "lateWeeks": 0
+    },
+    {
+     "change": "回線を2つ持つ",
+     "way": "fix",
+     "redoByTask": [{"task": "回線の製造", "count": 56}, {"task": "問い合わせの製造", "count": 2}],
+     "redoCount": 58,
+     "lateWeeks": 2
+    },
+    {
+     "change": "回線を2つ持つ",
+     "way": "undo",
+     "redoByTask": [{"task": "回線の製造", "count": 8}, {"task": "問い合わせの製造", "count": 7}],
+     "redoCount": 15,
+     "lateWeeks": 0
+    }
+   ],
+   "wayCases": [
+    {"name": "全部直す", "undone": [], "redoCount": 191, "makingEnd": [16, 18, 11, 10, 11], "testEnd": [19, 22, 26, 29, 31], "lateWeeks": 9},
+    {
+     "name": "全部外す",
+     "undone": ["家族でまとめる", "番号を持ち運ぶ", "プランを組み合わせる", "使った量を日ごとに持つ", "請求先を分ける", "回線を2つ持つ"],
+     "redoCount": 218,
+     "makingEnd": [12, 12, 10, 6, 10],
+     "testEnd": [15, 18, 22, 25, 27],
+     "lateWeeks": 5
+    },
+    {"name": "1つだけ外す", "undone": ["請求先を分ける"], "redoCount": 117, "makingEnd": [7, 17, 10, 4, 9], "testEnd": [10, 20, 24, 27, 29], "lateWeeks": 7},
+    {
+     "name": "やり直しの小さいほうを選ぶ",
+     "undone": ["使った量を日ごとに持つ", "請求先を分ける", "回線を2つ持つ"],
+     "redoCount": 104,
+     "makingEnd": [8, 10, 11, 4, 7],
+     "testEnd": [11, 14, 18, 21, 23],
+     "lateWeeks": 1
+    },
+    {
+     "name": "重なりまで見て選ぶ",
+     "undone": ["請求先を分ける", "回線を2つ持つ"],
+     "redoCount": 90,
+     "makingEnd": [7, 10, 10, 4, 7],
+     "testEnd": [10, 13, 17, 20, 22],
+     "lateWeeks": 0,
+     "chosen": true
+    }
+   ],
+   "sentCases": [
+    {"undoneCount": 0, "ways": 1, "onTime": 0, "leastLate": 9},
+    {"undoneCount": 1, "ways": 6, "onTime": 0, "leastLate": 7},
+    {"undoneCount": 2, "ways": 15, "onTime": 1, "leastLate": 0},
+    {"undoneCount": 3, "ways": 20, "onTime": 0, "leastLate": 1},
+    {"undoneCount": 4, "ways": 15, "onTime": 0, "leastLate": 1},
+    {"undoneCount": 5, "ways": 6, "onTime": 0, "leastLate": 2},
+    {"undoneCount": 6, "ways": 1, "onTime": 0, "leastLate": 5}
+   ],
+   "choiceCases": [
+    {"change": "家族でまとめる", "leastLateIfFixed": 0, "leastLateIfUndone": 3},
+    {"change": "番号を持ち運ぶ", "leastLateIfFixed": 0, "leastLateIfUndone": 1},
+    {"change": "プランを組み合わせる", "leastLateIfFixed": 0, "leastLateIfUndone": 1},
+    {"change": "使った量を日ごとに持つ", "leastLateIfFixed": 0, "leastLateIfUndone": 1},
+    {"change": "請求先を分ける", "leastLateIfFixed": 6, "leastLateIfUndone": 0},
+    {"change": "回線を2つ持つ", "leastLateIfFixed": 5, "leastLateIfUndone": 0}
+   ],
+   "pairCases": [
+    {"undone": [], "changes": ["家族でまとめる", "請求先を分ける"], "redoCount": 102, "lateWeeks": 9},
+    {"undone": ["請求先を分ける"], "changes": ["家族でまとめる", "請求先を分ける"], "redoCount": 28, "lateWeeks": 0},
+    {"undone": ["家族でまとめる"], "changes": ["家族でまとめる", "請求先を分ける"], "redoCount": 121, "lateWeeks": 9},
+    {"undone": ["家族でまとめる", "請求先を分ける"], "changes": ["家族でまとめる", "請求先を分ける"], "redoCount": 112, "lateWeeks": 3},
+    {"undone": [], "changes": ["番号を持ち運ぶ", "回線を2つ持つ"], "redoCount": 58, "lateWeeks": 7},
+    {"undone": ["回線を2つ持つ"], "changes": ["番号を持ち運ぶ", "回線を2つ持つ"], "redoCount": 31, "lateWeeks": 0},
+    {"undone": ["番号を持ち運ぶ"], "changes": ["番号を持ち運ぶ", "回線を2つ持つ"], "redoCount": 73, "lateWeeks": 7},
+    {"undone": ["番号を持ち運ぶ", "回線を2つ持つ"], "changes": ["番号を持ち運ぶ", "回線を2つ持つ"], "redoCount": 57, "lateWeeks": 1}
+   ]
+  },
+  {
+   "name": "4つを直し、2つを外すと決めて4週後",
+   "screens": ["screen-5.drawio.svg"],
+   "tasks": [
+    {
+     "title": "開発の全体",
+     "counts": {"total": 1232, "done": 882, "doing": 48, "ready": 64, "waiting": 238},
+     "children": [
+      {"title": "要件定義", "counts": {"total": 78, "done": 78, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "設計", "counts": {"total": 164, "done": 164, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "共通の部品の製造",
+       "perWeek": 6,
+       "counts": {"total": 131, "done": 120, "doing": 6, "ready": 5, "waiting": 0},
+       "children": [
+        {
+         "title": "番号と表",
+         "counts": {"total": 69, "done": 64, "doing": 5, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "番号と表の部品", "counts": {"total": 38, "done": 38, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "番号を持ち運ぶ", "turn": 2, "fixCount": 7, "undoCount": 3, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "「番号を持ち運ぶ」を直す", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "プランを組み合わせる", "turn": 4, "fixCount": 9, "undoCount": 3, "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "「プランを組み合わせる」を直す", "counts": {"total": 9, "done": 4, "doing": 5, "ready": 0, "waiting": 0}},
+          {"title": "問い合わせの種類を増やす", "turn": 6, "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "「回線を2つ持つ」を外す", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "記録の形",
+         "counts": {"total": 62, "done": 56, "doing": 1, "ready": 5, "waiting": 0},
+         "children": [
+          {"title": "記録の形の部品", "counts": {"total": 33, "done": 33, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "家族でまとめる", "turn": 1, "fixCount": 8, "undoCount": 3, "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "「家族でまとめる」を直す", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "分割で払う", "turn": 3, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "使った量を日ごとに持つ", "turn": 5, "fixCount": 6, "undoCount": 2, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "「使った量を日ごとに持つ」を直す", "counts": {"total": 6, "done": 0, "doing": 1, "ready": 5, "waiting": 0}},
+          {"title": "「請求先を分ける」を外す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "申し込みの製造",
+       "perWeek": 9,
+       "counts": {"total": 116, "done": 89, "doing": 9, "ready": 4, "waiting": 14},
+       "children": [
+        {"title": "契約者の記録", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "受付",
+         "counts": {"total": 60, "done": 60, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "新しく申し込む", "turn": 1, "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "家族を足す", "turn": 2, "counts": {"total": 17, "done": 17, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "本人を確かめる", "turn": 3, "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "プラン選び",
+         "counts": {"total": 17, "done": 3, "doing": 0, "ready": 0, "waiting": 14},
+         "children": [{"title": "プランを選ぶ", "turn": 4, "redo": 9, "counts": {"total": 17, "done": 3, "doing": 0, "ready": 0, "waiting": 14}}]
+        },
+        {
+         "title": "取り消し",
+         "counts": {"total": 13, "done": 0, "doing": 9, "ready": 4, "waiting": 0},
+         "children": [{"title": "申し込みを取り消す", "turn": 5, "counts": {"total": 13, "done": 0, "doing": 9, "ready": 4, "waiting": 0}}]
+        }
+       ]
+      },
+      {
+       "title": "回線の製造",
+       "perWeek": 8,
+       "counts": {"total": 110, "done": 64, "doing": 8, "ready": 23, "waiting": 15},
+       "children": [
+        {"title": "回線の記録", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "開通",
+         "counts": {"total": 56, "done": 40, "doing": 8, "ready": 8, "waiting": 0},
+         "children": [
+          {"title": "番号を割り当てる", "turn": 1, "redo": 16, "counts": {"total": 19, "done": 3, "doing": 8, "ready": 8, "waiting": 0}},
+          {"title": "回線を開く", "turn": 2, "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "回線を止める", "turn": 3, "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "交換",
+         "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0},
+         "children": [{"title": "SIMを替える", "turn": 4, "redo": 8, "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0}}]
+        },
+        {
+         "title": "調べもの",
+         "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15},
+         "children": [{"title": "つながらない回線を調べる", "turn": 5, "counts": {"total": 15, "done": 0, "doing": 0, "ready": 0, "waiting": 15}}]
+        }
+       ]
+      },
+      {
+       "title": "料金の製造",
+       "perWeek": 10,
+       "counts": {"total": 144, "done": 88, "doing": 6, "ready": 0, "waiting": 50},
+       "children": [
+        {"title": "プランの表", "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "使った量の記録", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "請求",
+         "counts": {"total": 73, "done": 24, "doing": 0, "ready": 0, "waiting": 49},
+         "children": [
+          {
+           "title": "毎月の請求",
+           "counts": {"total": 49, "done": 19, "doing": 0, "ready": 0, "waiting": 30},
+           "children": [
+            {"title": "毎月の料金を出す", "turn": 1, "redo": 27, "counts": {"total": 27, "done": 0, "doing": 0, "ready": 0, "waiting": 27}},
+            {"title": "割引を引く", "turn": 2, "redo": 3, "counts": {"total": 22, "done": 19, "doing": 0, "ready": 0, "waiting": 3}}
+           ]
+          },
+          {"title": "請求書を出す", "turn": 4, "redo": 10, "counts": {"total": 24, "done": 5, "doing": 0, "ready": 0, "waiting": 19}}
+         ]
+        },
+        {
+         "title": "お知らせ",
+         "counts": {"total": 16, "done": 15, "doing": 0, "ready": 0, "waiting": 1},
+         "children": [{"title": "使った量を知らせる", "turn": 3, "redo": 1, "counts": {"total": 16, "done": 15, "doing": 0, "ready": 0, "waiting": 1}}]
+        },
+        {
+         "title": "支払い",
+         "counts": {"total": 16, "done": 10, "doing": 6, "ready": 0, "waiting": 0},
+         "children": [{"title": "支払いの遅れを見る", "turn": 5, "counts": {"total": 16, "done": 10, "doing": 6, "ready": 0, "waiting": 0}}]
+        }
+       ]
+      },
+      {
+       "title": "店舗の製造",
+       "perWeek": 8,
+       "counts": {"total": 131, "done": 131, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {"title": "端末の在庫", "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "端末",
+         "counts": {"total": 53, "done": 53, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "端末を売る", "turn": 1, "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "端末を取り置く", "turn": 2, "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "下取りする", "turn": 5, "counts": {"total": 17, "done": 17, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "店の受付",
+         "counts": {"total": 20, "done": 20, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "店で申し込みを受ける", "turn": 3, "counts": {"total": 20, "done": 20, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "修理",
+         "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "修理を受ける", "turn": 4, "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {"title": "店の登録", "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "問い合わせの製造",
+       "perWeek": 7,
+       "counts": {"total": 115, "done": 100, "doing": 7, "ready": 8, "waiting": 0},
+       "children": [
+        {"title": "問い合わせの記録", "counts": {"total": 17, "done": 17, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "窓口",
+         "counts": {"total": 64, "done": 49, "doing": 7, "ready": 8, "waiting": 0},
+         "children": [
+          {"title": "電話を受ける", "turn": 1, "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "契約を見せる", "turn": 2, "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "請求の質問に答える", "turn": 3, "counts": {"total": 15, "done": 15, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "回線の故障を受ける", "turn": 4, "redo": 7, "counts": {"total": 17, "done": 2, "doing": 7, "ready": 8, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "よくある答え",
+         "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "答えを探す", "turn": 5, "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {"title": "担当の割り当て", "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "結合テスト",
+       "perWeek": 12,
+       "counts": {"total": 234, "done": 48, "doing": 12, "ready": 24, "waiting": 150},
+       "children": [
+        {"title": "テストの準備", "turn": 1, "counts": {"total": 84, "done": 48, "doing": 12, "ready": 24, "waiting": 0}},
+        {"title": "申し込みのテスト", "turn": 2, "counts": {"total": 34, "done": 0, "doing": 0, "ready": 0, "waiting": 34}},
+        {"title": "回線のテスト", "turn": 3, "counts": {"total": 30, "done": 0, "doing": 0, "ready": 0, "waiting": 30}},
+        {"title": "料金のテスト", "turn": 4, "counts": {"total": 38, "done": 0, "doing": 0, "ready": 0, "waiting": 38}},
+        {"title": "店舗のテスト", "turn": 5, "counts": {"total": 26, "done": 0, "doing": 0, "ready": 0, "waiting": 26}},
+        {"title": "問い合わせのテスト", "turn": 6, "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}}
+       ]
+      },
+      {
+       "title": "次の版",
+       "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9},
+       "children": [
+        {"title": "回線を2つ持つ", "turn": 8, "fixCount": 8, "undoCount": 3, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+        {"title": "請求先を分ける", "turn": 7, "fixCount": 7, "undoCount": 2, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
+       ]
+      }
+     ]
+    }
+   ],
+   "links": [
+    {"kind": "needs", "from": "契約者の記録", "to": ["新しく申し込む", "家族を足す", "本人を確かめる", "プランを選ぶ", "申し込みを取り消す", "請求書を出す", "支払いの遅れを見る", "店で申し込みを受ける", "契約を見せる"]},
+    {"kind": "needs", "from": "回線の記録", "to": ["番号を割り当てる", "回線を開く", "回線を止める", "SIMを替える", "つながらない回線を調べる", "回線の故障を受ける"]},
+    {"kind": "needs", "from": "プランの表", "to": ["プランを選ぶ", "毎月の料金を出す", "割引を引く", "請求書を出す", "請求の質問に答える"]},
+    {"kind": "needs", "from": "使った量の記録", "to": ["つながらない回線を調べる", "毎月の料金を出す", "使った量を知らせる"]},
+    {"kind": "needs", "from": "端末の在庫", "to": ["端末を売る", "端末を取り置く", "店で申し込みを受ける", "修理を受ける", "下取りする"]},
+    {"kind": "needs", "from": "問い合わせの記録", "to": ["電話を受ける", "契約を見せる", "請求の質問に答える", "回線の故障を受ける", "答えを探す"]},
+    {"kind": "changes", "from": "家族でまとめる", "to": ["契約者の記録"]},
+    {"kind": "changes", "from": "番号を持ち運ぶ", "to": ["回線の記録"]},
+    {"kind": "changes", "from": "分割で払う", "to": ["端末の在庫"]},
+    {"kind": "clashes", "from": "プランを組み合わせる", "to": ["プランの表"]},
+    {"kind": "clashes", "from": "使った量を日ごとに持つ", "to": ["使った量の記録"]},
+    {"kind": "changes", "from": "問い合わせの種類を増やす", "to": ["問い合わせの記録"]},
+    {"kind": "changes", "from": "請求先を分ける", "to": ["契約者の記録"]},
+    {"kind": "changes", "from": "回線を2つ持つ", "to": ["回線の記録"]},
+    {"kind": "repairs", "from": "「家族でまとめる」を直す", "to": ["契約者の記録"]},
+    {"kind": "repairs", "from": "「番号を持ち運ぶ」を直す", "to": ["回線の記録"]},
+    {"kind": "repairs", "from": "「プランを組み合わせる」を直す", "to": ["プランの表"]},
+    {"kind": "repairs", "from": "「使った量を日ごとに持つ」を直す", "to": ["使った量の記録"]},
+    {"kind": "repairs", "from": "「請求先を分ける」を外す", "to": ["契約者の記録"]},
+    {"kind": "repairs", "from": "「回線を2つ持つ」を外す", "to": ["回線の記録"]},
+    {"kind": "precedes", "from": "申し込みの製造", "to": ["申し込みのテスト"]},
+    {"kind": "precedes", "from": "回線の製造", "to": ["回線のテスト"]},
+    {"kind": "precedes", "from": "料金の製造", "to": ["料金のテスト"]},
+    {"kind": "precedes", "from": "店舗の製造", "to": ["店舗のテスト"]},
+    {"kind": "precedes", "from": "問い合わせの製造", "to": ["問い合わせのテスト"]},
+    {"kind": "precedes", "from": "テストの準備", "to": ["申し込みのテスト"]},
+    {"kind": "precedes", "from": "結合テスト", "to": ["次の版"]}
+   ]
+  }
+ ]
+}
