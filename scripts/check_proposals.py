@@ -181,6 +181,13 @@ def check_approach(folder: Path) -> list[str]:
     # 「狙い」は、どの案も同じ5項目で書く
     aim = re.search(r"^## 狙い\n(.*?)(?=^## )", text, re.M | re.S)
     errors += [f"「狙い」に「{x}」がない" for x in AIM_ITEMS if not aim or f"- **{x}**：" not in aim.group(1)]
+    # approaches/README.md の「注意事項」
+    for code in re.findall(r"^```tsx?\n(.*?)^```", text, re.M | re.S):
+        for line in code.splitlines():
+            if re.search(r"^\s*(export\s+)?(default\s+)?(declare\s+)?interface\s+\w", line):
+                errors.append(f"interface ではなく type を使う: {line.strip()}")
+            if re.search(r"\bfunction\b\s*\*?\s*\w*\s*[(<]", line):
+                errors.append(f"function ではなくアロー関数を使う: {line.strip()}")
     # パーツの仕様書（なくてもよい）
     for spec in sorted((folder / "specs").glob("*")):
         if spec.suffix != ".md":

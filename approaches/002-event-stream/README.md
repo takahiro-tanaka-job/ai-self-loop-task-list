@@ -80,13 +80,13 @@ type View<Now, Listens, Emits> = {
 }
 
 /** UI のパーツを作る。イベントから作った state を自分で持ち、変わったら再レンダリングする。 */
-export function view<Now, Listens, Emits>({ emits, first, on, Look }: View<Now, Listens, Emits>): Part<Listens, Emits> {
-  function join(emit: Emit<Emits>) {
+export const view = <Now, Listens, Emits>({ emits, first, on, Look }: View<Now, Listens, Emits>): Part<Listens, Emits> => {
+  const join = (emit: Emit<Emits>) => {
     const store = createStore<Now>(() => first)
     const handle = (event: keyof Listens) => (payload: Listens[keyof Listens]) =>
       store.setState(on[event](store.getState(), payload), true)
     const names = Object.keys(on) as (keyof Listens)[]
-    function Show() {
+    const Show = () => {
       const now = useStore(store)
       return createElement(Look, { now, emit })
     }
@@ -96,7 +96,7 @@ export function view<Now, Listens, Emits>({ emits, first, on, Look }: View<Now, 
 }
 
 /** UI のパーツを、画面のどの場所に出すかを決める。 */
-export function at<Listens, Emits>(place: string, part: Part<Listens, Emits>): Part<Listens, Emits> {
+export const at = <Listens, Emits>(place: string, part: Part<Listens, Emits>): Part<Listens, Emits> => {
   return { ...part, place }
 }
 ```
@@ -131,7 +131,7 @@ type Checked<Events, Parts> = {
 const LIMIT = 1000
 
 /** イベント一覧の型を決めてから、パーツを登録する。登録した順に、イベントを配信する。 */
-export function createApp<Events>() {
+export const createApp = <Events>() => {
   return <Parts extends Record<string, AnyPart>>(parts: Parts & Checked<Events, Parts>) => {
     const list = Object.entries<AnyPart>(parts)
     let queue: [event: string, payload: unknown][] = []
@@ -139,7 +139,7 @@ export function createApp<Events>() {
     let busy = true
 
     /** 1つのイベントを全部のパーツに配信してから、その中で発行されたイベントを、残りより先に配信する。 */
-    function flush() {
+    const flush = () => {
       busy = true
       try {
         for (let count = 1; ; count++) {
@@ -167,11 +167,11 @@ export function createApp<Events>() {
 
     return {
       /** その場所に出すと決めた UI のパーツを、登録した順に出す。 */
-      Place({ name }: { name: string }) {
+      Place: ({ name }: { name: string }) => {
         return joined.map((p) => p.place === name && p.Show && createElement(p.Show, { key: p.name }))
       },
       /** どのパーツが何を発行し、購読するかを、Mermaid の図にする。 */
-      diagram(): string {
+      diagram: (): string => {
         const events = [...new Set(list.flatMap(([, part], i) => [...Object.keys(part.emits), ...Object.keys(joined[i]!.on)]))]
         const lines = list.flatMap(([, part], i) => [
           ...Object.keys(part.emits).map((e) => `  p${i + 1} --> e${events.indexOf(e) + 1}`),
@@ -220,10 +220,10 @@ import type { Part } from '../library/part'
 type Needs<T> = { key: string; first: T; storage: Pick<Storage, 'getItem' | 'setItem'> }
 
 /** イベントの最後の payload を保存しておき、次に開いたときに、同じイベントとして発行する。 */
-export function savedValue<K extends string, T>(event: K, { key, first, storage }: Needs<T>): Part<Record<K, T>, Record<K, T>> {
+export const savedValue = <K extends string, T>(event: K, { key, first, storage }: Needs<T>): Part<Record<K, T>, Record<K, T>> => {
   return {
     emits: { [event]: true } as Record<K, true>,
-    join(emit) {
+    join: (emit) => {
       const text = storage.getItem(key)
       emit(event, text === null ? first : JSON.parse(text))
       const save = (now: T) => storage.setItem(key, JSON.stringify(now))
@@ -242,12 +242,12 @@ type Status = 'todo' | 'doing' | 'done'
 type Item = { id: string; parentId: string | null; status: Status }
 type Listens<T> = { タスクが変わった: T[]; 動かすよう頼まれた: { id: string; to: Status } }
 
-export function moveBranch<T extends Item>(): Part<Listens<T>, { タスクが変わった: T[] }> {
+export const moveBranch = <T extends Item>(): Part<Listens<T>, { タスクが変わった: T[] }> => {
   return {
     emits: { タスクが変わった: true },
-    join(emit) {
+    join: (emit) => {
       let all: T[] = []
-      function move({ id, to }: { id: string; to: Status }) {
+      const move = ({ id, to }: { id: string; to: Status }) => {
         const parents = new Set(all.map((t) => t.parentId))
         const branch = new Set([id])
         // 親は子より前に並んでいる
@@ -273,11 +273,11 @@ type Item = { id: string; parentId: string | null; status: 'todo' | 'doing' | 'd
 type Count = { todo: number; doing: number; done: number }
 
 /** 件数だけでなく、数えたタスクも payload に入れる。購読する側で、新しいタスクと古い件数が混ざらないように。 */
-export function countBelow<T extends Item>(): Part<{ タスクが変わった: T[] }, { 件数が出た: (T & Count)[] }> {
+export const countBelow = <T extends Item>(): Part<{ タスクが変わった: T[] }, { 件数が出た: (T & Count)[] }> => {
   return {
     emits: { 件数が出た: true },
-    join(emit) {
-      function count(all: T[]) {
+    join: (emit) => {
+      const count = (all: T[]) => {
         const parents = new Set(all.map((t) => t.parentId))
         const byId = new Map<string, Count>(all.map((t) => [t.id, { todo: 0, doing: 0, done: 0 }]))
         // 親は子より前に並んでいるので、後ろから足し上げる
@@ -303,11 +303,11 @@ import type { Part } from '../library/part'
 type Item = { id: string; parentId: string | null; title: string; todo: number; doing: number; done: number }
 type Row = { id: string; title: string; depth: number; done: number; total: number }
 
-export function branchRows(): Part<{ 件数が出た: Item[] }, { 枝の行が出た: Row[] }> {
+export const branchRows = (): Part<{ 件数が出た: Item[] }, { 枝の行が出た: Row[] }> => {
   return {
     emits: { 枝の行が出た: true },
-    join(emit) {
-      function lay(all: Item[]) {
+    join: (emit) => {
+      const lay = (all: Item[]) => {
         const parents = new Set(all.map((t) => t.parentId))
         const depth = new Map<string | null, number>([[null, -1]])
         for (const t of all) depth.set(t.id, (depth.get(t.parentId) ?? -1) + 1)
@@ -335,14 +335,14 @@ type Column = { id: Status; label: string; cards: Card[] }
 const LABELS = { todo: 'これから', doing: '進行中', done: '終わった' } as const
 
 /** 選ばれた枝の下を、levels 段まで列に分ける。 */
-export function statusColumns(levels: number): Part<{ 件数が出た: Item[]; 枝が選ばれた: string }, { ボードが出た: Column[] }> {
+export const statusColumns = (levels: number): Part<{ 件数が出た: Item[]; 枝が選ばれた: string }, { ボードが出た: Column[] }> => {
   return {
     emits: { ボードが出た: true },
-    join(emit) {
+    join: (emit) => {
       let children = new Map<string | null, Item[]>()
       let picked: string | undefined
 
-      function columnsOf(rootId: string, left: number): Column[] {
+      const columnsOf = (rootId: string, left: number): Column[] => {
         const cards = (children.get(rootId) ?? []).map((t) => {
           const total = t.todo + t.doing + t.done
           const status = t.done === total ? 'done' : t.todo === total ? 'todo' : 'doing'
@@ -388,7 +388,7 @@ type Now = { rows: Row[]; pickedId: string }
 type Listens = { 枝の行が出た: Row[]; 枝が選ばれた: string }
 type Emits = { 枝が選ばれた: string }
 
-function BranchList({ now, emit }: { now: Now; emit: Emit<Emits> }) {
+const BranchList = ({ now, emit }: { now: Now; emit: Emit<Emits> }) => {
   return (
     <nav aria-label="上位のタスク">
       {now.rows.map((row) => (
@@ -426,7 +426,7 @@ type Card = { id: string; title: string; note: string; inside: Column[] }
 type Column = { id: Status; label: string; cards: Card[] }
 type Emits = { 動かすよう頼まれた: { id: string; to: Status } }
 
-export function Board({ now: columns, emit }: { now: Column[]; emit: Emit<Emits> }) {
+export const Board = ({ now: columns, emit }: { now: Column[]; emit: Emit<Emits> }) => {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns.length}, 1fr)`, gap: 8 }}>
       {columns.map((column) => (
@@ -478,7 +478,7 @@ type Listens = { タスクが変わった: { id: string; title: string }[]; 動�
 
 const LABELS = { todo: 'これから', doing: '進行中', done: '終わった' } as const
 
-function MoveLog({ now }: { now: Now }) {
+const MoveLog = ({ now }: { now: Now }) => {
   return (
     <ol aria-label="動かした記録">
       {now.lines.map((line, i) => (
@@ -541,7 +541,7 @@ import { moveLog } from './parts/MoveLog'
 import { savedValue } from './parts/saved-value'
 import { statusColumns } from './parts/status-columns'
 
-export function assemble(first: Task[], storage: Pick<Storage, 'getItem' | 'setItem'>) {
+export const assemble = (first: Task[], storage: Pick<Storage, 'getItem' | 'setItem'>) => {
   const { Place, diagram } = createApp<Events>()({
     タスクの保存: savedValue('タスクが変わった', { key: 'tasks', first, storage }),
     選んだ枝の保存: savedValue('枝が選ばれた', { key: 'picked', first: first[0]!.id, storage }),
@@ -554,7 +554,7 @@ export function assemble(first: Task[], storage: Pick<Storage, 'getItem' | 'setI
     動かした記録: at('右', moveLog),
   })
 
-  function Screen() {
+  const Screen = () => {
     return (
       <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: 16 }}>
         <div><Place name="左" /></div>
@@ -704,7 +704,7 @@ import { savedValue } from './parts/saved-value'
 
 afterEach(cleanup)
 
-function memory() {
+const memory = () => {
   const kept = new Map<string, string>()
   return { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) }
 }

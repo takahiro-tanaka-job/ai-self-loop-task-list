@@ -29,6 +29,7 @@ approaches/
 
 - 技術スタックは変えない：Vite、TypeScript、React（React Compiler）、Zustand、Vitest / Playwright、localStorage、GitHub Pages。
 - **パーツは、ほかのパーツを import しない。** import してよいのは、その案の共通ライブラリと React だけ。ほかの形を試す案では、何に依存するかを「狙い」に書く。
+- **コードの書き方は、`approaches/README.md` の「注意事項」に従う**（オーナーの指摘、2026-12-23）。型の定義は `interface` ではなく `type`、関数は `function` ではなくアロー関数で書き、オブジェクトのメソッド記法も使わない。`check_proposals.py` が `interface` と `function` を見つけるとエラーにする。
 - コードは「**`ファイル名`**」の行のすぐ後のコードブロックに書く。共通ライブラリは `library/`、パーツは `parts/` に置き、組み立てと、動きを確かめるテスト（`*.test.tsx`）も載せる。載せたコードは `try-approach.mjs` で本当に動かす。
 - **読む人は React のプロ。** React・TypeScript・Zustand の公式の文書で使われている用語（Props、コールバック、Context、Provider、カスタムフック、派生状態、再レンダリング、型エラーなど）で書く。「口」「出来事を流す」「共有の表」のような独自の言い換えを作らない（オーナーの指摘、2026-12-23）。
 - 「確かめたこと」には、実際に動かして分かったことだけを書く。動かしていない見込みは、見込みと書く。
@@ -154,6 +155,7 @@ node scripts/try-approach.mjs approaches/NNN-xxx /tmp/try       # md のコー�
 - [ ] パーツがほかのパーツを import していない（テストで確かめた）
 - [ ] md のコードが `try-approach.mjs` を通り、画面をブラウザで開いて動かした
 - [ ] 例のアプリで、サマリーから枝を選び、2つ以上の階層を同時に見て、上位のタスクを動かせる
+- [ ] コードが `approaches/README.md` の「注意事項」（`type`、アロー関数）に従っている
 - [ ] 共通ライブラリに、この案で使わない機能がない
 - [ ] 「確かめたこと」に、動かして分かったことだけを書いた
 - [ ] 弱い点を正直に書いた

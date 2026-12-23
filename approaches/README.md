@@ -8,7 +8,28 @@
 - **パーツ群**：共通ライブラリを使って作る部品。ほかのパーツを知らない。
 - **組み立て**：どのパーツをどうつなぐか。このアプリ専用。
 
-載せたコードは、Vite・TypeScript・React（React Compiler）・Zustand・Vitest の本物の版で動かして確かめています。手元で動かすときは `node scripts/try-approach.mjs approaches/001-typed-ports /tmp/try`。
+載せたコードは、下の技術スタックで動かして確かめています。手元で動かすときは `node scripts/try-approach.mjs approaches/001-typed-ports /tmp/try`。
+
+## 技術スタック
+
+どの案も、同じ技術スタックで作っています。
+
+| 用途 | 使うもの |
+| --- | --- |
+| 言語 | TypeScript 7.1.2（`strict`） |
+| UI | React 19.3.1、React Compiler 1.0.0 |
+| 状態管理 | Zustand 5.1.1 |
+| ビルド | Vite 8.4.5 |
+| テスト | Vitest 5.1.2、Testing Library、Playwright |
+| 永続化 | localStorage |
+| 公開先 | GitHub Pages |
+
+## 注意事項
+
+- **型の定義には `type` を使う。** `interface` は使わない。
+- **関数はアロー関数で書く。** `function` 宣言・`function` 式と、オブジェクトのメソッド記法（`{ get() {} }`）は使わない。
+
+## 案の一覧
 
 各案の「狙い」は、テックリードがアーキテクチャを見比べられるように、同じ5項目（構成・状態の持ち方・データフロー・依存の向き・トレードオフ）で書いています。下の表は、その要約です。
 

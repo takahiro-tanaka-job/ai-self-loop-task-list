@@ -93,7 +93,7 @@ export const signal = <T>(value: T, onChange?: (value: T) => void): Signal<T> =>
 export const computed = <T>(compute: () => T): Signal<T> => ({ ...node(), value: undefined as T, compute, stale: true })
 
 /** stale な computed を再計算する。依存先の値がどれも変わっていなければ、計算を省く。 */
-function recompute<T>(target: Signal<T>) {
+const recompute = <T>(target: Signal<T>) => {
   if (!target.stale || !target.compute) return
   const changed = (dependency: Signal<any>) => (recompute(dependency), dependency.changedAt > target.computedAt)
   if (target.computedAt === 0 || [...target.dependencies].some(changed)) {
@@ -116,7 +116,7 @@ function recompute<T>(target: Signal<T>) {
 }
 
 /** 値を読む。computed の計算中に呼ばれたら、依存先として記録する。 */
-export function read<T>(target: Signal<T>): T {
+export const read = <T>(target: Signal<T>): T => {
   recompute(target)
   if (activeComputed) {
     activeComputed.dependencies.add(target)
@@ -125,12 +125,12 @@ export function read<T>(target: Signal<T>): T {
   return target.value
 }
 
-export function storeOf<T>(target: Signal<T>): StoreApi<T> {
+export const storeOf = <T>(target: Signal<T>): StoreApi<T> => {
   recompute(target)
   return (target.store ??= createStore<T>(() => target.value))
 }
 
-function invalidate(target: Signal<any>) {
+const invalidate = (target: Signal<any>) => {
   pending.add(target)
   for (const dependent of target.dependents) {
     if (dependent.stale) continue
@@ -139,7 +139,7 @@ function invalidate(target: Signal<any>) {
   }
 }
 
-export function write<T>(target: Signal<T>, value: T) {
+export const write = <T>(target: Signal<T>, value: T) => {
   if (Object.is(target.value, value)) return
   target.value = value
   target.changedAt = ++version
@@ -147,7 +147,7 @@ export function write<T>(target: Signal<T>, value: T) {
 }
 
 /** 中で行った更新をバッチ処理し、最後に1回だけ購読側へ通知する。 */
-export function batch(work: () => void) {
+export const batch = (work: () => void) => {
   batchDepth++
   try {
     work()
@@ -198,9 +198,9 @@ type Persistence = {
 }
 
 /** キーごとの signal を、最初に読まれたときに作る。 */
-function fieldOf<T, Key>(create: (key: Key) => Signal<T>): ReadableField<T, Key> {
+const fieldOf = <T, Key>(create: (key: Key) => Signal<T>): ReadableField<T, Key> => {
   const signals = new Map<Key, Signal<T>>()
-  function signalOf(key: Key) {
+  const signalOf = (key: Key) => {
     const target = signals.get(key) ?? create(key)
     signals.set(key, target)
     return target
@@ -208,7 +208,7 @@ function fieldOf<T, Key>(create: (key: Key) => Signal<T>): ReadableField<T, Key>
   return { get: (key) => read(signalOf(key)), store: (key) => storeOf(signalOf(key)) }
 }
 
-function stateField<T>(name: string, initial: Map<string, T>, { load, save }: Persistence): StateField<T> {
+const stateField = <T>(name: string, initial: Map<string, T>, { load, save }: Persistence): StateField<T> => {
   const signals = new Map(
     [...initial].map(([id, value]) => [id, signal<T>(load(name, id, value), (next) => save(name, id, next))]),
   )
@@ -220,7 +220,7 @@ function stateField<T>(name: string, initial: Map<string, T>, { load, save }: Pe
   }
 }
 
-export function createEntityStore<Entity extends { id: string }>(initial: Entity[], persistence: Persistence) {
+export const createEntityStore = <Entity extends { id: string }>(initial: Entity[], persistence: Persistence) => {
   type StateFields = { [K in Exclude<keyof Entity, 'id'>]: StateField<Entity[K]> }
   const names = Object.keys(initial[0]!).filter((name) => name !== 'id') as (keyof Entity & string)[]
   const stateFields = names.map((name) => [
@@ -228,10 +228,10 @@ export function createEntityStore<Entity extends { id: string }>(initial: Entity
     stateField(name, new Map(initial.map((entity) => [entity.id, entity[name]])), persistence),
   ])
 
-  function storeWith<Fields>(fields: Fields): EntityStore<Fields> {
+  const storeWith = <Fields>(fields: Fields): EntityStore<Fields> => {
     return {
       fields,
-      derive(name, define) {
+      derive: (name, define) => {
         const { get, set } = define(fields, (id) => derived.get(id))
         const derived: ReadableField<any> = fieldOf((id: string) => computed(() => get(id)))
         const writable = set && { set: (id: string, value: unknown) => batch(() => set(id, value)) }
@@ -243,7 +243,7 @@ export function createEntityStore<Entity extends { id: string }>(initial: Entity
 }
 
 /** 1つのエンティティの1フィールドを購読する。その値が変わったときだけ再レンダリングする。 */
-export function useField<T, Key>(field: ReadableField<T, Key>, key: Key): T {
+export const useField = <T, Key>(field: ReadableField<T, Key>, key: Key): T => {
   return useStore(field.store(key))
 }
 ```
@@ -288,8 +288,8 @@ type Count = { todo: number; doing: number; done: number }
 type Needs = { parentId: StateField<string | null>; status: ReadableField<Status> }
 
 /** 子孫のうち、末端のタスクの件数を status ごとに数える。直接の子の count を合計する。 */
-export function countBelow({ parentId, status }: Needs, self: (id: string) => Count) {
-  function get(id: string): Count {
+export const countBelow = ({ parentId, status }: Needs, self: (id: string) => Count) => {
+  const get = (id: string): Count => {
     const children = parentId.idsBy.get(id)
     const count = { todo: 0, doing: 0, done: 0 }
     if (children.length === 0) count[status.get(id)] = 1
@@ -312,17 +312,17 @@ type Count = { todo: number; doing: number; done: number }
 type Needs = { parentId: StateField<string | null>; status: WritableField<Status>; count: ReadableField<Count> }
 
 /** 子を持つタスクにも使える状態。get は count から導出し、set は末端のタスクの status を更新する。 */
-export function branchState({ parentId, status, count }: Needs) {
-  function get(id: string): Status {
+export const branchState = ({ parentId, status, count }: Needs) => {
+  const get = (id: string): Status => {
     const { todo, doing, done } = count.get(id)
     if (todo + doing === 0) return 'done'
     return doing + done === 0 ? 'todo' : 'doing'
   }
-  function leavesOf(id: string): string[] {
+  const leavesOf = (id: string): string[] => {
     const children = parentId.idsBy.get(id)
     return children.length === 0 ? [id] : children.flatMap(leavesOf)
   }
-  function set(id: string, to: Status) {
+  const set = (id: string, to: Status) => {
     // 子を持つタスクを「進行中」にしても、完了済みの末端のタスクは戻さない
     const keepDone = to === 'doing' && get(id) !== 'done'
     for (const leaf of leavesOf(id)) if (!(keepDone && status.get(leaf) === 'done')) status.set(leaf, to)
@@ -342,8 +342,8 @@ type Needs = { parentId: StateField<string | null>; state: ReadableField<Status>
 const LABELS = { todo: 'これから', doing: '進行中', done: '終わった' } as const
 
 /** 直接の子の id を、state ごとの列にグループ化する。 */
-export function statusColumns({ parentId, state }: Needs) {
-  function get(id: string) {
+export const statusColumns = ({ parentId, state }: Needs) => {
+  const get = (id: string) => {
     const byState = Map.groupBy(parentId.idsBy.get(id), (child) => state.get(child))
     return (['todo', 'doing', 'done'] as const).map((to) => ({ id: to, label: LABELS[to], cards: byState.get(to) ?? [] }))
   }
@@ -357,10 +357,10 @@ export function statusColumns({ parentId, state }: Needs) {
 type Needs = { key: string; storage: Pick<Storage, 'getItem' | 'setItem'> }
 
 /** 更新された値だけを、タスクの id とフィールドの組ごとに1キーで保存する。 */
-export function savedFields({ key, storage }: Needs) {
+export const savedFields = ({ key, storage }: Needs) => {
   const keyOf = (name: string, id: string) => `${key}/${name}/${id}`
   return {
-    load(name: string, id: string, initial: unknown) {
+    load: (name: string, id: string, initial: unknown) => {
       const text = storage.getItem(keyOf(name, id))
       return text === null ? initial : JSON.parse(text)
     },
@@ -383,12 +383,12 @@ type Needs = {
   picked: StateField<boolean>
 }
 
-function Branch({ fields, id, depth }: { fields: Needs; id: string; depth: number }) {
+const Branch = ({ fields, id, depth }: { fields: Needs; id: string; depth: number }) => {
   const children = useField(fields.parentId.idsBy, id)
   const title = useField(fields.title, id)
   const { todo, doing, done } = useField(fields.count, id)
   const picked = useField(fields.picked, id)
-  function pick() {
+  const pick = () => {
     for (const previous of fields.picked.idsBy.get(true)) fields.picked.set(previous, false)
     fields.picked.set(id, true)
   }
@@ -409,7 +409,7 @@ function Branch({ fields, id, depth }: { fields: Needs; id: string; depth: numbe
   )
 }
 
-export function BranchList({ fields }: { fields: Needs }) {
+export const BranchList = ({ fields }: { fields: Needs }) => {
   const top = useField(fields.parentId.idsBy, null)
   return (
     <nav aria-label="上位のタスク">
@@ -437,8 +437,7 @@ type Needs = {
   picked: StateField<boolean>
 }
 
-/** 同じ列に別のカードが増減したときに再レンダリングしないよう、memo で包む。 */
-const Card = memo(function Card({ fields, id, levels }: { fields: Needs; id: string; levels: number }) {
+const CardView = ({ fields, id, levels }: { fields: Needs; id: string; levels: number }) => {
   const title = useField(fields.title, id)
   const { todo, doing, done } = useField(fields.count, id)
   const state = useField(fields.state, id)
@@ -459,9 +458,12 @@ const Card = memo(function Card({ fields, id, levels }: { fields: Needs; id: str
       {hasChildren && levels > 1 && <Columns fields={fields} id={id} levels={levels - 1} />}
     </article>
   )
-})
+}
 
-function Columns({ fields, id, levels }: { fields: Needs; id: string; levels: number }) {
+/** 同じ列に別のカードが増減したときに再レンダリングしないよう、memo で包む。 */
+const Card = memo(CardView)
+
+const Columns = ({ fields, id, levels }: { fields: Needs; id: string; levels: number }) => {
   const columns = useField(fields.columns, id)
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns.length}, 1fr)`, gap: 8 }}>
@@ -480,7 +482,7 @@ function Columns({ fields, id, levels }: { fields: Needs; id: string; levels: nu
 }
 
 /** 選択中のタスクの子孫を、levels 階層までの入れ子のボードで表示する。 */
-export function Board({ fields, levels }: { fields: Needs; levels: number }) {
+export const Board = ({ fields, levels }: { fields: Needs; levels: number }) => {
   return useField(fields.picked.idsBy, true).map((id) => <Columns key={id} fields={fields} id={id} levels={levels} />)
 }
 ```
@@ -501,13 +503,13 @@ import { statusColumns } from './parts/status-columns'
 type Status = 'todo' | 'doing' | 'done'
 export type Task = { id: string; parentId: string | null; title: string; status: Status; picked: boolean }
 
-export function assemble(initial: Task[], storage: Pick<Storage, 'getItem' | 'setItem'>) {
+export const assemble = (initial: Task[], storage: Pick<Storage, 'getItem' | 'setItem'>) => {
   const { fields } = createEntityStore(initial, savedFields({ key: 'tasks', storage }))
     .derive('count', countBelow)
     .derive('state', branchState)
     .derive('columns', statusColumns)
 
-  function Screen() {
+  const Screen = () => {
     return (
       <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: 16 }}>
         <BranchList fields={fields} />
@@ -542,7 +544,7 @@ createRoot(document.getElementById('root')!).render(<Screen />)
 import type { Task } from './assemble'
 
 /** 枝ごとに深さと件数が違う例。[深さ, 名前, 状態]。状態は、いちばん下の作業だけが持つ。 */
-const 181: [number, string, Task['status']?][] = [
+const LINES: [number, string, Task['status']?][] = [
   [0, '受注システムの入れ替え'],
   [1, '受注の受付'],
   [2, '画面の設計', 'done'],
@@ -557,7 +559,7 @@ const 181: [number, string, Task['status']?][] = [
 ]
 
 const above: string[] = []
-export const example: Task[] = 181.map(([depth, title, status], i) => {
+export const example: Task[] = LINES.map(([depth, title, status], i) => {
   const id = `t${i + 1}`
   above[depth] = id
   return { id, parentId: above[depth - 1] ?? null, title, status: status ?? 'todo', picked: i === 0 }
@@ -623,7 +625,7 @@ import { countBelow } from './parts/count-below'
 vi.mock('./library/entity-store', { spy: true })
 afterEach(cleanup)
 
-function memory() {
+const memory = () => {
   const kept = new Map<string, string>()
   return { kept, getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) }
 }
@@ -686,7 +688,7 @@ test('再レンダリングされるのは、更新したタスクとその祖�
   const { Screen } = assemble(example, memory())
   render(<Screen />)
   const useField = vi.mocked(entityStore.useField)
-  function drawnBy(button: string) {
+  const drawnBy = (button: string) => {
     useField.mockClear()
     fireEvent.click(screen.getByRole('button', { name: button }))
     return [...new Set(useField.mock.calls.map(([, key]) => titleOf(key)))].sort()

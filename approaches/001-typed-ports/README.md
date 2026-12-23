@@ -64,16 +64,16 @@ import { createStore, type StoreApi } from 'zustand/vanilla'
 export type Value<T> = Pick<StoreApi<T>, 'getState' | 'getInitialState' | 'subscribe'>
 
 /** 値と、それを書き換える関数を作る。 */
-export function state<T>(first: T): { value: Value<T>; set: (next: T) => void } {
+export const state = <T>(first: T): { value: Value<T>; set: (next: T) => void } => {
   const store = createStore<T>(() => first)
   return { value: store, set: (next) => store.setState(next, true) }
 }
 
 /** ほかの値から計算する値（派生状態）。元の値が変わったときだけ再計算する。 */
-export function derive<From extends unknown[], T>(
+export const derive = <From extends unknown[], T>(
   sources: { [I in keyof From]: Value<From[I]> },
   make: (...now: From) => T,
-): Value<T> {
+): Value<T> => {
   let last: { from: unknown[]; made: T } | undefined
   const getState = () => {
     const from = sources.map((s) => s.getState())
@@ -119,12 +119,12 @@ const isValue = (x: unknown): x is Value<unknown> =>
 const canTrace = (x: unknown): x is object =>
   (typeof x === 'object' && x !== null) || typeof x === 'function'
 
-export function createApp() {
+export const createApp = () => {
   const names = new Set<string>()
   const origin = new WeakMap<object, string>()
   const wires: { from: string; to: string; port: string }[] = []
 
-  function connect(name: string, needs: object) {
+  const connect = (name: string, needs: object) => {
     if (names.has(name)) throw new Error(`「${name}」という名前は、もう使っている`)
     names.add(name)
     for (const [port, given] of Object.entries(needs)) {
@@ -135,11 +135,11 @@ export function createApp() {
 
   return {
     /** 非UI のパーツを登録する。 */
-    use<Needs extends object, Gives extends object>(
+    use: <Needs extends object, Gives extends object>(
       name: string,
       part: (needs: Needs) => Gives,
       needs: NoInfer<Needs>,
-    ): Gives {
+    ): Gives => {
       connect(name, needs)
       const gives = part(needs)
       for (const given of Object.values(gives)) if (canTrace(given)) origin.set(given, name)
@@ -147,18 +147,18 @@ export function createApp() {
     },
 
     /** UI のパーツを登録する。ここで渡さなかった Props は、使う側が渡す Props として残る。 */
-    show<Props extends object, W extends Wires<Props>>(
+    show: <Props extends object, W extends Wires<Props>>(
       name: string,
       View: ComponentType<Props>,
       needs: W & OnlyKnown<Props, W>,
-    ): ComponentType<Omit<Props, keyof W>> {
+    ): ComponentType<Omit<Props, keyof W>> => {
       connect(name, needs)
       const ports = Object.keys(needs)
       const sources = Object.values(needs).map((given) =>
         isValue(given) ? given : { getState: () => given, getInitialState: () => given, subscribe: () => () => {} },
       )
       const wired = derive(sources, (...now) => Object.fromEntries(ports.map((port, i) => [port, now[i]])))
-      function Connected(open: Omit<Props, keyof W>) {
+      const Connected = (open: Omit<Props, keyof W>) => {
         const given = useStore(wired)
         return createElement(View, { ...open, ...given } as unknown as Props)
       }
@@ -168,7 +168,7 @@ export function createApp() {
     },
 
     /** 依存関係を、Mermaid の図にする。 */
-    diagram(): string {
+    diagram: (): string => {
       const ids = new Map([...names].map((name, i) => [name, `p${i + 1}`]))
       return [
         'flowchart LR',
@@ -220,7 +220,7 @@ import { state } from '../library/value'
 
 type Needs<T> = { key: string; first: T; storage: Pick<Storage, 'getItem' | 'setItem'> }
 
-export function savedValue<T>({ key, first, storage }: Needs<T>) {
+export const savedValue = <T>({ key, first, storage }: Needs<T>) => {
   const text = storage.getItem(key)
   const { value, set } = state<T>(text === null ? first : JSON.parse(text))
   value.subscribe((now) => storage.setItem(key, JSON.stringify(now)))
@@ -237,8 +237,8 @@ type Status = 'todo' | 'doing' | 'done'
 type Item = { id: string; parentId: string | null; status: Status }
 type Needs<T extends Item> = { items: Value<T[]>; save: (next: T[]) => void }
 
-export function moveBranch<T extends Item>({ items, save }: Needs<T>) {
-  function move(id: string, to: Status) {
+export const moveBranch = <T extends Item>({ items, save }: Needs<T>) => {
+  const move = (id: string, to: Status) => {
     const all = items.getState()
     const parents = new Set(all.map((t) => t.parentId))
     const branch = new Set([id])
@@ -262,7 +262,7 @@ import { derive, type Value } from '../library/value'
 type Item = { id: string; parentId: string | null; status: 'todo' | 'doing' | 'done' }
 type Count = { todo: number; doing: number; done: number }
 
-export function countBelow({ items }: { items: Value<Item[]> }) {
+export const countBelow = ({ items }: { items: Value<Item[]> }) => {
   const counts = derive([items], (all) => {
     const parents = new Set(all.map((t) => t.parentId))
     const byId = new Map<string, Count>(all.map((t) => [t.id, { todo: 0, doing: 0, done: 0 }]))
@@ -288,7 +288,7 @@ type Item = { id: string; parentId: string | null; title: string }
 type Count = { todo: number; doing: number; done: number }
 type Needs = { items: Value<Item[]>; counts: Value<Map<string, Count>> }
 
-export function branchRows({ items, counts }: Needs) {
+export const branchRows = ({ items, counts }: Needs) => {
   const rows = derive([items, counts], (all, byId) => {
     const parents = new Set(all.map((t) => t.parentId))
     const depth = new Map<string | null, number>([[null, -1]])
@@ -315,7 +315,7 @@ type Needs = { items: Value<Item[]>; counts: Value<Map<string, Count>> }
 
 const LABELS = { todo: 'これから', doing: '進行中', done: '終わった' } as const
 
-export function statusColumns({ items, counts }: Needs) {
+export const statusColumns = ({ items, counts }: Needs) => {
   const columnsOf = derive([items, counts], (all, byId) => {
     const children = Map.groupBy(all, (t) => t.parentId)
     return (rootId: string) => {
@@ -345,7 +345,7 @@ export function statusColumns({ items, counts }: Needs) {
 type Row = { id: string; title: string; depth: number; done: number; total: number }
 type Props = { rows: Row[]; pickedId: string; onPick: (id: string) => void }
 
-export function BranchList({ rows, pickedId, onPick }: Props) {
+export const BranchList = ({ rows, pickedId, onPick }: Props) => {
   return (
     <nav aria-label="上位のタスク">
       {rows.map((row) => (
@@ -378,7 +378,7 @@ type Props<Id extends string> = {
   Inside?: ComponentType<{ rootId: string }>
 }
 
-export function Board<Id extends string>({ rootId, columnsOf, onMove, Inside }: Props<Id>) {
+export const Board = <Id extends string>({ rootId, columnsOf, onMove, Inside }: Props<Id>) => {
   const columns = columnsOf(rootId)
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns.length}, 1fr)`, gap: 8 }}>
@@ -414,7 +414,7 @@ export function Board<Id extends string>({ rootId, columnsOf, onMove, Inside }: 
 ```tsx
 import type { ComponentType } from 'react'
 
-export function TwoPanes({ Left, Right }: { Left: ComponentType; Right: ComponentType }) {
+export const TwoPanes = ({ Left, Right }: { Left: ComponentType; Right: ComponentType }) => {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: 16 }}>
       <Left />
@@ -444,7 +444,7 @@ import { TwoPanes } from './parts/TwoPanes'
 export type Task = { id: string; parentId: string | null; title: string; status: 'todo' | 'doing' | 'done' }
 type Status = Task['status']
 
-export function assemble(first: Task[], storage: Pick<Storage, 'getItem' | 'setItem'>) {
+export const assemble = (first: Task[], storage: Pick<Storage, 'getItem' | 'setItem'>) => {
   const app = createApp()
 
   // 状態
@@ -574,7 +574,7 @@ import { countBelow } from './parts/count-below'
 
 afterEach(cleanup)
 
-function memory() {
+const memory = () => {
   const kept = new Map<string, string>()
   return { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) }
 }

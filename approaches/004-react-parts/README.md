@@ -68,27 +68,27 @@ export type Providable<T> = Named & { input?: (value: T) => void }
 /** 名前の付いた、既定値のない Context。 */
 export type RequiredContext<T> = Readable<T> & Providable<T>
 
-export function createRequiredContext<T>(name: string): RequiredContext<T> {
+export const createRequiredContext = <T,>(name: string): RequiredContext<T> => {
   return { name, context: createContext<unknown>(MISSING) }
 }
 
 /** Context を読む。Provider がなければ、Context の名前を出してエラーにする。 */
-export function useRequired<T>(source: Readable<T>): T {
+export const useRequired = <T,>(source: Readable<T>): T => {
   return required(source, use(source.context))
 }
 
-function required<T>(source: Readable<T>, value: unknown): T {
+const required = <T,>(source: Readable<T>, value: unknown): T => {
   if (value === MISSING) throw new Error(`「${source.name}」の Provider がない`)
   return value as T
 }
 
-export function Provide<T>({ to, value, children }: { to: Providable<T>; value: T; children: ReactNode }) {
+export const Provide = <T,>({ to, value, children }: { to: Providable<T>; value: T; children: ReactNode }) => {
   return <to.context value={value}>{children}</to.context>
 }
 
 type Sources<Values> = { [K in keyof Values]?: Readable<Values[K]> }
 
-function useAll<Values>(from: Sources<Values>): Partial<Values> {
+const useAll = <Values,>(from: Sources<Values>): Partial<Values> => {
   const values: Partial<Values> = {}
   // use だけは、ループの中で呼んでよい
   for (const key of Object.keys(from) as (keyof Values)[]) {
@@ -98,12 +98,12 @@ function useAll<Values>(from: Sources<Values>): Partial<Values> {
 }
 
 /** Context の値から派生状態を計算し、別の Context で渡す Provider。 */
-export function Derive<Values extends object, T>(props: {
+export const Derive = <Values extends object, T>(props: {
   from: { [K in keyof Values]: Readable<Values[K]> }
   select: (values: Values) => T
   to: Providable<T>
   children: ReactNode
-}) {
+}) => {
   const { from, select, to, children } = props
   const values = useAll<Values>(from) as Values
   return (
@@ -114,12 +114,12 @@ export function Derive<Values extends object, T>(props: {
 }
 
 /** Presentational コンポーネントの Props に、Context の値を渡す。残りの Props はそのまま書く。 */
-export function Connect<Props extends object, From extends Sources<Props>>(
+export const Connect = <Props extends object, From extends Sources<Props>>(
   props: { view: ComponentType<Props>; from: From & { [K in Exclude<keyof From, keyof Props>]: never } } & Omit<
     Props,
     keyof From
   >,
-) {
+) => {
   const { view: View, from, ...rest } = props
   return <View {...({ ...rest, ...useAll<Props>(from) } as unknown as Props)} />
 }
@@ -157,7 +157,7 @@ type Props<T> = {
   children: ReactNode
 }
 
-export function StoreProvider<T>({ first, storageKey, storage, store, value, children }: Props<T>) {
+export const StoreProvider = <T,>({ first, storageKey, storage, store, value, children }: Props<T>) => {
   const [api] = useState(() => {
     const text = storage.getItem(storageKey)
     return createStore<T>(() => (text === null ? first : JSON.parse(text)))
@@ -196,7 +196,7 @@ type Props<T extends Item> = {
   children: ReactNode
 }
 
-export function MoveBranch<T extends Item>({ store, action, children }: Props<T>) {
+export const MoveBranch = <T extends Item>({ store, action, children }: Props<T>) => {
   const { getState, setState } = useRequired(store)
   const move = (id: string, to: Status) => setState(moved(getState(), id, to), true)
   return (
@@ -206,7 +206,7 @@ export function MoveBranch<T extends Item>({ store, action, children }: Props<T>
   )
 }
 
-function moved<T extends Item>(all: T[], id: string, to: Status): T[] {
+const moved = <T extends Item>(all: T[], id: string, to: Status): T[] => {
   const parents = new Set(all.map((t) => t.parentId))
   const branch = new Set([id])
   // 親は子より前に並んでいる
@@ -228,7 +228,7 @@ import { Provide, useRequired, type Providable, type Readable } from '../library
 
 type Props<T> = { store: Readable<StoreApi<T>>; action: Providable<(next: T) => void>; children: ReactNode }
 
-export function SetValue<T>({ store, action, children }: Props<T>) {
+export const SetValue = <T,>({ store, action, children }: Props<T>) => {
   const { setState } = useRequired(store)
   return (
     <Provide to={action} value={(next: T) => setState(next, true)}>
@@ -248,7 +248,7 @@ export function SetValue<T>({ store, action, children }: Props<T>) {
 type Row = { id: string; title: string; depth: number; done: number; total: number }
 type Props = { rows: Row[]; pickedId: string; onPick: (id: string) => void }
 
-export function BranchList({ rows, pickedId, onPick }: Props) {
+export const BranchList = ({ rows, pickedId, onPick }: Props) => {
   return (
     <nav aria-label="上位のタスク">
       {rows.map((row) => (
@@ -281,7 +281,7 @@ type Props<Id extends string> = {
   Inside?: ComponentType<{ rootId: string }>
 }
 
-export function Board<Id extends string>({ rootId, columnsOf, onMove, Inside }: Props<Id>) {
+export const Board = <Id extends string>({ rootId, columnsOf, onMove, Inside }: Props<Id>) => {
   const columns = columnsOf(rootId)
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns.length}, 1fr)`, gap: 8 }}>
@@ -317,7 +317,7 @@ export function Board<Id extends string>({ rootId, columnsOf, onMove, Inside }: 
 ```tsx
 import type { ReactNode } from 'react'
 
-export function TwoPanes({ left, right }: { left: ReactNode; right: ReactNode }) {
+export const TwoPanes = ({ left, right }: { left: ReactNode; right: ReactNode }) => {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: 16 }}>
       {left}
@@ -337,7 +337,7 @@ export function TwoPanes({ left, right }: { left: ReactNode; right: ReactNode })
 type Item = { id: string; parentId: string | null; status: 'todo' | 'doing' | 'done' }
 type Count = { todo: number; doing: number; done: number }
 
-export function countBelow({ items }: { items: Item[] }): Map<string, Count> {
+export const countBelow = ({ items }: { items: Item[] }): Map<string, Count> => {
   const parents = new Set(items.map((t) => t.parentId))
   const byId = new Map<string, Count>(items.map((t) => [t.id, { todo: 0, doing: 0, done: 0 }]))
   // 親は子より前に並んでいるので、後ろから足し上げる
@@ -357,7 +357,7 @@ export function countBelow({ items }: { items: Item[] }): Map<string, Count> {
 type Item = { id: string; parentId: string | null; title: string }
 type Count = { todo: number; doing: number; done: number }
 
-export function branchRows({ items, counts }: { items: Item[]; counts: Map<string, Count> }) {
+export const branchRows = ({ items, counts }: { items: Item[]; counts: Map<string, Count> }) => {
   const parents = new Set(items.map((t) => t.parentId))
   const depth = new Map<string | null, number>([[null, -1]])
   for (const t of items) depth.set(t.id, (depth.get(t.parentId) ?? -1) + 1)
@@ -378,7 +378,7 @@ type Count = { todo: number; doing: number; done: number }
 
 const LABELS = { todo: 'これから', doing: '進行中', done: '終わった' } as const
 
-export function statusColumns({ items, counts }: { items: Item[]; counts: Map<string, Count> }) {
+export const statusColumns = ({ items, counts }: { items: Item[]; counts: Map<string, Count> }) => {
   const children = Map.groupBy(items, (t) => t.parentId)
   return (rootId: string) => {
     const cards = (children.get(rootId) ?? []).map((t) => {
@@ -427,7 +427,7 @@ const Counts = createRequiredContext<ReturnType<typeof countBelow>>('下の件�
 const Rows = createRequiredContext<ReturnType<typeof branchRows>>('枝の行')
 const Columns = createRequiredContext<ReturnType<typeof statusColumns>>('状態の列')
 
-export function App({ first, storage }: { first: Task[]; storage: Pick<Storage, 'getItem' | 'setItem'> }) {
+export const App = ({ first, storage }: { first: Task[]; storage: Pick<Storage, 'getItem' | 'setItem'> }) => {
   return (
     // 1. store を持つ Provider
     <StoreProvider store={TaskStore} value={Tasks} first={first} storageKey="tasks" storage={storage}>
@@ -460,7 +460,7 @@ export function App({ first, storage }: { first: Task[]; storage: Pick<Storage, 
   )
 }
 
-function InnerBoard({ rootId }: { rootId: string }) {
+const InnerBoard = ({ rootId }: { rootId: string }) => {
   return <Connect view={Board<Task['status']>} from={{ columnsOf: Columns, onMove: Move }} rootId={rootId} />
 }
 ```
@@ -543,7 +543,7 @@ import { StoreProvider } from './parts/StoreProvider'
 
 afterEach(cleanup)
 
-function memory() {
+const memory = () => {
   const kept = new Map<string, string>()
   return { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) }
 }
