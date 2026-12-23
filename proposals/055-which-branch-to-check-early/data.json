@@ -17,20 +17,20 @@
     }
    ],
    "tasks": [
-    {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "受注と帳票の製造", "counts": {"total": 207, "done": 207, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "在庫と共通の製造", "counts": {"total": 56, "done": 56, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "顧客からの追加要望", "counts": {"total": 82, "done": 82, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "データ移行", "counts": {"total": 314, "done": 314, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+    {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "受注と帳票の製造", "counts": {"total": 207, "done": 207, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "在庫と共通の製造", "counts": {"total": 56, "done": 56, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "顧客からの追加要望", "counts": {"total": 82, "done": 82, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "データ移行", "counts": {"total": 314, "done": 314, "doing": 0, "ready": 0, "waiting": 0}},
     {
      "title": "テスト",
-     "counts": {"total": 368, "done": 130, "doing": 0, "ready": 22, "waiting": 216, "stuck": 0},
+     "counts": {"total": 368, "done": 130, "doing": 0, "ready": 22, "waiting": 216},
      "children": [
-      {"title": "テストの計画", "counts": {"total": 45, "done": 45, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+      {"title": "テストの計画", "counts": {"total": 45, "done": 45, "doing": 0, "ready": 0, "waiting": 0}},
       {
        "title": "確認の実施",
-       "counts": {"total": 323, "done": 85, "doing": 0, "ready": 22, "waiting": 216, "stuck": 0},
+       "counts": {"total": 323, "done": 85, "doing": 0, "ready": 22, "waiting": 216},
        "children": [
         {
          "title": "在庫と引当",
@@ -39,7 +39,7 @@
            "title": "引き継いだ在庫の数",
            "place": "本番と同じ機器",
            "turn": 5,
-           "children": [{"title": "倉庫ごとの数を比べる", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12, "stuck": 0}}],
+           "children": [{"title": "倉庫ごとの数を比べる", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}}],
            "unit": 1
           },
           {
@@ -47,9 +47,9 @@
            "place": "本番と同じ機器",
            "turn": 6,
            "children": [
-            {"title": "引当の順番", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9, "stuck": 0}},
-            {"title": "足りない時の引当", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8, "stuck": 0}},
-            {"title": "引当の取り消し", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}}
+            {"title": "引当の順番", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}},
+            {"title": "足りない時の引当", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}},
+            {"title": "引当の取り消し", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}}
            ],
            "unit": 2
           },
@@ -58,12 +58,12 @@
            "place": "本番と同じ機器",
            "turn": 5,
            "children": [
-            {"title": "数を入れる", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8, "stuck": 0}},
-            {"title": "差を直す", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6, "stuck": 0}, "outside": true}
+            {"title": "数を入れる", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}},
+            {"title": "差を直す", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "outside": true}
            ],
            "unit": 2
           },
-          {"title": "在庫の数え方", "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}}
+          {"title": "在庫の数え方", "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}}
          ]
         },
         {
@@ -74,18 +74,18 @@
            "place": "本番と同じ機器",
            "turn": 2,
            "children": [
-            {"title": "伝票の金額を比べる", "counts": {"total": 16, "done": 0, "doing": 0, "ready": 0, "waiting": 16, "stuck": 0}},
-            {"title": "違いの理由を調べる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}, "outside": true}
+            {"title": "伝票の金額を比べる", "counts": {"total": 16, "done": 0, "doing": 0, "ready": 0, "waiting": 16}},
+            {"title": "違いの理由を調べる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "outside": true}
            ],
            "unit": 2
           },
           {
            "title": "古い担当との読み合わせ",
            "children": [
-            {"title": "読み合わせの準備", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-            {"title": "違いの説明を聞く", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}},
-            {"title": "直すかを決める", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-            {"title": "決めを残す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}
+            {"title": "読み合わせの準備", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "違いの説明を聞く", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "直すかを決める", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "決めを残す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
            ]
           },
           {
@@ -93,13 +93,13 @@
            "place": "本番と同じ機器",
            "turn": 4,
            "children": [
-            {"title": "写しを取る", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}},
-            {"title": "元に戻す", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}},
-            {"title": "戻した後を確かめる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}, "outside": true}
+            {"title": "写しを取る", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "元に戻す", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "戻した後を確かめる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "outside": true}
            ],
            "unit": 1
           },
-          {"title": "件数の突き合わせ", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}}
+          {"title": "件数の突き合わせ", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}}
          ]
         },
         {
@@ -110,9 +110,9 @@
            "place": "本番と同じ機器",
            "turn": 1,
            "children": [
-            {"title": "入金の取り込み", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 14, "waiting": 0, "stuck": 0}},
-            {"title": "消し込みの決まり", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10, "stuck": 0}},
-            {"title": "消し込みの取り消し", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6, "stuck": 0}}
+            {"title": "入金の取り込み", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 14, "waiting": 0}},
+            {"title": "消し込みの決まり", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10}},
+            {"title": "消し込みの取り消し", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}}
            ],
            "unit": 1
           },
@@ -121,10 +121,10 @@
            "place": "本番と同じ機器",
            "turn": 2,
            "children": [
-            {"title": "締めの準備", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0, "stuck": 0}, "outside": true},
-            {"title": "得意先ごとの締め", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8, "stuck": 0}},
-            {"title": "請求書の金額", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}},
-            {"title": "締めの取り消し", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}}
+            {"title": "締めの準備", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}, "outside": true},
+            {"title": "得意先ごとの締め", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}},
+            {"title": "請求書の金額", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "締めの取り消し", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
            ],
            "unit": 1
           },
@@ -133,22 +133,22 @@
            "place": "本番と同じ機器",
            "turn": 3,
            "children": [
-            {"title": "締めを始める", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}},
-            {"title": "受注と出荷を締める", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-            {"title": "残高を合わせる", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}},
-            {"title": "締めをやり直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}
+            {"title": "締めを始める", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}},
+            {"title": "受注と出荷を締める", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "残高を合わせる", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "締めをやり直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
            ],
            "unit": 1
           },
           {
            "title": "会計へ渡す数を確かめる",
            "children": [
-            {"title": "渡す数を書き出す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}},
-            {"title": "数を合わせる", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}},
-            {"title": "会計の担当と確かめる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}
+            {"title": "渡す数を書き出す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}},
+            {"title": "数を合わせる", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "会計の担当と確かめる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
            ]
           },
-          {"title": "銀行との接続を通す", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}}
+          {"title": "銀行との接続を通す", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}}
          ]
         },
         {
@@ -159,20 +159,20 @@
            "place": "本番と同じ機器",
            "turn": 3,
            "children": [
-            {"title": "受注を入れる", "counts": {"total": 11, "done": 0, "doing": 0, "ready": 0, "waiting": 11, "stuck": 0}},
-            {"title": "在庫を引き当てる", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12, "stuck": 0}},
-            {"title": "出荷する", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10, "stuck": 0}}
+            {"title": "受注を入れる", "counts": {"total": 11, "done": 0, "doing": 0, "ready": 0, "waiting": 11}},
+            {"title": "在庫を引き当てる", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}},
+            {"title": "出荷する", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10}}
            ],
            "unit": 2
           },
           {
            "title": "帳票の通し",
            "children": [
-            {"title": "受注の控え", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6, "stuck": 0}},
-            {"title": "納品書", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6, "stuck": 0}},
-            {"title": "請求書", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}},
-            {"title": "得意先ごとの見た目", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}},
-            {"title": "印刷の位置", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}}
+            {"title": "受注の控え", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}},
+            {"title": "納品書", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}},
+            {"title": "請求書", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "得意先ごとの見た目", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "印刷の位置", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
            ]
           },
           {
@@ -180,8 +180,8 @@
            "place": "本番と同じ機器",
            "turn": 4,
            "children": [
-            {"title": "変更を通す", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10, "stuck": 0}},
-            {"title": "取消を通す", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8, "stuck": 0}}
+            {"title": "変更を通す", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10}},
+            {"title": "取消を通す", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}}
            ],
            "unit": 2
           }
@@ -193,9 +193,9 @@
          "unit": 2,
          "turn": 1,
          "children": [
-          {"title": "機器を借りる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0, "stuck": 0}},
-          {"title": "設定をそろえる", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}},
-          {"title": "移したデータを入れる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}}
+          {"title": "機器を借りる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+          {"title": "設定をそろえる", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+          {"title": "移したデータを入れる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
          ]
         }
        ]
@@ -204,12 +204,12 @@
     },
     {
      "title": "切替と教育",
-     "counts": {"total": 46, "done": 4, "doing": 0, "ready": 0, "waiting": 42, "stuck": 0},
-     "children": [{"title": "本番の切替", "counts": {"total": 42, "done": 0, "doing": 0, "ready": 0, "waiting": 42, "stuck": 0}}]
+     "counts": {"total": 46, "done": 4, "doing": 0, "ready": 0, "waiting": 42},
+     "children": [{"title": "本番の切替", "counts": {"total": 42, "done": 0, "doing": 0, "ready": 0, "waiting": 42}}]
     },
     {
      "title": "次の版",
-     "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106, "stuck": 0},
+     "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106},
      "children": [
       {
        "title": "売上の見通しを出す",
@@ -219,8 +219,8 @@
          "place": "本番と同じ機器",
          "turn": 6,
          "children": [
-          {"title": "去年の実績と比べる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}},
-          {"title": "担当ごとに合わせる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}, "outside": true}
+          {"title": "去年の実績と比べる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+          {"title": "担当ごとに合わせる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}, "outside": true}
          ],
          "unit": 1
         }
@@ -377,20 +377,20 @@
    "name": "2段の後。決めた3か所のうち、2つの枝を見に行ったところ",
    "screens": ["screen-4.drawio.svg"],
    "tasks": [
-    {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "受注と帳票の製造", "counts": {"total": 207, "done": 207, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "在庫と共通の製造", "counts": {"total": 56, "done": 56, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "顧客からの追加要望", "counts": {"total": 82, "done": 82, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-    {"title": "データ移行", "counts": {"total": 314, "done": 314, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+    {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "受注と帳票の製造", "counts": {"total": 207, "done": 207, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "在庫と共通の製造", "counts": {"total": 56, "done": 56, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "顧客からの追加要望", "counts": {"total": 82, "done": 82, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "データ移行", "counts": {"total": 314, "done": 314, "doing": 0, "ready": 0, "waiting": 0}},
     {
      "title": "テスト",
-     "counts": {"total": 368, "done": 160, "doing": 3, "ready": 4, "waiting": 201, "stuck": 0},
+     "counts": {"total": 368, "done": 160, "doing": 3, "ready": 4, "waiting": 201},
      "children": [
-      {"title": "テストの計画", "counts": {"total": 45, "done": 45, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+      {"title": "テストの計画", "counts": {"total": 45, "done": 45, "doing": 0, "ready": 0, "waiting": 0}},
       {
        "title": "確認の実施",
-       "counts": {"total": 323, "done": 115, "doing": 3, "ready": 4, "waiting": 201, "stuck": 0},
+       "counts": {"total": 323, "done": 115, "doing": 3, "ready": 4, "waiting": 201},
        "children": [
         {
          "title": "在庫と引当",
@@ -399,7 +399,7 @@
            "title": "引き継いだ在庫の数",
            "place": "本番と同じ機器",
            "turn": 5,
-           "children": [{"title": "倉庫ごとの数を比べる", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12, "stuck": 0}}],
+           "children": [{"title": "倉庫ごとの数を比べる", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}}],
            "unit": 1
           },
           {
@@ -407,9 +407,9 @@
            "place": "本番と同じ機器",
            "turn": 6,
            "children": [
-            {"title": "引当の順番", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9, "stuck": 0}},
-            {"title": "足りない時の引当", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8, "stuck": 0}},
-            {"title": "引当の取り消し", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}}
+            {"title": "引当の順番", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}},
+            {"title": "足りない時の引当", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}},
+            {"title": "引当の取り消し", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}}
            ],
            "unit": 2
           },
@@ -418,12 +418,12 @@
            "place": "本番と同じ機器",
            "turn": 5,
            "children": [
-            {"title": "数を入れる", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8, "stuck": 0}},
-            {"title": "差を直す", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6, "stuck": 0}, "outside": true}
+            {"title": "数を入れる", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}},
+            {"title": "差を直す", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "outside": true}
            ],
            "unit": 2
           },
-          {"title": "在庫の数え方", "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}}
+          {"title": "在庫の数え方", "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}}
          ]
         },
         {
@@ -434,18 +434,18 @@
            "place": "本番と同じ機器",
            "turn": 2,
            "children": [
-            {"title": "伝票の金額を比べる", "counts": {"total": 16, "done": 0, "doing": 0, "ready": 0, "waiting": 16, "stuck": 0}},
-            {"title": "違いの理由を調べる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}, "outside": true}
+            {"title": "伝票の金額を比べる", "counts": {"total": 16, "done": 0, "doing": 0, "ready": 0, "waiting": 16}},
+            {"title": "違いの理由を調べる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "outside": true}
            ],
            "unit": 2
           },
           {
            "title": "古い担当との読み合わせ",
            "children": [
-            {"title": "読み合わせの準備", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-            {"title": "違いの説明を聞く", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}},
-            {"title": "直すかを決める", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-            {"title": "決めを残す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}
+            {"title": "読み合わせの準備", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "違いの説明を聞く", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "直すかを決める", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "決めを残す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
            ]
           },
           {
@@ -453,13 +453,13 @@
            "place": "本番と同じ機器",
            "turn": 4,
            "children": [
-            {"title": "写しを取る", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}},
-            {"title": "元に戻す", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}},
-            {"title": "戻した後を確かめる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}, "outside": true}
+            {"title": "写しを取る", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "元に戻す", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "戻した後を確かめる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "outside": true}
            ],
            "unit": 1
           },
-          {"title": "件数の突き合わせ", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}}
+          {"title": "件数の突き合わせ", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}}
          ]
         },
         {
@@ -470,19 +470,19 @@
            "place": "本番と同じ機器",
            "turn": 1,
            "children": [
-            {"title": "入金の取り込み", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+            {"title": "入金の取り込み", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}},
             {
              "title": "消し込みの決まり",
              "check": true,
              "plannedEnd": 2,
              "children": [
-              {"title": "振込の名前", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-              {"title": "金額の違い", "counts": {"total": 3, "done": 0, "doing": 3, "ready": 0, "waiting": 0, "stuck": 0}},
-              {"title": "まとめた入金", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-              {"title": "手数料", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}}
+              {"title": "振込の名前", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "金額の違い", "counts": {"total": 3, "done": 0, "doing": 3, "ready": 0, "waiting": 0}},
+              {"title": "まとめた入金", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+              {"title": "手数料", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
              ]
             },
-            {"title": "消し込みの取り消し", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6, "stuck": 0}}
+            {"title": "消し込みの取り消し", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}}
            ],
            "unit": 1
           },
@@ -491,10 +491,10 @@
            "place": "本番と同じ機器",
            "turn": 2,
            "children": [
-            {"title": "締めの準備", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "outside": true},
-            {"title": "得意先ごとの締め", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8, "stuck": 0}},
-            {"title": "請求書の金額", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}},
-            {"title": "締めの取り消し", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}}
+            {"title": "締めの準備", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}, "outside": true},
+            {"title": "得意先ごとの締め", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}},
+            {"title": "請求書の金額", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "締めの取り消し", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
            ],
            "unit": 1
           },
@@ -503,22 +503,22 @@
            "place": "本番と同じ機器",
            "turn": 3,
            "children": [
-            {"title": "締めを始める", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}},
-            {"title": "受注と出荷を締める", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-            {"title": "残高を合わせる", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}},
-            {"title": "締めをやり直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}
+            {"title": "締めを始める", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}},
+            {"title": "受注と出荷を締める", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+            {"title": "残高を合わせる", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "締めをやり直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
            ],
            "unit": 1
           },
           {
            "title": "会計へ渡す数を確かめる",
            "children": [
-            {"title": "渡す数を書き出す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}},
-            {"title": "数を合わせる", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}},
-            {"title": "会計の担当と確かめる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}
+            {"title": "渡す数を書き出す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}},
+            {"title": "数を合わせる", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "会計の担当と確かめる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
            ]
           },
-          {"title": "銀行との接続を通す", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}}
+          {"title": "銀行との接続を通す", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}}
          ]
         },
         {
@@ -529,20 +529,20 @@
            "place": "本番と同じ機器",
            "turn": 3,
            "children": [
-            {"title": "受注を入れる", "counts": {"total": 11, "done": 0, "doing": 0, "ready": 0, "waiting": 11, "stuck": 0}},
-            {"title": "在庫を引き当てる", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12, "stuck": 0}},
-            {"title": "出荷する", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10, "stuck": 0}}
+            {"title": "受注を入れる", "counts": {"total": 11, "done": 0, "doing": 0, "ready": 0, "waiting": 11}},
+            {"title": "在庫を引き当てる", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}},
+            {"title": "出荷する", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10}}
            ],
            "unit": 2
           },
           {
            "title": "帳票の通し",
            "children": [
-            {"title": "受注の控え", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6, "stuck": 0}},
-            {"title": "納品書", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6, "stuck": 0}},
-            {"title": "請求書", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5, "stuck": 0}},
-            {"title": "得意先ごとの見た目", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}},
-            {"title": "印刷の位置", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}}
+            {"title": "受注の控え", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}},
+            {"title": "納品書", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}},
+            {"title": "請求書", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "得意先ごとの見た目", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+            {"title": "印刷の位置", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
            ]
           },
           {
@@ -550,8 +550,8 @@
            "place": "本番と同じ機器",
            "turn": 4,
            "children": [
-            {"title": "変更を通す", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10, "stuck": 0}, "check": true, "plannedEnd": 8},
-            {"title": "取消を通す", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8, "stuck": 0}}
+            {"title": "変更を通す", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10}, "check": true, "plannedEnd": 8},
+            {"title": "取消を通す", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}}
            ],
            "unit": 2
           }
@@ -563,9 +563,9 @@
          "unit": 2,
          "turn": 1,
          "children": [
-          {"title": "機器を借りる", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-          {"title": "設定をそろえる", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "check": true, "plannedEnd": 2},
-          {"title": "移したデータを入れる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0, "stuck": 0}}
+          {"title": "機器を借りる", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "設定をそろえる", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}, "check": true, "plannedEnd": 2},
+          {"title": "移したデータを入れる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}}
          ]
         }
        ]
@@ -574,12 +574,12 @@
     },
     {
      "title": "切替と教育",
-     "counts": {"total": 46, "done": 4, "doing": 0, "ready": 0, "waiting": 42, "stuck": 0},
-     "children": [{"title": "本番の切替", "counts": {"total": 42, "done": 0, "doing": 0, "ready": 0, "waiting": 42, "stuck": 0}}]
+     "counts": {"total": 46, "done": 4, "doing": 0, "ready": 0, "waiting": 42},
+     "children": [{"title": "本番の切替", "counts": {"total": 42, "done": 0, "doing": 0, "ready": 0, "waiting": 42}}]
     },
     {
      "title": "次の版",
-     "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106, "stuck": 0},
+     "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106},
      "children": [
       {
        "title": "売上の見通しを出す",
@@ -589,8 +589,8 @@
          "place": "本番と同じ機器",
          "turn": 6,
          "children": [
-          {"title": "去年の実績と比べる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}},
-          {"title": "担当ごとに合わせる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}, "outside": true}
+          {"title": "去年の実績と比べる", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+          {"title": "担当ごとに合わせる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}, "outside": true}
          ],
          "unit": 1
         }

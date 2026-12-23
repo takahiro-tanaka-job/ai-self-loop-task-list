@@ -33,132 +33,132 @@
         }
       ],
       "tasks": [
-        {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-        {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+        {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}},
         {
           "title": "受注と帳票の製造",
-          "counts": {"total": 220, "done": 217, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0},
+          "counts": {"total": 220, "done": 217, "doing": 0, "ready": 0, "waiting": 3},
           "switch": "1回目の切替",
           "children": [
             {
               "title": "受注まわり",
-              "counts": {"total": 150, "done": 147, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0},
+              "counts": {"total": 150, "done": 147, "doing": 0, "ready": 0, "waiting": 3},
               "writeBack": 3,
-              "children": [{"title": "夜のまとめ取込", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}}]
+              "children": [{"title": "夜のまとめ取込", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}]
             },
             {
               "title": "帳票",
               "children": [
-                {"title": "得意先へ出す帳票", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-                {"title": "入金の一覧", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"},
-                {"title": "会計へ渡す数の書き出し", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"}
+                {"title": "得意先へ出す帳票", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+                {"title": "入金の一覧", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"},
+                {"title": "会計へ渡す数の書き出し", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"}
               ]
             }
           ]
         },
         {
           "title": "在庫と共通の製造",
-          "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0},
+          "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0},
           "switch": "1回目の切替",
           "children": [
-            {"title": "共通部品", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-            {"title": "在庫の受け払い", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "writeBack": 2},
-            {"title": "棚卸の画面", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"},
-            {"title": "棚卸の差異の直し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"},
-            {"title": "倉庫の追加", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"}
+            {"title": "共通部品", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "在庫の受け払い", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}, "writeBack": 2},
+            {"title": "棚卸の画面", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"},
+            {"title": "棚卸の差異の直し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"},
+            {"title": "倉庫の追加", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"}
           ]
         },
         {
           "title": "顧客からの追加要望",
-          "counts": {"total": 90, "done": 90, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0},
+          "counts": {"total": 90, "done": 90, "doing": 0, "ready": 0, "waiting": 0},
           "switch": "1回目の切替",
           "children": [
-            {"title": "受注の画面の使いやすさ", "counts": {"total": 43, "done": 43, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-            {"title": "注文の催促と知らせ", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-            {"title": "取引先ごとの帳票の見た目", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-            {"title": "スマホでの受注の確認", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"}
+            {"title": "受注の画面の使いやすさ", "counts": {"total": 43, "done": 43, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "注文の催促と知らせ", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "取引先ごとの帳票の見た目", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "スマホでの受注の確認", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"}
           ]
         },
         {
           "title": "データ移行",
-          "counts": {"total": 329, "done": 329, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0},
+          "counts": {"total": 329, "done": 329, "doing": 0, "ready": 0, "waiting": 0},
           "switch": "1回目の切替",
           "children": [
-            {"title": "取引先と商品", "counts": {"total": 87, "done": 87, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+            {"title": "取引先と商品", "counts": {"total": 87, "done": 87, "doing": 0, "ready": 0, "waiting": 0}},
             {
               "title": "過去の伝票",
               "children": [
-                {"title": "伝票の写し方", "counts": {"total": 213, "done": 213, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-                {"title": "文字化けの直し", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-                {"title": "残高の写し方", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"}
+                {"title": "伝票の写し方", "counts": {"total": 213, "done": 213, "doing": 0, "ready": 0, "waiting": 0}},
+                {"title": "文字化けの直し", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}},
+                {"title": "残高の写し方", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"}
               ]
             }
           ]
         },
         {
           "title": "テスト",
-          "counts": {"total": 378, "done": 376, "doing": 0, "ready": 1, "waiting": 1, "stuck": 0},
+          "counts": {"total": 378, "done": 376, "doing": 0, "ready": 1, "waiting": 1},
           "children": [
             {
               "title": "見直しで足した確かめ",
-              "counts": {"total": 3, "done": 1, "doing": 0, "ready": 1, "waiting": 1, "stuck": 0},
+              "counts": {"total": 3, "done": 1, "doing": 0, "ready": 1, "waiting": 1},
               "children": [
-                {"title": "繰り越しの額を書き出す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 1, "waiting": 0, "stuck": 0}, "place": "本番と同じ機器"},
-                {"title": "元の残高と合わせる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}, "place": "本番と同じ機器"}
+                {"title": "繰り越しの額を書き出す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 1, "waiting": 0}, "place": "本番と同じ機器"},
+                {"title": "元の残高と合わせる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}, "place": "本番と同じ機器"}
               ]
             }
           ]
         },
         {
           "title": "使い始めた後の直し",
-          "counts": {"total": 17, "done": 0, "doing": 1, "ready": 5, "waiting": 11, "stuck": 0},
+          "counts": {"total": 17, "done": 0, "doing": 1, "ready": 5, "waiting": 11},
           "children": [
             {
               "title": "請求の合計が違う",
-              "counts": {"total": 7, "done": 0, "doing": 1, "ready": 0, "waiting": 6, "stuck": 0},
+              "counts": {"total": 7, "done": 0, "doing": 1, "ready": 0, "waiting": 6},
               "children": [
-                {"title": "違う請求を調べる", "counts": {"total": 1, "done": 0, "doing": 1, "ready": 0, "waiting": 0, "stuck": 0}},
-                {"title": "値引きの計算を直す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-                {"title": "締め日の違う分を直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}},
-                {"title": "出した請求を作り直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}},
-                {"title": "前の月の分と刷って比べる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}}
+                {"title": "違う請求を調べる", "counts": {"total": 1, "done": 0, "doing": 1, "ready": 0, "waiting": 0}},
+                {"title": "値引きの計算を直す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+                {"title": "締め日の違う分を直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}},
+                {"title": "出した請求を作り直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}},
+                {"title": "前の月の分と刷って比べる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
               ]
             },
             {
               "title": "返品が在庫に戻らない",
-              "counts": {"total": 6, "done": 0, "doing": 0, "ready": 3, "waiting": 3, "stuck": 0},
+              "counts": {"total": 6, "done": 0, "doing": 0, "ready": 3, "waiting": 3},
               "byHand": 2,
               "children": [
-                {"title": "返品の戻し方を直す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0, "stuck": 0}},
-                {"title": "返品をまとめて流す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}, "place": "本番と同じ機器"}
+                {"title": "返品の戻し方を直す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+                {"title": "返品をまとめて流す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}, "place": "本番と同じ機器"}
               ]
             },
             {
               "title": "旧字の会社名が欠ける",
-              "counts": {"total": 4, "done": 0, "doing": 0, "ready": 2, "waiting": 2, "stuck": 0},
+              "counts": {"total": 4, "done": 0, "doing": 0, "ready": 2, "waiting": 2},
               "byHand": 1,
               "children": [
-                {"title": "旧字の読み替えを足す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0, "stuck": 0}},
-                {"title": "旧字の会社名を読み比べる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}}
+                {"title": "旧字の読み替えを足す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+                {"title": "旧字の会社名を読み比べる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
               ]
             }
           ]
         },
         {
           "title": "切替と教育",
-          "counts": {"total": 75, "done": 47, "doing": 0, "ready": 0, "waiting": 28, "stuck": 0},
+          "counts": {"total": 75, "done": 47, "doing": 0, "ready": 0, "waiting": 28},
           "children": [
             {
               "title": "本番の切替",
               "children": [
-                {"title": "1回目の切替", "counts": {"total": 32, "done": 32, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+                {"title": "1回目の切替", "counts": {"total": 32, "done": 32, "doing": 0, "ready": 0, "waiting": 0}},
                 {
                   "title": "2回目の切替",
-                  "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22, "stuck": 0},
+                  "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22},
                   "steps": 2,
                   "children": [
-                    {"title": "切替の手順", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12, "stuck": 0}},
-                    {"title": "枝の入れ替え", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10, "stuck": 0}}
+                    {"title": "切替の手順", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}},
+                    {"title": "枝の入れ替え", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10}}
                   ]
                 }
               ]
@@ -168,20 +168,20 @@
               "children": [
                 {
                   "title": "売上を渡す",
-                  "counts": {"total": 6, "done": 5, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0},
-                  "children": [{"title": "売上のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}]
+                  "counts": {"total": 6, "done": 5, "doing": 0, "ready": 0, "waiting": 1},
+                  "children": [{"title": "売上のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}]
                 },
                 {
                   "title": "取引先の変更を渡す",
-                  "counts": {"total": 3, "done": 2, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0},
-                  "children": [{"title": "取引先のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}]
+                  "counts": {"total": 3, "done": 2, "doing": 0, "ready": 0, "waiting": 1},
+                  "children": [{"title": "取引先のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}]
                 }
               ]
             },
-            {"title": "途中の形の練習", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}}
+            {"title": "途中の形の練習", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}}
           ]
         },
-        {"title": "次の版", "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106, "stuck": 0}}
+        {"title": "次の版", "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106}}
       ],
       "links": [
         {"from": "共通部品", "to": "受注まわり", "kind": "needs"},
@@ -229,135 +229,135 @@
       "name": "帳票だけ戻すと決めた直後",
       "screens": ["screen-5.drawio.svg"],
       "tasks": [
-        {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-        {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+        {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}},
         {
           "title": "受注と帳票の製造",
-          "counts": {"total": 220, "done": 217, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0},
+          "counts": {"total": 220, "done": 217, "doing": 0, "ready": 0, "waiting": 3},
           "switch": "1回目の切替",
           "children": [
             {
               "title": "受注まわり",
-              "counts": {"total": 150, "done": 147, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0},
+              "counts": {"total": 150, "done": 147, "doing": 0, "ready": 0, "waiting": 3},
               "writeBack": 3,
-              "children": [{"title": "夜のまとめ取込", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}}]
+              "children": [{"title": "夜のまとめ取込", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}]
             },
             {
               "title": "帳票",
               "children": [
-                {"title": "得意先へ出す帳票", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"},
-                {"title": "入金の一覧", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"},
-                {"title": "会計へ渡す数の書き出し", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"}
+                {"title": "得意先へ出す帳票", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"},
+                {"title": "入金の一覧", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"},
+                {"title": "会計へ渡す数の書き出し", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"}
               ]
             }
           ]
         },
         {
           "title": "在庫と共通の製造",
-          "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0},
+          "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0},
           "switch": "1回目の切替",
           "children": [
-            {"title": "共通部品", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-            {"title": "在庫の受け払い", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "writeBack": 2},
-            {"title": "棚卸の画面", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"},
-            {"title": "棚卸の差異の直し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"},
-            {"title": "倉庫の追加", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"}
+            {"title": "共通部品", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "在庫の受け払い", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}, "writeBack": 2},
+            {"title": "棚卸の画面", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"},
+            {"title": "棚卸の差異の直し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"},
+            {"title": "倉庫の追加", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"}
           ]
         },
         {
           "title": "顧客からの追加要望",
-          "counts": {"total": 90, "done": 90, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0},
+          "counts": {"total": 90, "done": 90, "doing": 0, "ready": 0, "waiting": 0},
           "switch": "1回目の切替",
           "children": [
-            {"title": "受注の画面の使いやすさ", "counts": {"total": 43, "done": 43, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-            {"title": "注文の催促と知らせ", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-            {"title": "取引先ごとの帳票の見た目", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"},
-            {"title": "スマホでの受注の確認", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"}
+            {"title": "受注の画面の使いやすさ", "counts": {"total": 43, "done": 43, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "注文の催促と知らせ", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "取引先ごとの帳票の見た目", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"},
+            {"title": "スマホでの受注の確認", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"}
           ]
         },
         {
           "title": "データ移行",
-          "counts": {"total": 329, "done": 329, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0},
+          "counts": {"total": 329, "done": 329, "doing": 0, "ready": 0, "waiting": 0},
           "switch": "1回目の切替",
           "children": [
-            {"title": "取引先と商品", "counts": {"total": 87, "done": 87, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+            {"title": "取引先と商品", "counts": {"total": 87, "done": 87, "doing": 0, "ready": 0, "waiting": 0}},
             {
               "title": "過去の伝票",
               "children": [
-                {"title": "伝票の写し方", "counts": {"total": 213, "done": 213, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-                {"title": "文字化けの直し", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
-                {"title": "残高の写し方", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}, "switch": "2回目の切替"}
+                {"title": "伝票の写し方", "counts": {"total": 213, "done": 213, "doing": 0, "ready": 0, "waiting": 0}},
+                {"title": "文字化けの直し", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}},
+                {"title": "残高の写し方", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}, "switch": "2回目の切替"}
               ]
             }
           ]
         },
         {
           "title": "テスト",
-          "counts": {"total": 378, "done": 376, "doing": 0, "ready": 1, "waiting": 1, "stuck": 0},
+          "counts": {"total": 378, "done": 376, "doing": 0, "ready": 1, "waiting": 1},
           "children": [
             {
               "title": "見直しで足した確かめ",
-              "counts": {"total": 3, "done": 1, "doing": 0, "ready": 1, "waiting": 1, "stuck": 0},
+              "counts": {"total": 3, "done": 1, "doing": 0, "ready": 1, "waiting": 1},
               "children": [
-                {"title": "繰り越しの額を書き出す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 1, "waiting": 0, "stuck": 0}, "place": "本番と同じ機器"},
-                {"title": "元の残高と合わせる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}, "place": "本番と同じ機器"}
+                {"title": "繰り越しの額を書き出す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 1, "waiting": 0}, "place": "本番と同じ機器"},
+                {"title": "元の残高と合わせる", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}, "place": "本番と同じ機器"}
               ]
             }
           ]
         },
         {
           "title": "使い始めた後の直し",
-          "counts": {"total": 25, "done": 0, "doing": 1, "ready": 13, "waiting": 11, "stuck": 0},
+          "counts": {"total": 25, "done": 0, "doing": 1, "ready": 13, "waiting": 11},
           "children": [
             {
               "title": "請求の合計が違う",
-              "counts": {"total": 7, "done": 0, "doing": 1, "ready": 0, "waiting": 6, "stuck": 0},
+              "counts": {"total": 7, "done": 0, "doing": 1, "ready": 0, "waiting": 6},
               "children": [
-                {"title": "違う請求を調べる", "counts": {"total": 1, "done": 0, "doing": 1, "ready": 0, "waiting": 0, "stuck": 0}},
-                {"title": "値引きの計算を直す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-                {"title": "締め日の違う分を直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}},
-                {"title": "出した請求を作り直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}},
-                {"title": "前の月の分と刷って比べる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}}
+                {"title": "違う請求を調べる", "counts": {"total": 1, "done": 0, "doing": 1, "ready": 0, "waiting": 0}},
+                {"title": "値引きの計算を直す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+                {"title": "締め日の違う分を直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}},
+                {"title": "出した請求を作り直す", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}},
+                {"title": "前の月の分と刷って比べる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
               ]
             },
             {
               "title": "返品が在庫に戻らない",
-              "counts": {"total": 12, "done": 0, "doing": 0, "ready": 9, "waiting": 3, "stuck": 0},
+              "counts": {"total": 12, "done": 0, "doing": 0, "ready": 9, "waiting": 3},
               "byHand": 2,
               "children": [
-                {"title": "返品の戻し方を直す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0, "stuck": 0}},
-                {"title": "返品をまとめて流す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3, "stuck": 0}, "place": "本番と同じ機器"},
-                {"title": "返品の数を手で直す", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0, "stuck": 0}, "steps": 3}
+                {"title": "返品の戻し方を直す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+                {"title": "返品をまとめて流す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}, "place": "本番と同じ機器"},
+                {"title": "返品の数を手で直す", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}, "steps": 3}
               ]
             },
             {
               "title": "旧字の会社名が欠ける",
-              "counts": {"total": 6, "done": 0, "doing": 0, "ready": 4, "waiting": 2, "stuck": 0},
+              "counts": {"total": 6, "done": 0, "doing": 0, "ready": 4, "waiting": 2},
               "byHand": 1,
               "children": [
-                {"title": "旧字の読み替えを足す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0, "stuck": 0}},
-                {"title": "旧字の会社名を読み比べる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2, "stuck": 0}},
-                {"title": "欠けた名前を手で直す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0, "stuck": 0}, "steps": 2}
+                {"title": "旧字の読み替えを足す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+                {"title": "旧字の会社名を読み比べる", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+                {"title": "欠けた名前を手で直す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}, "steps": 2}
               ]
             }
           ]
         },
         {
           "title": "切替と教育",
-          "counts": {"total": 97, "done": 47, "doing": 0, "ready": 3, "waiting": 47, "stuck": 0},
+          "counts": {"total": 97, "done": 47, "doing": 0, "ready": 3, "waiting": 47},
           "children": [
             {
               "title": "本番の切替",
               "children": [
-                {"title": "1回目の切替", "counts": {"total": 32, "done": 32, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+                {"title": "1回目の切替", "counts": {"total": 32, "done": 32, "doing": 0, "ready": 0, "waiting": 0}},
                 {
                   "title": "2回目の切替",
-                  "counts": {"total": 26, "done": 0, "doing": 0, "ready": 0, "waiting": 26, "stuck": 0},
+                  "counts": {"total": 26, "done": 0, "doing": 0, "ready": 0, "waiting": 26},
                   "steps": 2,
                   "children": [
-                    {"title": "切替の手順", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12, "stuck": 0}},
-                    {"title": "枝の入れ替え", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10, "stuck": 0}},
-                    {"title": "帳票を入れ直す", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}}
+                    {"title": "切替の手順", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}},
+                    {"title": "枝の入れ替え", "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10}},
+                    {"title": "帳票を入れ直す", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
                   ]
                 }
               ]
@@ -367,43 +367,43 @@
               "children": [
                 {
                   "title": "売上を渡す",
-                  "counts": {"total": 6, "done": 5, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0},
-                  "children": [{"title": "売上のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}]
+                  "counts": {"total": 6, "done": 5, "doing": 0, "ready": 0, "waiting": 1},
+                  "children": [{"title": "売上のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}]
                 },
                 {
                   "title": "取引先の変更を渡す",
-                  "counts": {"total": 3, "done": 2, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0},
-                  "children": [{"title": "取引先のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}]
+                  "counts": {"total": 3, "done": 2, "doing": 0, "ready": 0, "waiting": 1},
+                  "children": [{"title": "取引先のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}]
                 },
                 {
                   "title": "帳票へ受注を渡す",
-                  "counts": {"total": 4, "done": 0, "doing": 0, "ready": 3, "waiting": 1, "stuck": 0},
+                  "counts": {"total": 4, "done": 0, "doing": 0, "ready": 3, "waiting": 1},
                   "children": [
-                    {"title": "帳票へ渡す形を作る", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0, "stuck": 0}},
-                    {"title": "帳票のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1, "stuck": 0}}
+                    {"title": "帳票へ渡す形を作る", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+                    {"title": "帳票のつなぎをなくす", "counts": {"total": 1, "done": 0, "doing": 0, "ready": 0, "waiting": 1}}
                   ]
                 }
               ]
             },
-            {"title": "途中の形の練習", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0, "stuck": 0}},
+            {"title": "途中の形の練習", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
             {
               "title": "帳票を戻す",
-              "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14, "stuck": 0},
+              "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14},
               "children": [
-                {"title": "帳票だけ戻す形の練習", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}, "place": "本番と同じ機器"},
+                {"title": "帳票だけ戻す形の練習", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "place": "本番と同じ機器"},
                 {
                   "title": "帳票を古いほうへ戻す",
-                  "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10, "stuck": 0},
+                  "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10},
                   "children": [
-                    {"title": "戻す手順", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6, "stuck": 0}},
-                    {"title": "戻す枝の入れ替え", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4, "stuck": 0}}
+                    {"title": "戻す手順", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}},
+                    {"title": "戻す枝の入れ替え", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
                   ]
                 }
               ]
             }
           ]
         },
-        {"title": "次の版", "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106, "stuck": 0}}
+        {"title": "次の版", "counts": {"total": 106, "done": 0, "doing": 0, "ready": 0, "waiting": 106}}
       ],
       "links": [
         {"from": "共通部品", "to": "受注まわり", "kind": "needs"},
