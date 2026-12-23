@@ -1,0 +1,538 @@
+{
+ "examples": [
+  {
+   "name": "先に試し終えた後、次の版を作っている途中。試し直し方は下書き",
+   "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+   "retryTasks": [
+    {"branch": "賞与の計算", "count": 3, "steps": 1},
+    {"branch": "賞与の明細", "count": 1, "steps": 1},
+    {"branch": "標準の額の決め直し", "count": 2, "steps": 1},
+    {"branch": "控除の申告", "count": 3, "steps": 1},
+    {"branch": "年税の計算", "count": 4, "steps": 2},
+    {"branch": "前の会社の源泉", "count": 2, "steps": 1},
+    {"branch": "源泉の票", "count": 2, "steps": 1},
+    {"branch": "年度の付与", "count": 3, "steps": 1},
+    {"branch": "繰り越しと消える日", "count": 2, "steps": 1},
+    {"branch": "手当の年度の決め直し", "count": 2, "steps": 1}
+   ],
+   "retryCases": [
+    {
+     "name": "そのままにする",
+     "order": [],
+     "postponed": [],
+     "added": 0,
+     "late": 0,
+     "stoppedSteps": [
+      {"branch": "賞与の計算", "value": 60},
+      {"branch": "標準の額の決め直し", "value": 330},
+      {"branch": "控除の申告", "value": 423},
+      {"branch": "年税の計算", "value": 357},
+      {"branch": "源泉の票", "value": 114},
+      {"branch": "年度の付与", "value": 555}
+     ]
+    },
+    {
+     "name": "すぐ、全部試し直す",
+     "order": ["賞与の計算", "賞与の明細", "標準の額の決め直し", "控除の申告", "年税の計算", "前の会社の源泉", "源泉の票", "年度の付与", "繰り越しと消える日", "手当の年度の決め直し"],
+     "postponed": [],
+     "added": 24,
+     "late": 0,
+     "stoppedSteps": [{"branch": "賞与の計算", "value": 40}, {"branch": "標準の額の決め直し", "value": 220}, {"branch": "源泉の票", "value": 76}, {"branch": "年度の付与", "value": 555}]
+    },
+    {
+     "name": "変更を2つとも後へ送る",
+     "order": [],
+     "postponed": ["申告をスマホで受け取る", "時間単位の付与"],
+     "added": 0,
+     "late": 4,
+     "stoppedSteps": [{"branch": "賞与の計算", "value": 60}, {"branch": "標準の額の決め直し", "value": 330}, {"branch": "年税の計算", "value": 357}, {"branch": "源泉の票", "value": 114}]
+    },
+    {
+     "name": "試し直すだけ",
+     "order": ["標準の額の決め直し", "控除の申告", "年税の計算", "源泉の票", "年度の付与"],
+     "postponed": [],
+     "added": 14,
+     "late": 0,
+     "stoppedSteps": [{"branch": "賞与の計算", "value": 60}, {"branch": "年度の付与", "value": 370}]
+    },
+    {
+     "name": "4つを試し、付与だけ送る",
+     "order": ["標準の額の決め直し", "控除の申告", "年税の計算", "源泉の票"],
+     "postponed": ["時間単位の付与"],
+     "added": 11,
+     "late": 1,
+     "stoppedSteps": [{"branch": "賞与の計算", "value": 60}],
+     "chosen": true
+    },
+    {
+     "name": "4つのうち申告も送る",
+     "order": ["標準の額の決め直し", "年税の計算", "源泉の票"],
+     "postponed": ["申告をスマホで受け取る", "時間単位の付与"],
+     "added": 8,
+     "late": 4,
+     "stoppedSteps": [{"branch": "賞与の計算", "value": 60}]
+    }
+   ],
+   "delayCases": [
+    {"startStep": 0, "order": ["標準の額の決め直し", "控除の申告", "年税の計算", "源泉の票"], "stopped": 60},
+    {"startStep": 1, "order": ["標準の額の決め直し", "控除の申告", "年税の計算", "源泉の票"], "stopped": 170},
+    {"startStep": 2, "order": ["標準の額の決め直し", "控除の申告", "年税の計算", "源泉の票"], "stopped": 318},
+    {"startStep": 3, "order": ["控除の申告", "年税の計算", "源泉の票", "標準の額の決め直し"], "stopped": 428},
+    {"startStep": 4, "order": ["控除の申告", "年税の計算", "源泉の票", "標準の額の決め直し"], "stopped": 585}
+   ],
+   "tasks": [
+    {"title": "要件定義", "counts": {"total": 72, "done": 72, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 118, "done": 118, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "給与の製造",
+     "counts": {"total": 225, "done": 225, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {
+       "title": "毎月の給与",
+       "counts": {"total": 150, "done": 150, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {"title": "税の表", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "差し引き", "counts": {"total": 38, "done": 38, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "給与の明細", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "手当の年度の決め直し", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "賞与",
+       "counts": {"total": 20, "done": 20, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {"title": "賞与の計算", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "賞与の明細", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}, "byHand": true}
+       ]
+      },
+      {
+       "title": "年末の計算",
+       "counts": {"total": 55, "done": 55, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {"title": "控除の申告", "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "年税の計算", "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "源泉の票", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "勤怠と休みの製造",
+     "counts": {"total": 142, "done": 142, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "毎日の勤怠", "counts": {"total": 96, "done": 96, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "休みの付与",
+       "counts": {"total": 28, "done": 28, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {"title": "年度の付与", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "繰り越しと消える日", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}, "byHand": true}
+       ]
+      },
+      {"title": "残業の上限", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "社会保険と届け",
+     "counts": {"total": 88, "done": 88, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "毎月の保険料", "counts": {"total": 40, "done": 40, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "標準の額の決め直し", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "役所へ出す届け", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "加入と脱退", "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "データ移行",
+     "counts": {"total": 211, "done": 211, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "社員の台帳", "counts": {"total": 130, "done": 130, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "過去の給与",
+       "counts": {"total": 81, "done": 81, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "前の会社の源泉", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}}]
+      }
+     ]
+    },
+    {"title": "テスト", "counts": {"total": 214, "done": 214, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "切替と教育",
+     "counts": {"total": 177, "done": 122, "doing": 0, "ready": 5, "waiting": 50},
+     "children": [
+      {"title": "切り替えと、その後の確かめ", "counts": {"total": 97, "done": 97, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "この先の節目",
+       "counts": {"total": 53, "done": 0, "doing": 0, "ready": 3, "waiting": 50},
+       "children": [
+        {"title": "次の月の給与", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 3, "waiting": 6}, "steps": 3},
+        {"title": "夏の賞与", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}, "steps": 2},
+        {"title": "保険料の見直し", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 2},
+        {"title": "秋の月の給与", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}, "steps": 3},
+        {"title": "年末の調整", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14}, "steps": 3},
+        {"title": "年度の切り替え", "counts": {"total": 7, "done": 0, "doing": 0, "ready": 0, "waiting": 7}, "steps": 2}
+       ]
+      },
+      {
+       "title": "先に試す",
+       "counts": {"total": 27, "done": 25, "doing": 0, "ready": 2, "waiting": 0},
+       "children": [
+        {"title": "前の期のデータを入れる", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "賞与の計算を試す", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "賞与の明細を試す", "counts": {"total": 1, "done": 1, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "標準の額の決め直しを試す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "控除の申告を試す", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "年税の計算を試す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "前の会社の源泉を試す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "源泉の票を試す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}},
+        {"title": "年度の付与を試す", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "繰り越しと消える日を試す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "手当の年度の決め直しを試す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "次の版",
+     "counts": {"total": 144, "done": 16, "doing": 9, "ready": 2, "waiting": 117},
+     "children": [
+      {
+       "title": "税と保険の改正",
+       "counts": {"total": 17, "done": 9, "doing": 2, "ready": 0, "waiting": 6},
+       "children": [
+        {"title": "税の表の改正", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "保険料率の見直し", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "票の電子化", "counts": {"total": 8, "done": 0, "doing": 2, "ready": 0, "waiting": 6}, "steps": 5}
+       ]
+      },
+      {
+       "title": "申告をスマホで",
+       "counts": {"total": 15, "done": 0, "doing": 0, "ready": 2, "waiting": 13},
+       "children": [
+        {"title": "申告をスマホで受け取る", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 2, "waiting": 4}, "steps": 3},
+        {"title": "申告の進み具合の知らせ", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}, "steps": 4}
+       ]
+      },
+      {"title": "明細の新しい見た目", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "時間単位の休み",
+       "counts": {"total": 29, "done": 0, "doing": 3, "ready": 0, "waiting": 26},
+       "children": [
+        {"title": "時間単位の勤怠", "counts": {"total": 24, "done": 0, "doing": 3, "ready": 0, "waiting": 21}, "steps": 9},
+        {"title": "時間単位の付与", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}, "steps": 2}
+       ]
+      },
+      {"title": "評価と目標", "counts": {"total": 64, "done": 0, "doing": 4, "ready": 0, "waiting": 60}, "steps": 16},
+      {"title": "次の版のまとめの確かめ", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}, "steps": 3}
+     ]
+    }
+   ],
+   "links": [
+    {"from": "次の月の給与", "to": "夏の賞与", "kind": "precedes"},
+    {"from": "夏の賞与", "to": "保険料の見直し", "kind": "precedes"},
+    {"from": "保険料の見直し", "to": "秋の月の給与", "kind": "precedes"},
+    {"from": "秋の月の給与", "to": "年末の調整", "kind": "precedes"},
+    {"from": "年末の調整", "to": "年度の切り替え", "kind": "precedes"},
+    {"from": "申告をスマホで受け取る", "to": "申告の進み具合の知らせ", "kind": "precedes"},
+    {"from": "時間単位の勤怠", "to": "時間単位の付与", "kind": "precedes"},
+    {"from": "票の電子化", "to": "年末の調整", "kind": "precedes"},
+    {"from": "税の表の改正", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "保険料率の見直し", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "票の電子化", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "申告の進み具合の知らせ", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "明細の新しい見た目", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "時間単位の付与", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "評価と目標", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "税の表", "to": "差し引き", "kind": "needs"},
+    {"from": "税の表", "to": "賞与の計算", "kind": "needs"},
+    {"from": "税の表", "to": "年税の計算", "kind": "needs"},
+    {"from": "控除の申告", "to": "年税の計算", "kind": "needs"},
+    {"from": "前の会社の源泉", "to": "年税の計算", "kind": "needs"},
+    {"from": "年税の計算", "to": "源泉の票", "kind": "needs"},
+    {"from": "年税の計算", "to": "差し引き", "kind": "needs"},
+    {"from": "源泉の票", "to": "役所へ出す届け", "kind": "needs"},
+    {"from": "差し引き", "to": "給与の明細", "kind": "needs"},
+    {"from": "賞与の計算", "to": "賞与の明細", "kind": "needs"},
+    {"from": "標準の額の決め直し", "to": "毎月の保険料", "kind": "needs"},
+    {"from": "毎月の保険料", "to": "差し引き", "kind": "needs"},
+    {"from": "年度の付与", "to": "毎日の勤怠", "kind": "needs"},
+    {"from": "毎日の勤怠", "to": "残業の上限", "kind": "needs"},
+    {"from": "毎日の勤怠", "to": "差し引き", "kind": "needs"},
+    {"from": "手当の年度の決め直し", "to": "差し引き", "kind": "needs"},
+    {"from": "夏の賞与", "to": "賞与の計算", "kind": "firstUses"},
+    {"from": "夏の賞与", "to": "賞与の明細", "kind": "firstUses"},
+    {"from": "保険料の見直し", "to": "標準の額の決め直し", "kind": "firstUses"},
+    {"from": "年末の調整", "to": "控除の申告", "kind": "firstUses"},
+    {"from": "年末の調整", "to": "年税の計算", "kind": "firstUses"},
+    {"from": "年末の調整", "to": "前の会社の源泉", "kind": "firstUses"},
+    {"from": "年末の調整", "to": "源泉の票", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "年度の付与", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "繰り越しと消える日", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "手当の年度の決め直し", "kind": "firstUses"},
+    {"from": "賞与の計算を試す", "to": "賞与の計算", "kind": "verifies"},
+    {"from": "賞与の明細を試す", "to": "賞与の明細", "kind": "verifies"},
+    {"from": "標準の額の決め直しを試す", "to": "標準の額の決め直し", "kind": "verifies"},
+    {"from": "控除の申告を試す", "to": "控除の申告", "kind": "verifies"},
+    {"from": "年税の計算を試す", "to": "年税の計算", "kind": "verifies"},
+    {"from": "前の会社の源泉を試す", "to": "前の会社の源泉", "kind": "verifies"},
+    {"from": "源泉の票を試す", "to": "源泉の票", "kind": "verifies"},
+    {"from": "年度の付与を試す", "to": "年度の付与", "kind": "verifies"},
+    {"from": "繰り越しと消える日を試す", "to": "繰り越しと消える日", "kind": "verifies"},
+    {"from": "手当の年度の決め直しを試す", "to": "手当の年度の決め直し", "kind": "verifies"},
+    {"from": "前の期のデータを入れる", "to": "賞与の計算を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "賞与の明細を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "標準の額の決め直しを試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "控除の申告を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "年税の計算を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "前の会社の源泉を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "源泉の票を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "年度の付与を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "繰り越しと消える日を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "手当の年度の決め直しを試す", "kind": "precedes"},
+    {"from": "税の表の改正", "to": "税の表", "kind": "changes"},
+    {"from": "保険料率の見直し", "to": "標準の額の決め直し", "kind": "changes"},
+    {"from": "明細の新しい見た目", "to": "賞与の明細", "kind": "changes"},
+    {"from": "申告をスマホで受け取る", "to": "控除の申告", "kind": "changes"},
+    {"from": "票の電子化", "to": "源泉の票", "kind": "changes"},
+    {"from": "時間単位の付与", "to": "年度の付与", "kind": "changes"},
+    {"from": "時間単位の付与", "to": "繰り越しと消える日", "kind": "changes"}
+   ]
+  },
+  {
+   "name": "4つを試し、付与の変更を後へ送ると決めて、1段の後",
+   "screens": ["screen-5.drawio.svg"],
+   "tasks": [
+    {"title": "要件定義", "counts": {"total": 72, "done": 72, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 118, "done": 118, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "給与の製造",
+     "counts": {"total": 225, "done": 225, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {
+       "title": "毎月の給与",
+       "counts": {"total": 150, "done": 150, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {"title": "税の表", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "差し引き", "counts": {"total": 38, "done": 38, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "給与の明細", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "手当の年度の決め直し", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "賞与",
+       "counts": {"total": 20, "done": 20, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {"title": "賞与の計算", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "賞与の明細", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}, "byHand": true}
+       ]
+      },
+      {
+       "title": "年末の計算",
+       "counts": {"total": 55, "done": 55, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {"title": "控除の申告", "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "年税の計算", "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "源泉の票", "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "勤怠と休みの製造",
+     "counts": {"total": 142, "done": 142, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "毎日の勤怠", "counts": {"total": 96, "done": 96, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "休みの付与",
+       "counts": {"total": 28, "done": 28, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {"title": "年度の付与", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "繰り越しと消える日", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}, "byHand": true}
+       ]
+      },
+      {"title": "残業の上限", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "社会保険と届け",
+     "counts": {"total": 88, "done": 88, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "毎月の保険料", "counts": {"total": 40, "done": 40, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "標準の額の決め直し", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "役所へ出す届け", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "加入と脱退", "counts": {"total": 16, "done": 16, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "データ移行",
+     "counts": {"total": 211, "done": 211, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "社員の台帳", "counts": {"total": 130, "done": 130, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "過去の給与",
+       "counts": {"total": 81, "done": 81, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "前の会社の源泉", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}}]
+      }
+     ]
+    },
+    {"title": "テスト", "counts": {"total": 214, "done": 214, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "切替と教育",
+     "counts": {"total": 188, "done": 127, "doing": 3, "ready": 2, "waiting": 56},
+     "children": [
+      {"title": "切り替えと、その後の確かめ", "counts": {"total": 97, "done": 97, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "この先の節目",
+       "counts": {"total": 53, "done": 3, "doing": 2, "ready": 1, "waiting": 47},
+       "children": [
+        {"title": "次の月の給与", "counts": {"total": 9, "done": 3, "doing": 2, "ready": 1, "waiting": 3}, "steps": 3},
+        {"title": "夏の賞与", "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}, "steps": 2},
+        {"title": "保険料の見直し", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 2},
+        {"title": "秋の月の給与", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}, "steps": 3},
+        {"title": "年末の調整", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14}, "steps": 3},
+        {"title": "年度の切り替え", "counts": {"total": 7, "done": 0, "doing": 0, "ready": 0, "waiting": 7}, "steps": 2}
+       ]
+      },
+      {
+       "title": "先に試す",
+       "counts": {"total": 38, "done": 27, "doing": 1, "ready": 1, "waiting": 9},
+       "children": [
+        {"title": "前の期のデータを入れる", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "賞与の計算を試す", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "賞与の明細を試す", "counts": {"total": 1, "done": 1, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "標準の額の決め直しを試す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "控除の申告を試す", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "年税の計算を試す", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "前の会社の源泉を試す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "源泉の票を試す", "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}},
+        {"title": "年度の付与を試す", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "繰り越しと消える日を試す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "手当の年度の決め直しを試す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "試す場所を次の版にそろえる", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "標準の額を試し直す", "counts": {"total": 2, "done": 0, "doing": 1, "ready": 1, "waiting": 0}},
+        {"title": "控除の申告を試し直す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+        {"title": "年税の計算を試し直す", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "steps": 2}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "次の版",
+     "counts": {"total": 144, "done": 27, "doing": 11, "ready": 0, "waiting": 106},
+     "children": [
+      {
+       "title": "税と保険の改正",
+       "counts": {"total": 17, "done": 11, "doing": 2, "ready": 0, "waiting": 4},
+       "children": [
+        {"title": "税の表の改正", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "保険料率の見直し", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "票の電子化", "counts": {"total": 8, "done": 2, "doing": 2, "ready": 0, "waiting": 4}, "steps": 5}
+       ]
+      },
+      {
+       "title": "申告をスマホで",
+       "counts": {"total": 15, "done": 2, "doing": 2, "ready": 0, "waiting": 11},
+       "children": [
+        {"title": "申告をスマホで受け取る", "counts": {"total": 6, "done": 2, "doing": 2, "ready": 0, "waiting": 2}, "steps": 3},
+        {"title": "申告の進み具合の知らせ", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}, "steps": 4}
+       ]
+      },
+      {"title": "明細の新しい見た目", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "時間単位の休み",
+       "counts": {"total": 29, "done": 3, "doing": 3, "ready": 0, "waiting": 23},
+       "children": [
+        {"title": "時間単位の勤怠", "counts": {"total": 24, "done": 3, "doing": 3, "ready": 0, "waiting": 18}, "steps": 9},
+        {"title": "時間単位の付与", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}, "steps": 2}
+       ]
+      },
+      {"title": "評価と目標", "counts": {"total": 64, "done": 4, "doing": 4, "ready": 0, "waiting": 56}, "steps": 16},
+      {"title": "次の版のまとめの確かめ", "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}, "steps": 3}
+     ]
+    }
+   ],
+   "links": [
+    {"from": "次の月の給与", "to": "夏の賞与", "kind": "precedes"},
+    {"from": "夏の賞与", "to": "保険料の見直し", "kind": "precedes"},
+    {"from": "保険料の見直し", "to": "秋の月の給与", "kind": "precedes"},
+    {"from": "秋の月の給与", "to": "年末の調整", "kind": "precedes"},
+    {"from": "年末の調整", "to": "年度の切り替え", "kind": "precedes"},
+    {"from": "申告をスマホで受け取る", "to": "申告の進み具合の知らせ", "kind": "precedes"},
+    {"from": "時間単位の勤怠", "to": "時間単位の付与", "kind": "precedes"},
+    {"from": "票の電子化", "to": "年末の調整", "kind": "precedes"},
+    {"from": "税の表の改正", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "保険料率の見直し", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "票の電子化", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "申告の進み具合の知らせ", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "明細の新しい見た目", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "時間単位の付与", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "評価と目標", "to": "次の版のまとめの確かめ", "kind": "precedes"},
+    {"from": "税の表", "to": "差し引き", "kind": "needs"},
+    {"from": "税の表", "to": "賞与の計算", "kind": "needs"},
+    {"from": "税の表", "to": "年税の計算", "kind": "needs"},
+    {"from": "控除の申告", "to": "年税の計算", "kind": "needs"},
+    {"from": "前の会社の源泉", "to": "年税の計算", "kind": "needs"},
+    {"from": "年税の計算", "to": "源泉の票", "kind": "needs"},
+    {"from": "年税の計算", "to": "差し引き", "kind": "needs"},
+    {"from": "源泉の票", "to": "役所へ出す届け", "kind": "needs"},
+    {"from": "差し引き", "to": "給与の明細", "kind": "needs"},
+    {"from": "賞与の計算", "to": "賞与の明細", "kind": "needs"},
+    {"from": "標準の額の決め直し", "to": "毎月の保険料", "kind": "needs"},
+    {"from": "毎月の保険料", "to": "差し引き", "kind": "needs"},
+    {"from": "年度の付与", "to": "毎日の勤怠", "kind": "needs"},
+    {"from": "毎日の勤怠", "to": "残業の上限", "kind": "needs"},
+    {"from": "毎日の勤怠", "to": "差し引き", "kind": "needs"},
+    {"from": "手当の年度の決め直し", "to": "差し引き", "kind": "needs"},
+    {"from": "夏の賞与", "to": "賞与の計算", "kind": "firstUses"},
+    {"from": "夏の賞与", "to": "賞与の明細", "kind": "firstUses"},
+    {"from": "保険料の見直し", "to": "標準の額の決め直し", "kind": "firstUses"},
+    {"from": "年末の調整", "to": "控除の申告", "kind": "firstUses"},
+    {"from": "年末の調整", "to": "年税の計算", "kind": "firstUses"},
+    {"from": "年末の調整", "to": "前の会社の源泉", "kind": "firstUses"},
+    {"from": "年末の調整", "to": "源泉の票", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "年度の付与", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "繰り越しと消える日", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "手当の年度の決め直し", "kind": "firstUses"},
+    {"from": "賞与の計算を試す", "to": "賞与の計算", "kind": "verifies"},
+    {"from": "賞与の明細を試す", "to": "賞与の明細", "kind": "verifies"},
+    {"from": "標準の額の決め直しを試す", "to": "標準の額の決め直し", "kind": "verifies"},
+    {"from": "控除の申告を試す", "to": "控除の申告", "kind": "verifies"},
+    {"from": "年税の計算を試す", "to": "年税の計算", "kind": "verifies"},
+    {"from": "前の会社の源泉を試す", "to": "前の会社の源泉", "kind": "verifies"},
+    {"from": "源泉の票を試す", "to": "源泉の票", "kind": "verifies"},
+    {"from": "年度の付与を試す", "to": "年度の付与", "kind": "verifies"},
+    {"from": "繰り越しと消える日を試す", "to": "繰り越しと消える日", "kind": "verifies"},
+    {"from": "手当の年度の決め直しを試す", "to": "手当の年度の決め直し", "kind": "verifies"},
+    {"from": "前の期のデータを入れる", "to": "賞与の計算を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "賞与の明細を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "標準の額の決め直しを試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "控除の申告を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "年税の計算を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "前の会社の源泉を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "源泉の票を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "年度の付与を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "繰り越しと消える日を試す", "kind": "precedes"},
+    {"from": "前の期のデータを入れる", "to": "手当の年度の決め直しを試す", "kind": "precedes"},
+    {"from": "税の表の改正", "to": "税の表", "kind": "changes"},
+    {"from": "保険料率の見直し", "to": "標準の額の決め直し", "kind": "changes"},
+    {"from": "明細の新しい見た目", "to": "賞与の明細", "kind": "changes"},
+    {"from": "申告をスマホで受け取る", "to": "控除の申告", "kind": "changes"},
+    {"from": "票の電子化", "to": "源泉の票", "kind": "changes"},
+    {"from": "時間単位の付与", "to": "年度の付与", "kind": "changes"},
+    {"from": "時間単位の付与", "to": "繰り越しと消える日", "kind": "changes"},
+    {"from": "試す場所を次の版にそろえる", "to": "標準の額を試し直す", "kind": "precedes"},
+    {"from": "標準の額を試し直す", "to": "控除の申告を試し直す", "kind": "precedes"},
+    {"from": "控除の申告を試し直す", "to": "年税の計算を試し直す", "kind": "precedes"},
+    {"from": "年税の計算を試し直す", "to": "源泉の票を試す", "kind": "precedes"},
+    {"from": "保険料率の見直し", "to": "標準の額を試し直す", "kind": "precedes"},
+    {"from": "申告をスマホで受け取る", "to": "控除の申告を試し直す", "kind": "precedes"},
+    {"from": "申告をスマホで受け取る", "to": "年税の計算を試し直す", "kind": "precedes"},
+    {"from": "税の表の改正", "to": "年税の計算を試し直す", "kind": "precedes"},
+    {"from": "票の電子化", "to": "源泉の票を試す", "kind": "precedes"},
+    {"from": "年度の切り替え", "to": "時間単位の付与", "kind": "precedes"},
+    {"from": "標準の額を試し直す", "to": "標準の額の決め直し", "kind": "verifies"},
+    {"from": "控除の申告を試し直す", "to": "控除の申告", "kind": "verifies"},
+    {"from": "年税の計算を試し直す", "to": "年税の計算", "kind": "verifies"}
+   ]
+  }
+ ]
+}
