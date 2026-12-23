@@ -58,7 +58,7 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 export default defineConfig({
   plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
-  test: { environment: 'jsdom', globals: true },
+  test: { environment: 'jsdom', globals: true, css: true },
 })
 `,
   'index.html': '<!doctype html><html lang="ja"><meta charset="utf-8"><div id="root"></div><script type="module" src="/src/main.tsx"></script></html>\n',
@@ -66,7 +66,7 @@ export default defineConfig({
 
 const src = resolve(out, 'src')
 const readme = readFileSync(join(approach, 'README.md'), 'utf8')
-const files = [...readme.matchAll(/^\*\*`([^`\n]+\.tsx?)`\*\*[^\n]*\n+```tsx?\n([\s\S]*?)^```/gm)]
+const files = [...readme.matchAll(/^\*\*`([^`\n]+\.(?:tsx?|css))`\*\*[^\n]*\n+```(?:tsx?|css)\n([\s\S]*?)^```/gm)]
 if (files.length === 0) {
   console.error('NG 「**`ファイル名`**」の付いたコードブロックがない')
   process.exit(1)
