@@ -1,0 +1,2135 @@
+{
+  "examples": [
+    {
+      "name": "案040の画面4から12日後。使っている枝が止まり、譲るかを決める前。譲り方は下書き",
+      "screens": [
+        "screen-1.drawio.svg",
+        "screen-2.drawio.svg",
+        "screen-3.drawio.svg"
+      ],
+      "yieldDrafts": [
+        {
+          "over": "本番と同じ量のデータ",
+          "task": "月末の締めを通す",
+          "choice": "wait",
+          "order": [
+            "月末の締めを通す",
+            "過去の伝票を読み比べる",
+            "売上の見通しを確かめる"
+          ],
+          "chosen": false
+        },
+        {
+          "over": "本番と同じ量のデータ",
+          "task": "月末の締めを通す",
+          "choice": "yield",
+          "to": "過去の伝票を読み比べる",
+          "order": [
+            "過去の伝票を読み比べる",
+            "月末の締めを通す",
+            "売上の見通しを確かめる"
+          ],
+          "chosen": false
+        },
+        {
+          "over": "本番と同じ量のデータ",
+          "task": "月末の締めを通す",
+          "choice": "yield",
+          "to": "売上の見通しを確かめる",
+          "order": [
+            "売上の見通しを確かめる",
+            "月末の締めを通す",
+            "過去の伝票を読み比べる"
+          ],
+          "chosen": false
+        },
+        {
+          "over": "本番と同じ量のデータ",
+          "task": "月末の締めを通す",
+          "choice": "split",
+          "to": "伝票を比べる",
+          "split": {
+            "task": "過去の伝票を読み比べる",
+            "into": [
+              {
+                "title": "伝票を比べる",
+                "children": [
+                  "受注の伝票を比べる",
+                  "請求の伝票を比べる",
+                  "残高の記録を比べる",
+                  "分けた受注を比べる",
+                  "値引きを比べる",
+                  "違いを一覧にする"
+                ]
+              },
+              {
+                "title": "違いを調べる",
+                "children": [
+                  "違いの理由を調べる",
+                  "直すかを決める"
+                ]
+              }
+            ]
+          },
+          "order": [
+            "伝票を比べる",
+            "月末の締めを通す",
+            "違いを調べる",
+            "売上の見通しを確かめる"
+          ],
+          "chosen": true
+        },
+        {
+          "over": "倉庫の端末",
+          "task": "棚卸を通す",
+          "choice": "wait",
+          "order": [
+            "棚卸を通す",
+            "分けた出荷の在庫",
+            "倉庫ごとの貼り替え"
+          ],
+          "chosen": false
+        },
+        {
+          "over": "倉庫の端末",
+          "task": "棚卸を通す",
+          "choice": "yield",
+          "to": "分けた出荷の在庫",
+          "order": [
+            "分けた出荷の在庫",
+            "棚卸を通す",
+            "倉庫ごとの貼り替え"
+          ],
+          "chosen": false
+        },
+        {
+          "over": "倉庫の端末",
+          "task": "棚卸を通す",
+          "choice": "split",
+          "to": "分けた出荷の在庫",
+          "split": {
+            "task": "棚卸を通す",
+            "into": [
+              {
+                "title": "数を入れるまで",
+                "children": [
+                  "棚卸の準備をする",
+                  "数を入れる",
+                  "休みの倉庫を除く"
+                ]
+              },
+              {
+                "title": "差を出してから",
+                "children": [
+                  "差を出す",
+                  "差を直す",
+                  "帳簿に入れる"
+                ]
+              }
+            ]
+          },
+          "order": [
+            "数を入れるまで",
+            "分けた出荷の在庫",
+            "差を出してから",
+            "倉庫ごとの貼り替え"
+          ],
+          "chosen": true
+        },
+        {
+          "over": "運送の会社の受け口",
+          "task": "運賃の請求を確かめる",
+          "choice": "wait",
+          "order": [
+            "運賃の請求を確かめる",
+            "配達の記録を受け取る"
+          ],
+          "chosen": true
+        },
+        {
+          "over": "運送の会社の受け口",
+          "task": "運賃の請求を確かめる",
+          "choice": "yield",
+          "to": "配達の記録を受け取る",
+          "order": [
+            "配達の記録を受け取る",
+            "運賃の請求を確かめる"
+          ],
+          "chosen": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "要件定義",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 64,
+            "done": 64,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "基本設計",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 98,
+            "done": 98,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "受注と帳票の製造",
+          "plannedDaysAgo": 238,
+          "unnamed": {
+            "done": 200
+          },
+          "children": [
+            {
+              "title": "請求書の端数を直す",
+              "addedDaysAgo": 8,
+              "children": [
+                {
+                  "title": "端数の持ち方をそろえる",
+                  "status": "done",
+                  "startedDaysAgo": 7,
+                  "doneDaysAgo": 4
+                },
+                {
+                  "title": "請求書の計算を直す",
+                  "status": "doing",
+                  "startedDaysAgo": 3
+                },
+                {
+                  "title": "請求書の計算の単体テスト",
+                  "status": "todo"
+                }
+              ]
+            },
+            {
+              "title": "離れた島の運賃の表を直す",
+              "status": "done",
+              "startedDaysAgo": 6,
+              "doneDaysAgo": 1,
+              "addedDaysAgo": 7
+            }
+          ]
+        },
+        {
+          "title": "在庫と共通の製造",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 57,
+            "done": 57,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "顧客からの追加要望",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 72,
+            "done": 72,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "データ移行",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 310,
+            "done": 310,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "テスト",
+          "plannedDaysAgo": 238,
+          "children": [
+            {
+              "title": "テストの準備",
+              "counts": {
+                "total": 45,
+                "done": 45,
+                "doing": 0,
+                "stuck": 0,
+                "ready": 0,
+                "waiting": 0
+              }
+            },
+            {
+              "title": "確認の実施",
+              "unnamed": {
+                "done": 210,
+                "doing": 8,
+                "ready": 26
+              },
+              "children": [
+                {
+                  "title": "月末の締めを通す",
+                  "children": [
+                    {
+                      "title": "締めの準備",
+                      "status": "done",
+                      "startedDaysAgo": 12,
+                      "doneDaysAgo": 11
+                    },
+                    {
+                      "title": "受注を締める",
+                      "status": "done",
+                      "startedDaysAgo": 11,
+                      "doneDaysAgo": 10
+                    },
+                    {
+                      "title": "出荷を締める",
+                      "status": "done",
+                      "startedDaysAgo": 11,
+                      "doneDaysAgo": 10
+                    },
+                    {
+                      "title": "請求書が合う",
+                      "status": "doing",
+                      "startedDaysAgo": 10
+                    },
+                    {
+                      "title": "消費税が合う",
+                      "status": "done",
+                      "startedDaysAgo": 10,
+                      "doneDaysAgo": 9
+                    },
+                    {
+                      "title": "売掛の残高が合う",
+                      "status": "done",
+                      "startedDaysAgo": 10,
+                      "doneDaysAgo": 8
+                    },
+                    {
+                      "title": "締めをやり直す",
+                      "status": "todo"
+                    }
+                  ]
+                },
+                {
+                  "title": "会計へ渡す数を確かめる",
+                  "children": [
+                    {
+                      "title": "渡す数を書き出す",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "売上の数が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "入金の数が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "取消の数が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "会計の担当と確かめる",
+                      "status": "todo"
+                    }
+                  ]
+                },
+                {
+                  "title": "過去の伝票を読み比べる",
+                  "children": [
+                    {
+                      "title": "受注の伝票を比べる",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "請求の伝票を比べる",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "残高の記録を比べる",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "分けた受注を比べる",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "値引きを比べる",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "違いを一覧にする",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "違いの理由を調べる",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "直すかを決める",
+                      "status": "todo"
+                    }
+                  ]
+                },
+                {
+                  "title": "まとめて出荷の指示を確かめる",
+                  "children": [
+                    {
+                      "title": "2つの受注をまとめる",
+                      "status": "done",
+                      "startedDaysAgo": 12,
+                      "doneDaysAgo": 11
+                    },
+                    {
+                      "title": "荷札が正しい",
+                      "status": "done",
+                      "startedDaysAgo": 12,
+                      "doneDaysAgo": 11
+                    },
+                    {
+                      "title": "運送の会社へ渡る",
+                      "status": "done",
+                      "startedDaysAgo": 11,
+                      "doneDaysAgo": 9
+                    }
+                  ]
+                },
+                {
+                  "title": "運賃の請求を確かめる",
+                  "children": [
+                    {
+                      "title": "まとめた分の運賃が合う",
+                      "status": "done",
+                      "startedDaysAgo": 9,
+                      "doneDaysAgo": 8
+                    },
+                    {
+                      "title": "離れた島の運賃が合う",
+                      "status": "doing",
+                      "startedDaysAgo": 9
+                    },
+                    {
+                      "title": "運賃を取り消す",
+                      "status": "done",
+                      "startedDaysAgo": 8,
+                      "doneDaysAgo": 7
+                    },
+                    {
+                      "title": "運賃の一覧が合う",
+                      "status": "done",
+                      "startedDaysAgo": 8,
+                      "doneDaysAgo": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "棚卸を通す",
+                  "children": [
+                    {
+                      "title": "棚卸の準備をする",
+                      "status": "done",
+                      "startedDaysAgo": 9,
+                      "doneDaysAgo": 8
+                    },
+                    {
+                      "title": "数を入れる",
+                      "status": "doing",
+                      "startedDaysAgo": 8
+                    },
+                    {
+                      "title": "休みの倉庫を除く",
+                      "status": "done",
+                      "startedDaysAgo": 8,
+                      "doneDaysAgo": 7
+                    },
+                    {
+                      "title": "差を出す",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "差を直す",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "帳簿に入れる",
+                      "status": "todo"
+                    }
+                  ]
+                },
+                {
+                  "title": "受注の変更と取消を確かめる",
+                  "children": [
+                    {
+                      "title": "変更が届く",
+                      "status": "done"
+                    },
+                    {
+                      "title": "取消が届く",
+                      "status": "done"
+                    },
+                    {
+                      "title": "変更の後で締める",
+                      "status": "done"
+                    },
+                    {
+                      "title": "取消の後で締める",
+                      "status": "done"
+                    },
+                    {
+                      "title": "取り消すと在庫が戻る",
+                      "status": "done",
+                      "startedDaysAgo": 14,
+                      "doneDaysAgo": 8
+                    }
+                  ]
+                },
+                {
+                  "title": "送料の計算を確かめる",
+                  "counts": {
+                    "total": 3,
+                    "done": 3,
+                    "doing": 0,
+                    "stuck": 0,
+                    "ready": 0,
+                    "waiting": 0
+                  }
+                },
+                {
+                  "title": "受注の控えを確かめる",
+                  "counts": {
+                    "total": 3,
+                    "done": 3,
+                    "doing": 0,
+                    "stuck": 0,
+                    "ready": 0,
+                    "waiting": 0
+                  }
+                },
+                {
+                  "title": "配達の記録を受け取る",
+                  "children": [
+                    {
+                      "title": "記録を受け取る",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "届いた日が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "不在の記録が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "配達の一覧が合う",
+                      "status": "todo"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "切替と教育",
+          "unnamed": {
+            "done": 4
+          },
+          "plannedDaysAgo": 238,
+          "children": [
+            {
+              "title": "本番の切替",
+              "counts": {
+                "total": 42,
+                "done": 0,
+                "doing": 0,
+                "stuck": 0,
+                "ready": 0,
+                "waiting": 42
+              }
+            }
+          ]
+        },
+        {
+          "title": "次の版",
+          "children": [
+            {
+              "title": "分けて届ける",
+              "children": [
+                {
+                  "title": "受注の分納",
+                  "counts": {
+                    "total": 12,
+                    "done": 12,
+                    "doing": 0,
+                    "stuck": 0,
+                    "ready": 0,
+                    "waiting": 0
+                  }
+                },
+                {
+                  "title": "分けた出荷の在庫",
+                  "children": [
+                    {
+                      "title": "分けた在庫の引き当て",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "残りの在庫の数",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "返品した時の在庫",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "倉庫をまたぐ出荷",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "棚卸との突き合わせ",
+                      "status": "todo"
+                    }
+                  ]
+                },
+                {
+                  "title": "受注の分納を確かめる",
+                  "children": [
+                    {
+                      "title": "2回に分けて届ける",
+                      "status": "done",
+                      "startedDaysAgo": 7,
+                      "doneDaysAgo": 4
+                    },
+                    {
+                      "title": "途中で取り消す",
+                      "status": "doing",
+                      "startedDaysAgo": 3
+                    },
+                    {
+                      "title": "分けた請求が合う",
+                      "status": "doing",
+                      "startedDaysAgo": 2
+                    },
+                    {
+                      "title": "送料が合う",
+                      "status": "todo"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "売上の見通しを出す",
+              "children": [
+                {
+                  "title": "売上の伝票",
+                  "counts": {
+                    "total": 8,
+                    "done": 8,
+                    "doing": 0,
+                    "stuck": 0,
+                    "ready": 0,
+                    "waiting": 0
+                  }
+                },
+                {
+                  "title": "売上の見通し",
+                  "children": [
+                    {
+                      "title": "見通しの出し方",
+                      "status": "done"
+                    },
+                    {
+                      "title": "書き出しの形",
+                      "status": "done"
+                    },
+                    {
+                      "title": "過去の売上を読む",
+                      "status": "done"
+                    },
+                    {
+                      "title": "月ごとの集計",
+                      "status": "done"
+                    },
+                    {
+                      "title": "季節の動き",
+                      "status": "done"
+                    },
+                    {
+                      "title": "見通しの計算",
+                      "status": "done",
+                      "startedDaysAgo": 14,
+                      "doneDaysAgo": 8
+                    },
+                    {
+                      "title": "見通しの画面",
+                      "status": "done",
+                      "startedDaysAgo": 8,
+                      "doneDaysAgo": 5
+                    },
+                    {
+                      "title": "担当ごとの見通し",
+                      "status": "done",
+                      "startedDaysAgo": 8,
+                      "doneDaysAgo": 4
+                    }
+                  ]
+                },
+                {
+                  "title": "売上の見通しを確かめる",
+                  "children": [
+                    {
+                      "title": "去年の実績と比べる",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "担当ごとの合計が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "書き出しの中身が合う",
+                      "status": "todo"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "棚の番号の貼り替え",
+              "children": [
+                {
+                  "title": "番号の付け方",
+                  "status": "done"
+                },
+                {
+                  "title": "新旧の番号の表",
+                  "status": "done"
+                },
+                {
+                  "title": "貼り替えの手順",
+                  "status": "done"
+                },
+                {
+                  "title": "札の印刷",
+                  "status": "done"
+                },
+                {
+                  "title": "倉庫ごとの貼り替え",
+                  "status": "todo"
+                },
+                {
+                  "title": "在庫の画面の表示",
+                  "status": "todo"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "その次の版",
+          "counts": {
+            "total": 42,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 42
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "要件定義",
+          "to": "基本設計",
+          "kind": "precedes"
+        },
+        {
+          "from": "基本設計",
+          "to": [
+            "受注と帳票の製造",
+            "在庫と共通の製造"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": [
+            "受注と帳票の製造",
+            "在庫と共通の製造",
+            "データ移行"
+          ],
+          "to": "テスト › 確認の実施",
+          "kind": "precedes"
+        },
+        {
+          "from": "テスト",
+          "to": "切替と教育 › 本番の切替",
+          "kind": "precedes"
+        },
+        {
+          "from": "切替と教育 › 本番の切替",
+          "to": "次の版",
+          "kind": "precedes",
+          "except": [
+            "受注の分納",
+            "売上の伝票",
+            "売上の見通し",
+            "番号の付け方",
+            "新旧の番号の表",
+            "貼り替えの手順",
+            "札の印刷",
+            "分けた出荷の在庫",
+            "受注の分納を確かめる",
+            "売上の見通しを確かめる"
+          ]
+        },
+        {
+          "from": "次の版",
+          "to": "その次の版",
+          "kind": "precedes"
+        },
+        {
+          "from": "受注の分納",
+          "to": [
+            "分けた出荷の在庫",
+            "受注の分納を確かめる"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "売上の見通し",
+          "to": "売上の見通しを確かめる",
+          "kind": "precedes"
+        },
+        {
+          "from": "売上の伝票",
+          "to": "過去の売上を読む",
+          "kind": "precedes"
+        },
+        {
+          "from": "過去の売上を読む",
+          "to": [
+            "月ごとの集計",
+            "季節の動き"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": [
+            "見通しの出し方",
+            "月ごとの集計"
+          ],
+          "to": "見通しの計算",
+          "kind": "precedes"
+        },
+        {
+          "from": "見通しの計算",
+          "to": [
+            "見通しの画面",
+            "担当ごとの見通し"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "番号の付け方",
+          "to": [
+            "新旧の番号の表",
+            "貼り替えの手順"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "新旧の番号の表",
+          "to": [
+            "札の印刷",
+            "在庫の画面の表示"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "札の印刷",
+          "to": "倉庫ごとの貼り替え",
+          "kind": "precedes"
+        },
+        {
+          "from": "月末の締めを通す",
+          "to": "会計へ渡す数を確かめる",
+          "kind": "precedes"
+        },
+        {
+          "from": "まとめて出荷の指示を確かめる",
+          "to": "運賃の請求を確かめる",
+          "kind": "precedes"
+        },
+        {
+          "from": "締めの準備",
+          "to": [
+            "受注を締める",
+            "出荷を締める"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "受注を締める",
+          "to": [
+            "請求書が合う",
+            "消費税が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "出荷を締める",
+          "to": "売掛の残高が合う",
+          "kind": "precedes"
+        },
+        {
+          "from": "請求書が合う",
+          "to": "締めをやり直す",
+          "kind": "precedes"
+        },
+        {
+          "from": "渡す数を書き出す",
+          "to": [
+            "売上の数が合う",
+            "入金の数が合う",
+            "取消の数が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "売上の数が合う",
+          "to": "会計の担当と確かめる",
+          "kind": "precedes"
+        },
+        {
+          "from": [
+            "受注の伝票を比べる",
+            "請求の伝票を比べる",
+            "残高の記録を比べる",
+            "分けた受注を比べる",
+            "値引きを比べる"
+          ],
+          "to": "違いを一覧にする",
+          "kind": "precedes"
+        },
+        {
+          "from": "違いを一覧にする",
+          "to": [
+            "違いの理由を調べる",
+            "直すかを決める"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "2つの受注をまとめる",
+          "to": "運送の会社へ渡る",
+          "kind": "precedes"
+        },
+        {
+          "from": "まとめた分の運賃が合う",
+          "to": [
+            "運賃を取り消す",
+            "運賃の一覧が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "棚卸の準備をする",
+          "to": [
+            "数を入れる",
+            "休みの倉庫を除く"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "数を入れる",
+          "to": "差を出す",
+          "kind": "precedes"
+        },
+        {
+          "from": "差を出す",
+          "to": [
+            "差を直す",
+            "帳簿に入れる"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "分けた在庫の引き当て",
+          "to": [
+            "残りの在庫の数",
+            "倉庫をまたぐ出荷"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "残りの在庫の数",
+          "to": [
+            "返品した時の在庫",
+            "棚卸との突き合わせ"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "2回に分けて届ける",
+          "to": [
+            "途中で取り消す",
+            "分けた請求が合う",
+            "送料が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "受注の分納を確かめる",
+          "to": "受注の分納",
+          "kind": "verifies"
+        },
+        {
+          "from": "売上の見通しを確かめる",
+          "to": "売上の見通し",
+          "kind": "verifies"
+        },
+        {
+          "from": "月末の締めを通す",
+          "to": "過去の伝票を読み比べる",
+          "kind": "excludes",
+          "over": "本番と同じ量のデータ",
+          "first": "月末の締めを通す"
+        },
+        {
+          "from": "月末の締めを通す",
+          "to": "売上の見通しを確かめる",
+          "kind": "excludes",
+          "over": "本番と同じ量のデータ",
+          "first": "月末の締めを通す"
+        },
+        {
+          "from": "過去の伝票を読み比べる",
+          "to": "売上の見通しを確かめる",
+          "kind": "excludes",
+          "over": "本番と同じ量のデータ",
+          "first": "過去の伝票を読み比べる"
+        },
+        {
+          "from": "まとめて出荷の指示を確かめる",
+          "to": "棚卸を通す",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "まとめて出荷の指示を確かめる"
+        },
+        {
+          "from": "まとめて出荷の指示を確かめる",
+          "to": "分けた出荷の在庫",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "まとめて出荷の指示を確かめる"
+        },
+        {
+          "from": "まとめて出荷の指示を確かめる",
+          "to": "倉庫ごとの貼り替え",
+          "kind": "excludes",
+          "over": "倉庫の端末"
+        },
+        {
+          "from": "棚卸を通す",
+          "to": "分けた出荷の在庫",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "棚卸を通す"
+        },
+        {
+          "from": "棚卸を通す",
+          "to": "倉庫ごとの貼り替え",
+          "kind": "excludes",
+          "over": "倉庫の端末"
+        },
+        {
+          "from": "分けた出荷の在庫",
+          "to": "倉庫ごとの貼り替え",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "分けた出荷の在庫"
+        },
+        {
+          "from": "受注の変更と取消を確かめる",
+          "to": "受注の分納を確かめる",
+          "kind": "excludes",
+          "over": "受注のテスト用の画面",
+          "first": "受注の変更と取消を確かめる"
+        },
+        {
+          "from": "請求書が合う",
+          "to": "請求書の端数を直す",
+          "kind": "reworks",
+          "addedDaysAgo": 8
+        },
+        {
+          "from": "離れた島の運賃が合う",
+          "to": "離れた島の運賃の表を直す",
+          "kind": "reworks",
+          "addedDaysAgo": 7
+        },
+        {
+          "from": "請求書の計算を直す",
+          "to": "請求書の計算の単体テスト",
+          "kind": "precedes"
+        },
+        {
+          "from": "端数の持ち方をそろえる",
+          "to": "請求書の計算を直す",
+          "kind": "precedes"
+        },
+        {
+          "from": "記録を受け取る",
+          "to": [
+            "届いた日が合う",
+            "不在の記録が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "届いた日が合う",
+          "to": "配達の一覧が合う",
+          "kind": "precedes"
+        },
+        {
+          "from": "運賃の請求を確かめる",
+          "to": "配達の記録を受け取る",
+          "kind": "excludes",
+          "over": "運送の会社の受け口",
+          "first": "運賃の請求を確かめる"
+        }
+      ]
+    },
+    {
+      "name": "譲ると決めた後",
+      "screens": [
+        "screen-4.drawio.svg"
+      ],
+      "tasks": [
+        {
+          "title": "要件定義",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 64,
+            "done": 64,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "基本設計",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 98,
+            "done": 98,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "受注と帳票の製造",
+          "plannedDaysAgo": 238,
+          "unnamed": {
+            "done": 200
+          },
+          "children": [
+            {
+              "title": "請求書の端数を直す",
+              "addedDaysAgo": 8,
+              "children": [
+                {
+                  "title": "端数の持ち方をそろえる",
+                  "status": "done",
+                  "startedDaysAgo": 7,
+                  "doneDaysAgo": 4
+                },
+                {
+                  "title": "請求書の計算を直す",
+                  "status": "doing",
+                  "startedDaysAgo": 3
+                },
+                {
+                  "title": "請求書の計算の単体テスト",
+                  "status": "todo"
+                }
+              ]
+            },
+            {
+              "title": "離れた島の運賃の表を直す",
+              "status": "done",
+              "startedDaysAgo": 6,
+              "doneDaysAgo": 1,
+              "addedDaysAgo": 7
+            }
+          ]
+        },
+        {
+          "title": "在庫と共通の製造",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 57,
+            "done": 57,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "顧客からの追加要望",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 72,
+            "done": 72,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "データ移行",
+          "plannedDaysAgo": 238,
+          "counts": {
+            "total": 310,
+            "done": 310,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 0
+          }
+        },
+        {
+          "title": "テスト",
+          "plannedDaysAgo": 238,
+          "children": [
+            {
+              "title": "テストの準備",
+              "counts": {
+                "total": 45,
+                "done": 45,
+                "doing": 0,
+                "stuck": 0,
+                "ready": 0,
+                "waiting": 0
+              }
+            },
+            {
+              "title": "確認の実施",
+              "unnamed": {
+                "done": 210,
+                "doing": 8,
+                "ready": 26
+              },
+              "children": [
+                {
+                  "title": "月末の締めを通す",
+                  "children": [
+                    {
+                      "title": "締めの準備",
+                      "status": "done",
+                      "startedDaysAgo": 12,
+                      "doneDaysAgo": 11
+                    },
+                    {
+                      "title": "受注を締める",
+                      "status": "done",
+                      "startedDaysAgo": 11,
+                      "doneDaysAgo": 10
+                    },
+                    {
+                      "title": "出荷を締める",
+                      "status": "done",
+                      "startedDaysAgo": 11,
+                      "doneDaysAgo": 10
+                    },
+                    {
+                      "title": "請求書が合う",
+                      "status": "doing",
+                      "startedDaysAgo": 10
+                    },
+                    {
+                      "title": "消費税が合う",
+                      "status": "done",
+                      "startedDaysAgo": 10,
+                      "doneDaysAgo": 9
+                    },
+                    {
+                      "title": "売掛の残高が合う",
+                      "status": "done",
+                      "startedDaysAgo": 10,
+                      "doneDaysAgo": 8
+                    },
+                    {
+                      "title": "締めをやり直す",
+                      "status": "todo"
+                    }
+                  ]
+                },
+                {
+                  "title": "会計へ渡す数を確かめる",
+                  "children": [
+                    {
+                      "title": "渡す数を書き出す",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "売上の数が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "入金の数が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "取消の数が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "会計の担当と確かめる",
+                      "status": "todo"
+                    }
+                  ]
+                },
+                {
+                  "title": "過去の伝票を読み比べる",
+                  "children": [
+                    {
+                      "title": "伝票を比べる",
+                      "children": [
+                        {
+                          "title": "受注の伝票を比べる",
+                          "status": "todo"
+                        },
+                        {
+                          "title": "請求の伝票を比べる",
+                          "status": "todo"
+                        },
+                        {
+                          "title": "残高の記録を比べる",
+                          "status": "todo"
+                        },
+                        {
+                          "title": "分けた受注を比べる",
+                          "status": "todo"
+                        },
+                        {
+                          "title": "値引きを比べる",
+                          "status": "todo"
+                        },
+                        {
+                          "title": "違いを一覧にする",
+                          "status": "todo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "違いを調べる",
+                      "children": [
+                        {
+                          "title": "違いの理由を調べる",
+                          "status": "todo"
+                        },
+                        {
+                          "title": "直すかを決める",
+                          "status": "todo"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "まとめて出荷の指示を確かめる",
+                  "children": [
+                    {
+                      "title": "2つの受注をまとめる",
+                      "status": "done",
+                      "startedDaysAgo": 12,
+                      "doneDaysAgo": 11
+                    },
+                    {
+                      "title": "荷札が正しい",
+                      "status": "done",
+                      "startedDaysAgo": 12,
+                      "doneDaysAgo": 11
+                    },
+                    {
+                      "title": "運送の会社へ渡る",
+                      "status": "done",
+                      "startedDaysAgo": 11,
+                      "doneDaysAgo": 9
+                    }
+                  ]
+                },
+                {
+                  "title": "運賃の請求を確かめる",
+                  "children": [
+                    {
+                      "title": "まとめた分の運賃が合う",
+                      "status": "done",
+                      "startedDaysAgo": 9,
+                      "doneDaysAgo": 8
+                    },
+                    {
+                      "title": "離れた島の運賃が合う",
+                      "status": "doing",
+                      "startedDaysAgo": 9
+                    },
+                    {
+                      "title": "運賃を取り消す",
+                      "status": "done",
+                      "startedDaysAgo": 8,
+                      "doneDaysAgo": 7
+                    },
+                    {
+                      "title": "運賃の一覧が合う",
+                      "status": "done",
+                      "startedDaysAgo": 8,
+                      "doneDaysAgo": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "棚卸を通す",
+                  "children": [
+                    {
+                      "title": "数を入れるまで",
+                      "children": [
+                        {
+                          "title": "棚卸の準備をする",
+                          "status": "done",
+                          "startedDaysAgo": 9,
+                          "doneDaysAgo": 8
+                        },
+                        {
+                          "title": "数を入れる",
+                          "status": "doing",
+                          "startedDaysAgo": 8
+                        },
+                        {
+                          "title": "休みの倉庫を除く",
+                          "status": "done",
+                          "startedDaysAgo": 8,
+                          "doneDaysAgo": 7
+                        }
+                      ]
+                    },
+                    {
+                      "title": "差を出してから",
+                      "children": [
+                        {
+                          "title": "差を出す",
+                          "status": "todo"
+                        },
+                        {
+                          "title": "差を直す",
+                          "status": "todo"
+                        },
+                        {
+                          "title": "帳簿に入れる",
+                          "status": "todo"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "受注の変更と取消を確かめる",
+                  "children": [
+                    {
+                      "title": "変更が届く",
+                      "status": "done"
+                    },
+                    {
+                      "title": "取消が届く",
+                      "status": "done"
+                    },
+                    {
+                      "title": "変更の後で締める",
+                      "status": "done"
+                    },
+                    {
+                      "title": "取消の後で締める",
+                      "status": "done"
+                    },
+                    {
+                      "title": "取り消すと在庫が戻る",
+                      "status": "done",
+                      "startedDaysAgo": 14,
+                      "doneDaysAgo": 8
+                    }
+                  ]
+                },
+                {
+                  "title": "送料の計算を確かめる",
+                  "counts": {
+                    "total": 3,
+                    "done": 3,
+                    "doing": 0,
+                    "stuck": 0,
+                    "ready": 0,
+                    "waiting": 0
+                  }
+                },
+                {
+                  "title": "受注の控えを確かめる",
+                  "counts": {
+                    "total": 3,
+                    "done": 3,
+                    "doing": 0,
+                    "stuck": 0,
+                    "ready": 0,
+                    "waiting": 0
+                  }
+                },
+                {
+                  "title": "配達の記録を受け取る",
+                  "children": [
+                    {
+                      "title": "記録を受け取る",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "届いた日が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "不在の記録が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "配達の一覧が合う",
+                      "status": "todo"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "切替と教育",
+          "unnamed": {
+            "done": 4
+          },
+          "plannedDaysAgo": 238,
+          "children": [
+            {
+              "title": "本番の切替",
+              "counts": {
+                "total": 42,
+                "done": 0,
+                "doing": 0,
+                "stuck": 0,
+                "ready": 0,
+                "waiting": 42
+              }
+            }
+          ]
+        },
+        {
+          "title": "次の版",
+          "children": [
+            {
+              "title": "分けて届ける",
+              "children": [
+                {
+                  "title": "受注の分納",
+                  "counts": {
+                    "total": 12,
+                    "done": 12,
+                    "doing": 0,
+                    "stuck": 0,
+                    "ready": 0,
+                    "waiting": 0
+                  }
+                },
+                {
+                  "title": "分けた出荷の在庫",
+                  "children": [
+                    {
+                      "title": "分けた在庫の引き当て",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "残りの在庫の数",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "返品した時の在庫",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "倉庫をまたぐ出荷",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "棚卸との突き合わせ",
+                      "status": "todo"
+                    }
+                  ]
+                },
+                {
+                  "title": "受注の分納を確かめる",
+                  "children": [
+                    {
+                      "title": "2回に分けて届ける",
+                      "status": "done",
+                      "startedDaysAgo": 7,
+                      "doneDaysAgo": 4
+                    },
+                    {
+                      "title": "途中で取り消す",
+                      "status": "doing",
+                      "startedDaysAgo": 3
+                    },
+                    {
+                      "title": "分けた請求が合う",
+                      "status": "doing",
+                      "startedDaysAgo": 2
+                    },
+                    {
+                      "title": "送料が合う",
+                      "status": "todo"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "売上の見通しを出す",
+              "children": [
+                {
+                  "title": "売上の伝票",
+                  "counts": {
+                    "total": 8,
+                    "done": 8,
+                    "doing": 0,
+                    "stuck": 0,
+                    "ready": 0,
+                    "waiting": 0
+                  }
+                },
+                {
+                  "title": "売上の見通し",
+                  "children": [
+                    {
+                      "title": "見通しの出し方",
+                      "status": "done"
+                    },
+                    {
+                      "title": "書き出しの形",
+                      "status": "done"
+                    },
+                    {
+                      "title": "過去の売上を読む",
+                      "status": "done"
+                    },
+                    {
+                      "title": "月ごとの集計",
+                      "status": "done"
+                    },
+                    {
+                      "title": "季節の動き",
+                      "status": "done"
+                    },
+                    {
+                      "title": "見通しの計算",
+                      "status": "done",
+                      "startedDaysAgo": 14,
+                      "doneDaysAgo": 8
+                    },
+                    {
+                      "title": "見通しの画面",
+                      "status": "done",
+                      "startedDaysAgo": 8,
+                      "doneDaysAgo": 5
+                    },
+                    {
+                      "title": "担当ごとの見通し",
+                      "status": "done",
+                      "startedDaysAgo": 8,
+                      "doneDaysAgo": 4
+                    }
+                  ]
+                },
+                {
+                  "title": "売上の見通しを確かめる",
+                  "children": [
+                    {
+                      "title": "去年の実績と比べる",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "担当ごとの合計が合う",
+                      "status": "todo"
+                    },
+                    {
+                      "title": "書き出しの中身が合う",
+                      "status": "todo"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "棚の番号の貼り替え",
+              "children": [
+                {
+                  "title": "番号の付け方",
+                  "status": "done"
+                },
+                {
+                  "title": "新旧の番号の表",
+                  "status": "done"
+                },
+                {
+                  "title": "貼り替えの手順",
+                  "status": "done"
+                },
+                {
+                  "title": "札の印刷",
+                  "status": "done"
+                },
+                {
+                  "title": "倉庫ごとの貼り替え",
+                  "status": "todo"
+                },
+                {
+                  "title": "在庫の画面の表示",
+                  "status": "todo"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "その次の版",
+          "counts": {
+            "total": 42,
+            "done": 0,
+            "doing": 0,
+            "stuck": 0,
+            "ready": 0,
+            "waiting": 42
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "要件定義",
+          "to": "基本設計",
+          "kind": "precedes"
+        },
+        {
+          "from": "基本設計",
+          "to": [
+            "受注と帳票の製造",
+            "在庫と共通の製造"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": [
+            "受注と帳票の製造",
+            "在庫と共通の製造",
+            "データ移行"
+          ],
+          "to": "テスト › 確認の実施",
+          "kind": "precedes"
+        },
+        {
+          "from": "テスト",
+          "to": "切替と教育 › 本番の切替",
+          "kind": "precedes"
+        },
+        {
+          "from": "切替と教育 › 本番の切替",
+          "to": "次の版",
+          "kind": "precedes",
+          "except": [
+            "受注の分納",
+            "売上の伝票",
+            "売上の見通し",
+            "番号の付け方",
+            "新旧の番号の表",
+            "貼り替えの手順",
+            "札の印刷",
+            "分けた出荷の在庫",
+            "受注の分納を確かめる",
+            "売上の見通しを確かめる"
+          ]
+        },
+        {
+          "from": "次の版",
+          "to": "その次の版",
+          "kind": "precedes"
+        },
+        {
+          "from": "受注の分納",
+          "to": [
+            "分けた出荷の在庫",
+            "受注の分納を確かめる"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "売上の見通し",
+          "to": "売上の見通しを確かめる",
+          "kind": "precedes"
+        },
+        {
+          "from": "売上の伝票",
+          "to": "過去の売上を読む",
+          "kind": "precedes"
+        },
+        {
+          "from": "過去の売上を読む",
+          "to": [
+            "月ごとの集計",
+            "季節の動き"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": [
+            "見通しの出し方",
+            "月ごとの集計"
+          ],
+          "to": "見通しの計算",
+          "kind": "precedes"
+        },
+        {
+          "from": "見通しの計算",
+          "to": [
+            "見通しの画面",
+            "担当ごとの見通し"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "番号の付け方",
+          "to": [
+            "新旧の番号の表",
+            "貼り替えの手順"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "新旧の番号の表",
+          "to": [
+            "札の印刷",
+            "在庫の画面の表示"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "札の印刷",
+          "to": "倉庫ごとの貼り替え",
+          "kind": "precedes"
+        },
+        {
+          "from": "月末の締めを通す",
+          "to": "会計へ渡す数を確かめる",
+          "kind": "precedes"
+        },
+        {
+          "from": "まとめて出荷の指示を確かめる",
+          "to": "運賃の請求を確かめる",
+          "kind": "precedes"
+        },
+        {
+          "from": "締めの準備",
+          "to": [
+            "受注を締める",
+            "出荷を締める"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "受注を締める",
+          "to": [
+            "請求書が合う",
+            "消費税が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "出荷を締める",
+          "to": "売掛の残高が合う",
+          "kind": "precedes"
+        },
+        {
+          "from": "請求書が合う",
+          "to": "締めをやり直す",
+          "kind": "precedes"
+        },
+        {
+          "from": "渡す数を書き出す",
+          "to": [
+            "売上の数が合う",
+            "入金の数が合う",
+            "取消の数が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "売上の数が合う",
+          "to": "会計の担当と確かめる",
+          "kind": "precedes"
+        },
+        {
+          "from": [
+            "受注の伝票を比べる",
+            "請求の伝票を比べる",
+            "残高の記録を比べる",
+            "分けた受注を比べる",
+            "値引きを比べる"
+          ],
+          "to": "違いを一覧にする",
+          "kind": "precedes"
+        },
+        {
+          "from": "違いを一覧にする",
+          "to": [
+            "違いの理由を調べる",
+            "直すかを決める"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "2つの受注をまとめる",
+          "to": "運送の会社へ渡る",
+          "kind": "precedes"
+        },
+        {
+          "from": "まとめた分の運賃が合う",
+          "to": [
+            "運賃を取り消す",
+            "運賃の一覧が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "棚卸の準備をする",
+          "to": [
+            "数を入れる",
+            "休みの倉庫を除く"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "数を入れる",
+          "to": "差を出す",
+          "kind": "precedes"
+        },
+        {
+          "from": "差を出す",
+          "to": [
+            "差を直す",
+            "帳簿に入れる"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "分けた在庫の引き当て",
+          "to": [
+            "残りの在庫の数",
+            "倉庫をまたぐ出荷"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "残りの在庫の数",
+          "to": [
+            "返品した時の在庫",
+            "棚卸との突き合わせ"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "2回に分けて届ける",
+          "to": [
+            "途中で取り消す",
+            "分けた請求が合う",
+            "送料が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "受注の分納を確かめる",
+          "to": "受注の分納",
+          "kind": "verifies"
+        },
+        {
+          "from": "売上の見通しを確かめる",
+          "to": "売上の見通し",
+          "kind": "verifies"
+        },
+        {
+          "from": "まとめて出荷の指示を確かめる",
+          "to": "分けた出荷の在庫",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "まとめて出荷の指示を確かめる"
+        },
+        {
+          "from": "まとめて出荷の指示を確かめる",
+          "to": "倉庫ごとの貼り替え",
+          "kind": "excludes",
+          "over": "倉庫の端末"
+        },
+        {
+          "from": "受注の変更と取消を確かめる",
+          "to": "受注の分納を確かめる",
+          "kind": "excludes",
+          "over": "受注のテスト用の画面",
+          "first": "受注の変更と取消を確かめる"
+        },
+        {
+          "from": "請求書が合う",
+          "to": "請求書の端数を直す",
+          "kind": "reworks",
+          "addedDaysAgo": 8
+        },
+        {
+          "from": "離れた島の運賃が合う",
+          "to": "離れた島の運賃の表を直す",
+          "kind": "reworks",
+          "addedDaysAgo": 7
+        },
+        {
+          "from": "請求書の計算を直す",
+          "to": "請求書の計算の単体テスト",
+          "kind": "precedes"
+        },
+        {
+          "from": "端数の持ち方をそろえる",
+          "to": "請求書の計算を直す",
+          "kind": "precedes"
+        },
+        {
+          "from": "記録を受け取る",
+          "to": [
+            "届いた日が合う",
+            "不在の記録が合う"
+          ],
+          "kind": "precedes"
+        },
+        {
+          "from": "届いた日が合う",
+          "to": "配達の一覧が合う",
+          "kind": "precedes"
+        },
+        {
+          "from": "運賃の請求を確かめる",
+          "to": "配達の記録を受け取る",
+          "kind": "excludes",
+          "over": "運送の会社の受け口",
+          "first": "運賃の請求を確かめる"
+        },
+        {
+          "from": "伝票を比べる",
+          "to": "月末の締めを通す",
+          "kind": "excludes",
+          "over": "本番と同じ量のデータ",
+          "first": "伝票を比べる"
+        },
+        {
+          "from": "伝票を比べる",
+          "to": "売上の見通しを確かめる",
+          "kind": "excludes",
+          "over": "本番と同じ量のデータ",
+          "first": "伝票を比べる"
+        },
+        {
+          "from": "月末の締めを通す",
+          "to": "違いを調べる",
+          "kind": "excludes",
+          "over": "本番と同じ量のデータ",
+          "first": "月末の締めを通す"
+        },
+        {
+          "from": "月末の締めを通す",
+          "to": "売上の見通しを確かめる",
+          "kind": "excludes",
+          "over": "本番と同じ量のデータ",
+          "first": "月末の締めを通す"
+        },
+        {
+          "from": "違いを調べる",
+          "to": "売上の見通しを確かめる",
+          "kind": "excludes",
+          "over": "本番と同じ量のデータ",
+          "first": "違いを調べる"
+        },
+        {
+          "from": "まとめて出荷の指示を確かめる",
+          "to": "数を入れるまで",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "まとめて出荷の指示を確かめる"
+        },
+        {
+          "from": "まとめて出荷の指示を確かめる",
+          "to": "差を出してから",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "まとめて出荷の指示を確かめる"
+        },
+        {
+          "from": "数を入れるまで",
+          "to": "分けた出荷の在庫",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "数を入れるまで"
+        },
+        {
+          "from": "分けた出荷の在庫",
+          "to": "差を出してから",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "分けた出荷の在庫"
+        },
+        {
+          "from": "数を入れるまで",
+          "to": "倉庫ごとの貼り替え",
+          "kind": "excludes",
+          "over": "倉庫の端末"
+        },
+        {
+          "from": "差を出してから",
+          "to": "倉庫ごとの貼り替え",
+          "kind": "excludes",
+          "over": "倉庫の端末"
+        },
+        {
+          "from": "分けた出荷の在庫",
+          "to": "倉庫ごとの貼り替え",
+          "kind": "excludes",
+          "over": "倉庫の端末",
+          "first": "分けた出荷の在庫"
+        }
+      ]
+    }
+  ]
+}
