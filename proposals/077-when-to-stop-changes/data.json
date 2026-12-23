@@ -1,0 +1,1408 @@
+{
+ "examples": [
+  {
+   "name": "受け入れる変更を決める前",
+   "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+   "tasks": [
+    {
+     "title": "開発の全体",
+     "counts": {"total": 1086, "done": 659, "doing": 0, "ready": 276, "waiting": 151},
+     "children": [
+      {
+       "title": "要件定義",
+       "counts": {"total": 71, "done": 71, "doing": 0, "ready": 0, "waiting": 0}
+      },
+      {
+       "title": "設計",
+       "counts": {"total": 158, "done": 158, "doing": 0, "ready": 0, "waiting": 0}
+      },
+      {
+       "title": "共通の部品の製造",
+       "perWeek": 4,
+       "counts": {"total": 101, "done": 65, "doing": 0, "ready": 36, "waiting": 0},
+       "children": [
+        {
+         "title": "番号と区分",
+         "counts": {"total": 53, "done": 38, "doing": 0, "ready": 15, "waiting": 0},
+         "children": [
+          {
+           "title": "番号と区分の部品",
+           "counts": {"total": 38, "done": 38, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "車の型式を増やす",
+           "turn": 1,
+           "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}
+          },
+          {
+           "title": "代理店の階層を増やす",
+           "turn": 3,
+           "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}
+          },
+          {
+           "title": "修理工場の番号をそろえる",
+           "turn": 5,
+           "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}
+          },
+          {
+           "title": "事故の種類を増やす",
+           "turn": 7,
+           "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "項目と形",
+         "counts": {"total": 48, "done": 27, "doing": 0, "ready": 21, "waiting": 0},
+         "children": [
+          {
+           "title": "項目と形の部品",
+           "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "等級の数え方を変える",
+           "turn": 2,
+           "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}
+          },
+          {
+           "title": "契約者の項目を分ける",
+           "turn": 4,
+           "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}
+          },
+          {
+           "title": "運転者の範囲を足す",
+           "turn": 6,
+           "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}
+          },
+          {
+           "title": "口座の形をそろえる",
+           "turn": 8,
+           "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}
+          },
+          {
+           "title": "日付の持ち方を変える",
+           "turn": 9,
+           "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "見積もりの製造",
+       "perWeek": 9,
+       "counts": {"total": 121, "done": 94, "doing": 0, "ready": 27, "waiting": 0},
+       "children": [
+        {
+         "title": "車の情報",
+         "recheckCount": 5,
+         "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "車の情報の作り",
+           "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "保険料の計算",
+         "recheckCount": 7,
+         "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "保険料の計算の作り",
+           "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "見積もりの画面",
+         "counts": {"total": 44, "done": 17, "doing": 0, "ready": 27, "waiting": 0},
+         "children": [
+          {
+           "title": "車を選ぶ",
+           "turn": 1,
+           "counts": {"total": 15, "done": 9, "doing": 0, "ready": 6, "waiting": 0}
+          },
+          {
+           "title": "保険料を出す",
+           "turn": 2,
+           "counts": {"total": 17, "done": 8, "doing": 0, "ready": 9, "waiting": 0}
+          },
+          {
+           "title": "見積もりを比べる",
+           "turn": 3,
+           "counts": {"total": 12, "done": 0, "doing": 0, "ready": 12, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "見積もりの保存",
+         "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "契約の製造",
+       "perWeek": 10,
+       "counts": {"total": 111, "done": 65, "doing": 0, "ready": 46, "waiting": 0},
+       "children": [
+        {
+         "title": "契約の内容",
+         "recheckCount": 8,
+         "counts": {"total": 33, "done": 33, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "契約の内容の作り",
+           "counts": {"total": 33, "done": 33, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "更新の期日",
+         "recheckCount": 5,
+         "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "更新の期日の作り",
+           "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "申し込み",
+         "counts": {"total": 35, "done": 12, "doing": 0, "ready": 23, "waiting": 0},
+         "children": [
+          {
+           "title": "新しい契約",
+           "counts": {"total": 22, "done": 12, "doing": 0, "ready": 10, "waiting": 0},
+           "children": [
+            {
+             "title": "申し込みを受ける",
+             "turn": 1,
+             "counts": {"total": 22, "done": 12, "doing": 0, "ready": 10, "waiting": 0}
+            }
+           ]
+          },
+          {
+           "title": "契約の変更",
+           "counts": {"total": 13, "done": 0, "doing": 0, "ready": 13, "waiting": 0},
+           "children": [
+            {
+             "title": "車を入れ替える",
+             "turn": 2,
+             "counts": {"total": 13, "done": 0, "doing": 0, "ready": 13, "waiting": 0}
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "title": "証券",
+         "counts": {"total": 11, "done": 0, "doing": 0, "ready": 11, "waiting": 0},
+         "children": [
+          {
+           "title": "証券を出す",
+           "turn": 3,
+           "counts": {"total": 11, "done": 0, "doing": 0, "ready": 11, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "更新の案内",
+         "counts": {"total": 18, "done": 6, "doing": 0, "ready": 12, "waiting": 0},
+         "children": [
+          {
+           "title": "更新を知らせる",
+           "turn": 4,
+           "counts": {"total": 18, "done": 6, "doing": 0, "ready": 12, "waiting": 0}
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "事故の受付の製造",
+       "perWeek": 10,
+       "counts": {"total": 112, "done": 58, "doing": 0, "ready": 54, "waiting": 0},
+       "children": [
+        {
+         "title": "事故の記録",
+         "recheckCount": 9,
+         "counts": {"total": 29, "done": 29, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "事故の記録の作り",
+           "counts": {"total": 29, "done": 29, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "電話の受付",
+         "counts": {"total": 37, "done": 11, "doing": 0, "ready": 26, "waiting": 0},
+         "children": [
+          {
+           "title": "事故を聞き取る",
+           "turn": 1,
+           "counts": {"total": 23, "done": 11, "doing": 0, "ready": 12, "waiting": 0}
+          },
+          {
+           "title": "契約を確かめる",
+           "turn": 2,
+           "counts": {"total": 14, "done": 0, "doing": 0, "ready": 14, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "写真の受付",
+         "counts": {"total": 13, "done": 0, "doing": 0, "ready": 13, "waiting": 0},
+         "children": [
+          {
+           "title": "写真を付ける",
+           "turn": 3,
+           "counts": {"total": 13, "done": 0, "doing": 0, "ready": 13, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "現場の手配",
+         "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0},
+         "children": [
+          {
+           "title": "レッカーを呼ぶ",
+           "turn": 4,
+           "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "受付の担当決め",
+         "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "支払いの製造",
+       "perWeek": 9,
+       "counts": {"total": 126, "done": 71, "doing": 0, "ready": 55, "waiting": 0},
+       "children": [
+        {
+         "title": "支払いの判定",
+         "recheckCount": 10,
+         "counts": {"total": 35, "done": 35, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "支払いの判定の作り",
+           "counts": {"total": 35, "done": 35, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "修理の費用",
+         "recheckCount": 6,
+         "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "修理の費用の作り",
+           "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "支払いの計算",
+         "counts": {"total": 59, "done": 17, "doing": 0, "ready": 42, "waiting": 0},
+         "children": [
+          {
+           "title": "けがと車",
+           "counts": {"total": 40, "done": 10, "doing": 0, "ready": 30, "waiting": 0},
+           "children": [
+            {
+             "title": "払う額を決める",
+             "turn": 1,
+             "counts": {"total": 24, "done": 10, "doing": 0, "ready": 14, "waiting": 0}
+            },
+            {
+             "title": "過失の割合を入れる",
+             "turn": 3,
+             "counts": {"total": 16, "done": 0, "doing": 0, "ready": 16, "waiting": 0}
+            }
+           ]
+          },
+          {
+           "title": "修理",
+           "counts": {"total": 19, "done": 7, "doing": 0, "ready": 12, "waiting": 0},
+           "children": [
+            {
+             "title": "修理代を見る",
+             "turn": 2,
+             "counts": {"total": 19, "done": 7, "doing": 0, "ready": 12, "waiting": 0}
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "title": "振り込み",
+         "counts": {"total": 13, "done": 0, "doing": 0, "ready": 13, "waiting": 0},
+         "children": [
+          {
+           "title": "振り込む",
+           "turn": 4,
+           "counts": {"total": 13, "done": 0, "doing": 0, "ready": 13, "waiting": 0}
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "代理店の製造",
+       "perWeek": 9,
+       "counts": {"total": 135, "done": 77, "doing": 0, "ready": 58, "waiting": 0},
+       "children": [
+        {
+         "title": "代理店の権限",
+         "recheckCount": 7,
+         "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "代理店の権限の作り",
+           "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "代理店の画面",
+         "counts": {"total": 38, "done": 9, "doing": 0, "ready": 29, "waiting": 0},
+         "children": [
+          {
+           "title": "担当の契約を見る",
+           "turn": 1,
+           "counts": {"total": 23, "done": 9, "doing": 0, "ready": 14, "waiting": 0}
+          },
+          {
+           "title": "見積もりを作る",
+           "turn": 2,
+           "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "手数料",
+         "counts": {"total": 34, "done": 5, "doing": 0, "ready": 29, "waiting": 0},
+         "children": [
+          {
+           "title": "手数料を計算する",
+           "turn": 3,
+           "counts": {"total": 18, "done": 5, "doing": 0, "ready": 13, "waiting": 0}
+          },
+          {
+           "title": "手数料を知らせる",
+           "turn": 4,
+           "counts": {"total": 16, "done": 0, "doing": 0, "ready": 16, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "代理店の登録",
+         "counts": {"total": 37, "done": 37, "doing": 0, "ready": 0, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "結合テスト",
+       "perWeek": 12,
+       "counts": {"total": 151, "done": 0, "doing": 0, "ready": 0, "waiting": 151},
+       "children": [
+        {
+         "title": "見積もりのテスト",
+         "turn": 1,
+         "counts": {"total": 36, "done": 0, "doing": 0, "ready": 0, "waiting": 36}
+        },
+        {
+         "title": "契約のテスト",
+         "turn": 2,
+         "counts": {"total": 30, "done": 0, "doing": 0, "ready": 0, "waiting": 30}
+        },
+        {
+         "title": "事故の受付のテスト",
+         "turn": 3,
+         "counts": {"total": 33, "done": 0, "doing": 0, "ready": 0, "waiting": 33}
+        },
+        {
+         "title": "支払いのテスト",
+         "turn": 4,
+         "counts": {"total": 28, "done": 0, "doing": 0, "ready": 0, "waiting": 28}
+        },
+        {
+         "title": "代理店のテスト",
+         "turn": 5,
+         "counts": {"total": 24, "done": 0, "doing": 0, "ready": 0, "waiting": 24}
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "kind": "needs",
+     "from": "車の情報",
+     "to": ["車を選ぶ", "車を入れ替える"]
+    },
+    {
+     "kind": "needs",
+     "from": "保険料の計算",
+     "to": ["保険料を出す", "見積もりを比べる", "見積もりを作る"]
+    },
+    {
+     "kind": "needs",
+     "from": "契約の内容",
+     "to": ["申し込みを受ける", "車を入れ替える", "証券を出す", "契約を確かめる", "担当の契約を見る", "手数料を計算する"]
+    },
+    {
+     "kind": "needs",
+     "from": "更新の期日",
+     "to": ["更新を知らせる"]
+    },
+    {
+     "kind": "needs",
+     "from": "事故の記録",
+     "to": ["事故を聞き取る", "写真を付ける", "レッカーを呼ぶ", "過失の割合を入れる"]
+    },
+    {
+     "kind": "needs",
+     "from": "支払いの判定",
+     "to": ["払う額を決める", "過失の割合を入れる", "振り込む"]
+    },
+    {
+     "kind": "needs",
+     "from": "修理の費用",
+     "to": ["修理代を見る"]
+    },
+    {
+     "kind": "needs",
+     "from": "代理店の権限",
+     "to": ["担当の契約を見る", "見積もりを作る", "手数料を知らせる"]
+    },
+    {
+     "kind": "changes",
+     "from": "車の型式を増やす",
+     "to": ["車の情報"]
+    },
+    {
+     "kind": "changes",
+     "from": "等級の数え方を変える",
+     "to": ["保険料の計算", "更新の期日"]
+    },
+    {
+     "kind": "changes",
+     "from": "代理店の階層を増やす",
+     "to": ["代理店の権限"]
+    },
+    {
+     "kind": "changes",
+     "from": "契約者の項目を分ける",
+     "to": ["契約の内容"]
+    },
+    {
+     "kind": "changes",
+     "from": "修理工場の番号をそろえる",
+     "to": ["修理の費用"]
+    },
+    {
+     "kind": "changes",
+     "from": "運転者の範囲を足す",
+     "to": ["保険料の計算", "契約の内容"]
+    },
+    {
+     "kind": "changes",
+     "from": "事故の種類を増やす",
+     "to": ["事故の記録", "支払いの判定"]
+    },
+    {
+     "kind": "changes",
+     "from": "口座の形をそろえる",
+     "to": ["支払いの判定"]
+    },
+    {
+     "kind": "changes",
+     "from": "日付の持ち方を変える",
+     "to": ["更新の期日", "事故の記録"]
+    },
+    {
+     "kind": "precedes",
+     "from": "見積もりの製造",
+     "to": "見積もりのテスト"
+    },
+    {
+     "kind": "precedes",
+     "from": "契約の製造",
+     "to": "契約のテスト"
+    },
+    {
+     "kind": "precedes",
+     "from": "事故の受付の製造",
+     "to": "事故の受付のテスト"
+    },
+    {
+     "kind": "precedes",
+     "from": "支払いの製造",
+     "to": "支払いのテスト"
+    },
+    {
+     "kind": "precedes",
+     "from": "代理店の製造",
+     "to": "代理店のテスト"
+    }
+   ],
+   "plan": [
+    {
+     "task": "見積もりの製造",
+     "makingEnd": 8,
+     "testStart": 8
+    },
+    {
+     "task": "契約の製造",
+     "makingEnd": 10,
+     "testStart": 11
+    },
+    {
+     "task": "事故の受付の製造",
+     "makingEnd": 10,
+     "testStart": 14
+    },
+    {
+     "task": "支払いの製造",
+     "makingEnd": 11,
+     "testStart": 17
+    },
+    {
+     "task": "代理店の製造",
+     "makingEnd": 8,
+     "testStart": 20
+    }
+   ],
+   "limitCases": [
+    {
+     "change": "車の型式を増やす",
+     "redo": [25, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+     "lateWeeks": [0, 0, 0, 1, 2, 2, 3, 4, 5, 6]
+    },
+    {
+     "change": "等級の数え方を変える",
+     "redo": [36, 36, 48, 61, 62, 62, 62, 62, 62, 62],
+     "lateWeeks": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+     "change": "代理店の階層を増やす",
+     "redo": [20, 29, 38, 38, 43, 52, 54, 54, 54, 54],
+     "lateWeeks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+     "change": "契約者の項目を分ける",
+     "redo": [60, 76, 97, 97, 101, 101, 101, 101, 101, 101],
+     "lateWeeks": [0, 1, 2, 2, 2, 3, 4, 4, 5, 6]
+    },
+    {
+     "change": "修理工場の番号をそろえる",
+     "redo": [7, 14, 19, 19, 19, 19, 19, 19, 19, 19],
+     "lateWeeks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+     "change": "運転者の範囲を足す",
+     "redo": [90, 106, 140, 140, 145, 145, 145, 145, 145, 145],
+     "lateWeeks": [0, 1, 2, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+     "change": "事故の種類を増やす",
+     "redo": [46, 47, 61, 74, 93, 104, 104, 104, 104, 104],
+     "lateWeeks": [0, 0, 0, 0, 0, 0, 1, 2, 3, 4]
+    },
+    {
+     "change": "口座の形をそろえる",
+     "redo": [24, 24, 33, 36, 45, 53, 53, 53, 53, 53],
+     "lateWeeks": [0, 0, 0, 0, 0, 0, 0, 2, 2, 3]
+    },
+    {
+     "change": "日付の持ち方を変える",
+     "redo": [28, 30, 44, 66, 82, 85, 85, 85, 85, 85],
+     "lateWeeks": [0, 0, 0, 0, 0, 0, 1, 3, 3, 4]
+    }
+   ],
+   "wayCases": [
+    {
+     "name": "全部受け入れる",
+     "accepted": ["車の型式を増やす", "等級の数え方を変える", "代理店の階層を増やす", "契約者の項目を分ける", "修理工場の番号をそろえる", "運転者の範囲を足す", "事故の種類を増やす", "口座の形をそろえる", "日付の持ち方を変える"],
+     "lateWeeks": [0, 1, 0, 2, 0, 5, 2, 2, 3]
+    },
+    {
+     "name": "5週後で締め切る",
+     "accepted": ["車の型式を増やす", "等級の数え方を変える", "代理店の階層を増やす", "契約者の項目を分ける", "修理工場の番号をそろえる"],
+     "lateWeeks": [0, 1, 0, 1, 0]
+    },
+    {
+     "name": "1週後で締め切る",
+     "accepted": ["車の型式を増やす"],
+     "lateWeeks": [0]
+    },
+    {
+     "name": "いまの順のまま選んで送る",
+     "accepted": ["車の型式を増やす", "代理店の階層を増やす", "契約者の項目を分ける", "修理工場の番号をそろえる", "事故の種類を増やす", "口座の形をそろえる"],
+     "lateWeeks": [0, 0, 0, 0, 0, 0]
+    },
+    {
+     "name": "順も入れ替えて選んで送る",
+     "accepted": ["車の型式を増やす", "契約者の項目を分ける", "代理店の階層を増やす", "修理工場の番号をそろえる", "事故の種類を増やす", "日付の持ち方を変える", "口座の形をそろえる"],
+     "lateWeeks": [0, 0, 0, 0, 0, 0, 0],
+     "chosen": true
+    }
+   ],
+   "cutCases": [
+    {
+     "week": 1,
+     "sent": 8,
+     "lateChanges": 0,
+     "worst": 0
+    },
+    {
+     "week": 3,
+     "sent": 7,
+     "lateChanges": 1,
+     "worst": 1
+    },
+    {
+     "week": 4,
+     "sent": 6,
+     "lateChanges": 1,
+     "worst": 1
+    },
+    {
+     "week": 5,
+     "sent": 4,
+     "lateChanges": 2,
+     "worst": 1
+    },
+    {
+     "week": 7,
+     "sent": 3,
+     "lateChanges": 3,
+     "worst": 5
+    },
+    {
+     "week": 8,
+     "sent": 1,
+     "lateChanges": 5,
+     "worst": 5
+    },
+    {
+     "week": 9,
+     "sent": 0,
+     "lateChanges": 6,
+     "worst": 5
+    }
+   ],
+   "deadlines": [
+    {
+     "change": "車の型式を増やす",
+     "week": 4
+    },
+    {
+     "change": "契約者の項目を分ける",
+     "week": 2
+    },
+    {
+     "change": "代理店の階層を増やす",
+     "week": 12
+    },
+    {
+     "change": "修理工場の番号をそろえる",
+     "week": 12
+    },
+    {
+     "change": "事故の種類を増やす",
+     "week": 6
+    },
+    {
+     "change": "日付の持ち方を変える",
+     "week": 6
+    },
+    {
+     "change": "口座の形をそろえる",
+     "week": 7
+    }
+   ],
+   "sendCases": [
+    {
+     "sent": ["等級の数え方を変える", "運転者の範囲を足す"],
+     "safeOrders": 504
+    },
+    {
+     "sent": ["等級の数え方を変える", "契約者の項目を分ける"],
+     "safeOrders": 236
+    },
+    {
+     "sent": ["契約者の項目を分ける", "運転者の範囲を足す"],
+     "safeOrders": 236
+    },
+    {
+     "sent": ["等級の数え方を変える", "日付の持ち方を変える"],
+     "safeOrders": 42
+    },
+    {
+     "sent": ["運転者の範囲を足す", "日付の持ち方を変える"],
+     "safeOrders": 42
+    }
+   ]
+  },
+  {
+   "name": "順も入れ替えて選んで送ると決めて3週後",
+   "screens": ["screen-5.drawio.svg"],
+   "tasks": [
+    {
+     "title": "開発の全体",
+     "counts": {"total": 1163, "done": 736, "doing": 6, "ready": 110, "waiting": 311},
+     "children": [
+      {
+       "title": "要件定義",
+       "counts": {"total": 71, "done": 71, "doing": 0, "ready": 0, "waiting": 0}
+      },
+      {
+       "title": "設計",
+       "counts": {"total": 158, "done": 158, "doing": 0, "ready": 0, "waiting": 0}
+      },
+      {
+       "title": "共通の部品の製造",
+       "perWeek": 4,
+       "counts": {"total": 91, "done": 77, "doing": 1, "ready": 13, "waiting": 0},
+       "children": [
+        {
+         "title": "番号と区分",
+         "counts": {"total": 53, "done": 46, "doing": 1, "ready": 6, "waiting": 0},
+         "children": [
+          {
+           "title": "番号と区分の部品",
+           "counts": {"total": 38, "done": 38, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "車の型式を増やす",
+           "turn": 1,
+           "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "代理店の階層を増やす",
+           "turn": 3,
+           "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "修理工場の番号をそろえる",
+           "turn": 4,
+           "counts": {"total": 3, "done": 0, "doing": 1, "ready": 2, "waiting": 0}
+          },
+          {
+           "title": "事故の種類を増やす",
+           "turn": 5,
+           "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "項目と形",
+         "counts": {"total": 38, "done": 31, "doing": 0, "ready": 7, "waiting": 0},
+         "children": [
+          {
+           "title": "項目と形の部品",
+           "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "契約者の項目を分ける",
+           "turn": 2,
+           "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "日付の持ち方を変える",
+           "turn": 6,
+           "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}
+          },
+          {
+           "title": "口座の形をそろえる",
+           "turn": 7,
+           "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "見積もりの製造",
+       "perWeek": 9,
+       "counts": {"total": 126, "done": 121, "doing": 1, "ready": 4, "waiting": 0},
+       "children": [
+        {
+         "title": "車の情報",
+         "recheckCount": 5,
+         "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "車の情報の作り",
+           "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "「車の型式を増やす」の後の車の情報の確かめ",
+           "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "保険料の計算",
+         "recheckCount": 7,
+         "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {
+           "title": "保険料の計算の作り",
+           "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "見積もりの画面",
+         "counts": {"total": 44, "done": 39, "doing": 1, "ready": 4, "waiting": 0},
+         "children": [
+          {
+           "title": "車を選ぶ",
+           "turn": 1,
+           "counts": {"total": 15, "done": 15, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "保険料を出す",
+           "turn": 2,
+           "counts": {"total": 17, "done": 17, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "見積もりを比べる",
+           "turn": 3,
+           "counts": {"total": 12, "done": 7, "doing": 1, "ready": 4, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "見積もりの保存",
+         "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "契約の製造",
+       "perWeek": 10,
+       "counts": {"total": 132, "done": 61, "doing": 1, "ready": 19, "waiting": 51},
+       "children": [
+        {
+         "title": "契約の内容",
+         "recheckCount": 8,
+         "counts": {"total": 49, "done": 41, "doing": 1, "ready": 7, "waiting": 0},
+         "children": [
+          {
+           "title": "契約の内容の作り",
+           "counts": {"total": 33, "done": 33, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "契約の内容の直し",
+           "counts": {"total": 8, "done": 0, "doing": 1, "ready": 7, "waiting": 0}
+          },
+          {
+           "title": "「契約者の項目を分ける」の後の契約の内容の確かめ",
+           "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "更新の期日",
+         "recheckCount": 5,
+         "counts": {"total": 19, "done": 14, "doing": 0, "ready": 0, "waiting": 5},
+         "children": [
+          {
+           "title": "更新の期日の作り",
+           "counts": {"total": 14, "done": 14, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "「日付の持ち方を変える」の後の更新の期日の確かめ",
+           "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}
+          }
+         ]
+        },
+        {
+         "title": "申し込み",
+         "counts": {"total": 35, "done": 0, "doing": 0, "ready": 0, "waiting": 35},
+         "children": [
+          {
+           "title": "新しい契約",
+           "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22},
+           "children": [
+            {
+             "title": "申し込みを受ける",
+             "turn": 1,
+             "redo": 22,
+             "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}
+            }
+           ]
+          },
+          {
+           "title": "契約の変更",
+           "counts": {"total": 13, "done": 0, "doing": 0, "ready": 0, "waiting": 13},
+           "children": [
+            {
+             "title": "車を入れ替える",
+             "turn": 2,
+             "redo": 12,
+             "counts": {"total": 13, "done": 0, "doing": 0, "ready": 0, "waiting": 13}
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "title": "証券",
+         "counts": {"total": 11, "done": 0, "doing": 0, "ready": 0, "waiting": 11},
+         "children": [
+          {
+           "title": "証券を出す",
+           "turn": 3,
+           "counts": {"total": 11, "done": 0, "doing": 0, "ready": 0, "waiting": 11}
+          }
+         ]
+        },
+        {
+         "title": "更新の案内",
+         "counts": {"total": 18, "done": 6, "doing": 0, "ready": 12, "waiting": 0},
+         "children": [
+          {
+           "title": "更新を知らせる",
+           "turn": 4,
+           "counts": {"total": 18, "done": 6, "doing": 0, "ready": 12, "waiting": 0}
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "事故の受付の製造",
+       "perWeek": 10,
+       "counts": {"total": 130, "done": 74, "doing": 1, "ready": 23, "waiting": 32},
+       "children": [
+        {
+         "title": "事故の記録",
+         "recheckCount": 9,
+         "counts": {"total": 47, "done": 29, "doing": 0, "ready": 0, "waiting": 18},
+         "children": [
+          {
+           "title": "事故の記録の作り",
+           "counts": {"total": 29, "done": 29, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "「事故の種類を増やす」の後の事故の記録の確かめ",
+           "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}
+          },
+          {
+           "title": "「日付の持ち方を変える」の後の事故の記録の確かめ",
+           "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}
+          }
+         ]
+        },
+        {
+         "title": "電話の受付",
+         "counts": {"total": 37, "done": 23, "doing": 0, "ready": 0, "waiting": 14},
+         "children": [
+          {
+           "title": "事故を聞き取る",
+           "turn": 1,
+           "counts": {"total": 23, "done": 23, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "契約を確かめる",
+           "turn": 2,
+           "redo": 14,
+           "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14}
+          }
+         ]
+        },
+        {
+         "title": "写真の受付",
+         "counts": {"total": 13, "done": 4, "doing": 1, "ready": 8, "waiting": 0},
+         "children": [
+          {
+           "title": "写真を付ける",
+           "turn": 3,
+           "counts": {"total": 13, "done": 4, "doing": 1, "ready": 8, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "現場の手配",
+         "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0},
+         "children": [
+          {
+           "title": "レッカーを呼ぶ",
+           "turn": 4,
+           "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "受付の担当決め",
+         "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "支払いの製造",
+       "perWeek": 9,
+       "counts": {"total": 152, "done": 98, "doing": 1, "ready": 27, "waiting": 26},
+       "children": [
+        {
+         "title": "支払いの判定",
+         "recheckCount": 10,
+         "counts": {"total": 55, "done": 35, "doing": 0, "ready": 0, "waiting": 20},
+         "children": [
+          {
+           "title": "支払いの判定の作り",
+           "counts": {"total": 35, "done": 35, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "「事故の種類を増やす」の後の支払いの判定の確かめ",
+           "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10}
+          },
+          {
+           "title": "「口座の形をそろえる」の後の支払いの判定の確かめ",
+           "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10}
+          }
+         ]
+        },
+        {
+         "title": "修理の費用",
+         "recheckCount": 6,
+         "counts": {"total": 25, "done": 19, "doing": 0, "ready": 0, "waiting": 6},
+         "children": [
+          {
+           "title": "修理の費用の作り",
+           "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "「修理工場の番号をそろえる」の後の修理の費用の確かめ",
+           "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}
+          }
+         ]
+        },
+        {
+         "title": "支払いの計算",
+         "counts": {"total": 59, "done": 44, "doing": 1, "ready": 14, "waiting": 0},
+         "children": [
+          {
+           "title": "けがと車",
+           "counts": {"total": 40, "done": 25, "doing": 1, "ready": 14, "waiting": 0},
+           "children": [
+            {
+             "title": "払う額を決める",
+             "turn": 1,
+             "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}
+            },
+            {
+             "title": "過失の割合を入れる",
+             "turn": 3,
+             "counts": {"total": 16, "done": 1, "doing": 1, "ready": 14, "waiting": 0}
+            }
+           ]
+          },
+          {
+           "title": "修理",
+           "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0},
+           "children": [
+            {
+             "title": "修理代を見る",
+             "turn": 2,
+             "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "title": "振り込み",
+         "counts": {"total": 13, "done": 0, "doing": 0, "ready": 13, "waiting": 0},
+         "children": [
+          {
+           "title": "振り込む",
+           "turn": 4,
+           "counts": {"total": 13, "done": 0, "doing": 0, "ready": 13, "waiting": 0}
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "代理店の製造",
+       "perWeek": 9,
+       "counts": {"total": 142, "done": 76, "doing": 1, "ready": 24, "waiting": 41},
+       "children": [
+        {
+         "title": "代理店の権限",
+         "recheckCount": 7,
+         "counts": {"total": 33, "done": 26, "doing": 1, "ready": 6, "waiting": 0},
+         "children": [
+          {
+           "title": "代理店の権限の作り",
+           "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}
+          },
+          {
+           "title": "「代理店の階層を増やす」の後の代理店の権限の確かめ",
+           "counts": {"total": 7, "done": 0, "doing": 1, "ready": 6, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "代理店の画面",
+         "counts": {"total": 38, "done": 13, "doing": 0, "ready": 2, "waiting": 23},
+         "children": [
+          {
+           "title": "担当の契約を見る",
+           "turn": 1,
+           "redo": 23,
+           "counts": {"total": 23, "done": 0, "doing": 0, "ready": 0, "waiting": 23}
+          },
+          {
+           "title": "見積もりを作る",
+           "turn": 2,
+           "counts": {"total": 15, "done": 13, "doing": 0, "ready": 2, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "手数料",
+         "counts": {"total": 34, "done": 0, "doing": 0, "ready": 16, "waiting": 18},
+         "children": [
+          {
+           "title": "手数料を計算する",
+           "turn": 3,
+           "redo": 5,
+           "counts": {"total": 18, "done": 0, "doing": 0, "ready": 0, "waiting": 18}
+          },
+          {
+           "title": "手数料を知らせる",
+           "turn": 4,
+           "counts": {"total": 16, "done": 0, "doing": 0, "ready": 16, "waiting": 0}
+          }
+         ]
+        },
+        {
+         "title": "代理店の登録",
+         "counts": {"total": 37, "done": 37, "doing": 0, "ready": 0, "waiting": 0}
+        }
+       ]
+      },
+      {
+       "title": "結合テスト",
+       "perWeek": 12,
+       "counts": {"total": 151, "done": 0, "doing": 0, "ready": 0, "waiting": 151},
+       "children": [
+        {
+         "title": "見積もりのテスト",
+         "turn": 1,
+         "counts": {"total": 36, "done": 0, "doing": 0, "ready": 0, "waiting": 36}
+        },
+        {
+         "title": "契約のテスト",
+         "turn": 2,
+         "counts": {"total": 30, "done": 0, "doing": 0, "ready": 0, "waiting": 30}
+        },
+        {
+         "title": "事故の受付のテスト",
+         "turn": 3,
+         "counts": {"total": 33, "done": 0, "doing": 0, "ready": 0, "waiting": 33}
+        },
+        {
+         "title": "支払いのテスト",
+         "turn": 4,
+         "counts": {"total": 28, "done": 0, "doing": 0, "ready": 0, "waiting": 28}
+        },
+        {
+         "title": "代理店のテスト",
+         "turn": 5,
+         "counts": {"total": 24, "done": 0, "doing": 0, "ready": 0, "waiting": 24}
+        }
+       ]
+      },
+      {
+       "title": "次の版",
+       "counts": {"total": 10, "done": 0, "doing": 0, "ready": 0, "waiting": 10},
+       "children": [
+        {
+         "title": "等級の数え方を変える",
+         "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}
+        },
+        {
+         "title": "運転者の範囲を足す",
+         "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "kind": "needs",
+     "from": "車の情報",
+     "to": ["車を選ぶ", "車を入れ替える"]
+    },
+    {
+     "kind": "needs",
+     "from": "保険料の計算",
+     "to": ["保険料を出す", "見積もりを比べる", "見積もりを作る"]
+    },
+    {
+     "kind": "needs",
+     "from": "契約の内容",
+     "to": ["申し込みを受ける", "車を入れ替える", "証券を出す", "契約を確かめる", "担当の契約を見る", "手数料を計算する"]
+    },
+    {
+     "kind": "needs",
+     "from": "更新の期日",
+     "to": ["更新を知らせる"]
+    },
+    {
+     "kind": "needs",
+     "from": "事故の記録",
+     "to": ["事故を聞き取る", "写真を付ける", "レッカーを呼ぶ", "過失の割合を入れる"]
+    },
+    {
+     "kind": "needs",
+     "from": "支払いの判定",
+     "to": ["払う額を決める", "過失の割合を入れる", "振り込む"]
+    },
+    {
+     "kind": "needs",
+     "from": "修理の費用",
+     "to": ["修理代を見る"]
+    },
+    {
+     "kind": "needs",
+     "from": "代理店の権限",
+     "to": ["担当の契約を見る", "見積もりを作る", "手数料を知らせる"]
+    },
+    {
+     "kind": "changes",
+     "from": "車の型式を増やす",
+     "to": ["車の情報"]
+    },
+    {
+     "kind": "changes",
+     "from": "等級の数え方を変える",
+     "to": ["保険料の計算", "更新の期日"]
+    },
+    {
+     "kind": "changes",
+     "from": "代理店の階層を増やす",
+     "to": ["代理店の権限"]
+    },
+    {
+     "kind": "changes",
+     "from": "契約者の項目を分ける",
+     "to": ["契約の内容"]
+    },
+    {
+     "kind": "changes",
+     "from": "修理工場の番号をそろえる",
+     "to": ["修理の費用"]
+    },
+    {
+     "kind": "changes",
+     "from": "運転者の範囲を足す",
+     "to": ["保険料の計算", "契約の内容"]
+    },
+    {
+     "kind": "changes",
+     "from": "事故の種類を増やす",
+     "to": ["事故の記録", "支払いの判定"]
+    },
+    {
+     "kind": "changes",
+     "from": "口座の形をそろえる",
+     "to": ["支払いの判定"]
+    },
+    {
+     "kind": "changes",
+     "from": "日付の持ち方を変える",
+     "to": ["更新の期日", "事故の記録"]
+    },
+    {
+     "kind": "precedes",
+     "from": "見積もりの製造",
+     "to": "見積もりのテスト"
+    },
+    {
+     "kind": "precedes",
+     "from": "契約の製造",
+     "to": "契約のテスト"
+    },
+    {
+     "kind": "precedes",
+     "from": "事故の受付の製造",
+     "to": "事故の受付のテスト"
+    },
+    {
+     "kind": "precedes",
+     "from": "支払いの製造",
+     "to": "支払いのテスト"
+    },
+    {
+     "kind": "precedes",
+     "from": "代理店の製造",
+     "to": "代理店のテスト"
+    },
+    {
+     "kind": "precedes",
+     "from": "車の型式を増やす",
+     "to": ["「車の型式を増やす」の後の車の情報の確かめ"]
+    },
+    {
+     "kind": "precedes",
+     "from": "契約者の項目を分ける",
+     "to": ["「契約者の項目を分ける」の後の契約の内容の確かめ"]
+    },
+    {
+     "kind": "precedes",
+     "from": "代理店の階層を増やす",
+     "to": ["「代理店の階層を増やす」の後の代理店の権限の確かめ"]
+    },
+    {
+     "kind": "precedes",
+     "from": "修理工場の番号をそろえる",
+     "to": ["「修理工場の番号をそろえる」の後の修理の費用の確かめ"]
+    },
+    {
+     "kind": "precedes",
+     "from": "事故の種類を増やす",
+     "to": ["「事故の種類を増やす」の後の事故の記録の確かめ", "「事故の種類を増やす」の後の支払いの判定の確かめ"]
+    },
+    {
+     "kind": "precedes",
+     "from": "日付の持ち方を変える",
+     "to": ["「日付の持ち方を変える」の後の更新の期日の確かめ", "「日付の持ち方を変える」の後の事故の記録の確かめ"]
+    },
+    {
+     "kind": "precedes",
+     "from": "口座の形をそろえる",
+     "to": ["「口座の形をそろえる」の後の支払いの判定の確かめ"]
+    },
+    {
+     "kind": "fixes",
+     "from": "契約の内容の直し",
+     "to": "契約の内容"
+    },
+    {
+     "kind": "precedes",
+     "from": "結合テスト",
+     "to": "次の版"
+    }
+   ]
+  }
+ ]
+}
