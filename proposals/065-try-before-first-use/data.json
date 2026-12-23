@@ -1,0 +1,496 @@
+{
+ "examples": [
+  {
+   "name": "使い始めた後の確かめが全部終わった直後。試し方は下書き",
+   "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+   "tryTasks": [
+    {"branch": "期末の未入金の繰り越し", "count": 3, "steps": 1},
+    {"branch": "期末の会計への書き出し", "count": 2, "steps": 1},
+    {"branch": "1年分の取引のまとめ", "count": 2, "steps": 1},
+    {"branch": "年度の番号の切り替え", "count": 4, "steps": 2},
+    {"branch": "期末の催促のまとめ送り", "count": 2, "steps": 1},
+    {"branch": "まとめの見た目", "count": 1, "steps": 1},
+    {"branch": "前の年度から繰り越す残高", "count": 2, "steps": 1},
+    {"branch": "1年取引のない相手の整理", "count": 2, "steps": 1},
+    {"branch": "前の年の伝票との比べ", "count": 3, "steps": 1}
+   ],
+   "tryCases": [
+    {
+     "name": "試さない",
+     "order": [],
+     "added": 0,
+     "stoppedSteps": [
+      {"branch": "期末の未入金の繰り越し", "value": 138},
+      {"branch": "期末の会計への書き出し", "value": 12},
+      {"branch": "1年分の取引のまとめ", "value": 21},
+      {"branch": "年度の番号の切り替え", "value": 1080},
+      {"branch": "期末の催促のまとめ送り", "value": 0},
+      {"branch": "まとめの見た目", "value": 0},
+      {"branch": "前の年度から繰り越す残高", "value": 150},
+      {"branch": "1年取引のない相手の整理", "value": 21},
+      {"branch": "前の年の伝票との比べ", "value": 48}
+     ]
+    },
+    {
+     "name": "年度の番号だけ試す",
+     "order": ["年度の番号の切り替え"],
+     "added": 7,
+     "stoppedSteps": [
+      {"branch": "期末の未入金の繰り越し", "value": 138},
+      {"branch": "期末の会計への書き出し", "value": 12},
+      {"branch": "1年分の取引のまとめ", "value": 21},
+      {"branch": "年度の番号の切り替え", "value": 0},
+      {"branch": "期末の催促のまとめ送り", "value": 0},
+      {"branch": "まとめの見た目", "value": 0},
+      {"branch": "前の年度から繰り越す残高", "value": 150},
+      {"branch": "1年取引のない相手の整理", "value": 21},
+      {"branch": "前の年の伝票との比べ", "value": 48}
+     ]
+    },
+    {
+     "name": "困ると大きい4つを試す",
+     "order": ["前の年度から繰り越す残高", "期末の未入金の繰り越し", "年度の番号の切り替え", "前の年の伝票との比べ"],
+     "added": 15,
+     "stoppedSteps": [
+      {"branch": "期末の未入金の繰り越し", "value": 0},
+      {"branch": "期末の会計への書き出し", "value": 12},
+      {"branch": "1年分の取引のまとめ", "value": 21},
+      {"branch": "年度の番号の切り替え", "value": 0},
+      {"branch": "期末の催促のまとめ送り", "value": 0},
+      {"branch": "まとめの見た目", "value": 0},
+      {"branch": "前の年度から繰り越す残高", "value": 0},
+      {"branch": "1年取引のない相手の整理", "value": 21},
+      {"branch": "前の年の伝票との比べ", "value": 0}
+     ],
+     "chosen": true
+    },
+    {
+     "name": "間に合う6つを試す",
+     "order": ["前の年度から繰り越す残高", "期末の未入金の繰り越し", "年度の番号の切り替え", "1年取引のない相手の整理", "前の年の伝票との比べ", "1年分の取引のまとめ"],
+     "added": 19,
+     "stoppedSteps": [
+      {"branch": "期末の未入金の繰り越し", "value": 0},
+      {"branch": "期末の会計への書き出し", "value": 12},
+      {"branch": "1年分の取引のまとめ", "value": 0},
+      {"branch": "年度の番号の切り替え", "value": 0},
+      {"branch": "期末の催促のまとめ送り", "value": 0},
+      {"branch": "まとめの見た目", "value": 0},
+      {"branch": "前の年度から繰り越す残高", "value": 0},
+      {"branch": "1年取引のない相手の整理", "value": 0},
+      {"branch": "前の年の伝票との比べ", "value": 0}
+     ]
+    },
+    {
+     "name": "全部試す（よい順）",
+     "order": ["前の年度から繰り越す残高", "期末の未入金の繰り越し", "年度の番号の切り替え", "1年取引のない相手の整理", "前の年の伝票との比べ", "1年分の取引のまとめ", "期末の会計への書き出し", "期末の催促のまとめ送り", "まとめの見た目"],
+     "added": 24,
+     "stoppedSteps": [
+      {"branch": "期末の未入金の繰り越し", "value": 0},
+      {"branch": "期末の会計への書き出し", "value": 12},
+      {"branch": "1年分の取引のまとめ", "value": 0},
+      {"branch": "年度の番号の切り替え", "value": 0},
+      {"branch": "期末の催促のまとめ送り", "value": 0},
+      {"branch": "まとめの見た目", "value": 0},
+      {"branch": "前の年度から繰り越す残高", "value": 0},
+      {"branch": "1年取引のない相手の整理", "value": 0},
+      {"branch": "前の年の伝票との比べ", "value": 0}
+     ]
+    },
+    {
+     "name": "全部試す（使う順）",
+     "order": ["前の年度から繰り越す残高", "期末の未入金の繰り越し", "期末の会計への書き出し", "期末の催促のまとめ送り", "年度の番号の切り替え", "1年取引のない相手の整理", "前の年の伝票との比べ", "1年分の取引のまとめ", "まとめの見た目"],
+     "added": 24,
+     "stoppedSteps": [
+      {"branch": "期末の未入金の繰り越し", "value": 0},
+      {"branch": "期末の会計への書き出し", "value": 4},
+      {"branch": "1年分の取引のまとめ", "value": 14},
+      {"branch": "年度の番号の切り替え", "value": 360},
+      {"branch": "期末の催促のまとめ送り", "value": 0},
+      {"branch": "まとめの見た目", "value": 0},
+      {"branch": "前の年度から繰り越す残高", "value": 0},
+      {"branch": "1年取引のない相手の整理", "value": 14},
+      {"branch": "前の年の伝票との比べ", "value": 16}
+     ]
+    }
+   ],
+   "delayCases": [
+    {"startStep": 0, "order": ["前の年度から繰り越す残高", "期末の未入金の繰り越し", "年度の番号の切り替え", "前の年の伝票との比べ"], "stopped": 54},
+    {"startStep": 1, "order": ["前の年度から繰り越す残高", "期末の未入金の繰り越し", "年度の番号の切り替え", "前の年の伝票との比べ"], "stopped": 100},
+    {"startStep": 2, "order": ["前の年度から繰り越す残高", "年度の番号の切り替え", "期末の未入金の繰り越し", "前の年の伝票との比べ"], "stopped": 242},
+    {"startStep": 3, "order": ["年度の番号の切り替え", "前の年度から繰り越す残高", "前の年の伝票との比べ", "期末の未入金の繰り越し"], "stopped": 342},
+    {"startStep": 4, "order": ["年度の番号の切り替え", "前の年の伝票との比べ", "前の年度から繰り越す残高", "期末の未入金の繰り越し"], "stopped": 702}
+   ],
+   "tasks": [
+    {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "受注と帳票の製造",
+     "counts": {"total": 220, "done": 218, "doing": 1, "ready": 0, "waiting": 1},
+     "children": [
+      {
+       "title": "受注まわり",
+       "counts": {"total": 150, "done": 148, "doing": 1, "ready": 0, "waiting": 1},
+       "children": [{"title": "夜のまとめ取込", "counts": {"total": 3, "done": 1, "doing": 1, "ready": 0, "waiting": 1}}]
+      },
+      {
+       "title": "帳票",
+       "counts": {"total": 70, "done": 70, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {
+         "title": "得意先へ出す帳票",
+         "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "1年分の取引のまとめ", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "入金の一覧",
+         "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "期末の未入金の繰り越し", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "会計へ渡す数の書き出し",
+         "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "期末の会計への書き出し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}}]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "在庫と共通の製造",
+     "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {
+       "title": "共通部品",
+       "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "年度の番号の切り替え", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}}]
+      },
+      {"title": "在庫の受け払い", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "棚卸の画面", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "棚卸の差異の直し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "倉庫の追加", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "顧客からの追加要望",
+     "counts": {"total": 90, "done": 90, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "受注の画面の使いやすさ", "counts": {"total": 43, "done": 43, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "注文の催促と知らせ",
+       "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "期末の催促のまとめ送り", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}, "byHand": true}]
+      },
+      {
+       "title": "取引先ごとの帳票の見た目",
+       "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "まとめの見た目", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}, "byHand": true}]
+      },
+      {"title": "スマホでの受注の確認", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "データ移行",
+     "counts": {"total": 329, "done": 329, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {
+       "title": "取引先と商品",
+       "counts": {"total": 87, "done": 87, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "1年取引のない相手の整理", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}}]
+      },
+      {
+       "title": "過去の伝票",
+       "counts": {"total": 242, "done": 242, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {
+         "title": "伝票の写し方",
+         "counts": {"total": 213, "done": 213, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "前の年の伝票との比べ", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {"title": "文字化けの直し", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "残高の写し方",
+         "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "前の年度から繰り越す残高", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}}]
+        }
+       ]
+      }
+     ]
+    },
+    {"title": "テスト", "counts": {"total": 378, "done": 378, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "切替と教育",
+     "counts": {"total": 198, "done": 155, "doing": 0, "ready": 3, "waiting": 40},
+     "children": [
+      {"title": "切り替えと、その後の確かめ", "counts": {"total": 155, "done": 155, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "この先の節目",
+       "counts": {"total": 43, "done": 0, "doing": 0, "ready": 3, "waiting": 40},
+       "children": [
+        {
+         "title": "次の月の締め",
+         "counts": {"total": 9, "done": 0, "doing": 0, "ready": 3, "waiting": 6},
+         "children": [
+          {"title": "請求を締める", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "次の月の数を合わせる", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 2}
+         ]
+        },
+        {"title": "その次の月の締め", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}, "steps": 3},
+        {"title": "期末の締め", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14}, "steps": 3},
+        {"title": "年度の切り替え", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 2},
+        {"title": "1年分のまとめを送る", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "次の版",
+     "counts": {"total": 106, "done": 13, "doing": 8, "ready": 20, "waiting": 65},
+     "children": [
+      {"title": "受注の追加", "counts": {"total": 40, "done": 8, "doing": 4, "ready": 10, "waiting": 18}},
+      {"title": "帳票の追加", "counts": {"total": 18, "done": 2, "doing": 1, "ready": 3, "waiting": 12}},
+      {"title": "入金と会計の追加", "counts": {"total": 22, "done": 2, "doing": 2, "ready": 3, "waiting": 15}},
+      {"title": "倉庫の移動", "counts": {"total": 26, "done": 1, "doing": 1, "ready": 4, "waiting": 20}}
+     ]
+    }
+   ],
+   "links": [
+    {"from": "請求を締める", "to": "次の月の数を合わせる", "kind": "precedes"},
+    {"from": "次の月の締め", "to": "その次の月の締め", "kind": "precedes"},
+    {"from": "その次の月の締め", "to": "期末の締め", "kind": "precedes"},
+    {"from": "期末の締め", "to": "年度の切り替え", "kind": "precedes"},
+    {"from": "年度の切り替え", "to": "1年分のまとめを送る", "kind": "precedes"},
+    {"from": "共通部品", "to": "受注まわり", "kind": "needs"},
+    {"from": "共通部品", "to": "在庫の受け払い", "kind": "needs"},
+    {"from": "取引先と商品", "to": "受注まわり", "kind": "needs"},
+    {"from": "取引先と商品", "to": "入金の一覧", "kind": "needs"},
+    {"from": "伝票の写し方", "to": "受注まわり", "kind": "needs"},
+    {"from": "文字化けの直し", "to": "伝票の写し方", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "受注まわり", "kind": "needs"},
+    {"from": "受注まわり", "to": "在庫の受け払い", "kind": "needs"},
+    {"from": "受注まわり", "to": "得意先へ出す帳票", "kind": "needs"},
+    {"from": "受注まわり", "to": "入金の一覧", "kind": "needs"},
+    {"from": "残高の写し方", "to": "入金の一覧", "kind": "needs"},
+    {"from": "入金の一覧", "to": "会計へ渡す数の書き出し", "kind": "needs"},
+    {"from": "得意先へ出す帳票", "to": "取引先ごとの帳票の見た目", "kind": "needs"},
+    {"from": "受注まわり", "to": "受注の画面の使いやすさ", "kind": "needs"},
+    {"from": "受注まわり", "to": "注文の催促と知らせ", "kind": "needs"},
+    {"from": "受注まわり", "to": "スマホでの受注の確認", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "棚卸の画面", "kind": "needs"},
+    {"from": "棚卸の画面", "to": "棚卸の差異の直し", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "倉庫の追加", "kind": "needs"},
+    {"from": "前の年度から繰り越す残高", "to": "期末の未入金の繰り越し", "kind": "needs"},
+    {"from": "期末の未入金の繰り越し", "to": "入金の一覧", "kind": "needs"},
+    {"from": "期末の未入金の繰り越し", "to": "期末の会計への書き出し", "kind": "needs"},
+    {"from": "年度の番号の切り替え", "to": "受注まわり", "kind": "needs"},
+    {"from": "前の年の伝票との比べ", "to": "1年分の取引のまとめ", "kind": "needs"},
+    {"from": "1年分の取引のまとめ", "to": "まとめの見た目", "kind": "needs"},
+    {"from": "期末の締め", "to": "期末の未入金の繰り越し", "kind": "firstUses"},
+    {"from": "期末の締め", "to": "期末の会計への書き出し", "kind": "firstUses"},
+    {"from": "期末の締め", "to": "期末の催促のまとめ送り", "kind": "firstUses"},
+    {"from": "期末の締め", "to": "前の年度から繰り越す残高", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "年度の番号の切り替え", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "1年取引のない相手の整理", "kind": "firstUses"},
+    {"from": "1年分のまとめを送る", "to": "1年分の取引のまとめ", "kind": "firstUses"},
+    {"from": "1年分のまとめを送る", "to": "まとめの見た目", "kind": "firstUses"},
+    {"from": "1年分のまとめを送る", "to": "前の年の伝票との比べ", "kind": "firstUses"}
+   ]
+  },
+  {
+   "name": "4つを試すと決めて、1段の後",
+   "screens": ["screen-5.drawio.svg"],
+   "tasks": [
+    {"title": "要件定義", "counts": {"total": 64, "done": 64, "doing": 0, "ready": 0, "waiting": 0}},
+    {"title": "基本設計", "counts": {"total": 98, "done": 98, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "受注と帳票の製造",
+     "counts": {"total": 220, "done": 218, "doing": 1, "ready": 0, "waiting": 1},
+     "children": [
+      {
+       "title": "受注まわり",
+       "counts": {"total": 150, "done": 148, "doing": 1, "ready": 0, "waiting": 1},
+       "children": [{"title": "夜のまとめ取込", "counts": {"total": 3, "done": 1, "doing": 1, "ready": 0, "waiting": 1}}]
+      },
+      {
+       "title": "帳票",
+       "counts": {"total": 70, "done": 70, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {
+         "title": "得意先へ出す帳票",
+         "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "1年分の取引のまとめ", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "入金の一覧",
+         "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "期末の未入金の繰り越し", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "会計へ渡す数の書き出し",
+         "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "期末の会計への書き出し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}}]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "在庫と共通の製造",
+     "counts": {"total": 68, "done": 68, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {
+       "title": "共通部品",
+       "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "年度の番号の切り替え", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}}]
+      },
+      {"title": "在庫の受け払い", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "棚卸の画面", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "棚卸の差異の直し", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "倉庫の追加", "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "顧客からの追加要望",
+     "counts": {"total": 90, "done": 90, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {"title": "受注の画面の使いやすさ", "counts": {"total": 43, "done": 43, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "注文の催促と知らせ",
+       "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "期末の催促のまとめ送り", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}, "byHand": true}]
+      },
+      {
+       "title": "取引先ごとの帳票の見た目",
+       "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "まとめの見た目", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}, "byHand": true}]
+      },
+      {"title": "スマホでの受注の確認", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}}
+     ]
+    },
+    {
+     "title": "データ移行",
+     "counts": {"total": 329, "done": 329, "doing": 0, "ready": 0, "waiting": 0},
+     "children": [
+      {
+       "title": "取引先と商品",
+       "counts": {"total": 87, "done": 87, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [{"title": "1年取引のない相手の整理", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}}]
+      },
+      {
+       "title": "過去の伝票",
+       "counts": {"total": 242, "done": 242, "doing": 0, "ready": 0, "waiting": 0},
+       "children": [
+        {
+         "title": "伝票の写し方",
+         "counts": {"total": 213, "done": 213, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "前の年の伝票との比べ", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {"title": "文字化けの直し", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+         "title": "残高の写し方",
+         "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "前の年度から繰り越す残高", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}}]
+        }
+       ]
+      }
+     ]
+    },
+    {"title": "テスト", "counts": {"total": 378, "done": 378, "doing": 0, "ready": 0, "waiting": 0}},
+    {
+     "title": "切替と教育",
+     "counts": {"total": 213, "done": 161, "doing": 3, "ready": 2, "waiting": 47},
+     "children": [
+      {"title": "切り替えと、その後の確かめ", "counts": {"total": 155, "done": 155, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "この先の節目",
+       "counts": {"total": 43, "done": 3, "doing": 2, "ready": 1, "waiting": 37},
+       "children": [
+        {
+         "title": "次の月の締め",
+         "counts": {"total": 9, "done": 3, "doing": 2, "ready": 1, "waiting": 3},
+         "children": [
+          {"title": "請求を締める", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "次の月の数を合わせる", "counts": {"total": 6, "done": 0, "doing": 2, "ready": 1, "waiting": 3}, "steps": 2}
+         ]
+        },
+        {"title": "その次の月の締め", "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}, "steps": 3},
+        {"title": "期末の締め", "counts": {"total": 14, "done": 0, "doing": 0, "ready": 0, "waiting": 14}, "steps": 3},
+        {"title": "年度の切り替え", "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}, "steps": 2},
+        {"title": "1年分のまとめを送る", "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}}
+       ]
+      },
+      {
+       "title": "先に試す",
+       "counts": {"total": 15, "done": 3, "doing": 1, "ready": 1, "waiting": 10},
+       "children": [
+        {"title": "前の期のデータを入れる", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "残高を試す", "counts": {"total": 2, "done": 0, "doing": 1, "ready": 1, "waiting": 0}},
+        {"title": "繰り越しを試す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}},
+        {"title": "年度の番号を試す", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}, "steps": 2},
+        {"title": "伝票の比べを試す", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+       ]
+      }
+     ]
+    },
+    {
+     "title": "次の版",
+     "counts": {"total": 106, "done": 20, "doing": 8, "ready": 19, "waiting": 59},
+     "children": [
+      {"title": "受注の追加", "counts": {"total": 40, "done": 12, "doing": 4, "ready": 10, "waiting": 14}},
+      {"title": "帳票の追加", "counts": {"total": 18, "done": 3, "doing": 1, "ready": 3, "waiting": 11}},
+      {"title": "入金と会計の追加", "counts": {"total": 22, "done": 4, "doing": 2, "ready": 2, "waiting": 14}},
+      {"title": "倉庫の移動", "counts": {"total": 26, "done": 1, "doing": 1, "ready": 4, "waiting": 20}}
+     ]
+    }
+   ],
+   "links": [
+    {"from": "請求を締める", "to": "次の月の数を合わせる", "kind": "precedes"},
+    {"from": "次の月の締め", "to": "その次の月の締め", "kind": "precedes"},
+    {"from": "その次の月の締め", "to": "期末の締め", "kind": "precedes"},
+    {"from": "期末の締め", "to": "年度の切り替え", "kind": "precedes"},
+    {"from": "年度の切り替え", "to": "1年分のまとめを送る", "kind": "precedes"},
+    {"from": "共通部品", "to": "受注まわり", "kind": "needs"},
+    {"from": "共通部品", "to": "在庫の受け払い", "kind": "needs"},
+    {"from": "取引先と商品", "to": "受注まわり", "kind": "needs"},
+    {"from": "取引先と商品", "to": "入金の一覧", "kind": "needs"},
+    {"from": "伝票の写し方", "to": "受注まわり", "kind": "needs"},
+    {"from": "文字化けの直し", "to": "伝票の写し方", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "受注まわり", "kind": "needs"},
+    {"from": "受注まわり", "to": "在庫の受け払い", "kind": "needs"},
+    {"from": "受注まわり", "to": "得意先へ出す帳票", "kind": "needs"},
+    {"from": "受注まわり", "to": "入金の一覧", "kind": "needs"},
+    {"from": "残高の写し方", "to": "入金の一覧", "kind": "needs"},
+    {"from": "入金の一覧", "to": "会計へ渡す数の書き出し", "kind": "needs"},
+    {"from": "得意先へ出す帳票", "to": "取引先ごとの帳票の見た目", "kind": "needs"},
+    {"from": "受注まわり", "to": "受注の画面の使いやすさ", "kind": "needs"},
+    {"from": "受注まわり", "to": "注文の催促と知らせ", "kind": "needs"},
+    {"from": "受注まわり", "to": "スマホでの受注の確認", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "棚卸の画面", "kind": "needs"},
+    {"from": "棚卸の画面", "to": "棚卸の差異の直し", "kind": "needs"},
+    {"from": "在庫の受け払い", "to": "倉庫の追加", "kind": "needs"},
+    {"from": "前の年度から繰り越す残高", "to": "期末の未入金の繰り越し", "kind": "needs"},
+    {"from": "期末の未入金の繰り越し", "to": "入金の一覧", "kind": "needs"},
+    {"from": "期末の未入金の繰り越し", "to": "期末の会計への書き出し", "kind": "needs"},
+    {"from": "年度の番号の切り替え", "to": "受注まわり", "kind": "needs"},
+    {"from": "前の年の伝票との比べ", "to": "1年分の取引のまとめ", "kind": "needs"},
+    {"from": "1年分の取引のまとめ", "to": "まとめの見た目", "kind": "needs"},
+    {"from": "期末の締め", "to": "期末の未入金の繰り越し", "kind": "firstUses"},
+    {"from": "期末の締め", "to": "期末の会計への書き出し", "kind": "firstUses"},
+    {"from": "期末の締め", "to": "期末の催促のまとめ送り", "kind": "firstUses"},
+    {"from": "期末の締め", "to": "前の年度から繰り越す残高", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "年度の番号の切り替え", "kind": "firstUses"},
+    {"from": "年度の切り替え", "to": "1年取引のない相手の整理", "kind": "firstUses"},
+    {"from": "1年分のまとめを送る", "to": "1年分の取引のまとめ", "kind": "firstUses"},
+    {"from": "1年分のまとめを送る", "to": "まとめの見た目", "kind": "firstUses"},
+    {"from": "1年分のまとめを送る", "to": "前の年の伝票との比べ", "kind": "firstUses"},
+    {"from": "前の期のデータを入れる", "to": "残高を試す", "kind": "precedes"},
+    {"from": "残高を試す", "to": "繰り越しを試す", "kind": "precedes"},
+    {"from": "繰り越しを試す", "to": "年度の番号を試す", "kind": "precedes"},
+    {"from": "年度の番号を試す", "to": "伝票の比べを試す", "kind": "precedes"},
+    {"from": "残高を試す", "to": "前の年度から繰り越す残高", "kind": "verifies"},
+    {"from": "繰り越しを試す", "to": "期末の未入金の繰り越し", "kind": "verifies"},
+    {"from": "年度の番号を試す", "to": "年度の番号の切り替え", "kind": "verifies"},
+    {"from": "伝票の比べを試す", "to": "前の年の伝票との比べ", "kind": "verifies"}
+   ]
+  }
+ ]
+}
