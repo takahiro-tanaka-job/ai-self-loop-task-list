@@ -1,0 +1,414 @@
+{
+  "examples": [
+    {
+      "name": "割り振る前。製造の終わりかけ",
+      "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+      "shareCases": [
+        {"name": "引き受けない", "shares": [], "planWeek": 10, "terminalWeek": 9, "stockWeek": 6, "added": 0},
+        {"name": "1組だけ", "shares": [{"branch": "計画の画面", "stream": "購買と検収の製造", "count": 9}], "planWeek": 6, "terminalWeek": 9, "stockWeek": 6, "added": 2},
+        {
+          "name": "1組ずつ順に",
+          "shares": [{"branch": "計画の画面", "stream": "購買と検収の製造", "count": 9}, {"branch": "実績の入力", "stream": "在庫と入出庫の製造", "count": 3}],
+          "planWeek": 6,
+          "terminalWeek": 8,
+          "stockWeek": 6,
+          "added": 4
+        },
+        {
+          "name": "全部をまとめて",
+          "shares": [
+            {"branch": "計画の画面", "stream": "品質の記録の製造", "count": 8},
+            {"branch": "所要量の計算", "stream": "在庫と入出庫の製造", "count": 2},
+            {"branch": "実績の入力", "stream": "購買と検収の製造", "count": 7}
+          ],
+          "planWeek": 6,
+          "terminalWeek": 6,
+          "stockWeek": 6,
+          "added": 6,
+          "chosen": true
+        },
+        {
+          "name": "まとめて、もう1つ配る",
+          "shares": [
+            {"branch": "計画の画面", "stream": "品質の記録の製造", "count": 7},
+            {"branch": "計画の画面", "stream": "購買と検収の製造", "count": 1},
+            {"branch": "所要量の計算", "stream": "在庫と入出庫の製造", "count": 2},
+            {"branch": "実績の入力", "stream": "購買と検収の製造", "count": 7}
+          ],
+          "planWeek": 7,
+          "terminalWeek": 6,
+          "stockWeek": 6,
+          "added": 8
+        }
+      ],
+      "splitCases": [
+        {"name": "1つに頼む", "shares": [{"branch": "計画の画面", "stream": "品質の記録の製造", "count": 10}], "readyWeek": 7.0, "planWeek": 7},
+        {
+          "name": "2つに分ける",
+          "shares": [{"branch": "計画の画面", "stream": "品質の記録の製造", "count": 8}, {"branch": "所要量の計算", "stream": "在庫と入出庫の製造", "count": 2}],
+          "readyWeek": 6.0,
+          "planWeek": 6,
+          "chosen": true
+        },
+        {
+          "name": "3つに分ける",
+          "shares": [
+            {"branch": "計画の画面", "stream": "品質の記録の製造", "count": 7},
+            {"branch": "計画の画面", "stream": "購買と検収の製造", "count": 1},
+            {"branch": "所要量の計算", "stream": "在庫と入出庫の製造", "count": 2}
+          ],
+          "readyWeek": 6.5,
+          "planWeek": 7
+        },
+        {
+          "name": "4組に分ける",
+          "shares": [
+            {"branch": "計画の画面", "stream": "購買と検収の製造", "count": 1},
+            {"branch": "計画の画面", "stream": "品質の記録の製造", "count": 1},
+            {"branch": "所要量の計算", "stream": "品質の記録の製造", "count": 5},
+            {"branch": "所要量の計算", "stream": "在庫と入出庫の製造", "count": 3}
+          ],
+          "readyWeek": 7.0,
+          "planWeek": 7
+        }
+      ],
+      "tasks": [
+        {"title": "要件定義", "counts": {"total": 72, "done": 72, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+          "title": "基本設計",
+          "counts": {"total": 116, "done": 116, "doing": 0, "ready": 0, "waiting": 0},
+          "children": [
+            {"title": "計算の決まり", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "画面の決まり", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "端末の決まり", "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "接続の決まり", "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "移行の決まり", "counts": {"total": 20, "done": 20, "doing": 0, "ready": 0, "waiting": 0}}
+          ]
+        },
+        {
+          "title": "生産計画の製造",
+          "counts": {"total": 96, "done": 76, "doing": 1, "ready": 19, "waiting": 0},
+          "doneIn4Weeks": 8,
+          "children": [
+            {
+              "title": "所要量の計算",
+              "counts": {"total": 38, "done": 30, "doing": 1, "ready": 7, "waiting": 0},
+              "children": [
+                {"title": "部品の展開", "counts": {"total": 6, "done": 0, "doing": 1, "ready": 5, "waiting": 0}, "turn": 1},
+                {
+                  "title": "端数の扱い",
+                  "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0},
+                  "turn": 2,
+                  "children": [{"title": "まとめ買いの単位", "status": "todo", "turn": 1}, {"title": "端数の持ち越し", "status": "todo", "turn": 2}]
+                }
+              ]
+            },
+            {
+              "title": "計画の画面",
+              "counts": {"total": 58, "done": 46, "doing": 0, "ready": 12, "waiting": 0},
+              "children": [
+                {"title": "負荷の画面", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}, "turn": 3},
+                {
+                  "title": "日程の画面",
+                  "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0},
+                  "turn": 4,
+                  "children": [
+                    {"title": "月の一覧", "status": "todo", "turn": 1},
+                    {"title": "日の一覧", "status": "todo", "turn": 2},
+                    {"title": "引いて動かす", "status": "todo", "turn": 3},
+                    {"title": "予定を足す", "status": "todo", "turn": 4},
+                    {"title": "予定を分ける", "status": "todo", "turn": 5},
+                    {"title": "重なりの印", "status": "todo", "turn": 6},
+                    {"title": "休みの日", "status": "todo", "turn": 7},
+                    {"title": "元に戻す", "status": "todo", "turn": 8}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "現場の端末の製造",
+          "counts": {"total": 84, "done": 66, "doing": 1, "ready": 17, "waiting": 0},
+          "doneIn4Weeks": 8,
+          "children": [
+            {"title": "部品の読み取り", "counts": {"total": 38, "done": 30, "doing": 1, "ready": 7, "waiting": 0}, "turn": 1},
+            {
+              "title": "実績の入力",
+              "counts": {"total": 46, "done": 36, "doing": 0, "ready": 10, "waiting": 0},
+              "children": [
+                {
+                  "title": "作業の開始と終了",
+                  "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0},
+                  "turn": 2,
+                  "children": [
+                    {"title": "作業を始める", "status": "todo", "turn": 1},
+                    {"title": "作業を終える", "status": "todo", "turn": 2},
+                    {"title": "数の入力", "status": "todo", "turn": 3},
+                    {"title": "人の切り替え", "status": "todo", "turn": 4},
+                    {"title": "機械の選び方", "status": "todo", "turn": 5},
+                    {"title": "直しの入力", "status": "todo", "turn": 6},
+                    {"title": "終わりの確かめ", "status": "todo", "turn": 7}
+                  ]
+                },
+                {"title": "中断の入力", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}, "turn": 3}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "外部との接続",
+          "counts": {"total": 47, "done": 38, "doing": 1, "ready": 8, "waiting": 0},
+          "doneIn4Weeks": 6,
+          "children": [
+            {"title": "倉庫との接続", "counts": {"total": 26, "done": 20, "doing": 1, "ready": 5, "waiting": 0}, "turn": 1},
+            {"title": "取引先との接続", "counts": {"total": 21, "done": 18, "doing": 0, "ready": 3, "waiting": 0}, "turn": 2}
+          ]
+        },
+        {
+          "title": "購買と検収の製造",
+          "counts": {"total": 78, "done": 73, "doing": 1, "ready": 4, "waiting": 0},
+          "doneIn4Weeks": 10,
+          "children": [
+            {"title": "発注の画面", "counts": {"total": 44, "done": 41, "doing": 1, "ready": 2, "waiting": 0}, "turn": 1},
+            {"title": "検収の端末", "counts": {"total": 34, "done": 32, "doing": 0, "ready": 2, "waiting": 0}, "turn": 2}
+          ]
+        },
+        {
+          "title": "品質の記録の製造",
+          "counts": {"total": 61, "done": 58, "doing": 1, "ready": 2, "waiting": 0},
+          "doneIn4Weeks": 8,
+          "children": [
+            {"title": "検査の画面", "counts": {"total": 35, "done": 33, "doing": 1, "ready": 1, "waiting": 0}, "turn": 1},
+            {"title": "検査の集計", "counts": {"total": 26, "done": 25, "doing": 0, "ready": 1, "waiting": 0}, "turn": 2}
+          ]
+        },
+        {
+          "title": "在庫と入出庫の製造",
+          "counts": {"total": 69, "done": 63, "doing": 1, "ready": 2, "waiting": 3},
+          "doneIn4Weeks": 6,
+          "children": [
+            {"title": "在庫の引当", "counts": {"total": 27, "done": 26, "doing": 1, "ready": 0, "waiting": 0}, "turn": 1},
+            {"title": "棚卸の端末", "counts": {"total": 22, "done": 20, "doing": 0, "ready": 2, "waiting": 0}, "turn": 2},
+            {"title": "倉庫の結果の受け取り", "counts": {"total": 20, "done": 17, "doing": 0, "ready": 0, "waiting": 3}, "turn": 3}
+          ]
+        },
+        {
+          "title": "データ移行",
+          "counts": {"total": 118, "done": 114, "doing": 1, "ready": 3, "waiting": 0},
+          "doneIn4Weeks": 32,
+          "children": [{"title": "過去の伝票と品目", "counts": {"total": 118, "done": 114, "doing": 1, "ready": 3, "waiting": 0}, "turn": 1}]
+        },
+        {
+          "title": "テスト",
+          "counts": {"total": 236, "done": 10, "doing": 4, "ready": 20, "waiting": 202},
+          "children": [
+            {
+              "title": "生産計画の流れ",
+              "counts": {"total": 58, "done": 0, "doing": 0, "ready": 0, "waiting": 58},
+              "children": [
+                {"title": "計画を立てる", "counts": {"total": 34, "done": 0, "doing": 0, "ready": 0, "waiting": 34}},
+                {"title": "計画を変える", "counts": {"total": 24, "done": 0, "doing": 0, "ready": 0, "waiting": 24}}
+              ]
+            },
+            {"title": "現場の実績", "counts": {"total": 46, "done": 0, "doing": 0, "ready": 0, "waiting": 46}},
+            {"title": "外部とのやり取り", "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}},
+            {"title": "在庫の動き", "counts": {"total": 31, "done": 0, "doing": 0, "ready": 0, "waiting": 31}},
+            {"title": "購買と検収の流れ", "counts": {"total": 27, "done": 0, "doing": 0, "ready": 0, "waiting": 27}},
+            {"title": "品質の記録", "counts": {"total": 18, "done": 0, "doing": 0, "ready": 0, "waiting": 18}},
+            {"title": "移したデータの確かめ", "counts": {"total": 34, "done": 10, "doing": 4, "ready": 20, "waiting": 0}}
+          ]
+        },
+        {"title": "切替と教育", "counts": {"total": 38, "done": 5, "doing": 0, "ready": 0, "waiting": 33}}
+      ],
+      "links": [
+        {"from": "計算の決まり", "to": ["所要量の計算", "在庫の引当", "検査の集計"], "kind": "precedes"},
+        {"from": "画面の決まり", "to": ["計画の画面", "発注の画面", "検査の画面"], "kind": "precedes"},
+        {"from": "端末の決まり", "to": ["部品の読み取り", "実績の入力", "検収の端末", "棚卸の端末"], "kind": "precedes"},
+        {"from": "接続の決まり", "to": ["倉庫との接続", "取引先との接続"], "kind": "precedes"},
+        {"from": "移行の決まり", "to": "過去の伝票と品目", "kind": "precedes"},
+        {"from": "倉庫との接続", "to": "倉庫の結果の受け取り", "kind": "precedes"},
+        {"from": "生産計画の製造", "to": "生産計画の流れ", "kind": "precedes"},
+        {"from": "現場の端末の製造", "to": "現場の実績", "kind": "precedes"},
+        {"from": "外部との接続", "to": "外部とのやり取り", "kind": "precedes"},
+        {"from": "購買と検収の製造", "to": "購買と検収の流れ", "kind": "precedes"},
+        {"from": "品質の記録の製造", "to": "品質の記録", "kind": "precedes"},
+        {"from": "在庫と入出庫の製造", "to": "在庫の動き", "kind": "precedes"}
+      ]
+    },
+    {
+      "name": "まとめて割り振ってから3週後",
+      "screens": ["screen-5.drawio.svg"],
+      "tasks": [
+        {"title": "要件定義", "counts": {"total": 72, "done": 72, "doing": 0, "ready": 0, "waiting": 0}},
+        {
+          "title": "基本設計",
+          "counts": {"total": 116, "done": 116, "doing": 0, "ready": 0, "waiting": 0},
+          "children": [
+            {"title": "計算の決まり", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "画面の決まり", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "端末の決まり", "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "接続の決まり", "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "移行の決まり", "counts": {"total": 20, "done": 20, "doing": 0, "ready": 0, "waiting": 0}}
+          ]
+        },
+        {
+          "title": "生産計画の製造",
+          "counts": {"total": 98, "done": 84, "doing": 3, "ready": 11, "waiting": 0},
+          "children": [
+            {
+              "title": "所要量の計算",
+              "counts": {"total": 38, "done": 34, "doing": 2, "ready": 2, "waiting": 0},
+              "children": [
+                {"title": "部品の展開", "counts": {"total": 6, "done": 4, "doing": 1, "ready": 1, "waiting": 0}, "turn": 3},
+                {
+                  "title": "端数の扱い",
+                  "counts": {"total": 2, "done": 0, "doing": 1, "ready": 1, "waiting": 0},
+                  "turn": 4,
+                  "stream": "在庫と入出庫の製造",
+                  "children": [{"title": "まとめ買いの単位", "status": "doing", "turn": 1}, {"title": "端数の持ち越し", "status": "todo", "turn": 2}]
+                }
+              ]
+            },
+            {
+              "title": "計画の画面",
+              "counts": {"total": 58, "done": 48, "doing": 1, "ready": 9, "waiting": 0},
+              "children": [
+                {"title": "負荷の画面", "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}, "turn": 4},
+                {
+                  "title": "日程の画面",
+                  "counts": {"total": 8, "done": 2, "doing": 1, "ready": 5, "waiting": 0},
+                  "turn": 4,
+                  "stream": "品質の記録の製造",
+                  "children": [
+                    {"title": "月の一覧", "status": "done", "turn": 1},
+                    {"title": "日の一覧", "status": "done", "turn": 2},
+                    {"title": "引いて動かす", "status": "doing", "turn": 3},
+                    {"title": "予定を足す", "status": "todo", "turn": 4},
+                    {"title": "予定を分ける", "status": "todo", "turn": 5},
+                    {"title": "重なりの印", "status": "todo", "turn": 6},
+                    {"title": "休みの日", "status": "todo", "turn": 7},
+                    {"title": "元に戻す", "status": "todo", "turn": 8}
+                  ]
+                }
+              ]
+            },
+            {"title": "作り方を渡す", "children": [{"title": "日程の作り方", "status": "done", "turn": 1}, {"title": "端数の決め方", "status": "done", "turn": 2}]}
+          ]
+        },
+        {
+          "title": "現場の端末の製造",
+          "counts": {"total": 85, "done": 73, "doing": 2, "ready": 10, "waiting": 0},
+          "children": [
+            {"title": "部品の読み取り", "counts": {"total": 38, "done": 35, "doing": 1, "ready": 2, "waiting": 0}, "turn": 2},
+            {
+              "title": "実績の入力",
+              "counts": {"total": 46, "done": 37, "doing": 1, "ready": 8, "waiting": 0},
+              "children": [
+                {
+                  "title": "作業の開始と終了",
+                  "counts": {"total": 7, "done": 1, "doing": 1, "ready": 5, "waiting": 0},
+                  "turn": 4,
+                  "stream": "購買と検収の製造",
+                  "children": [
+                    {"title": "作業を始める", "status": "done", "turn": 1},
+                    {"title": "作業を終える", "status": "doing", "turn": 2},
+                    {"title": "数の入力", "status": "todo", "turn": 3},
+                    {"title": "人の切り替え", "status": "todo", "turn": 4},
+                    {"title": "機械の選び方", "status": "todo", "turn": 5},
+                    {"title": "直しの入力", "status": "todo", "turn": 6},
+                    {"title": "終わりの確かめ", "status": "todo", "turn": 7}
+                  ]
+                },
+                {"title": "中断の入力", "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}, "turn": 3}
+              ]
+            },
+            {"title": "端末の入力の作り方", "status": "done", "turn": 1}
+          ]
+        },
+        {
+          "title": "外部との接続",
+          "counts": {"total": 47, "done": 42, "doing": 1, "ready": 4, "waiting": 0},
+          "children": [
+            {"title": "倉庫との接続", "counts": {"total": 26, "done": 24, "doing": 1, "ready": 1, "waiting": 0}, "turn": 1},
+            {"title": "取引先との接続", "counts": {"total": 21, "done": 18, "doing": 0, "ready": 3, "waiting": 0}, "turn": 2}
+          ]
+        },
+        {
+          "title": "購買と検収の製造",
+          "counts": {"total": 79, "done": 79, "doing": 0, "ready": 0, "waiting": 0},
+          "children": [
+            {"title": "発注の画面", "counts": {"total": 44, "done": 44, "doing": 0, "ready": 0, "waiting": 0}, "turn": 1},
+            {"title": "検収の端末", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0}, "turn": 2},
+            {"title": "端末の入力を教わる", "status": "done", "turn": 3}
+          ]
+        },
+        {
+          "title": "品質の記録の製造",
+          "counts": {"total": 62, "done": 62, "doing": 0, "ready": 0, "waiting": 0},
+          "children": [
+            {"title": "検査の画面", "counts": {"total": 35, "done": 35, "doing": 0, "ready": 0, "waiting": 0}, "turn": 1},
+            {"title": "検査の集計", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}, "turn": 2},
+            {"title": "日程を教わる", "status": "done", "turn": 3}
+          ]
+        },
+        {
+          "title": "在庫と入出庫の製造",
+          "counts": {"total": 70, "done": 67, "doing": 0, "ready": 0, "waiting": 3},
+          "children": [
+            {"title": "在庫の引当", "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0}, "turn": 1},
+            {"title": "棚卸の端末", "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}, "turn": 2},
+            {"title": "端数を教わる", "status": "done", "turn": 3},
+            {"title": "倉庫の結果の受け取り", "counts": {"total": 20, "done": 17, "doing": 0, "ready": 0, "waiting": 3}, "turn": 5}
+          ]
+        },
+        {
+          "title": "データ移行",
+          "counts": {"total": 118, "done": 118, "doing": 0, "ready": 0, "waiting": 0},
+          "children": [{"title": "過去の伝票と品目", "counts": {"total": 118, "done": 118, "doing": 0, "ready": 0, "waiting": 0}, "turn": 1}]
+        },
+        {
+          "title": "テスト",
+          "counts": {"total": 236, "done": 33, "doing": 9, "ready": 37, "waiting": 157},
+          "children": [
+            {
+              "title": "生産計画の流れ",
+              "counts": {"total": 58, "done": 0, "doing": 0, "ready": 0, "waiting": 58},
+              "children": [
+                {"title": "計画を立てる", "counts": {"total": 34, "done": 0, "doing": 0, "ready": 0, "waiting": 34}},
+                {"title": "計画を変える", "counts": {"total": 24, "done": 0, "doing": 0, "ready": 0, "waiting": 24}}
+              ]
+            },
+            {"title": "現場の実績", "counts": {"total": 46, "done": 0, "doing": 0, "ready": 0, "waiting": 46}},
+            {"title": "外部とのやり取り", "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}},
+            {"title": "在庫の動き", "counts": {"total": 31, "done": 0, "doing": 0, "ready": 0, "waiting": 31}},
+            {"title": "購買と検収の流れ", "counts": {"total": 27, "done": 5, "doing": 3, "ready": 19, "waiting": 0}},
+            {"title": "品質の記録", "counts": {"total": 18, "done": 4, "doing": 2, "ready": 12, "waiting": 0}},
+            {"title": "移したデータの確かめ", "counts": {"total": 34, "done": 24, "doing": 4, "ready": 6, "waiting": 0}}
+          ]
+        },
+        {"title": "切替と教育", "counts": {"total": 38, "done": 5, "doing": 0, "ready": 0, "waiting": 33}}
+      ],
+      "links": [
+        {"from": "計算の決まり", "to": ["所要量の計算", "在庫の引当", "検査の集計"], "kind": "precedes"},
+        {"from": "画面の決まり", "to": ["計画の画面", "発注の画面", "検査の画面"], "kind": "precedes"},
+        {"from": "端末の決まり", "to": ["部品の読み取り", "実績の入力", "検収の端末", "棚卸の端末"], "kind": "precedes"},
+        {"from": "接続の決まり", "to": ["倉庫との接続", "取引先との接続"], "kind": "precedes"},
+        {"from": "移行の決まり", "to": "過去の伝票と品目", "kind": "precedes"},
+        {"from": "倉庫との接続", "to": "倉庫の結果の受け取り", "kind": "precedes"},
+        {"from": "生産計画の製造", "to": "生産計画の流れ", "kind": "precedes"},
+        {"from": "現場の端末の製造", "to": "現場の実績", "kind": "precedes"},
+        {"from": "外部との接続", "to": "外部とのやり取り", "kind": "precedes"},
+        {"from": "購買と検収の製造", "to": "購買と検収の流れ", "kind": "precedes"},
+        {"from": "品質の記録の製造", "to": "品質の記録", "kind": "precedes"},
+        {"from": "在庫と入出庫の製造", "to": "在庫の動き", "kind": "precedes"},
+        {"from": "日程の作り方", "to": "日程を教わる", "kind": "precedes"},
+        {"from": "日程を教わる", "to": "日程の画面", "kind": "precedes"},
+        {"from": "端数の決め方", "to": "端数を教わる", "kind": "precedes"},
+        {"from": "端数を教わる", "to": "端数の扱い", "kind": "precedes"},
+        {"from": "端末の入力の作り方", "to": "端末の入力を教わる", "kind": "precedes"},
+        {"from": "端末の入力を教わる", "to": "作業の開始と終了", "kind": "precedes"}
+      ]
+    }
+  ]
+}
