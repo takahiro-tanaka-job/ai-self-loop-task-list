@@ -1,0 +1,2903 @@
+{
+ "examples": [
+  {
+   "name": "共通の枝への変更を入れる前。入れ方は下書き",
+   "screens": [
+    "screen-1.drawio.svg",
+    "screen-2.drawio.svg",
+    "screen-3.drawio.svg",
+    "screen-4.drawio.svg"
+   ],
+   "noRecheck": {
+    "testStarts": [
+     {
+      "upper": "契約と受付の製造",
+      "week": 11
+     },
+     {
+      "upper": "窓口の画面の製造",
+      "week": 14
+     },
+     {
+      "upper": "請求と入金の製造",
+      "week": 16
+     },
+     {
+      "upper": "料金の計算の製造",
+      "week": 19
+     },
+     {
+      "upper": "検針と設備の製造",
+      "week": 21
+     }
+    ],
+    "switchWeek": 23
+   },
+   "releaseCases": [
+    {
+     "name": "1つずつ入れる",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える"
+       ],
+       "week": 2
+      },
+      {
+       "changes": [
+        "名義を2人まで持つ"
+       ],
+       "week": 3
+      },
+      {
+       "changes": [
+        "連絡先の種類を増やす"
+       ],
+       "week": 5
+      },
+      {
+       "changes": [
+        "口座をいくつも持つ"
+       ],
+       "week": 7
+      },
+      {
+       "changes": [
+        "名前のふりがなを足す"
+       ],
+       "week": 8
+      },
+      {
+       "changes": [
+        "法人をまとめて持つ"
+       ],
+       "week": 10
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 14
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 17
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 22
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 25
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 27
+      }
+     ],
+     "recheck": 109,
+     "switchWeek": 29
+    },
+    {
+     "name": "6つをまとめて入れる",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える",
+        "名義を2人まで持つ",
+        "連絡先の種類を増やす",
+        "口座をいくつも持つ",
+        "名前のふりがなを足す",
+        "法人をまとめて持つ"
+       ],
+       "week": 8
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 13
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 16
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 18
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 21
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 23
+      }
+     ],
+     "recheck": 59,
+     "switchWeek": 25
+    },
+    {
+     "name": "前半と後半に分ける",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える",
+        "名義を2人まで持つ",
+        "連絡先の種類を増やす"
+       ],
+       "week": 4
+      },
+      {
+       "changes": [
+        "口座をいくつも持つ",
+        "名前のふりがなを足す",
+        "法人をまとめて持つ"
+       ],
+       "week": 9
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 12
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 15
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 19
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 22
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 24
+      }
+     ],
+     "recheck": 73,
+     "switchWeek": 26
+    },
+    {
+     "name": "2つずつ入れる",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える",
+        "名義を2人まで持つ"
+       ],
+       "week": 3
+      },
+      {
+       "changes": [
+        "連絡先の種類を増やす",
+        "口座をいくつも持つ"
+       ],
+       "week": 6
+      },
+      {
+       "changes": [
+        "名前のふりがなを足す",
+        "法人をまとめて持つ"
+       ],
+       "week": 9
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 12
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 15
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 20
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 23
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 25
+      }
+     ],
+     "recheck": 90,
+     "switchWeek": 27
+    },
+    {
+     "name": "響く先でまとめる",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える",
+        "名義を2人まで持つ",
+        "名前のふりがなを足す",
+        "法人をまとめて持つ"
+       ],
+       "week": 6
+      },
+      {
+       "changes": [
+        "口座をいくつも持つ"
+       ],
+       "week": 8
+      },
+      {
+       "changes": [
+        "連絡先の種類を増やす"
+       ],
+       "week": 9
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 11
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 14
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 16
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 19
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 21
+      }
+     ],
+     "recheck": 63,
+     "switchWeek": 23,
+     "chosen": true
+    },
+    {
+     "name": "1つずつ、確かめは最後",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える"
+       ],
+       "week": 2
+      },
+      {
+       "changes": [
+        "名義を2人まで持つ"
+       ],
+       "week": 3
+      },
+      {
+       "changes": [
+        "連絡先の種類を増やす"
+       ],
+       "week": 5
+      },
+      {
+       "changes": [
+        "口座をいくつも持つ"
+       ],
+       "week": 7
+      },
+      {
+       "changes": [
+        "名前のふりがなを足す"
+       ],
+       "week": 8
+      },
+      {
+       "changes": [
+        "法人をまとめて持つ"
+       ],
+       "week": 10
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 12
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 15
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 17
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 20
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 22
+      }
+     ],
+     "recheck": 44,
+     "switchWeek": 24,
+     "recheckLast": true,
+     "unchecked": 118
+    }
+   ],
+   "pairCases": [
+    {
+     "changes": [
+      "住所の持ち方を変える",
+      "名義を2人まで持つ"
+     ],
+     "saved": 12,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "住所の持ち方を変える",
+      "連絡先の種類を増やす"
+     ],
+     "saved": 7,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "住所の持ち方を変える",
+      "口座をいくつも持つ"
+     ],
+     "saved": 2,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "住所の持ち方を変える",
+      "名前のふりがなを足す"
+     ],
+     "saved": 9,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "住所の持ち方を変える",
+      "法人をまとめて持つ"
+     ],
+     "saved": -2,
+     "lateWeeks": 1
+    },
+    {
+     "changes": [
+      "名義を2人まで持つ",
+      "連絡先の種類を増やす"
+     ],
+     "saved": 7,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "名義を2人まで持つ",
+      "口座をいくつも持つ"
+     ],
+     "saved": 13,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "名義を2人まで持つ",
+      "名前のふりがなを足す"
+     ],
+     "saved": 20,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "名義を2人まで持つ",
+      "法人をまとめて持つ"
+     ],
+     "saved": 4,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "連絡先の種類を増やす",
+      "口座をいくつも持つ"
+     ],
+     "saved": 1,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "連絡先の種類を増やす",
+      "名前のふりがなを足す"
+     ],
+     "saved": 2,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "連絡先の種類を増やす",
+      "法人をまとめて持つ"
+     ],
+     "saved": 2,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "口座をいくつも持つ",
+      "名前のふりがなを足す"
+     ],
+     "saved": 7,
+     "lateWeeks": 0
+    },
+    {
+     "changes": [
+      "口座をいくつも持つ",
+      "法人をまとめて持つ"
+     ],
+     "saved": -1,
+     "lateWeeks": 1
+    },
+    {
+     "changes": [
+      "名前のふりがなを足す",
+      "法人をまとめて持つ"
+     ],
+     "saved": 7,
+     "lateWeeks": 0
+    }
+   ],
+   "growCases": [
+    {
+     "name": "まとめない",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える"
+       ],
+       "week": 2
+      },
+      {
+       "changes": [
+        "名前のふりがなを足す"
+       ],
+       "week": 3
+      },
+      {
+       "changes": [
+        "名義を2人まで持つ"
+       ],
+       "week": 4
+      },
+      {
+       "changes": [
+        "口座をいくつも持つ"
+       ],
+       "week": 6
+      },
+      {
+       "changes": [
+        "連絡先の種類を増やす"
+       ],
+       "week": 8
+      },
+      {
+       "changes": [
+        "法人をまとめて持つ"
+       ],
+       "week": 10
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 12
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 15
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 20
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 23
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 25
+      }
+     ],
+     "recheck": 88,
+     "switchWeek": 27
+    },
+    {
+     "name": "名義・ふりがな",
+     "releases": [
+      {
+       "changes": [
+        "法人をまとめて持つ"
+       ],
+       "week": 3
+      },
+      {
+       "changes": [
+        "住所の持ち方を変える"
+       ],
+       "week": 4
+      },
+      {
+       "changes": [
+        "連絡先の種類を増やす"
+       ],
+       "week": 6
+      },
+      {
+       "changes": [
+        "名義を2人まで持つ",
+        "名前のふりがなを足す"
+       ],
+       "week": 8
+      },
+      {
+       "changes": [
+        "口座をいくつも持つ"
+       ],
+       "week": 10
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 11
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 14
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 19
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 22
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 24
+      }
+     ],
+     "recheck": 75,
+     "switchWeek": 26
+    },
+    {
+     "name": "＋ 住所",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える",
+        "名義を2人まで持つ",
+        "名前のふりがなを足す"
+       ],
+       "week": 4
+      },
+      {
+       "changes": [
+        "口座をいくつも持つ"
+       ],
+       "week": 6
+      },
+      {
+       "changes": [
+        "連絡先の種類を増やす"
+       ],
+       "week": 7
+      },
+      {
+       "changes": [
+        "法人をまとめて持つ"
+       ],
+       "week": 9
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 10
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 13
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 18
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 21
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 23
+      }
+     ],
+     "recheck": 61,
+     "switchWeek": 25
+    },
+    {
+     "name": "＋ 法人",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える",
+        "名義を2人まで持つ",
+        "名前のふりがなを足す",
+        "法人をまとめて持つ"
+       ],
+       "week": 6
+      },
+      {
+       "changes": [
+        "口座をいくつも持つ"
+       ],
+       "week": 8
+      },
+      {
+       "changes": [
+        "連絡先の種類を増やす"
+       ],
+       "week": 9
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 11
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 14
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 16
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 19
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 21
+      }
+     ],
+     "recheck": 63,
+     "switchWeek": 23
+    },
+    {
+     "name": "＋ 口座",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える",
+        "名義を2人まで持つ",
+        "名前のふりがなを足す",
+        "法人をまとめて持つ",
+        "口座をいくつも持つ"
+       ],
+       "week": 7
+      },
+      {
+       "changes": [
+        "連絡先の種類を増やす"
+       ],
+       "week": 9
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 12
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 15
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 17
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 20
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 22
+      }
+     ],
+     "recheck": 59,
+     "switchWeek": 24
+    },
+    {
+     "name": "＋ 連絡先（全部）",
+     "releases": [
+      {
+       "changes": [
+        "住所の持ち方を変える",
+        "名義を2人まで持つ",
+        "連絡先の種類を増やす",
+        "口座をいくつも持つ",
+        "名前のふりがなを足す",
+        "法人をまとめて持つ"
+       ],
+       "week": 8
+      }
+     ],
+     "testStarts": [
+      {
+       "upper": "契約と受付の製造",
+       "week": 13
+      },
+      {
+       "upper": "窓口の画面の製造",
+       "week": 16
+      },
+      {
+       "upper": "請求と入金の製造",
+       "week": 18
+      },
+      {
+       "upper": "料金の計算の製造",
+       "week": 21
+      },
+      {
+       "upper": "検針と設備の製造",
+       "week": 23
+      }
+     ],
+     "recheck": 59,
+     "switchWeek": 25
+    }
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {
+      "total": 74,
+      "done": 74,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "基本設計",
+     "counts": {
+      "total": 126,
+      "done": 126,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "共通の製造",
+     "counts": {
+      "total": 132,
+      "done": 96,
+      "doing": 4,
+      "ready": 29,
+      "waiting": 3
+     },
+     "children": [
+      {
+       "title": "お客さま台帳",
+       "counts": {
+        "total": 77,
+        "done": 54,
+        "doing": 2,
+        "ready": 21,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "住所",
+         "counts": {
+          "total": 14,
+          "done": 14,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "名義",
+         "counts": {
+          "total": 12,
+          "done": 12,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "口座",
+         "counts": {
+          "total": 11,
+          "done": 11,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "法人",
+         "counts": {
+          "total": 9,
+          "done": 9,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "連絡先",
+         "counts": {
+          "total": 8,
+          "done": 8,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "住所の持ち方を変える",
+         "counts": {
+          "total": 4,
+          "done": 0,
+          "doing": 2,
+          "ready": 2,
+          "waiting": 0
+         },
+         "turn": 1
+        },
+        {
+         "title": "名義を2人まで持つ",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 3,
+          "waiting": 0
+         },
+         "turn": 2
+        },
+        {
+         "title": "連絡先の種類を増やす",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 3,
+          "waiting": 0
+         },
+         "turn": 3
+        },
+        {
+         "title": "口座をいくつも持つ",
+         "counts": {
+          "total": 5,
+          "done": 0,
+          "doing": 0,
+          "ready": 5,
+          "waiting": 0
+         },
+         "turn": 4
+        },
+        {
+         "title": "名前のふりがなを足す",
+         "counts": {
+          "total": 2,
+          "done": 0,
+          "doing": 0,
+          "ready": 2,
+          "waiting": 0
+         },
+         "turn": 5
+        },
+        {
+         "title": "法人をまとめて持つ",
+         "counts": {
+          "total": 6,
+          "done": 0,
+          "doing": 0,
+          "ready": 6,
+          "waiting": 0
+         },
+         "turn": 6
+        }
+       ],
+       "perWeek": 3
+      },
+      {
+       "title": "料金の部品",
+       "counts": {
+        "total": 31,
+        "done": 22,
+        "doing": 1,
+        "ready": 6,
+        "waiting": 2
+       },
+       "children": [
+        {
+         "title": "税率",
+         "counts": {
+          "total": 10,
+          "done": 10,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "割引",
+         "counts": {
+          "total": 12,
+          "done": 12,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "税率の分け方を変える",
+         "counts": {
+          "total": 4,
+          "done": 0,
+          "doing": 1,
+          "ready": 3,
+          "waiting": 0
+         },
+         "turn": 1
+        },
+        {
+         "title": "税率の変更を入れる",
+         "counts": {
+          "total": 1,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 1
+         },
+         "turn": 2
+        },
+        {
+         "title": "割引の重ね方を変える",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 3,
+          "waiting": 0
+         },
+         "turn": 3
+        },
+        {
+         "title": "割引の変更を入れる",
+         "counts": {
+          "total": 1,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 1
+         },
+         "turn": 4
+        }
+       ],
+       "perWeek": 2
+      },
+      {
+       "title": "画面の部品",
+       "counts": {
+        "total": 24,
+        "done": 20,
+        "doing": 1,
+        "ready": 2,
+        "waiting": 1
+       },
+       "children": [
+        {
+         "title": "ボタンと文字",
+         "counts": {
+          "total": 20,
+          "done": 20,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "文字の大きさを変える",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 1,
+          "ready": 2,
+          "waiting": 0
+         },
+         "turn": 1
+        },
+        {
+         "title": "文字の変更を入れる",
+         "counts": {
+          "total": 1,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 1
+         },
+         "turn": 2
+        }
+       ],
+       "perWeek": 1
+      }
+     ]
+    },
+    {
+     "title": "契約と受付の製造",
+     "counts": {
+      "total": 116,
+      "done": 78,
+      "doing": 2,
+      "ready": 20,
+      "waiting": 16
+     },
+     "children": [
+      {
+       "title": "新しい申し込み",
+       "counts": {
+        "total": 48,
+        "done": 48,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 4
+      },
+      {
+       "title": "契約の変更",
+       "counts": {
+        "total": 34,
+        "done": 30,
+        "doing": 2,
+        "ready": 2,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 3
+      },
+      {
+       "title": "引っ越しの受付",
+       "counts": {
+        "total": 16,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 16
+       },
+       "turn": 3,
+       "recheckCount": 3
+      },
+      {
+       "title": "解約の受付",
+       "counts": {
+        "total": 18,
+        "done": 0,
+        "doing": 0,
+        "ready": 18,
+        "waiting": 0
+       },
+       "turn": 4,
+       "recheckCount": 2
+      }
+     ],
+     "perWeek": 5
+    },
+    {
+     "title": "料金の計算の製造",
+     "counts": {
+      "total": 104,
+      "done": 76,
+      "doing": 2,
+      "ready": 16,
+      "waiting": 10
+     },
+     "children": [
+      {
+       "title": "使った量の計算",
+       "counts": {
+        "total": 40,
+        "done": 40,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 3
+      },
+      {
+       "title": "月の料金",
+       "counts": {
+        "total": 42,
+        "done": 36,
+        "doing": 2,
+        "ready": 4,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 4
+      },
+      {
+       "title": "法人の割引",
+       "counts": {
+        "total": 10,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 10
+       },
+       "turn": 3,
+       "recheckCount": 3
+      },
+      {
+       "title": "精算",
+       "counts": {
+        "total": 12,
+        "done": 0,
+        "doing": 0,
+        "ready": 12,
+        "waiting": 0
+       },
+       "turn": 4,
+       "recheckCount": 2
+      }
+     ],
+     "perWeek": 3
+    },
+    {
+     "title": "請求と入金の製造",
+     "counts": {
+      "total": 118,
+      "done": 84,
+      "doing": 2,
+      "ready": 20,
+      "waiting": 12
+     },
+     "children": [
+      {
+       "title": "請求書",
+       "counts": {
+        "total": 46,
+        "done": 46,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 5
+      },
+      {
+       "title": "口座の引き落とし",
+       "counts": {
+        "total": 30,
+        "done": 30,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 4
+      },
+      {
+       "title": "振り分けの引き落とし",
+       "counts": {
+        "total": 12,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 12
+       },
+       "turn": 3,
+       "recheckCount": 3
+      },
+      {
+       "title": "未払いの知らせ",
+       "counts": {
+        "total": 30,
+        "done": 8,
+        "doing": 2,
+        "ready": 20,
+        "waiting": 0
+       },
+       "turn": 4,
+       "recheckCount": 3
+      }
+     ],
+     "perWeek": 3
+    },
+    {
+     "title": "窓口の画面の製造",
+     "counts": {
+      "total": 80,
+      "done": 54,
+      "doing": 2,
+      "ready": 24,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "お客さまの検索",
+       "counts": {
+        "total": 34,
+        "done": 34,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 3
+      },
+      {
+       "title": "問い合わせの記録",
+       "counts": {
+        "total": 24,
+        "done": 20,
+        "doing": 2,
+        "ready": 2,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 2
+      },
+      {
+       "title": "窓口での変更",
+       "counts": {
+        "total": 22,
+        "done": 0,
+        "doing": 0,
+        "ready": 22,
+        "waiting": 0
+       },
+       "turn": 3,
+       "recheckCount": 4
+      }
+     ],
+     "perWeek": 5
+    },
+    {
+     "title": "検針と設備の製造",
+     "counts": {
+      "total": 89,
+      "done": 56,
+      "doing": 2,
+      "ready": 16,
+      "waiting": 15
+     },
+     "children": [
+      {
+       "title": "検針の予定",
+       "counts": {
+        "total": 38,
+        "done": 38,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 3
+      },
+      {
+       "title": "メーターの交換",
+       "counts": {
+        "total": 36,
+        "done": 18,
+        "doing": 2,
+        "ready": 16,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 2
+      },
+      {
+       "title": "停電の知らせ",
+       "counts": {
+        "total": 15,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 15
+       },
+       "turn": 3,
+       "recheckCount": 2
+      }
+     ],
+     "perWeek": 3
+    },
+    {
+     "title": "データ移行",
+     "counts": {
+      "total": 96,
+      "done": 60,
+      "doing": 4,
+      "ready": 20,
+      "waiting": 12
+     }
+    },
+    {
+     "title": "結合テスト",
+     "counts": {
+      "total": 134,
+      "done": 0,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 134
+     },
+     "children": [
+      {
+       "title": "契約と受付のテスト",
+       "counts": {
+        "total": 30,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 30
+       },
+       "turn": 1
+      },
+      {
+       "title": "窓口の画面のテスト",
+       "counts": {
+        "total": 24,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 24
+       },
+       "turn": 2
+      },
+      {
+       "title": "請求と入金のテスト",
+       "counts": {
+        "total": 36,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 36
+       },
+       "turn": 3
+      },
+      {
+       "title": "料金の計算のテスト",
+       "counts": {
+        "total": 24,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 24
+       },
+       "turn": 4
+      },
+      {
+       "title": "検針と設備のテスト",
+       "counts": {
+        "total": 20,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 20
+       },
+       "turn": 5
+      }
+     ],
+     "perWeek": 12
+    },
+    {
+     "title": "切替と教育",
+     "counts": {
+      "total": 58,
+      "done": 0,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 58
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "住所の持ち方を変える",
+     "to": "住所",
+     "kind": "changes"
+    },
+    {
+     "from": "名義を2人まで持つ",
+     "to": "名義",
+     "kind": "changes"
+    },
+    {
+     "from": "口座をいくつも持つ",
+     "to": "口座",
+     "kind": "changes"
+    },
+    {
+     "from": "名前のふりがなを足す",
+     "to": "名義",
+     "kind": "changes"
+    },
+    {
+     "from": "法人をまとめて持つ",
+     "to": "法人",
+     "kind": "changes"
+    },
+    {
+     "from": "連絡先の種類を増やす",
+     "to": "連絡先",
+     "kind": "changes"
+    },
+    {
+     "from": "税率の分け方を変える",
+     "to": "税率",
+     "kind": "changes"
+    },
+    {
+     "from": "税率の分け方を変える",
+     "to": "税率の変更を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "割引の重ね方を変える",
+     "to": "割引",
+     "kind": "changes"
+    },
+    {
+     "from": "割引の重ね方を変える",
+     "to": "割引の変更を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "文字の大きさを変える",
+     "to": "ボタンと文字",
+     "kind": "changes"
+    },
+    {
+     "from": "文字の大きさを変える",
+     "to": "文字の変更を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "住所",
+     "to": "新しい申し込み",
+     "kind": "needs"
+    },
+    {
+     "from": "名義",
+     "to": "新しい申し込み",
+     "kind": "needs"
+    },
+    {
+     "from": "ボタンと文字",
+     "to": "新しい申し込み",
+     "kind": "needs"
+    },
+    {
+     "from": "名義",
+     "to": "契約の変更",
+     "kind": "needs"
+    },
+    {
+     "from": "法人",
+     "to": "契約の変更",
+     "kind": "needs"
+    },
+    {
+     "from": "住所",
+     "to": "引っ越しの受付",
+     "kind": "needs"
+    },
+    {
+     "from": "住所の持ち方を変える",
+     "to": "引っ越しの受付",
+     "kind": "precedes"
+    },
+    {
+     "from": "名義",
+     "to": "解約の受付",
+     "kind": "needs"
+    },
+    {
+     "from": "契約と受付の製造",
+     "to": "契約と受付のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "税率",
+     "to": "使った量の計算",
+     "kind": "needs"
+    },
+    {
+     "from": "法人",
+     "to": "月の料金",
+     "kind": "needs"
+    },
+    {
+     "from": "割引",
+     "to": "月の料金",
+     "kind": "needs"
+    },
+    {
+     "from": "法人",
+     "to": "法人の割引",
+     "kind": "needs"
+    },
+    {
+     "from": "法人をまとめて持つ",
+     "to": "法人の割引",
+     "kind": "precedes"
+    },
+    {
+     "from": "税率",
+     "to": "精算",
+     "kind": "needs"
+    },
+    {
+     "from": "料金の計算の製造",
+     "to": "料金の計算のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "住所",
+     "to": "請求書",
+     "kind": "needs"
+    },
+    {
+     "from": "名義",
+     "to": "請求書",
+     "kind": "needs"
+    },
+    {
+     "from": "法人",
+     "to": "請求書",
+     "kind": "needs"
+    },
+    {
+     "from": "口座",
+     "to": "口座の引き落とし",
+     "kind": "needs"
+    },
+    {
+     "from": "名義",
+     "to": "口座の引き落とし",
+     "kind": "needs"
+    },
+    {
+     "from": "口座",
+     "to": "振り分けの引き落とし",
+     "kind": "needs"
+    },
+    {
+     "from": "口座をいくつも持つ",
+     "to": "振り分けの引き落とし",
+     "kind": "precedes"
+    },
+    {
+     "from": "連絡先",
+     "to": "未払いの知らせ",
+     "kind": "needs"
+    },
+    {
+     "from": "住所",
+     "to": "未払いの知らせ",
+     "kind": "needs"
+    },
+    {
+     "from": "請求と入金の製造",
+     "to": "請求と入金のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "名義",
+     "to": "お客さまの検索",
+     "kind": "needs"
+    },
+    {
+     "from": "住所",
+     "to": "お客さまの検索",
+     "kind": "needs"
+    },
+    {
+     "from": "ボタンと文字",
+     "to": "お客さまの検索",
+     "kind": "needs"
+    },
+    {
+     "from": "連絡先",
+     "to": "問い合わせの記録",
+     "kind": "needs"
+    },
+    {
+     "from": "名義",
+     "to": "窓口での変更",
+     "kind": "needs"
+    },
+    {
+     "from": "住所",
+     "to": "窓口での変更",
+     "kind": "needs"
+    },
+    {
+     "from": "口座",
+     "to": "窓口での変更",
+     "kind": "needs"
+    },
+    {
+     "from": "ボタンと文字",
+     "to": "窓口での変更",
+     "kind": "needs"
+    },
+    {
+     "from": "窓口の画面の製造",
+     "to": "窓口の画面のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "住所",
+     "to": "検針の予定",
+     "kind": "needs"
+    },
+    {
+     "from": "住所",
+     "to": "メーターの交換",
+     "kind": "needs"
+    },
+    {
+     "from": "連絡先",
+     "to": "停電の知らせ",
+     "kind": "needs"
+    },
+    {
+     "from": "連絡先の種類を増やす",
+     "to": "停電の知らせ",
+     "kind": "precedes"
+    },
+    {
+     "from": "検針と設備の製造",
+     "to": "検針と設備のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "結合テスト",
+     "to": "切替と教育",
+     "kind": "precedes"
+    }
+   ]
+  },
+  {
+   "name": "4つ・1つ・1つの3回に決めて、6週後。1回目を入れた直後",
+   "screens": [
+    "screen-5.drawio.svg"
+   ],
+   "tasks": [
+    {
+     "title": "要件定義",
+     "counts": {
+      "total": 74,
+      "done": 74,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "基本設計",
+     "counts": {
+      "total": 126,
+      "done": 126,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 0
+     }
+    },
+    {
+     "title": "共通の製造",
+     "counts": {
+      "total": 135,
+      "done": 127,
+      "doing": 2,
+      "ready": 4,
+      "waiting": 2
+     },
+     "children": [
+      {
+       "title": "お客さま台帳",
+       "counts": {
+        "total": 80,
+        "done": 72,
+        "doing": 2,
+        "ready": 4,
+        "waiting": 2
+       },
+       "children": [
+        {
+         "title": "住所",
+         "counts": {
+          "total": 14,
+          "done": 14,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "名義",
+         "counts": {
+          "total": 12,
+          "done": 12,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "口座",
+         "counts": {
+          "total": 11,
+          "done": 11,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "法人",
+         "counts": {
+          "total": 9,
+          "done": 9,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "連絡先",
+         "counts": {
+          "total": 8,
+          "done": 8,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "住所の持ち方を変える",
+         "counts": {
+          "total": 4,
+          "done": 4,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 1
+        },
+        {
+         "title": "名義を2人まで持つ",
+         "counts": {
+          "total": 3,
+          "done": 3,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 2
+        },
+        {
+         "title": "名前のふりがなを足す",
+         "counts": {
+          "total": 2,
+          "done": 2,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 3
+        },
+        {
+         "title": "法人をまとめて持つ",
+         "counts": {
+          "total": 6,
+          "done": 6,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 4
+        },
+        {
+         "title": "口座をいくつも持つ",
+         "counts": {
+          "total": 5,
+          "done": 2,
+          "doing": 2,
+          "ready": 1,
+          "waiting": 0
+         },
+         "turn": 6
+        },
+        {
+         "title": "連絡先の種類を増やす",
+         "counts": {
+          "total": 3,
+          "done": 0,
+          "doing": 0,
+          "ready": 3,
+          "waiting": 0
+         },
+         "turn": 8
+        },
+        {
+         "title": "1回目を入れる",
+         "counts": {
+          "total": 1,
+          "done": 1,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 5
+        },
+        {
+         "title": "2回目を入れる",
+         "counts": {
+          "total": 1,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 1
+         },
+         "turn": 7
+        },
+        {
+         "title": "3回目を入れる",
+         "counts": {
+          "total": 1,
+          "done": 0,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 1
+         },
+         "turn": 9
+        }
+       ],
+       "perWeek": 3
+      },
+      {
+       "title": "料金の部品",
+       "counts": {
+        "total": 31,
+        "done": 31,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "税率",
+         "counts": {
+          "total": 10,
+          "done": 10,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "割引",
+         "counts": {
+          "total": 12,
+          "done": 12,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "税率の分け方を変える",
+         "counts": {
+          "total": 4,
+          "done": 4,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 1
+        },
+        {
+         "title": "税率の変更を入れる",
+         "counts": {
+          "total": 1,
+          "done": 1,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 2
+        },
+        {
+         "title": "割引の重ね方を変える",
+         "counts": {
+          "total": 3,
+          "done": 3,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 3
+        },
+        {
+         "title": "割引の変更を入れる",
+         "counts": {
+          "total": 1,
+          "done": 1,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 4
+        }
+       ],
+       "perWeek": 2
+      },
+      {
+       "title": "画面の部品",
+       "counts": {
+        "total": 24,
+        "done": 24,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "children": [
+        {
+         "title": "ボタンと文字",
+         "counts": {
+          "total": 20,
+          "done": 20,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         }
+        },
+        {
+         "title": "文字の大きさを変える",
+         "counts": {
+          "total": 3,
+          "done": 3,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 1
+        },
+        {
+         "title": "文字の変更を入れる",
+         "counts": {
+          "total": 1,
+          "done": 1,
+          "doing": 0,
+          "ready": 0,
+          "waiting": 0
+         },
+         "turn": 2
+        }
+       ],
+       "perWeek": 1
+      }
+     ]
+    },
+    {
+     "title": "契約と受付の製造",
+     "counts": {
+      "total": 129,
+      "done": 104,
+      "doing": 2,
+      "ready": 23,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "新しい申し込み",
+       "counts": {
+        "total": 48,
+        "done": 48,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 4
+      },
+      {
+       "title": "契約の変更",
+       "counts": {
+        "total": 34,
+        "done": 34,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 3
+      },
+      {
+       "title": "引っ越しの受付",
+       "counts": {
+        "total": 16,
+        "done": 0,
+        "doing": 0,
+        "ready": 16,
+        "waiting": 0
+       },
+       "turn": 3,
+       "recheckCount": 3
+      },
+      {
+       "title": "解約の受付",
+       "counts": {
+        "total": 18,
+        "done": 18,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 4,
+       "recheckCount": 2
+      },
+      {
+       "title": "新しい申し込みの確かめ直し",
+       "counts": {
+        "total": 8,
+        "done": 4,
+        "doing": 2,
+        "ready": 2,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "契約の変更の確かめ直し",
+       "counts": {
+        "total": 3,
+        "done": 0,
+        "doing": 0,
+        "ready": 3,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "解約の受付の確かめ直し",
+       "counts": {
+        "total": 2,
+        "done": 0,
+        "doing": 0,
+        "ready": 2,
+        "waiting": 0
+       }
+      }
+     ],
+     "perWeek": 5
+    },
+    {
+     "title": "料金の計算の製造",
+     "counts": {
+      "total": 116,
+      "done": 94,
+      "doing": 2,
+      "ready": 20,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "使った量の計算",
+       "counts": {
+        "total": 40,
+        "done": 40,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 3
+      },
+      {
+       "title": "月の料金",
+       "counts": {
+        "total": 42,
+        "done": 42,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 4
+      },
+      {
+       "title": "法人の割引",
+       "counts": {
+        "total": 10,
+        "done": 0,
+        "doing": 0,
+        "ready": 10,
+        "waiting": 0
+       },
+       "turn": 3,
+       "recheckCount": 3
+      },
+      {
+       "title": "精算",
+       "counts": {
+        "total": 12,
+        "done": 4,
+        "doing": 0,
+        "ready": 8,
+        "waiting": 0
+       },
+       "turn": 4,
+       "recheckCount": 2
+      },
+      {
+       "title": "使った量の計算の確かめ直し",
+       "counts": {
+        "total": 3,
+        "done": 3,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "月の料金の確かめ直し",
+       "counts": {
+        "total": 7,
+        "done": 3,
+        "doing": 2,
+        "ready": 2,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "精算の確かめ直し",
+       "counts": {
+        "total": 2,
+        "done": 2,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       }
+      }
+     ],
+     "perWeek": 3
+    },
+    {
+     "title": "請求と入金の製造",
+     "counts": {
+      "total": 130,
+      "done": 102,
+      "doing": 2,
+      "ready": 14,
+      "waiting": 12
+     },
+     "children": [
+      {
+       "title": "請求書",
+       "counts": {
+        "total": 46,
+        "done": 46,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 5
+      },
+      {
+       "title": "口座の引き落とし",
+       "counts": {
+        "total": 30,
+        "done": 30,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 4
+      },
+      {
+       "title": "振り分けの引き落とし",
+       "counts": {
+        "total": 12,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 12
+       },
+       "turn": 3,
+       "recheckCount": 3
+      },
+      {
+       "title": "未払いの知らせ",
+       "counts": {
+        "total": 30,
+        "done": 26,
+        "doing": 0,
+        "ready": 4,
+        "waiting": 0
+       },
+       "turn": 4,
+       "recheckCount": 3
+      },
+      {
+       "title": "請求書の確かめ直し",
+       "counts": {
+        "total": 5,
+        "done": 0,
+        "doing": 2,
+        "ready": 3,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "口座の引き落としの確かめ直し",
+       "counts": {
+        "total": 4,
+        "done": 0,
+        "doing": 0,
+        "ready": 4,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "未払いの知らせの確かめ直し",
+       "counts": {
+        "total": 3,
+        "done": 0,
+        "doing": 0,
+        "ready": 3,
+        "waiting": 0
+       }
+      }
+     ],
+     "perWeek": 3
+    },
+    {
+     "title": "窓口の画面の製造",
+     "counts": {
+      "total": 94,
+      "done": 84,
+      "doing": 2,
+      "ready": 8,
+      "waiting": 0
+     },
+     "children": [
+      {
+       "title": "お客さまの検索",
+       "counts": {
+        "total": 34,
+        "done": 34,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 3
+      },
+      {
+       "title": "問い合わせの記録",
+       "counts": {
+        "total": 24,
+        "done": 24,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 2
+      },
+      {
+       "title": "窓口での変更",
+       "counts": {
+        "total": 22,
+        "done": 19,
+        "doing": 0,
+        "ready": 3,
+        "waiting": 0
+       },
+       "turn": 3,
+       "recheckCount": 4
+      },
+      {
+       "title": "お客さまの検索の確かめ直し",
+       "counts": {
+        "total": 6,
+        "done": 3,
+        "doing": 2,
+        "ready": 1,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "窓口での変更の確かめ直し",
+       "counts": {
+        "total": 8,
+        "done": 4,
+        "doing": 0,
+        "ready": 4,
+        "waiting": 0
+       }
+      }
+     ],
+     "perWeek": 5
+    },
+    {
+     "title": "検針と設備の製造",
+     "counts": {
+      "total": 94,
+      "done": 74,
+      "doing": 2,
+      "ready": 3,
+      "waiting": 15
+     },
+     "children": [
+      {
+       "title": "検針の予定",
+       "counts": {
+        "total": 38,
+        "done": 38,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 1,
+       "recheckCount": 3
+      },
+      {
+       "title": "メーターの交換",
+       "counts": {
+        "total": 36,
+        "done": 36,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 0
+       },
+       "turn": 2,
+       "recheckCount": 2
+      },
+      {
+       "title": "停電の知らせ",
+       "counts": {
+        "total": 15,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 15
+       },
+       "turn": 3,
+       "recheckCount": 2
+      },
+      {
+       "title": "検針の予定の確かめ直し",
+       "counts": {
+        "total": 3,
+        "done": 0,
+        "doing": 2,
+        "ready": 1,
+        "waiting": 0
+       }
+      },
+      {
+       "title": "メーターの交換の確かめ直し",
+       "counts": {
+        "total": 2,
+        "done": 0,
+        "doing": 0,
+        "ready": 2,
+        "waiting": 0
+       }
+      }
+     ],
+     "perWeek": 3
+    },
+    {
+     "title": "データ移行",
+     "counts": {
+      "total": 96,
+      "done": 72,
+      "doing": 4,
+      "ready": 14,
+      "waiting": 6
+     }
+    },
+    {
+     "title": "結合テスト",
+     "counts": {
+      "total": 134,
+      "done": 0,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 134
+     },
+     "children": [
+      {
+       "title": "契約と受付のテスト",
+       "counts": {
+        "total": 30,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 30
+       },
+       "turn": 1
+      },
+      {
+       "title": "窓口の画面のテスト",
+       "counts": {
+        "total": 24,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 24
+       },
+       "turn": 2
+      },
+      {
+       "title": "請求と入金のテスト",
+       "counts": {
+        "total": 36,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 36
+       },
+       "turn": 3
+      },
+      {
+       "title": "料金の計算のテスト",
+       "counts": {
+        "total": 24,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 24
+       },
+       "turn": 4
+      },
+      {
+       "title": "検針と設備のテスト",
+       "counts": {
+        "total": 20,
+        "done": 0,
+        "doing": 0,
+        "ready": 0,
+        "waiting": 20
+       },
+       "turn": 5
+      }
+     ],
+     "perWeek": 12
+    },
+    {
+     "title": "切替と教育",
+     "counts": {
+      "total": 58,
+      "done": 0,
+      "doing": 0,
+      "ready": 0,
+      "waiting": 58
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": "住所の持ち方を変える",
+     "to": "住所",
+     "kind": "changes"
+    },
+    {
+     "from": "名義を2人まで持つ",
+     "to": "名義",
+     "kind": "changes"
+    },
+    {
+     "from": "口座をいくつも持つ",
+     "to": "口座",
+     "kind": "changes"
+    },
+    {
+     "from": "名前のふりがなを足す",
+     "to": "名義",
+     "kind": "changes"
+    },
+    {
+     "from": "法人をまとめて持つ",
+     "to": "法人",
+     "kind": "changes"
+    },
+    {
+     "from": "連絡先の種類を増やす",
+     "to": "連絡先",
+     "kind": "changes"
+    },
+    {
+     "from": "税率の分け方を変える",
+     "to": "税率",
+     "kind": "changes"
+    },
+    {
+     "from": "税率の分け方を変える",
+     "to": "税率の変更を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "割引の重ね方を変える",
+     "to": "割引",
+     "kind": "changes"
+    },
+    {
+     "from": "割引の重ね方を変える",
+     "to": "割引の変更を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "文字の大きさを変える",
+     "to": "ボタンと文字",
+     "kind": "changes"
+    },
+    {
+     "from": "文字の大きさを変える",
+     "to": "文字の変更を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "住所の持ち方を変える",
+     "to": "1回目を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "名義を2人まで持つ",
+     "to": "1回目を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "名前のふりがなを足す",
+     "to": "1回目を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "法人をまとめて持つ",
+     "to": "1回目を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "口座をいくつも持つ",
+     "to": "2回目を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "連絡先の種類を増やす",
+     "to": "3回目を入れる",
+     "kind": "precedes"
+    },
+    {
+     "from": "住所",
+     "to": "新しい申し込み",
+     "kind": "needs"
+    },
+    {
+     "from": "名義",
+     "to": "新しい申し込み",
+     "kind": "needs"
+    },
+    {
+     "from": "ボタンと文字",
+     "to": "新しい申し込み",
+     "kind": "needs"
+    },
+    {
+     "from": "新しい申し込みの確かめ直し",
+     "to": "新しい申し込み",
+     "kind": "verifies"
+    },
+    {
+     "from": "名義",
+     "to": "契約の変更",
+     "kind": "needs"
+    },
+    {
+     "from": "法人",
+     "to": "契約の変更",
+     "kind": "needs"
+    },
+    {
+     "from": "契約の変更の確かめ直し",
+     "to": "契約の変更",
+     "kind": "verifies"
+    },
+    {
+     "from": "住所",
+     "to": "引っ越しの受付",
+     "kind": "needs"
+    },
+    {
+     "from": "住所の持ち方を変える",
+     "to": "引っ越しの受付",
+     "kind": "precedes"
+    },
+    {
+     "from": "名義",
+     "to": "解約の受付",
+     "kind": "needs"
+    },
+    {
+     "from": "解約の受付の確かめ直し",
+     "to": "解約の受付",
+     "kind": "verifies"
+    },
+    {
+     "from": "契約と受付の製造",
+     "to": "契約と受付のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "税率",
+     "to": "使った量の計算",
+     "kind": "needs"
+    },
+    {
+     "from": "使った量の計算の確かめ直し",
+     "to": "使った量の計算",
+     "kind": "verifies"
+    },
+    {
+     "from": "法人",
+     "to": "月の料金",
+     "kind": "needs"
+    },
+    {
+     "from": "割引",
+     "to": "月の料金",
+     "kind": "needs"
+    },
+    {
+     "from": "月の料金の確かめ直し",
+     "to": "月の料金",
+     "kind": "verifies"
+    },
+    {
+     "from": "法人",
+     "to": "法人の割引",
+     "kind": "needs"
+    },
+    {
+     "from": "法人をまとめて持つ",
+     "to": "法人の割引",
+     "kind": "precedes"
+    },
+    {
+     "from": "税率",
+     "to": "精算",
+     "kind": "needs"
+    },
+    {
+     "from": "精算の確かめ直し",
+     "to": "精算",
+     "kind": "verifies"
+    },
+    {
+     "from": "料金の計算の製造",
+     "to": "料金の計算のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "住所",
+     "to": "請求書",
+     "kind": "needs"
+    },
+    {
+     "from": "名義",
+     "to": "請求書",
+     "kind": "needs"
+    },
+    {
+     "from": "法人",
+     "to": "請求書",
+     "kind": "needs"
+    },
+    {
+     "from": "請求書の確かめ直し",
+     "to": "請求書",
+     "kind": "verifies"
+    },
+    {
+     "from": "口座",
+     "to": "口座の引き落とし",
+     "kind": "needs"
+    },
+    {
+     "from": "名義",
+     "to": "口座の引き落とし",
+     "kind": "needs"
+    },
+    {
+     "from": "口座の引き落としの確かめ直し",
+     "to": "口座の引き落とし",
+     "kind": "verifies"
+    },
+    {
+     "from": "口座",
+     "to": "振り分けの引き落とし",
+     "kind": "needs"
+    },
+    {
+     "from": "口座をいくつも持つ",
+     "to": "振り分けの引き落とし",
+     "kind": "precedes"
+    },
+    {
+     "from": "連絡先",
+     "to": "未払いの知らせ",
+     "kind": "needs"
+    },
+    {
+     "from": "住所",
+     "to": "未払いの知らせ",
+     "kind": "needs"
+    },
+    {
+     "from": "未払いの知らせの確かめ直し",
+     "to": "未払いの知らせ",
+     "kind": "verifies"
+    },
+    {
+     "from": "請求と入金の製造",
+     "to": "請求と入金のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "名義",
+     "to": "お客さまの検索",
+     "kind": "needs"
+    },
+    {
+     "from": "住所",
+     "to": "お客さまの検索",
+     "kind": "needs"
+    },
+    {
+     "from": "ボタンと文字",
+     "to": "お客さまの検索",
+     "kind": "needs"
+    },
+    {
+     "from": "お客さまの検索の確かめ直し",
+     "to": "お客さまの検索",
+     "kind": "verifies"
+    },
+    {
+     "from": "連絡先",
+     "to": "問い合わせの記録",
+     "kind": "needs"
+    },
+    {
+     "from": "名義",
+     "to": "窓口での変更",
+     "kind": "needs"
+    },
+    {
+     "from": "住所",
+     "to": "窓口での変更",
+     "kind": "needs"
+    },
+    {
+     "from": "口座",
+     "to": "窓口での変更",
+     "kind": "needs"
+    },
+    {
+     "from": "ボタンと文字",
+     "to": "窓口での変更",
+     "kind": "needs"
+    },
+    {
+     "from": "窓口での変更の確かめ直し",
+     "to": "窓口での変更",
+     "kind": "verifies"
+    },
+    {
+     "from": "窓口の画面の製造",
+     "to": "窓口の画面のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "住所",
+     "to": "検針の予定",
+     "kind": "needs"
+    },
+    {
+     "from": "検針の予定の確かめ直し",
+     "to": "検針の予定",
+     "kind": "verifies"
+    },
+    {
+     "from": "住所",
+     "to": "メーターの交換",
+     "kind": "needs"
+    },
+    {
+     "from": "メーターの交換の確かめ直し",
+     "to": "メーターの交換",
+     "kind": "verifies"
+    },
+    {
+     "from": "連絡先",
+     "to": "停電の知らせ",
+     "kind": "needs"
+    },
+    {
+     "from": "連絡先の種類を増やす",
+     "to": "停電の知らせ",
+     "kind": "precedes"
+    },
+    {
+     "from": "検針と設備の製造",
+     "to": "検針と設備のテスト",
+     "kind": "precedes"
+    },
+    {
+     "from": "結合テスト",
+     "to": "切替と教育",
+     "kind": "precedes"
+    }
+   ]
+  }
+ ]
+}
