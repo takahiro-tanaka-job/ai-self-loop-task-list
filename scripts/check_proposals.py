@@ -14,8 +14,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROPOSALS = ROOT / "proposals"
+APPROACHES = ROOT / "approaches"
 SCREEN = re.compile(r"screen-(\d+)\.drawio\.svg")
 HEADINGS = ["狙い", "画面", "データ構造", "集計と表示の決まり", "操作", "弱い点"]
+APPROACH_HEADINGS = ["狙い", "全体の形", "フレームワーク", "パーツ群", "組み立て", "確かめたこと", "ほかの方式との違い", "弱い点"]
 # 実装コードは置かない（オーナーの依頼、2026-12-22）
 FORBIDDEN = ["src", "docs", "e2e", "package.json", "index.html"]
 # どの案の data.json にもある、説明の要らないキー
@@ -147,9 +149,42 @@ def check_structure(readme: str, data: str | None) -> list[str]:
     return errors
 
 
-def check_readme(path: Path) -> list[str]:
+def check_readme(path: Path, expected: list[str] = HEADINGS) -> list[str]:
     headings = re.findall(r"^## (.+)$", path.read_text(encoding="utf-8"), re.M)
-    return [f"見出し「{h}」がない" for h in HEADINGS if not any(x.startswith(h) for x in headings)]
+    return [f"見出し「{h}」がない" for h in expected if not any(x.startswith(h) for x in headings)]
+
+
+def check_folder(folder: Path, number: int, index: str) -> list[str]:
+    errors = []
+    if not re.fullmatch(r"\d{3}-[a-z0-9]+(-[a-z0-9]+)*", folder.name):
+        errors.append("フォルダ名は「3桁の番号-英小文字の名前」にする")
+    elif int(folder.name[:3]) != number:
+        errors.append(f"番号が続いていない（{number:03d} のはず）")
+    if f"]({folder.name}/README.md)" not in index:
+        errors.append(f"{folder.parent.name}/README.md の一覧にない")
+    return errors
+
+
+def check_approach(folder: Path) -> list[str]:
+    """実装方式の案。md が1つだけで、フレームワーク・パーツ・テストのコードが載っていることを見る。
+
+    コードが動くことは scripts/try-approach.mjs で確かめる。
+    """
+    found = {p.name for p in folder.iterdir()}
+    errors = [f"決まっていないファイルがある: {name}" for name in sorted(found - {"README.md"})]
+    if "README.md" not in found:
+        return errors + ["README.md がない"]
+    errors += check_readme(folder / "README.md", APPROACH_HEADINGS)
+    text = (folder / "README.md").read_text(encoding="utf-8")
+    files = re.findall(r"^\*\*`([^`\n]+\.tsx?)`\*\*[^\n]*\n+```tsx?\n", text, re.M)
+    for label, ok in {
+        "framework/ のコード": any(f.startswith("framework/") for f in files),
+        "parts/ のコード": any(f.startswith("parts/") for f in files),
+        "テスト": any(".test." in f for f in files),
+    }.items():
+        if not ok:
+            errors.append(f"{label}が載っていない")
+    return errors
 
 
 def main() -> int:
@@ -162,12 +197,7 @@ def main() -> int:
         errors.append("案が1つもない")
     for number, folder in enumerate(folders, start=1):
         label = f"proposals/{folder.name}"
-        if not re.fullmatch(r"\d{3}-[a-z0-9]+(-[a-z0-9]+)*", folder.name):
-            errors.append(f"{label}: フォルダ名は「3桁の番号-英小文字の名前」にする")
-        elif int(folder.name[:3]) != number:
-            errors.append(f"{label}: 番号が続いていない（{number:03d} のはず）")
-        if f"]({folder.name}/README.md)" not in index:
-            errors.append(f"{label}: proposals/README.md の一覧にない")
+        errors += [f"{label}: {e}" for e in check_folder(folder, number, index)]
         found = {p.name for p in folder.iterdir()}
         screens = sorted((p for p in found if SCREEN.fullmatch(p)), key=lambda n: int(SCREEN.fullmatch(n)[1]))
         if screens != [f"screen-{i}.drawio.svg" for i in range(1, len(screens) + 1)] or not screens:
@@ -194,10 +224,15 @@ def main() -> int:
             errors.append(f"{label}/README.md: {name} が画像として貼られていない")
         for name in sorted(images - set(screens)):
             errors.append(f"{label}/README.md: 貼った画像がない: {name}")
+    approaches = sorted(p for p in APPROACHES.iterdir() if p.is_dir())
+    index = (APPROACHES / "README.md").read_text(encoding="utf-8")
+    for number, folder in enumerate(approaches, start=1):
+        found_errors = check_folder(folder, number, index) + check_approach(folder)
+        errors += [f"approaches/{folder.name}: {e}" for e in found_errors]
     for error in errors:
         print(f"NG {error}")
     if not errors:
-        print(f"OK 案 {len(folders)}件")
+        print(f"OK 画面の案 {len(folders)}件、実装方式の案 {len(approaches)}件")
     return 1 if errors else 0
 
 
