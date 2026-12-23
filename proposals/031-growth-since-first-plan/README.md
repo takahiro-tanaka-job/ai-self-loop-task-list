@@ -38,21 +38,68 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 始めの計画を決めた日（`plannedAt`） | 始めの計画と、その後に足した作業を分ける |
-| 足した日・消した日（`createdAt` / `removedAt`） | 広がった分、4週ごとの件数、やめた分 |
-| 決めた日（`decidedAt`） | 受けた分とまだ決めていない分、回した日 |
-| 変更の記録（`parentId` / `status`） | 回した作業の元の上位のタスク、分けただけの件数 |
-| 差し戻し（`reworks`） | 見つかった直し |
-| 検証（`verifies`） | つられて増えた確認と、その相手 |
-| 親子関係と先行・後続（`parentId`、`precedes`） | 上位のタスクごとの件数、ボードの段と列 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+    date createdAt "足した日"
+    date removedAt "消した日。ふつうは空"
+    date decidedAt "後から足した作業を、受けるか後に回すと決めた日。下の枝にも効く"
+    date plannedAt "始めの計画を決めた日。下の枝にも効く"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes / verifies / reworks"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "parentId / status"
+    string before "前の親、分ける前の状態"
+  }
+```
 
-保存する項目として、タスクに `plannedAt` を1つ足した。上位のタスクに付ければ、下の枝にも効く。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 上位のタスクごとの件数、ボードの段 | `children` の入れ子 |
+| `status` | 件数、ボードの列 | `status` |
+| `startedAt` | 停滞と進行中の日数 | `startedDaysAgo` |
+| `createdAt` | 広がった分、4週ごとの件数 | `addedDaysAgo` |
+| `removedAt` | やめた分 | `removed` の `removedDaysAgo` |
+| `decidedAt` | 受けた分とまだ決めていない分、回した日 | `decidedDaysAgo` |
+| `plannedAt` | 始めの計画と、その後に足した作業を分ける | `plannedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：先行待ちの列、待つ相手 | `kind` |
+| `verifies` | from が to の正しさを確かめる。使う場所：つられて増えた確認と、その相手 | `kind` |
+| `reworks` | from で見つかった問題を、to で直す。使う場所：見つかった直し | `kind` |
+| `item: parentId`（変更の記録） | 回した作業の元の上位のタスク | `changes` |
+| `item: status`（変更の記録） | 分けただけの件数 | `changes` |
+
+`plannedAt` は、上位のタスクに付ければ、下の枝にも効く。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。12月22日までの分は 028 の画面4（3つの枝を決めた後）に合わせた。それより後の12週と、10月27日より前に足した作業、始めの計画から外した作業の一部は、この案のために作った。028 で「まだ決めていない」だった27件は、全部受けたことにしている。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `path`：間の階層を省いたときの、途中の親の名前。
+- `waitsFor`：待っている相手。
+- `links`：つながり。`from` と `to` はタスクの名前。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。`task` は変えたタスク。`after` は、読みやすくするために足した、変えた後の値。
+- `removed`：消したタスク。
+- `weeks`：週の区切りの日。
 
 ## 集計と表示の決まり
 

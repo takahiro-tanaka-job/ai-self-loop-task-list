@@ -15,7 +15,6 @@
       "total": 58,
       "done": 58,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -26,7 +25,6 @@
       "total": 21,
       "done": 21,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -37,7 +35,6 @@
       "total": 74,
       "done": 74,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -48,7 +45,6 @@
         "total": 26,
         "done": 26,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -59,7 +55,6 @@
         "total": 14,
         "done": 14,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -70,7 +65,6 @@
         "total": 19,
         "done": 19,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -81,7 +75,6 @@
         "total": 15,
         "done": 15,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -94,7 +87,6 @@
       "total": 32,
       "done": 32,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -105,7 +97,6 @@
       "total": 27,
       "done": 27,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -116,7 +107,6 @@
         "total": 9,
         "done": 9,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -127,7 +117,6 @@
         "total": 10,
         "done": 10,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -144,7 +133,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -157,7 +145,6 @@
       "total": 36,
       "done": 36,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -168,7 +155,6 @@
       "total": 19,
       "done": 19,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -179,7 +165,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -190,7 +175,6 @@
         "total": 11,
         "done": 11,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -217,7 +201,6 @@
       "total": 96,
       "done": 79,
       "doing": 4,
-      "stuck": 0,
       "ready": 13,
       "waiting": 0
      },
@@ -228,7 +211,6 @@
         "total": 31,
         "done": 31,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -239,7 +221,6 @@
         "total": 24,
         "done": 21,
         "doing": 2,
-        "stuck": 0,
         "ready": 1,
         "waiting": 0
        }
@@ -250,7 +231,6 @@
         "total": 12,
         "done": 12,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -267,7 +247,6 @@
         "total": 18,
         "done": 4,
         "doing": 2,
-        "stuck": 0,
         "ready": 12,
         "waiting": 0
        }
@@ -278,7 +257,6 @@
         "total": 11,
         "done": 11,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -291,7 +269,6 @@
       "total": 66,
       "done": 41,
       "doing": 6,
-      "stuck": 0,
       "ready": 19,
       "waiting": 0
      },
@@ -302,7 +279,6 @@
         "total": 13,
         "done": 13,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -317,7 +293,6 @@
           "total": 8,
           "done": 8,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -346,7 +321,6 @@
         "total": 17,
         "done": 17,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -357,7 +331,6 @@
           "total": 4,
           "done": 4,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -368,7 +341,6 @@
           "total": 5,
           "done": 5,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -383,7 +355,6 @@
           "total": 6,
           "done": 6,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -400,7 +371,6 @@
         "total": 12,
         "done": 5,
         "doing": 2,
-        "stuck": 0,
         "ready": 5,
         "waiting": 0
        },
@@ -411,7 +381,6 @@
           "total": 5,
           "done": 5,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -422,7 +391,6 @@
           "total": 4,
           "done": 0,
           "doing": 2,
-          "stuck": 0,
           "ready": 2,
           "waiting": 0
          }
@@ -433,7 +401,6 @@
           "total": 3,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 3,
           "waiting": 0
          }
@@ -446,7 +413,6 @@
         "total": 14,
         "done": 3,
         "doing": 2,
-        "stuck": 0,
         "ready": 9,
         "waiting": 0
        },
@@ -457,7 +423,6 @@
           "total": 7,
           "done": 3,
           "doing": 2,
-          "stuck": 0,
           "ready": 2,
           "waiting": 0
          }
@@ -468,7 +433,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 6,
           "waiting": 0
          },
@@ -511,7 +475,6 @@
         "total": 10,
         "done": 3,
         "doing": 2,
-        "stuck": 0,
         "ready": 5,
         "waiting": 0
        },
@@ -522,7 +485,6 @@
           "total": 7,
           "done": 3,
           "doing": 1,
-          "stuck": 0,
           "ready": 3,
           "waiting": 0
          },
@@ -533,7 +495,6 @@
             "total": 2,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 2,
             "waiting": 0
            },
@@ -557,7 +518,6 @@
           "total": 3,
           "done": 0,
           "doing": 1,
-          "stuck": 0,
           "ready": 2,
           "waiting": 0
          }
@@ -572,7 +532,6 @@
       "total": 55,
       "done": 33,
       "doing": 3,
-      "stuck": 0,
       "ready": 19,
       "waiting": 0
      },
@@ -583,7 +542,6 @@
         "total": 23,
         "done": 7,
         "doing": 3,
-        "stuck": 0,
         "ready": 13,
         "waiting": 0
        }
@@ -594,7 +552,6 @@
         "total": 14,
         "done": 14,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -605,7 +562,6 @@
         "total": 18,
         "done": 12,
         "doing": 0,
-        "stuck": 0,
         "ready": 6,
         "waiting": 0
        },
@@ -616,17 +572,9 @@
           "total": 4,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 4,
           "waiting": 0
          },
-         "changes": [
-          {
-           "item": "status",
-           "before": "todo",
-           "daysAgo": 22
-          }
-         ],
          "children": [
           {
            "title": "追跡の番号",
@@ -644,7 +592,6 @@
             "total": 2,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 2,
             "waiting": 0
            },
@@ -672,7 +619,6 @@
       "total": 76,
       "done": 37,
       "doing": 8,
-      "stuck": 0,
       "ready": 5,
       "waiting": 26
      },
@@ -683,7 +629,6 @@
         "total": 27,
         "done": 25,
         "doing": 2,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -724,7 +669,6 @@
         "total": 31,
         "done": 7,
         "doing": 4,
-        "stuck": 0,
         "ready": 4,
         "waiting": 16
        },
@@ -735,7 +679,6 @@
           "total": 15,
           "done": 7,
           "doing": 4,
-          "stuck": 0,
           "ready": 4,
           "waiting": 0
          },
@@ -747,7 +690,6 @@
             "total": 2,
             "done": 1,
             "doing": 1,
-            "stuck": 0,
             "ready": 0,
             "waiting": 0
            },
@@ -759,8 +701,7 @@
             },
             {
              "title": "控えの照会",
-             "status": "doing",
-             "startedDaysAgo": 5
+             "status": "doing"
             }
            ]
           },
@@ -770,7 +711,6 @@
             "total": 3,
             "done": 0,
             "doing": 1,
-            "stuck": 0,
             "ready": 2,
             "waiting": 0
            },
@@ -778,8 +718,7 @@
            "children": [
             {
              "title": "振込名の長さ",
-             "status": "doing",
-             "startedDaysAgo": 2
+             "status": "doing"
             },
             {
              "title": "日付の形の違い",
@@ -800,7 +739,6 @@
           "total": 16,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 16
          }
@@ -813,7 +751,6 @@
         "total": 18,
         "done": 5,
         "doing": 2,
-        "stuck": 0,
         "ready": 1,
         "waiting": 10
        },
@@ -824,7 +761,6 @@
           "total": 11,
           "done": 5,
           "doing": 2,
-          "stuck": 0,
           "ready": 1,
           "waiting": 3
          },
@@ -835,7 +771,6 @@
             "total": 4,
             "done": 0,
             "doing": 1,
-            "stuck": 0,
             "ready": 0,
             "waiting": 3
            },
@@ -849,8 +784,7 @@
            "children": [
             {
              "title": "延滞の日数",
-             "status": "doing",
-             "startedDaysAgo": 3
+             "status": "doing"
             },
             {
              "title": "遅れの利息",
@@ -874,7 +808,6 @@
           "total": 7,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 7
          }
@@ -889,7 +822,6 @@
       "total": 49,
       "done": 21,
       "doing": 2,
-      "stuck": 0,
       "ready": 4,
       "waiting": 22
      },
@@ -900,7 +832,6 @@
         "total": 11,
         "done": 2,
         "doing": 0,
-        "stuck": 0,
         "ready": 4,
         "waiting": 5
        },
@@ -911,7 +842,6 @@
           "total": 6,
           "done": 2,
           "doing": 0,
-          "stuck": 0,
           "ready": 4,
           "waiting": 0
          },
@@ -922,17 +852,9 @@
             "total": 3,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 3,
             "waiting": 0
            },
-           "changes": [
-            {
-             "item": "status",
-             "before": "todo",
-             "daysAgo": 21
-            }
-           ],
            "children": [
             {
              "title": "倉庫別の見出し",
@@ -959,7 +881,6 @@
           "total": 5,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 5
          }
@@ -972,7 +893,6 @@
         "total": 21,
         "done": 19,
         "doing": 2,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -1009,7 +929,6 @@
         "total": 17,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 17
        },
@@ -1020,7 +939,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 6
          }
@@ -1031,7 +949,6 @@
           "total": 5,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 5
          }
@@ -1042,7 +959,6 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 6
          }
@@ -1057,7 +973,6 @@
       "total": 38,
       "done": 31,
       "doing": 4,
-      "stuck": 0,
       "ready": 3,
       "waiting": 0
      },
@@ -1068,7 +983,6 @@
         "total": 20,
         "done": 17,
         "doing": 2,
-        "stuck": 0,
         "ready": 1,
         "waiting": 0
        }
@@ -1079,7 +993,6 @@
         "total": 18,
         "done": 14,
         "doing": 2,
-        "stuck": 0,
         "ready": 2,
         "waiting": 0
        }
@@ -1092,7 +1005,6 @@
       "total": 22,
       "done": 10,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 12
      },
@@ -1103,7 +1015,6 @@
         "total": 12,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 12
        }
@@ -1114,7 +1025,6 @@
         "total": 10,
         "done": 10,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -1141,7 +1051,6 @@
       "total": 31,
       "done": 13,
       "doing": 2,
-      "stuck": 0,
       "ready": 16,
       "waiting": 0
      },
@@ -1152,7 +1061,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -1163,7 +1071,6 @@
         "total": 23,
         "done": 5,
         "doing": 2,
-        "stuck": 0,
         "ready": 16,
         "waiting": 0
        },
@@ -1174,17 +1081,9 @@
           "total": 6,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 6,
           "waiting": 0
          },
-         "changes": [
-          {
-           "item": "status",
-           "before": "todo",
-           "daysAgo": 20
-          }
-         ],
          "children": [
           {
            "title": "空き容量の監視",
@@ -1207,7 +1106,6 @@
             "total": 3,
             "done": 0,
             "doing": 0,
-            "stuck": 0,
             "ready": 3,
             "waiting": 0
            },
@@ -1239,7 +1137,6 @@
       "total": 34,
       "done": 34,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -1256,7 +1153,6 @@
       "total": 110,
       "done": 14,
       "doing": 5,
-      "stuck": 0,
       "ready": 91,
       "waiting": 0
      }
@@ -1267,7 +1163,6 @@
       "total": 14,
       "done": 4,
       "doing": 2,
-      "stuck": 0,
       "ready": 8,
       "waiting": 0
      }
@@ -1278,7 +1173,6 @@
       "total": 28,
       "done": 25,
       "doing": 3,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
@@ -1289,7 +1183,6 @@
       "total": 160,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 160
      },
@@ -1300,7 +1193,6 @@
         "total": 48,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 48
        },
@@ -1311,7 +1203,6 @@
           "total": 20,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 20
          }
@@ -1322,7 +1213,6 @@
           "total": 16,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 16
          }
@@ -1333,7 +1223,6 @@
           "total": 12,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 12
          }
@@ -1346,7 +1235,6 @@
         "total": 36,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 36
        },
@@ -1357,7 +1245,6 @@
           "total": 21,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 21
          }
@@ -1368,7 +1255,6 @@
           "total": 15,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 15
          }
@@ -1381,7 +1267,6 @@
         "total": 33,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 33
        },
@@ -1392,7 +1277,6 @@
           "total": 18,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 18
          }
@@ -1403,7 +1287,6 @@
           "total": 15,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 15
          }
@@ -1416,7 +1299,6 @@
         "total": 28,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 28
        },
@@ -1427,7 +1309,6 @@
           "total": 12,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 12
          }
@@ -1438,7 +1319,6 @@
           "total": 9,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 9
          }
@@ -1449,7 +1329,6 @@
           "total": 7,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 7
          }
@@ -1462,7 +1341,6 @@
         "total": 9,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 9
        },
@@ -1474,7 +1352,6 @@
           "total": 5,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 5
          },
@@ -1507,7 +1384,6 @@
           "total": 4,
           "done": 0,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 4
          },
@@ -1538,7 +1414,6 @@
         "total": 6,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        },
@@ -1578,7 +1453,6 @@
       "total": 30,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 30
      },
@@ -1589,7 +1463,6 @@
         "total": 16,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 16
        }
@@ -1600,7 +1473,6 @@
         "total": 14,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 14
        }
@@ -1613,7 +1485,6 @@
       "total": 63,
       "done": 0,
       "doing": 1,
-      "stuck": 0,
       "ready": 3,
       "waiting": 59
      },
@@ -1624,7 +1495,6 @@
         "total": 8,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 8
        }
@@ -1635,7 +1505,6 @@
         "total": 18,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 18
        }
@@ -1646,7 +1515,6 @@
         "total": 10,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 10
        }
@@ -1657,7 +1525,6 @@
         "total": 12,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 12
        }
@@ -1668,7 +1535,6 @@
         "total": 7,
         "done": 0,
         "doing": 1,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        },
@@ -1676,8 +1542,7 @@
        "children": [
         {
          "title": "単価の登録の手順",
-         "status": "doing",
-         "startedDaysAgo": 4
+         "status": "doing"
         },
         {
          "title": "単価の見直しの日",
@@ -1711,7 +1576,6 @@
         "total": 5,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 5
        },
@@ -1745,7 +1609,6 @@
         "total": 3,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 3,
         "waiting": 0
        },
@@ -1774,7 +1637,6 @@
       "total": 29,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 29
      }
@@ -1785,7 +1647,6 @@
       "total": 17,
       "done": 9,
       "doing": 2,
-      "stuck": 0,
       "ready": 0,
       "waiting": 6
      },
@@ -1796,7 +1657,6 @@
         "total": 11,
         "done": 9,
         "doing": 2,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -1825,7 +1685,6 @@
         "total": 6,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 6
        }
@@ -1838,7 +1697,6 @@
       "total": 15,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 15
      },
@@ -1849,7 +1707,6 @@
         "total": 7,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 7
        },
@@ -1862,7 +1719,6 @@
         "total": 5,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 5
        },
@@ -1875,7 +1731,6 @@
         "total": 3,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 3
        },
@@ -1903,7 +1758,6 @@
       "total": 23,
       "done": 23,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      },
@@ -1914,7 +1768,6 @@
         "total": 9,
         "done": 9,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -1935,7 +1788,6 @@
         "total": 8,
         "done": 8,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },
@@ -1952,7 +1804,6 @@
         "total": 6,
         "done": 6,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        },

@@ -126,79 +126,66 @@
    "tasks": [
     {
      "title": "要件定義",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 64,
       "done": 64,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "基本設計",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 98,
       "done": 98,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "受注と帳票の製造",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 200,
       "done": 200,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "在庫と共通の製造",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 57,
       "done": 57,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "顧客からの追加要望",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 72,
       "done": 72,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "データ移行",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 310,
       "done": 310,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "テスト",
-     "plannedDaysAgo": 238,
      "children": [
       {
        "title": "テストの準備",
@@ -206,7 +193,6 @@
         "total": 45,
         "done": 45,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -412,7 +398,6 @@
           "total": 3,
           "done": 3,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -423,7 +408,6 @@
           "total": 3,
           "done": 3,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -437,7 +421,6 @@
      "unnamed": {
       "done": 4
      },
-     "plannedDaysAgo": 238,
      "children": [
       {
        "title": "本番の切替",
@@ -445,7 +428,6 @@
         "total": 42,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 42
        }
@@ -464,7 +446,6 @@
           "total": 12,
           "done": 12,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -526,7 +507,6 @@
           "total": 8,
           "done": 8,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -624,7 +604,6 @@
       "total": 42,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 42
      }
@@ -870,16 +849,6 @@
       "送料が合う"
      ],
      "kind": "precedes"
-    },
-    {
-     "from": "受注の分納を確かめる",
-     "to": "受注の分納",
-     "kind": "verifies"
-    },
-    {
-     "from": "売上の見通しを確かめる",
-     "to": "売上の見通し",
-     "kind": "verifies"
     },
     {
      "from": "月末の締めを通す",
@@ -951,79 +920,66 @@
    "tasks": [
     {
      "title": "要件定義",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 64,
       "done": 64,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "基本設計",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 98,
       "done": 98,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "受注と帳票の製造",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 200,
       "done": 200,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "在庫と共通の製造",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 57,
       "done": 57,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "顧客からの追加要望",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 72,
       "done": 72,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "データ移行",
-     "plannedDaysAgo": 238,
      "counts": {
       "total": 310,
       "done": 310,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 0
      }
     },
     {
      "title": "テスト",
-     "plannedDaysAgo": 238,
      "children": [
       {
        "title": "テストの準備",
@@ -1031,7 +987,6 @@
         "total": 45,
         "done": 45,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 0
        }
@@ -1237,7 +1192,6 @@
           "total": 3,
           "done": 3,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -1248,7 +1202,6 @@
           "total": 3,
           "done": 3,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -1262,7 +1215,6 @@
      "unnamed": {
       "done": 4
      },
-     "plannedDaysAgo": 238,
      "children": [
       {
        "title": "本番の切替",
@@ -1270,7 +1222,6 @@
         "total": 42,
         "done": 0,
         "doing": 0,
-        "stuck": 0,
         "ready": 0,
         "waiting": 42
        }
@@ -1289,7 +1240,6 @@
           "total": 12,
           "done": 12,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -1351,7 +1301,6 @@
           "total": 8,
           "done": 8,
           "doing": 0,
-          "stuck": 0,
           "ready": 0,
           "waiting": 0
          }
@@ -1449,7 +1398,6 @@
       "total": 42,
       "done": 0,
       "doing": 0,
-      "stuck": 0,
       "ready": 0,
       "waiting": 42
      }
@@ -1695,16 +1643,6 @@
       "送料が合う"
      ],
      "kind": "precedes"
-    },
-    {
-     "from": "受注の分納を確かめる",
-     "to": "受注の分納",
-     "kind": "verifies"
-    },
-    {
-     "from": "売上の見通しを確かめる",
-     "to": "売上の見通し",
-     "kind": "verifies"
     },
     {
      "from": "月末の締めを通す",

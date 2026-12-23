@@ -16,14 +16,27 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 親子関係 | 山と、登山道に並ぶ子タスク |
-| 子タスクの件数 | 山の高さ |
-| 子タスクの状態 | 登った高さと、道の点の色 |
-| 子タスクの順番 | 登山道の並び |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    number order "同じ親の兄弟の中の順番"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+  }
+```
+
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 山と、登山道に並ぶ子タスク | `children` の入れ子 |
+| `order` | 登山道の並び | `children` の並び |
+| `status` | 登った高さと、道の点の色 | `status` |
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。全部の子タスクの名前と状態が入っている。
 

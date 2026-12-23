@@ -648,8 +648,7 @@
         },
         {
           "title": "運用の引き継ぎ",
-          "counts": { "total": 12, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 12 },
-          "endsHere": true
+          "counts": { "total": 12, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 12 }
         },
         {
           "title": "顧客からの追加要望",
@@ -1855,8 +1854,7 @@
         },
         {
           "title": "運用の引き継ぎ",
-          "counts": { "total": 12, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 12 },
-          "endsHere": true
+          "counts": { "total": 12, "done": 0, "doing": 0, "stuck": 0, "ready": 0, "waiting": 12 }
         },
         {
           "title": "顧客からの追加要望",

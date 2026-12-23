@@ -45,17 +45,61 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 親子関係（深さは自由） | 上位のタスクごとの件数、枝の開け閉め、ボードの段 |
-| 着手・完了・足した・消した日 | 先週の状態、終わった、やめた、新しく出た |
-| 受けるか決めた日（`decidedAt`） | 先週は未定だったか、受けると決めた |
-| 線を付けた日・外した日（`createdAt`、`removedAt`） | 先週の線の抜けと、次を止めている作業。線を付けた |
-| 変更の記録（`item: deadline`） | 先週の期限と送った回数、期限を送っただけ |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+    date doneAt "完了した日"
+    date createdAt "足した日"
+    date removedAt "消した日。ふつうは空"
+    boolean endsHere "後ろに続くものはないと決めた印。下の枝にも効く"
+    date decidedAt "後から足した作業を、受けるか後に回すと決めた日。下の枝にも効く"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes"
+    string[] skipIds "from の下のうち、待たずに進む作業"
+    date createdAt "線を付けた日"
+    date removedAt "線を外した日。ふつうは空"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "deadline"
+    string before "前の期限のタスクの id"
+  }
+```
 
-つながりに `createdAt` と `removedAt` を足した。これがないと、先週に線があったかが分からず、「線の抜け」と「次を止めている」を先週の日に戻して求められない。困りごとの印と行き先は保存せず、毎回求める。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 上位のタスクごとの件数、枝の開け閉め、ボードの段 | `children` の入れ子 |
+| `status` | 残り、ボードの列 | `status` |
+| `startedAt` | 止まっている作業、先週の状態 | `startedDaysAgo` |
+| `doneAt` | 終わった作業、先週の状態 | `doneDaysAgo` |
+| `createdAt` | 新しく出た作業、先週の状態 | `addedDaysAgo` |
+| `removedAt` | やめた作業、先週の状態 | `removed` の `removedDaysAgo` |
+| `endsHere` | 線の抜けから除く | `endsHere` |
+| `decidedAt` | 先週は未定だったか、受けると決めた | `decidedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：線の抜け、次を止めている作業、期限 | `kind` |
+| `skipIds` | 後で片付ける作業を見分ける | `skip` |
+| `createdAt`（つながり） | 線を付けた、先週の線の抜けと次を止めている作業 | `addedDaysAgo` |
+| `removedAt`（つながり） | 先週にあった線を戻す | — |
+| `item: deadline`（変更の記録） | 先週の期限と送った回数、期限を送っただけ | `changes` |
+
+つながりの `createdAt` と `removedAt` がないと、先週に線があったかが分からず、「線の抜け」と「次を止めている」を先週の日に戻して求められない。困りごとの印と行き先は保存せず、毎回求める。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。030 の計画（1,125件、残り242件）を7日進めた形で、作業は1,126件、残りは214件。030 から次を変えた。
 
@@ -64,6 +108,15 @@
 - 3件の期限を「受注と出荷の業務」から「切替」へ送った。
 - 後から足した5件に、受けると決めた日を付けた。
 - 名前のなかった進行中の作業のうち4件に名前を付けた。030 で着手した日を書いていなかった進行中の作業は、030 の時点で3日目だったことにした。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `unnamedTasks`：名前を付けていない作業の件数。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。`task` は変えたタスク。`after` は、読みやすくするために足した、変えた後の値。
+- `removed`：消したタスク。`parent` は元の親。
+- `finishBefore`：残した作業（`task`）を、どのタスクの前（`before`）に片付けるか。
 
 ## 集計と表示の決まり
 
@@ -99,4 +152,4 @@
 - 「受けると決めた」を片付いたに入れたが、作業はこれから。決めただけで件数が減ることを、よい動きと見てよいかは分かれる。
 - 半分や8割という境目は、この案で仮に置いたもの。件数の少ない枝は、1件の違いで見方が変わる。
 - 画面3の「次にすること」の文は、人が書くか、作業の様子から案を出す必要がある。画面3で決めた「続ける・変える」を残す場所も、まだない。
-- 待たずに進む作業（`skipIds`）と引き継がない枝（`exceptIds`）を変えた日は残らない。先週のうちに変えていると、先週の「次を止めている」がずれることがある。この例では変えていない。
+- 待たずに進む作業（`skipIds`）を変えた日は残らない。先週のうちに変えていると、先週の「次を止めている」がずれることがある。この例では変えていない。

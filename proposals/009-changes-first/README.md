@@ -24,18 +24,52 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 親子関係（深さは自由） | 枝ごとの集計、止まっている作業の場所 |
-| 着手した日と完了した日 | 昨日の完了・着手・新しい停滞、「何日 動きなし」 |
-| 先行と後続（`precedes`） | 停滞の理由、待っている件数 |
-| 差し戻し（`reworks`） | 停滞の理由、直している側の印 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+    date doneAt "完了した日"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes / reworks"
+  }
+```
+
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 枝ごとの集計、止まっている作業の場所 | `children` の入れ子 |
+| `status` | 件数、ボードの列 | `status` |
+| `startedAt` | 昨日の着手、新しい停滞、「何日 動きなし」 | `startedDaysAgo` |
+| `doneAt` | 昨日の完了、「何日 動きなし」 | `doneDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：停滞の理由、待っている件数 | `kind` |
+| `reworks` | from で見つかった問題を、to で直す。使う場所：停滞の理由、直している側の印 | `kind` |
 
 昨日からの変化は、着手した日と完了した日だけから求められる。変更の履歴は持たない。
 
+### 例のデータ
+
 画面を描くのに使った例のデータ：[data.json](data.json)。007 の例に、昨日からの変化と、停滞の理由になるつながりを足した。画面に名前を出していない作業は、件数だけを決めた。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `unnamedTasks`：名前を付けていない作業の件数。
+- `path`：間の階層を省いたときの、途中の親の名前。
+- `waitsFor`：待っている相手。
+- `quietDays`：その枝で最後に着手か完了があってからの日数。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。`toSomeIn` は、その枝の一部だけが待つ相手。
+- `sinceYesterday`：昨日からの変化の件数。`done` 完了、`started` 着手、`stuck` 新しい停滞。書いていない枝は変化なし。
 
 ## 集計と表示の決まり
 

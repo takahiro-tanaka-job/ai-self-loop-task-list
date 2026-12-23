@@ -38,19 +38,75 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 足した日（`createdAt`） | 後から足した枝を選ぶ |
-| 検証（`verifies`） | つられた確認と、確かめる相手 |
-| 先行と後続（`precedes`） | 着手できる件数、行き場がなくなる作業、順番が一周しないかの確かめ |
-| 親子関係（`parentId`） | 上位のタスクごとの残り、後に回した枝の移し先、ボードの段 |
-| 決めた日（`decidedAt`） | まだ決めていない枝を選ぶ |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date createdAt "足した日"
+    date removedAt "消した日。ふつうは空"
+    date decidedAt "後から足した作業を、受けるか後に回すと決めた日。下の枝にも効く"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes / verifies / reworks"
+    string[] exceptIds "to の下のうち、この線を引き継がない枝。precedes だけが持つ"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "status"
+    string before "分ける前の状態"
+  }
+```
 
-保存する項目として、タスクに `decidedAt` を1つ足した。やめたことは `removedAt` で、後に回したことは移した場所で分かる。受けたことだけは、ほかの項目からは分からない。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 上位のタスクごとの残り、後に回した枝の移し先、ボードの段 | `children` の入れ子 |
+| `status` | 残り、着手できる件数、もう着手した件数 | `status` |
+| `createdAt` | 後から足した枝を選ぶ、足してからの日数 | `addedDaysAgo` |
+| `removedAt` | やめた作業 | `removed` の `removedDaysAgo` |
+| `decidedAt` | まだ決めていない枝を選ぶ | `decidedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：着手できる件数、行き場がなくなる作業、順番が一周しないかの確かめ | `kind` |
+| `verifies` | from が to の正しさを確かめる。使う場所：つられた確認と、確かめる相手 | `kind` |
+| `reworks` | from で見つかった問題を、to で直す。使う場所：見つかった直しを、決める対象から除く | `kind` |
+| `exceptIds` | 先行待ちの件数 | `except` |
+| `item: status`（変更の記録） | 分けただけの作業を、決める対象から除く | `changes` |
+
+やめたことは `removedAt` で、後に回したことは移した場所で分かる。受けたことだけは、ほかの項目からは分からないので、`decidedAt` が要る。
+
+### 受けるか決める決まり
+
+- 受けるときは、`decidedAt` だけを付ける。
+- 後に回すときは、枝を後ろの上位のタスク（例では「次の版」）の下へ移し、`decidedAt` を付ける。後ろの上位のタスクには、今の版の最後のタスクから `precedes` を付ける。元の親から引き継いでいた順番は、線を足して保つ。
+- やめるときは、完了していない作業だけを消す（`removedAt`）。済んだ作業は残す。
+- 後に回すかやめる枝を直接待っている作業は、一緒に移す・線を外して残す・一緒に消す、のどれかを選ぶ。選ぶまで反映しない。後に回した枝を待たせたままにすると、順番が一周することがあるため。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。画面1〜3が「決める前」、画面4が「3つの枝を決めた後」。025 と同じ1,081件（残り743件）で、週ごとの件数は使わないので省いた。枝を待つ18件とその線、025 で「ほか」にまとめていたカードの一部の名前は、この案のために足した。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `unnamedTasks`：名前を付けていない作業の件数。
+- `path`：間の階層を省いたときの、途中の親の名前。
+- `waitsFor`：待っている相手。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。`toSomeIn` は、その枝の一部だけが待つ相手。
+- `isNew`：下書きか決めた後に足したものの印。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。`task` は変えたタスク。`after` は、読みやすくするために足した、変えた後の値。
+- `removed`：消したタスク。
+- `intakeDecisions`：後から足した作業を受けるかの下書き。`tasks` は決める作業か枝、`with` はつられた確認。`choice` は `accept`（受ける）/ `later`（後に回す）/ `drop`（やめる）。`later` は `to` に移す先を書く。
+- `strandedDecisions`：行き場がなくなる作業をどうするかの下書き。`waitsFor` は待っている相手。`choice` は `later`（一緒に回す）/ `unlink`（線を外して残す）/ `drop`（一緒にやめる）。
 
 ## 集計と表示の決まり
 

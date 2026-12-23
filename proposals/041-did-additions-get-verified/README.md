@@ -38,19 +38,80 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 検証（`verifies`） | 専用の枝、含まれている枝、作業ごとの相手 |
-| 要らないと決めた（`omits`） | 画面1と4の「要らないと決めた」 |
-| 先行と後続（`precedes`） | 次に動かす作業、切替に要る残りと並び、ボードの「先行待ち」 |
-| 足した日（`createdAt`）と始めの計画を決めた日（`plannedAt`） | 後から足した追加の見分け |
-| 親子関係（`parentId`） | 上位のタスクごとの件数、ボードの段 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date createdAt "足した日"
+    date plannedAt "始めの計画を決めた日。下の枝にも効く"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes / verifies / omits"
+    string[] exceptIds "to の下のうち、この線を引き継がない枝。precedes だけが持つ"
+    string[] skipIds "from の下のうち、待たずに進む作業。precedes だけが持つ"
+    date createdAt "線を付けた日。omits だけが持つ"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "status"
+    string before "分ける前の状態"
+  }
+```
 
-`DATA.md` には、つながりの種類 `omits` を足した。from の追加には、to の上位のタスクの枝は要らない、と決めた印。038 では、要らないと決めたことが反映すると消えたので、「要らなかった」のか「忘れた」のかを後から見分けられなかった。タスクの項目は足していない。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 上位のタスクごとの件数、ボードの段 | `children` の入れ子 |
+| `status` | 件数、ボードの列 | `status` |
+| `createdAt` | 後から足した追加、「要らない」の後に足した作業 | `addedDaysAgo` |
+| `plannedAt` | 始めの計画と、後から足した追加を分ける | — |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：次に動かす作業、切替に要る残りと並び、ボードの「先行待ち」 | `kind` |
+| `verifies` | from が to の正しさを確かめる。使う場所：専用の枝、含まれている枝、作業ごとの相手 | `kind` |
+| `omits` | from の追加には、to の上位のタスクの枝は要らないと決めた。使う場所：画面1と4の「要らないと決めた」 | `kind` |
+| `exceptIds` | 先行待ちの件数 | `except` |
+| `skipIds` | 切替に要る残りから除く作業 | `skip` |
+| `createdAt`（つながり） | 「要らない」がどの作業まで効くか | `addedDaysAgo` |
+| `item: status`（変更の記録） | 分けただけの枝を、追加から除く | `changes` |
+
+`omits` が要るのは、038 では、要らないと決めたことが反映すると消えたので、「要らなかった」のか「忘れた」のかを後から見分けられなかったため。
+
+### 足した追加の途切れを埋める決まり
+
+後から足した追加ごとに、確かめる上位のタスクまで届いているかを見る。途切れているところは、次のどれかに決める。
+
+- 枝を足す：確かめる上位のタスクの下に枝を足し、作った枝へ `verifies` を付ける。線の付け方は[038 の決まり](../038-add-one-request-across/README.md)に従う。
+- 今ある枝に含める：今ある確かめる枝から、作った枝へ `verifies` を付ける。作業は増えない。上位のタスクそのものからは付けない。どの作業が確かめるのかが分からないため。
+- 要らない：作った枝から、確かめる上位のタスクへ `omits` を付ける。決めた日は、その線の `createdAt` で分かる。
+
+`omits` の決まり：
+
+- to は上位のタスクだけ。順番にも件数にも使わない。
+- 下の枝にも効く。ただし `omits` の `createdAt` より後に足した作業には効かないので、もう一度聞く。
+- 同じ上位のタスクの下に、その追加を確かめる専用の枝を足したら、外す。
+- 1つの追加をまとめて足すときに「要らない」と決めた上位のタスクにも付ける。ほかの枝の中に入れると決めたときは付けない。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。038 で「払いすぎの返金」の21件を足した直後の1,245件で、件数と線は 038 と同じ。この案のために、「受注の一括取り込み」の終わった9件のうち7件の名前と、足すテストと確認、「要らない」と決めた印を作った。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。
+- `additions`：足した追加の一覧。`branches` は、作った枝と、その追加のために足した枝。
+- `reachDrafts`：途切れを埋める下書き。`task` は作った枝、`to` は確かめる上位のタスク。`choice` は `add`（枝を足す）/ `include`（今ある枝に含める）/ `omit`（要らない）。`branch` は足す枝か含める枝、`children` は足す作業。`addLinks` と `addVerifies` は足す線。`tasks` と `links` は、反映する前の形のまま。
 
 ## 集計と表示の決まり
 

@@ -38,18 +38,74 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 親子関係と変更の記録（`CHANGE`） | 先週の形を求める。出入り、「元」と「今」の行、前の名前 |
-| 完了した日（`doneAt`） | 先週までに済んでいたか、先週から終わったか |
-| 足した日・消した日（`createdAt` / `removedAt`） | 新しい作業、まとめてなくなった上位のタスク |
-| 子のない作業の状態と先行のつながり | ボードの列と帯 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+    date doneAt "完了した日"
+    date createdAt "足した日"
+    date removedAt "消した日。ふつうは空"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes"
+    string[] exceptIds "to の下のうち、この線を引き継がない枝"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "parentId / title"
+    string before "前の親、前の名前"
+  }
+```
 
-今までの構造では、組み替えると前の形が残らなかった。親か名前を変えたときに前の値を残す「変更の記録」と、足した日・消した日を `DATA.md` に足した。毎週の件数は保存しない。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 今の形、「今」の行、ボードの段 | `children` の入れ子 |
+| `status` | 件数、ボードの列 | `status` |
+| `startedAt` | 停滞の判定と日数 | `startedDaysAgo` |
+| `doneAt` | 先週までに済んでいたか、先週から終わったか | `doneDaysAgo` |
+| `createdAt` | 新しい作業 | `addedDaysAgo` |
+| `removedAt` | まとめてなくなった上位のタスク | `removed` の `removedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：ボードの列と、待つ相手 | `kind` |
+| `exceptIds` | 先行待ちの件数 | `except` |
+| `item: parentId`（変更の記録） | 先週の形、出入り、「元」の行 | `changes` |
+| `item: title`（変更の記録） | 前の名前 | `changes` |
+
+毎週の件数は保存しない。
+
+### 前の形と比べるときの決まり
+
+- `parentId` か `title` を変えたときに、変える前の値を「変更の記録」に残す。まとめて決めた組み替えは、同じ `at` になる。
+- ある日の形は、いまの形から、その日より後の記録を新しい順に戻して求める。その日より後に足したタスクは除き、その日より後に消したタスクは戻す。
+- 分けたとき、元のタスクは番号を保つので名前が変わっただけになり、新しい片方は `createdAt` を持つ。まとめて空になったほうは `removedAt` を持つ。
+- その日に済んでいたかは、`doneAt` がその日までにあるかで決める。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。先週は [016](../016-reshape-branches/README.md) の「組み替える前」1,051件をそのまま使い、今は、016 の4つの組み替えをしてから6日後の1,081件を新しく作った。画面に名前を出していない作業は、件数だけを決めた。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `unnamedTasks`：名前を付けていない作業の件数。
+- `path`：間の階層を省いたときの、途中の親の名前。
+- `waitsFor`：待っている相手。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。`toSomeIn` は、その枝の一部だけが待つ相手。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。`task` は変えたタスク。`after` は、読みやすくするために足した、変えた後の値。
+- `removed`：消したタスク。
+- `sinceLastWeek`：1週間前からの変化の件数。`done` 完了した、`added` 新しい。書いていない枝は変化なし。
 
 ## 集計と表示の決まり
 

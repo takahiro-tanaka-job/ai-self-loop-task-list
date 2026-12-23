@@ -338,7 +338,7 @@
               "title": "引当の計算",
               "counts": {"total": 13, "done": 13, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0},
               "children": [
-                {"title": "同時更新の制御", "status": "done", "doneDaysAgo": 0},
+                {"title": "同時更新の制御", "status": "done"},
                 {"title": "倉庫をまたぐ引当", "counts": {"total": 8, "done": 8, "doing": 0, "stuck": 0, "ready": 0, "waiting": 0}},
                 {"title": "優先順の決定", "status": "done"},
                 {"title": "引当の解除", "status": "done"},

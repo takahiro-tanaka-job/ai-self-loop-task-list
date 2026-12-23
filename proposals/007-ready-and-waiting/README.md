@@ -30,18 +30,47 @@ To Do の中から、いま着手できるものと、ほかが終わるのを�
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 親子関係（深さは自由） | サマリーの字下げ、ボードの段とカード |
-| 先行と後続のつながり（`precedes`） | 「先行待ち」と「着手できる」の分け方、待つ相手、待たれている件数 |
-| 子のない作業の状態 | 列、色、件数 |
-| 着手した日 | 停滞の判定と日数 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes"
+  }
+```
+
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | サマリーの字下げ、ボードの段とカード | `children` の入れ子 |
+| `status` | 列、色、件数 | `status` |
+| `startedAt` | 停滞の判定と日数 | `startedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：「先行待ち」と「着手できる」の分け方、待つ相手、待たれている件数 | `kind` |
 
 「先行待ち」と「着手できる」は保存しない。つながりと状態から、そのつど求める。
 
+### 例のデータ
+
 画面を描くのに使った例のデータ：[data.json](data.json)。つながりも `links` に入っている。画面に名前を出していない作業は、件数だけを決めた。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `unnamedTasks`：名前を付けていない作業の件数。
+- `path`：間の階層を省いたときの、途中の親の名前。
+- `waitsFor`：待っている相手。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。`toSomeIn` は、その枝の一部だけが待つ相手。
 
 ## 集計と表示の決まり
 

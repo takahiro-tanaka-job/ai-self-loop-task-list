@@ -2278,21 +2278,18 @@
     {
      "from": "受け入れの確認 › 在庫の業務 › 廃棄した在庫を引く確認",
      "to": "製造 › 在庫と引当 › 棚卸 › 廃棄の分を棚卸から引く",
-     "kind": "reworks",
-     "addedDaysAgo": 15
+     "kind": "reworks"
     },
     {
      "from": "過去の伝票の移行 › 請求の伝票 › 売掛の残高を読み比べる",
      "to": "基本設計 › データベースの設計 › 端数の決まりを直す",
-     "kind": "reworks",
-     "addedDaysAgo": 14
+     "kind": "reworks"
     },
     {
      "from": "基本設計 › データベースの設計 › 端数の決まりを直す",
      "to": "データ移行の準備 › 残高の端数をそろえる",
      "kind": "revisits",
-     "decision": "redo",
-     "addedDaysAgo": 11
+     "decision": "redo"
     }
    ],
    "finishBefore": [

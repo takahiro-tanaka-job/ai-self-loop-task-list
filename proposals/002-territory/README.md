@@ -22,15 +22,34 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 親子関係 | 陣地の分け方 |
-| 作業の件数 | 陣地の面積 |
-| 作業の状態と着手した日 | マスの色 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date startedAt "着手した日"
+  }
+```
+
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 陣地の分け方 | `children` の入れ子 |
+| `status` | マスの色、陣地の面積にする件数 | `status` |
+| `startedAt` | 停滞のマスの色 | `startedDaysAgo` |
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。小規模の例は全部の名前、大規模の例は画面に出した名前と、残りの件数が入っている。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`stuck` そのうちの停滞。名前を付けていない作業があるので書いておく。
+- `unnamed`：名前を付けていない作業の件数。
 
 ## 集計と表示の決まり
 

@@ -38,19 +38,66 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 検証（`verifies`） | 含まれている枝、近い作業の案、受け持つ作業 |
-| 線を付けた日（`createdAt`）と確かめた日（`checkedAt`） | 追加の後に付けた線か、枝ごと信じると決めたか |
-| タスクを足した日（`createdAt`） | 追加した日、枝に増えた作業 |
-| 先行と後続（`precedes`） | 切替に要る残りと並び、ボードの「先行待ち」 |
-| 親子関係（`parentId`） | 上位のタスクごとの件数、ボードの段 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date createdAt "足した日"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes / verifies"
+    string[] exceptIds "to の下のうち、この線を引き継がない枝。precedes だけが持つ"
+    string[] skipIds "from の下のうち、待たずに進む作業。precedes だけが持つ"
+    date checkedAt "線を決めたか、確かめた日。verifies だけが持つ"
+    date createdAt "線を付けた日。verifies だけが持つ"
+  }
+```
 
-`DATA.md` では、`precedes` だけが持っていた `checkedAt` を `verifies` にも付けられるようにした。「枝ごと信じる」と決めた日になる。新しい項目もつながりの種類も足していない。「この作業で確かめる」は、作業から追加への `verifies` で表せる。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 上位のタスクごとの件数、ボードの段 | `children` の入れ子 |
+| `status` | 件数、ボードの列 | `status` |
+| `createdAt` | 追加した日、枝に増えた作業 | `addedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：切替に要る残りと並び、ボードの「先行待ち」 | `kind` |
+| `verifies` | from が to の正しさを確かめる。使う場所：含まれている枝、近い作業の案、受け持つ作業 | `kind` |
+| `exceptIds` | 先行待ちの件数 | `except` |
+| `skipIds` | 切替に要る残りから除く作業 | `skip` |
+| `checkedAt`（つながり） | 枝ごと信じると決めたか | `checkedDaysAgo` |
+| `createdAt`（つながり） | 追加の後に付けた線か | `addedDaysAgo` |
+
+「この作業で確かめる」は、作業から追加への `verifies` で表せる。
+
+### 含まれている追加の、受け持つ作業を決める決まり
+
+「今ある枝に含める」とした追加は、確かめる枝の中のどの作業が受け持つかまで決める。次のどれかに決める。
+
+- この作業で確かめる：確かめる枝の中の作業から、作った枝か、その中の作業へ `verifies` を付ける。
+- 作業を足す：確かめる枝の下に作業を足し、同じように `verifies` を付ける。`precedes` は足さず、枝が引き継いでいる順番に従う。
+- 枝ごと信じる：確かめる枝から作った枝への `verifies` の `checkedAt` をその日にする。線がなければ付ける。受け持つ作業は決まらないまま。
+
+どれも、決めた後に作った枝へ足した作業には効かないので、もう一度聞く。1つの作業が、いくつもの追加を受け持ってよい。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。041 で途切れを埋めた後の1,254件の次の日。テストの「届かなかった荷物」が1件増え、ほかの状態は前の日のまま。この案のために、今ある確かめる作業のうち6件の名前とその線を作った。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。
+- `isNew`：下書きか決めた後に足したものの印。
+- `coverDrafts`：含まれている追加の、受け持つ作業を決める下書き。`task` は作った枝、`branch` は確かめる枝。`choice` は `this`（この作業で確かめる）/ `add`（作業を足す）/ `trust`（枝ごと信じる）。`by` は受け持つ作業、`addVerifies` は足す `verifies`。`tasks` と `links` は、反映する前の形のまま。
+- `coverCases`：同じ枝に含まれている追加の、決め方の比べ。`cases` が比べる決め方。`works` は受け持つ作業と相手（`for`）で、`isNew` は足す作業。`trust` は枝ごと信じる追加、`chosen` は選んだもの。
 
 ## 集計と表示の決まり
 

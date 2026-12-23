@@ -38,17 +38,67 @@
 
 ## データ構造
 
-全部の案に共通の構造を [DATA.md](../DATA.md) に書いています。ここでは、この画面がどの情報を使うかを示します。
+この案の画面で使う項目だけを書く。
 
-| 情報 | 使う場所 |
-| --- | --- |
-| 先行と後続のつながり（`precedes`）と親子関係 | 引き継ぐ線、隣の枝だけに付いた線、件数と並びの長さ |
-| 検証のつながり（`verifies`） | 待つ相手と待たせる相手の案の根拠 |
-| 引き継がない枝（`exceptIds`）、待たずに進む作業（`skipIds`）、後ろに続くものはない印（`endsHere`） | 必ず決める場所、中の例外 |
-| 確かめた日（`checkedAt`）と足した日（`createdAt`） | 決めた枝と、後で決める枝の見分け |
-| 変更の記録（`parentId`） | 移した枝の元の場所 |
+```mermaid
+erDiagram
+  TASK |o--o{ TASK : "親子（parentId）"
+  TASK ||--o{ LINK : "from"
+  TASK ||--o{ LINK : "to"
+  TASK ||--o{ CHANGE : "taskId"
+  TASK {
+    string id
+    string title "名前"
+    string parentId "親のタスク。最上位は空。深さは枝ごとに自由"
+    string status "todo / doing / done。子のないタスクだけが持つ"
+    date createdAt "足した日"
+    boolean endsHere "後ろに続くものはないと決めた印。下の枝にも効く"
+    date checkedAt "待つ相手や印が今のままでよいと確かめた日。下の枝にも効く"
+  }
+  LINK {
+    string fromId
+    string toId
+    string kind "precedes / verifies"
+    string[] exceptIds "to の下のうち、この線を引き継がない枝。precedes だけが持つ"
+    string[] skipIds "from の下のうち、待たずに進む作業。precedes だけが持つ"
+    date checkedAt "線を決めたか、確かめた日。precedes だけが持つ"
+  }
+  CHANGE {
+    string taskId
+    date at "変えた日"
+    string item "parentId"
+    string before "前の親"
+  }
+```
 
-保存する項目は足していない。足すときに聞くかどうかの決まりを `DATA.md` に足した。
+| 項目 | 使う場所 | data.json |
+| --- | --- | --- |
+| `parentId` | 引き継ぐ線、隣の枝、上位のタスクごとの件数 | `children` の入れ子 |
+| `status` | 件数、ボードの列 | `status` |
+| `createdAt` | 今日足した枝、後で決める枝の見分け | `addedDaysAgo` |
+| `endsHere` | 必ず決める場所 | `endsHere` |
+| `checkedAt` | 線を足さないと決めた枝 | `checkedDaysAgo` |
+| `precedes` | from が全部終わったら、to を始められる。親に付けた線は、下の枝が引き継ぐ。使う場所：隣の枝だけに付いた線、件数と並びの長さ | `kind` |
+| `verifies` | from が to の正しさを確かめる。使う場所：待つ相手と待たせる相手の案の根拠 | `kind` |
+| `exceptIds` | 必ず決める場所、中の例外 | `except` |
+| `skipIds` | 必ず決める場所、中の例外 | `skip` |
+| `checkedAt`（つながり） | 決めた枝と、後で決める枝の見分け | `checkedDaysAgo` |
+| `item: parentId`（変更の記録） | 移した枝の元の場所 | `changes` |
+
+### 枝を足すか移すときの決まり
+
+上の線を引き継ぐだけで足りるときは聞かない。足りないかもしれないときだけ、足す前に待つ相手と待たせる相手を決める。
+
+- 「足すときに決めるところ」に当てはまらない枝は、そのまま足す。
+- 当てはまる枝は、次のどれかを選ぶ。
+  - 決める：`precedes` を足し、その線の `checkedAt` をその日にする。線を足さないと決めたときは、枝の `checkedAt` をその日にする。
+  - 後で決める：`checkedAt` を付けずに足す。決めるまで「後で決める枝」に出る。
+- 1本の線で、足す枝の待つ相手と待たせる相手が一緒に決まるときは、両方を決めたことにする。
+- 確かめる枝なら、足すときに `verifies` も付ける。案の根拠になる。
+- 後ろに続くものはない印の下に足した枝から外へ `precedes` を付けるときは、上の印を外し、続くもののない下の枝に付け直す。
+- 今日の変更は下書きに重ね、残り・着手できる・先行待ち・選んだタスクに要る残り・並びの長さを見てから、まとめて反映する。
+
+### 例のデータ
 
 画面を描くのに使った例のデータ：[data.json](data.json)。032 の下書きを反映した次の日の1,224件で、その日に終わった作業はないことにした。この案のために次を作った。
 
@@ -56,6 +106,13 @@
 - 「出荷の送信」の中の6件の名前。032 では件数だけだった。
 
 足す枝と移す枝は `branchDrafts` に分けてあり、`tasks` は足す前の形。
+
+data.json の書き方：
+
+- `counts`：下にある作業の件数。`total` 全体、`done` 完了、`doing` 進行中、`ready` 着手できる、`waiting` 先行待ち。名前を付けていない作業があるので書いておく。
+- `links`：つながり。`from` と `to` はタスクの名前。`waiting` は待っている作業の件数。
+- `changes`：変更の記録。`daysAgo` が `at` にあたり、`before` は変える前の値。
+- `branchDrafts`：今日足すか移す枝の下書き。`tasks` は足す前の形のまま。`op` は `add`（足す）/ `move`（移す。`from` が元の場所）。`task` は枝、`children` は足す作業、`verifies` は確かめる相手。`ask` は聞く理由で、`noWait`（待つ相手がない）/ `notAwaited`（待たれていない）/ `except` / `skip` / `endsHere` / `lostAwaiter`（移すと外れる相手）。空なら聞かない。`choice` は `inherit`（引き継ぐだけ）/ `decided`（決めた）/ `later`（後で決める）。`addLinks` は足す線、`basis` は案の根拠。
 
 ## 集計と表示の決まり
 
