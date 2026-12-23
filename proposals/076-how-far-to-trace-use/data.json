@@ -1,0 +1,405 @@
+{"examples": [
+  {
+    "name": "調べる前。週の始め",
+    "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+    "wayCases": [
+      {"name": "調べない", "branches": [], "checkCount": 0, "missed": 42, "makingEnds": [{"task": "入試の製造", "week": 6}, {"task": "学籍の製造", "week": 6}, {"task": "履修の製造", "week": 7}, {"task": "学費の製造", "week": 8}, {"task": "窓口の製造", "week": 7}], "testEnd": 12, "late": 232},
+      {"name": "全部の枝を調べる", "branches": ["出願", "試験", "合否", "在学", "異動", "卒業", "登録", "時間割", "講義の案内", "請求", "奨学金", "入金", "督促", "証明書", "お知らせ", "マイページ", "相談"], "checkCount": 71, "missed": 0, "makingEnds": [{"task": "入試の製造", "week": 7}, {"task": "学籍の製造", "week": 6}, {"task": "履修の製造", "week": 7}, {"task": "学費の製造", "week": 8}, {"task": "窓口の製造", "week": 7}], "testEnd": 12, "late": 256},
+      {"name": "使われている7つを調べる", "branches": ["出願", "合否", "在学", "異動", "登録", "奨学金", "証明書"], "checkCount": 31, "missed": 0, "makingEnds": [{"task": "入試の製造", "week": 7}, {"task": "学籍の製造", "week": 6}, {"task": "履修の製造", "week": 6}, {"task": "学費の製造", "week": 7}, {"task": "窓口の製造", "week": 6}], "testEnd": 11, "late": 256},
+      {"name": "見落としが大きい5つ", "branches": ["出願", "在学", "合否", "異動", "登録"], "checkCount": 23, "missed": 5, "makingEnds": [{"task": "入試の製造", "week": 7}, {"task": "学籍の製造", "week": 6}, {"task": "履修の製造", "week": 6}, {"task": "学費の製造", "week": 6}, {"task": "窓口の製造", "week": 5}], "testEnd": 11, "late": 256},
+      {"name": "1つずつ見て選ぶ", "branches": ["合否", "在学", "異動"], "checkCount": 13, "missed": 20, "makingEnds": [{"task": "入試の製造", "week": 6}, {"task": "学籍の製造", "week": 7}, {"task": "履修の製造", "week": 6}, {"task": "学費の製造", "week": 6}, {"task": "窓口の製造", "week": 7}], "testEnd": 11, "late": 112},
+      {"name": "空きに合わせて選ぶ", "branches": ["合否", "在学", "異動", "登録", "証明書"], "checkCount": 21, "missed": 11, "makingEnds": [{"task": "入試の製造", "week": 6}, {"task": "学籍の製造", "week": 6}, {"task": "履修の製造", "week": 6}, {"task": "学費の製造", "week": 6}, {"task": "窓口の製造", "week": 6}], "testEnd": 10, "late": 0, "chosen": true}
+    ],
+    "perCases": [
+      {"name": "全部の枝を調べる", "ends": [{"perCheck": 3, "testEnd": 13}, {"perCheck": 4, "testEnd": 13}, {"perCheck": 5, "testEnd": 12}, {"perCheck": 6, "testEnd": 12}, {"perCheck": 8, "testEnd": 12}]},
+      {"name": "使われている7つを調べる", "ends": [{"perCheck": 3, "testEnd": 12}, {"perCheck": 4, "testEnd": 11}, {"perCheck": 5, "testEnd": 11}, {"perCheck": 6, "testEnd": 11}, {"perCheck": 8, "testEnd": 11}]},
+      {"name": "1つずつ見て選ぶ", "ends": [{"perCheck": 3, "testEnd": 12}, {"perCheck": 4, "testEnd": 11}, {"perCheck": 5, "testEnd": 11}, {"perCheck": 6, "testEnd": 11}, {"perCheck": 8, "testEnd": 11}]},
+      {"name": "空きに合わせて選ぶ", "ends": [{"perCheck": 3, "testEnd": 11}, {"perCheck": 4, "testEnd": 11}, {"perCheck": 5, "testEnd": 10}, {"perCheck": 6, "testEnd": 10}, {"perCheck": 8, "testEnd": 10}]}
+    ],
+    "swapCases": [
+      {"branch": "出願", "late": 256, "lateTask": "入試の製造", "lateWeeks": 1},
+      {"branch": "合否", "late": 128, "lateTask": "学費の製造", "lateWeeks": 1},
+      {"branch": "在学", "late": 128, "lateTask": "履修の製造", "lateWeeks": 1},
+      {"branch": "異動", "late": 128, "lateTask": "学費の製造", "lateWeeks": 1},
+      {"branch": "登録", "late": 64, "lateTask": "窓口の製造", "lateWeeks": 1},
+      {"branch": "奨学金", "late": 256, "lateTask": "学費の製造", "lateWeeks": 1},
+      {"branch": "証明書", "late": 64, "lateTask": "学籍の製造", "lateWeeks": 1}
+    ],
+    "tasks": [
+      {"title": "開発の全体", "counts": {"total": 1068, "done": 645, "doing": 0, "ready": 181, "waiting": 242}, "children": [
+        {"title": "要件定義", "counts": {"total": 84, "done": 84, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "設計", "counts": {"total": 186, "done": 186, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "入試の製造", "perWeek": 10, "counts": {"total": 144, "done": 81, "doing": 0, "ready": 42, "waiting": 21}, "children": [
+          {"title": "募集", "counts": {"total": 33, "done": 22, "doing": 0, "ready": 11, "waiting": 0}, "children": [
+            {"title": "要項をしまう", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "募集の画面を直す", "turn": 1, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+            {"title": "募集の一覧を足す", "turn": 2, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}}
+          ]},
+          {"title": "出願", "counts": {"total": 50, "done": 28, "doing": 0, "ready": 15, "waiting": 7}, "children": [
+            {"title": "写真の決まり", "status": "todo"},
+            {"title": "出願をやめる期限", "status": "todo"},
+            {"title": "出願の画面を直す", "turn": 3, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+            {"title": "書類をまとめる", "turn": 4, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+            {"title": "写真を確かめる", "turn": 7, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+            {"title": "出願を取り消す", "turn": 8, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+          ]},
+          {"title": "試験", "counts": {"total": 33, "done": 19, "doing": 0, "ready": 8, "waiting": 6}, "children": [
+            {"title": "席の並べ方", "status": "todo"},
+            {"title": "遅刻を認める時間", "status": "todo"},
+            {"title": "試験の画面を直す", "turn": 5, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+            {"title": "席を割り当てる", "turn": 9, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+            {"title": "遅刻を受け付ける", "turn": 10, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 0, "waiting": 2}}
+          ]},
+          {"title": "合否", "counts": {"total": 28, "done": 12, "doing": 0, "ready": 8, "waiting": 8}, "children": [
+            {"title": "補欠の繰り上げ順", "status": "todo"},
+            {"title": "合格の取り消し方", "status": "todo"},
+            {"title": "合否の一覧を足す", "turn": 6, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+            {"title": "補欠を繰り上げる", "turn": 11, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "合格を取り消す", "turn": 12, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+          ]}
+        ]},
+        {"title": "学籍の製造", "perWeek": 9, "counts": {"total": 115, "done": 69, "doing": 0, "ready": 24, "waiting": 22}, "children": [
+          {"title": "在学", "counts": {"total": 54, "done": 34, "doing": 0, "ready": 9, "waiting": 11}, "children": [
+            {"title": "学生の台帳", "counts": {"total": 37, "done": 21, "doing": 0, "ready": 8, "waiting": 8}, "children": [
+              {"title": "合格者を台帳に入れる", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "学籍番号の付け方", "status": "todo"},
+              {"title": "住所を持つ数", "status": "todo"},
+              {"title": "台帳の画面を直す", "turn": 1, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+              {"title": "番号を付け直す", "turn": 4, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+              {"title": "住所を分ける", "turn": 6, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+            ]},
+            {"title": "名前と顔写真", "counts": {"total": 17, "done": 13, "doing": 0, "ready": 1, "waiting": 3}, "children": [
+              {"title": "名前の表し方", "status": "todo"},
+              {"title": "名前をそろえる", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+            ]}
+          ]},
+          {"title": "異動", "counts": {"total": 29, "done": 15, "doing": 0, "ready": 7, "waiting": 7}, "children": [
+            {"title": "休学をさかのぼる日", "status": "todo"},
+            {"title": "退学の区切り", "status": "todo"},
+            {"title": "異動の一覧を足す", "turn": 2, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+            {"title": "休学を入れる", "turn": 7, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+            {"title": "退学を締める", "turn": 8, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+          ]},
+          {"title": "卒業", "counts": {"total": 32, "done": 20, "doing": 0, "ready": 8, "waiting": 4}, "children": [
+            {"title": "証明の控えを残す", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "単位を受け取る", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "卒業に要る単位", "status": "todo"},
+            {"title": "卒業の画面を直す", "turn": 3, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+            {"title": "卒業を判定する", "turn": 9, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
+          ]}
+        ]},
+        {"title": "履修の製造", "perWeek": 12, "counts": {"total": 156, "done": 87, "doing": 0, "ready": 52, "waiting": 17}, "children": [
+          {"title": "登録", "counts": {"total": 42, "done": 20, "doing": 0, "ready": 11, "waiting": 11}, "children": [
+            {"title": "在学の学生を取り込む", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "奨学生を先に通す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "取れる上限の数え方", "status": "todo"},
+            {"title": "抽選の順", "status": "todo"},
+            {"title": "登録の画面を直す", "turn": 1, "counts": {"total": 9, "done": 0, "doing": 0, "ready": 9, "waiting": 0}},
+            {"title": "上限で止める", "turn": 7, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "抽選する", "turn": 8, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}}
+          ]},
+          {"title": "時間割", "counts": {"total": 39, "done": 24, "doing": 0, "ready": 9, "waiting": 6}, "children": [
+            {"title": "教室が重なるとき", "status": "todo"},
+            {"title": "時間割の画面を直す", "turn": 2, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+            {"title": "教室を割り当てる", "turn": 9, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}}
+          ]},
+          {"title": "成績", "counts": {"total": 40, "done": 26, "doing": 0, "ready": 14, "waiting": 0}, "children": [
+            {"title": "点数", "counts": {"total": 23, "done": 15, "doing": 0, "ready": 8, "waiting": 0}, "children": [
+              {"title": "点数の画面を直す", "turn": 3, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}}
+            ]},
+            {"title": "単位", "counts": {"total": 17, "done": 11, "doing": 0, "ready": 6, "waiting": 0}, "children": [
+              {"title": "単位を数える", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "単位の一覧を足す", "turn": 4, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+            ]}
+          ]},
+          {"title": "講義の案内", "counts": {"total": 35, "done": 17, "doing": 0, "ready": 18, "waiting": 0}, "children": [
+            {"title": "講義の検索を足す", "turn": 5, "counts": {"total": 10, "done": 0, "doing": 0, "ready": 10, "waiting": 0}},
+            {"title": "講義の説明を刷る", "turn": 6, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}}
+          ]}
+        ]},
+        {"title": "学費の製造", "perWeek": 8, "counts": {"total": 120, "done": 71, "doing": 0, "ready": 37, "waiting": 12}, "children": [
+          {"title": "請求", "counts": {"total": 43, "done": 25, "doing": 0, "ready": 10, "waiting": 8}, "children": [
+            {"title": "入学金を作る", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "休学の額を引く", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "分けて払う回数", "status": "todo"},
+            {"title": "端数の扱い", "status": "todo"},
+            {"title": "請求の画面を直す", "turn": 1, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+            {"title": "回数を分ける", "turn": 6, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "端数をそろえる", "turn": 7, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+          ]},
+          {"title": "奨学金", "counts": {"total": 27, "done": 16, "doing": 0, "ready": 7, "waiting": 4}, "children": [
+            {"title": "奨学金の止め方", "status": "todo"},
+            {"title": "奨学金の一覧を足す", "turn": 2, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+            {"title": "奨学金を止める", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
+          ]},
+          {"title": "入金", "counts": {"total": 34, "done": 21, "doing": 0, "ready": 13, "waiting": 0}, "children": [
+            {"title": "入金を合わせる", "turn": 3, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+            {"title": "入金の画面を直す", "turn": 4, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+          ]},
+          {"title": "督促", "counts": {"total": 16, "done": 9, "doing": 0, "ready": 7, "waiting": 0}, "children": [
+            {"title": "督促を送る", "turn": 5, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}}
+          ]}
+        ]},
+        {"title": "窓口の製造", "perWeek": 7, "counts": {"total": 101, "done": 67, "doing": 0, "ready": 26, "waiting": 8}, "children": [
+          {"title": "証明書", "counts": {"total": 28, "done": 18, "doing": 0, "ready": 6, "waiting": 4}, "children": [
+            {"title": "控えを作る", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "証明書の番号", "status": "todo"},
+            {"title": "卒業の証明を出す", "turn": 1, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+            {"title": "証明書に番号を付ける", "turn": 5, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
+          ]},
+          {"title": "お知らせ", "counts": {"total": 20, "done": 14, "doing": 0, "ready": 6, "waiting": 0}, "children": [
+            {"title": "お知らせの画面を直す", "turn": 2, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+          ]},
+          {"title": "マイページ", "counts": {"total": 40, "done": 27, "doing": 0, "ready": 13, "waiting": 0}, "children": [
+            {"title": "申請", "counts": {"total": 17, "done": 10, "doing": 0, "ready": 7, "waiting": 0}, "children": [
+              {"title": "申請の画面を直す", "turn": 4, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}}
+            ]},
+            {"title": "見る画面", "counts": {"total": 23, "done": 17, "doing": 0, "ready": 6, "waiting": 0}, "children": [
+              {"title": "出願の様子を見せる", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "履修の結果を見せる", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "要項を見せる", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "請求を見せる画面", "turn": 3, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+            ]}
+          ]},
+          {"title": "相談", "counts": {"total": 13, "done": 8, "doing": 0, "ready": 1, "waiting": 4}, "children": [
+            {"title": "相談を残す年数", "status": "todo"},
+            {"title": "相談を消す", "turn": 6, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
+          ]}
+        ]},
+        {"title": "結合テスト", "perWeek": 30, "counts": {"total": 120, "done": 0, "doing": 0, "ready": 0, "waiting": 120}},
+        {"title": "切替と教育", "counts": {"total": 42, "done": 0, "doing": 0, "ready": 0, "waiting": 42}}
+      ]}
+    ],
+    "links": [
+      {"kind": "changes", "from": "写真の決まり", "to": "写真を確かめる"},
+      {"kind": "changes", "from": "出願をやめる期限", "to": "出願を取り消す"},
+      {"kind": "changes", "from": "席の並べ方", "to": "席を割り当てる"},
+      {"kind": "changes", "from": "遅刻を認める時間", "to": "遅刻を受け付ける"},
+      {"kind": "changes", "from": "補欠の繰り上げ順", "to": "補欠を繰り上げる"},
+      {"kind": "changes", "from": "合格の取り消し方", "to": "合格を取り消す"},
+      {"kind": "changes", "from": "学籍番号の付け方", "to": "番号を付け直す"},
+      {"kind": "changes", "from": "名前の表し方", "to": "名前をそろえる"},
+      {"kind": "changes", "from": "住所を持つ数", "to": "住所を分ける"},
+      {"kind": "changes", "from": "休学をさかのぼる日", "to": "休学を入れる"},
+      {"kind": "changes", "from": "退学の区切り", "to": "退学を締める"},
+      {"kind": "changes", "from": "卒業に要る単位", "to": "卒業を判定する"},
+      {"kind": "changes", "from": "取れる上限の数え方", "to": "上限で止める"},
+      {"kind": "changes", "from": "抽選の順", "to": "抽選する"},
+      {"kind": "changes", "from": "教室が重なるとき", "to": "教室を割り当てる"},
+      {"kind": "changes", "from": "分けて払う回数", "to": "回数を分ける"},
+      {"kind": "changes", "from": "端数の扱い", "to": "端数をそろえる"},
+      {"kind": "changes", "from": "奨学金の止め方", "to": "奨学金を止める"},
+      {"kind": "changes", "from": "証明書の番号", "to": "証明書に番号を付ける"},
+      {"kind": "changes", "from": "相談を残す年数", "to": "相談を消す"},
+      {"kind": "uses", "from": "合格者を台帳に入れる", "to": "出願"},
+      {"kind": "uses", "from": "出願の様子を見せる", "to": "出願"},
+      {"kind": "uses", "from": "入学金を作る", "to": "合否"},
+      {"kind": "uses", "from": "在学の学生を取り込む", "to": "在学"},
+      {"kind": "uses", "from": "休学の額を引く", "to": "異動"},
+      {"kind": "uses", "from": "履修の結果を見せる", "to": "登録"},
+      {"kind": "uses", "from": "奨学生を先に通す", "to": "奨学金"},
+      {"kind": "uses", "from": "証明の控えを残す", "to": "証明書"},
+      {"kind": "uses", "from": "卒業の証明を出す", "to": "卒業"},
+      {"kind": "uses", "from": "請求を見せる画面", "to": "請求"},
+      {"kind": "uses", "from": "要項を見せる", "to": "要項をしまう"},
+      {"kind": "uses", "from": "単位を受け取る", "to": "単位を数える"},
+      {"kind": "precedes", "from": ["入試の製造", "学籍の製造", "履修の製造", "学費の製造", "窓口の製造"], "to": "結合テスト"},
+      {"kind": "precedes", "from": "結合テスト", "to": "切替と教育"}
+    ]
+  },
+  {
+    "name": "調べ始めて1週後",
+    "screens": ["screen-5.drawio.svg"],
+    "tasks": [
+      {"title": "開発の全体", "counts": {"total": 1089, "done": 701, "doing": 5, "ready": 178, "waiting": 205}, "children": [
+        {"title": "要件定義", "counts": {"total": 84, "done": 84, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "設計", "counts": {"total": 186, "done": 186, "doing": 0, "ready": 0, "waiting": 0}},
+        {"title": "入試の製造", "perWeek": 10, "counts": {"total": 147, "done": 95, "doing": 1, "ready": 43, "waiting": 8}, "children": [
+          {"title": "募集", "counts": {"total": 33, "done": 29, "doing": 1, "ready": 3, "waiting": 0}, "children": [
+            {"title": "要項をしまう", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "募集の画面を直す", "turn": 2, "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "募集の一覧を足す", "turn": 3, "counts": {"total": 5, "done": 1, "doing": 1, "ready": 3, "waiting": 0}}
+          ]},
+          {"title": "出願", "counts": {"total": 50, "done": 30, "doing": 0, "ready": 20, "waiting": 0}, "children": [
+            {"title": "写真の決まり", "status": "done"},
+            {"title": "出願をやめる期限", "status": "done"},
+            {"title": "出願の画面を直す", "turn": 4, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+            {"title": "書類をまとめる", "turn": 5, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+            {"title": "写真を確かめる", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}},
+            {"title": "出願を取り消す", "turn": 9, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}}
+          ]},
+          {"title": "試験", "counts": {"total": 33, "done": 21, "doing": 0, "ready": 12, "waiting": 0}, "children": [
+            {"title": "席の並べ方", "status": "done"},
+            {"title": "遅刻を認める時間", "status": "done"},
+            {"title": "試験の画面を直す", "turn": 6, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+            {"title": "席を割り当てる", "turn": 10, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}},
+            {"title": "遅刻を受け付ける", "turn": 11, "counts": {"total": 2, "done": 0, "doing": 0, "ready": 2, "waiting": 0}}
+          ]},
+          {"title": "合否", "counts": {"total": 31, "done": 15, "doing": 0, "ready": 8, "waiting": 8}, "children": [
+            {"title": "補欠の繰り上げ順", "status": "todo"},
+            {"title": "合格の取り消し方", "status": "todo"},
+            {"title": "合否の使われ方を調べる", "turn": 1, "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "合否の一覧を足す", "turn": 7, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+            {"title": "補欠を繰り上げる", "turn": 12, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "合格を取り消す", "turn": 13, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+          ]}
+        ]},
+        {"title": "学籍の製造", "perWeek": 9, "counts": {"total": 125, "done": 79, "doing": 1, "ready": 25, "waiting": 20}, "children": [
+          {"title": "在学", "counts": {"total": 61, "done": 41, "doing": 0, "ready": 9, "waiting": 11}, "children": [
+            {"title": "在学の使われ方を調べる", "turn": 1, "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "学生の台帳", "counts": {"total": 37, "done": 21, "doing": 0, "ready": 8, "waiting": 8}, "children": [
+              {"title": "合格者を台帳に入れる", "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "学籍番号の付け方", "status": "todo"},
+              {"title": "住所を持つ数", "status": "todo"},
+              {"title": "台帳の画面を直す", "turn": 3, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+              {"title": "番号を付け直す", "turn": 6, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+              {"title": "住所を分ける", "turn": 8, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+            ]},
+            {"title": "名前と顔写真", "counts": {"total": 17, "done": 13, "doing": 0, "ready": 1, "waiting": 3}, "children": [
+              {"title": "名前の表し方", "status": "todo"},
+              {"title": "名前をそろえる", "turn": 7, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+            ]}
+          ]},
+          {"title": "異動", "counts": {"total": 32, "done": 17, "doing": 1, "ready": 5, "waiting": 9}, "children": [
+            {"title": "休学をさかのぼる日", "status": "todo"},
+            {"title": "退学の区切り", "status": "todo"},
+            {"title": "異動の使われ方を調べる", "turn": 2, "counts": {"total": 3, "done": 2, "doing": 1, "ready": 0, "waiting": 0}},
+            {"title": "異動の一覧を足す", "turn": 4, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+            {"title": "休学を入れる", "turn": 9, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}},
+            {"title": "退学を締める", "turn": 10, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 0, "waiting": 3}}
+          ]},
+          {"title": "卒業", "counts": {"total": 32, "done": 21, "doing": 0, "ready": 11, "waiting": 0}, "children": [
+            {"title": "証明の控えを残す", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "単位を受け取る", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "卒業に要る単位", "status": "done"},
+            {"title": "卒業の画面を直す", "turn": 5, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+            {"title": "卒業を判定する", "turn": 11, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}}
+          ]}
+        ]},
+        {"title": "履修の製造", "perWeek": 12, "counts": {"total": 160, "done": 100, "doing": 1, "ready": 48, "waiting": 11}, "children": [
+          {"title": "登録", "counts": {"total": 46, "done": 32, "doing": 1, "ready": 2, "waiting": 11}, "children": [
+            {"title": "在学の学生を取り込む", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "奨学生を先に通す", "counts": {"total": 2, "done": 2, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "取れる上限の数え方", "status": "todo"},
+            {"title": "抽選の順", "status": "todo"},
+            {"title": "登録の使われ方を調べる", "turn": 1, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "登録の画面を直す", "turn": 2, "counts": {"total": 9, "done": 8, "doing": 1, "ready": 0, "waiting": 0}},
+            {"title": "上限で止める", "turn": 8, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 0, "waiting": 5}},
+            {"title": "抽選する", "turn": 9, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 0, "waiting": 6}}
+          ]},
+          {"title": "時間割", "counts": {"total": 39, "done": 25, "doing": 0, "ready": 14, "waiting": 0}, "children": [
+            {"title": "教室が重なるとき", "status": "done"},
+            {"title": "時間割の画面を直す", "turn": 3, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+            {"title": "教室を割り当てる", "turn": 10, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+          ]},
+          {"title": "成績", "counts": {"total": 40, "done": 26, "doing": 0, "ready": 14, "waiting": 0}, "children": [
+            {"title": "点数", "counts": {"total": 23, "done": 15, "doing": 0, "ready": 8, "waiting": 0}, "children": [
+              {"title": "点数の画面を直す", "turn": 4, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}}
+            ]},
+            {"title": "単位", "counts": {"total": 17, "done": 11, "doing": 0, "ready": 6, "waiting": 0}, "children": [
+              {"title": "単位を数える", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "単位の一覧を足す", "turn": 5, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+            ]}
+          ]},
+          {"title": "講義の案内", "counts": {"total": 35, "done": 17, "doing": 0, "ready": 18, "waiting": 0}, "children": [
+            {"title": "講義の検索を足す", "turn": 6, "counts": {"total": 10, "done": 0, "doing": 0, "ready": 10, "waiting": 0}},
+            {"title": "講義の説明を刷る", "turn": 7, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}}
+          ]}
+        ]},
+        {"title": "学費の製造", "perWeek": 8, "counts": {"total": 120, "done": 82, "doing": 1, "ready": 37, "waiting": 0}, "children": [
+          {"title": "請求", "counts": {"total": 43, "done": 35, "doing": 0, "ready": 8, "waiting": 0}, "children": [
+            {"title": "入学金を作る", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "休学の額を引く", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "分けて払う回数", "status": "done"},
+            {"title": "端数の扱い", "status": "done"},
+            {"title": "請求の画面を直す", "turn": 1, "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "回数を分ける", "turn": 6, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+            {"title": "端数をそろえる", "turn": 7, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}}
+          ]},
+          {"title": "奨学金", "counts": {"total": 27, "done": 17, "doing": 1, "ready": 9, "waiting": 0}, "children": [
+            {"title": "奨学金の止め方", "status": "done"},
+            {"title": "奨学金の一覧を足す", "turn": 2, "counts": {"total": 6, "done": 0, "doing": 1, "ready": 5, "waiting": 0}},
+            {"title": "奨学金を止める", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}}
+          ]},
+          {"title": "入金", "counts": {"total": 34, "done": 21, "doing": 0, "ready": 13, "waiting": 0}, "children": [
+            {"title": "入金を合わせる", "turn": 3, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}},
+            {"title": "入金の画面を直す", "turn": 4, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+          ]},
+          {"title": "督促", "counts": {"total": 16, "done": 9, "doing": 0, "ready": 7, "waiting": 0}, "children": [
+            {"title": "督促を送る", "turn": 5, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}}
+          ]}
+        ]},
+        {"title": "窓口の製造", "perWeek": 7, "counts": {"total": 105, "done": 75, "doing": 1, "ready": 25, "waiting": 4}, "children": [
+          {"title": "証明書", "counts": {"total": 32, "done": 25, "doing": 1, "ready": 2, "waiting": 4}, "children": [
+            {"title": "控えを作る", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "証明書の番号", "status": "todo"},
+            {"title": "証明書の使われ方を調べる", "turn": 1, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "卒業の証明を出す", "turn": 2, "counts": {"total": 5, "done": 3, "doing": 1, "ready": 1, "waiting": 0}},
+            {"title": "証明書に番号を付ける", "turn": 6, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
+          ]},
+          {"title": "お知らせ", "counts": {"total": 20, "done": 14, "doing": 0, "ready": 6, "waiting": 0}, "children": [
+            {"title": "お知らせの画面を直す", "turn": 3, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+          ]},
+          {"title": "マイページ", "counts": {"total": 40, "done": 27, "doing": 0, "ready": 13, "waiting": 0}, "children": [
+            {"title": "申請", "counts": {"total": 17, "done": 10, "doing": 0, "ready": 7, "waiting": 0}, "children": [
+              {"title": "申請の画面を直す", "turn": 5, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}}
+            ]},
+            {"title": "見る画面", "counts": {"total": 23, "done": 17, "doing": 0, "ready": 6, "waiting": 0}, "children": [
+              {"title": "出願の様子を見せる", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "履修の結果を見せる", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "要項を見せる", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+              {"title": "請求を見せる画面", "turn": 4, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}}
+            ]}
+          ]},
+          {"title": "相談", "counts": {"total": 13, "done": 9, "doing": 0, "ready": 4, "waiting": 0}, "children": [
+            {"title": "相談を残す年数", "status": "done"},
+            {"title": "相談を消す", "turn": 7, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}}
+          ]}
+        ]},
+        {"title": "結合テスト", "perWeek": 30, "counts": {"total": 120, "done": 0, "doing": 0, "ready": 0, "waiting": 120}},
+        {"title": "切替と教育", "counts": {"total": 42, "done": 0, "doing": 0, "ready": 0, "waiting": 42}}
+      ]}
+    ],
+    "links": [
+      {"kind": "changes", "from": "写真の決まり", "to": "写真を確かめる"},
+      {"kind": "changes", "from": "出願をやめる期限", "to": "出願を取り消す"},
+      {"kind": "changes", "from": "席の並べ方", "to": "席を割り当てる"},
+      {"kind": "changes", "from": "遅刻を認める時間", "to": "遅刻を受け付ける"},
+      {"kind": "changes", "from": "補欠の繰り上げ順", "to": "補欠を繰り上げる"},
+      {"kind": "changes", "from": "合格の取り消し方", "to": "合格を取り消す"},
+      {"kind": "changes", "from": "学籍番号の付け方", "to": "番号を付け直す"},
+      {"kind": "changes", "from": "名前の表し方", "to": "名前をそろえる"},
+      {"kind": "changes", "from": "住所を持つ数", "to": "住所を分ける"},
+      {"kind": "changes", "from": "休学をさかのぼる日", "to": "休学を入れる"},
+      {"kind": "changes", "from": "退学の区切り", "to": "退学を締める"},
+      {"kind": "changes", "from": "卒業に要る単位", "to": "卒業を判定する"},
+      {"kind": "changes", "from": "取れる上限の数え方", "to": "上限で止める"},
+      {"kind": "changes", "from": "抽選の順", "to": "抽選する"},
+      {"kind": "changes", "from": "教室が重なるとき", "to": "教室を割り当てる"},
+      {"kind": "changes", "from": "分けて払う回数", "to": "回数を分ける"},
+      {"kind": "changes", "from": "端数の扱い", "to": "端数をそろえる"},
+      {"kind": "changes", "from": "奨学金の止め方", "to": "奨学金を止める"},
+      {"kind": "changes", "from": "証明書の番号", "to": "証明書に番号を付ける"},
+      {"kind": "changes", "from": "相談を残す年数", "to": "相談を消す"},
+      {"kind": "uses", "from": "合格者を台帳に入れる", "to": "出願"},
+      {"kind": "uses", "from": "出願の様子を見せる", "to": "出願"},
+      {"kind": "uses", "from": "入学金を作る", "to": "補欠を繰り上げる"},
+      {"kind": "uses", "from": "在学の学生を取り込む", "to": "番号を付け直す"},
+      {"kind": "uses", "from": "休学の額を引く", "to": "異動"},
+      {"kind": "uses", "from": "履修の結果を見せる", "to": "抽選する"},
+      {"kind": "uses", "from": "奨学生を先に通す", "to": "奨学金"},
+      {"kind": "uses", "from": "証明の控えを残す", "to": "控えを作る"},
+      {"kind": "uses", "from": "卒業の証明を出す", "to": "卒業"},
+      {"kind": "uses", "from": "請求を見せる画面", "to": "請求"},
+      {"kind": "uses", "from": "要項を見せる", "to": "要項をしまう"},
+      {"kind": "uses", "from": "単位を受け取る", "to": "単位を数える"},
+      {"kind": "precedes", "from": "合否の使われ方を調べる", "to": ["補欠の繰り上げ順", "合格の取り消し方"]},
+      {"kind": "precedes", "from": "在学の使われ方を調べる", "to": ["学籍番号の付け方", "名前の表し方", "住所を持つ数"]},
+      {"kind": "precedes", "from": "異動の使われ方を調べる", "to": ["休学をさかのぼる日", "退学の区切り"]},
+      {"kind": "precedes", "from": "登録の使われ方を調べる", "to": ["取れる上限の数え方", "抽選の順"]},
+      {"kind": "precedes", "from": "証明書の使われ方を調べる", "to": ["証明書の番号"]},
+      {"kind": "precedes", "from": ["入試の製造", "学籍の製造", "履修の製造", "学費の製造", "窓口の製造"], "to": "結合テスト"},
+      {"kind": "precedes", "from": "結合テスト", "to": "切替と教育"}
+    ]
+  }
+]}
