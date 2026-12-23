@@ -1,0 +1,783 @@
+{
+ "examples": [
+  {
+   "name": "確かめる時を決める前。確かめ方は下書き",
+   "screens": ["screen-1.drawio.svg", "screen-2.drawio.svg", "screen-3.drawio.svg", "screen-4.drawio.svg"],
+   "tasks": [
+    {
+     "title": "開発の全体",
+     "counts": {"total": 1159, "done": 685, "doing": 0, "ready": 324, "waiting": 150},
+     "children": [
+      {"title": "要件定義", "counts": {"total": 62, "done": 62, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "設計", "counts": {"total": 149, "done": 149, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "共通の部品の製造",
+       "perWeek": 4,
+       "counts": {"total": 97, "done": 66, "doing": 0, "ready": 31, "waiting": 0},
+       "children": [
+        {
+         "title": "荷物の項目",
+         "counts": {"total": 57, "done": 36, "doing": 0, "ready": 21, "waiting": 0},
+         "children": [
+          {"title": "項目の部品", "counts": {"total": 28, "done": 28, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "荷物の区分を作り直した", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "荷物の番号を長くする", "turn": 1, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}},
+          {"title": "重さの単位をそろえる", "turn": 3, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}},
+          {"title": "荷物の種類を増やす", "turn": 4, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+          {"title": "箱の大きさを足す", "turn": 6, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+          {"title": "冷やす荷物を足す", "turn": 7, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "日付と場所",
+         "counts": {"total": 40, "done": 30, "doing": 0, "ready": 10, "waiting": 0},
+         "children": [
+          {"title": "日付の部品", "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "送り先の項目を分けた", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "お届け日の持ち方を変える", "turn": 2, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "住所の形をそろえる", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "営業所を分ける", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "受付の製造",
+       "perWeek": 11,
+       "counts": {"total": 136, "done": 93, "doing": 0, "ready": 43, "waiting": 0},
+       "children": [
+        {
+         "title": "荷物の登録",
+         "recheckCount": 6,
+         "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "荷物の登録の作り", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "送り状",
+         "recheckCount": 9,
+         "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "送り状の作り", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "受付の画面",
+         "counts": {"total": 34, "done": 9, "doing": 0, "ready": 25, "waiting": 0},
+         "children": [
+          {"title": "登録を探す", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "受付の控えを出す", "turn": 1, "counts": {"total": 11, "done": 2, "doing": 0, "ready": 9, "waiting": 0}},
+          {"title": "登録を取り消す", "turn": 2, "counts": {"total": 16, "done": 0, "doing": 0, "ready": 16, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "送り状の機械",
+         "counts": {"total": 29, "done": 11, "doing": 0, "ready": 18, "waiting": 0},
+         "children": [
+          {"title": "送り状の見本", "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "送り状を刷る", "turn": 3, "counts": {"total": 11, "done": 0, "doing": 0, "ready": 11, "waiting": 0}},
+          {"title": "送り状を読み取る", "turn": 4, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 7, "waiting": 0}}
+         ]
+        },
+        {"title": "お客さまの登録", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "仕分けの製造",
+       "perWeek": 10,
+       "counts": {"total": 116, "done": 69, "doing": 0, "ready": 47, "waiting": 0},
+       "children": [
+        {
+         "title": "行き先の判定",
+         "recheckCount": 4,
+         "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "行き先の判定の作り", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "行き先ごとの棚",
+         "counts": {"total": 39, "done": 14, "doing": 0, "ready": 25, "waiting": 0},
+         "children": [
+          {"title": "行き先の一覧", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "行き先で分ける", "turn": 1, "counts": {"total": 26, "done": 9, "doing": 0, "ready": 17, "waiting": 0}},
+          {"title": "かごへ割り当てる", "turn": 2, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "並べ替え",
+         "counts": {"total": 22, "done": 0, "doing": 0, "ready": 22, "waiting": 0},
+         "children": [
+          {"title": "配る順に並べる", "turn": 3, "counts": {"total": 6, "done": 0, "doing": 0, "ready": 6, "waiting": 0}},
+          {"title": "読めない送り状を分ける", "turn": 4, "counts": {"total": 16, "done": 0, "doing": 0, "ready": 16, "waiting": 0}}
+         ]
+        },
+        {"title": "機械の画面", "counts": {"total": 29, "done": 29, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "輸送の製造",
+       "perWeek": 10,
+       "counts": {"total": 127, "done": 71, "doing": 0, "ready": 56, "waiting": 0},
+       "children": [
+        {
+         "title": "便の割り当て",
+         "recheckCount": 8,
+         "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "便の割り当ての作り", "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "便の積み込み",
+         "counts": {"total": 53, "done": 22, "doing": 0, "ready": 31, "waiting": 0},
+         "children": [
+          {"title": "便の一覧", "counts": {"total": 10, "done": 10, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "便に荷物を載せる", "turn": 1, "counts": {"total": 31, "done": 12, "doing": 0, "ready": 19, "waiting": 0}},
+          {"title": "着いた便を受ける", "turn": 4, "counts": {"total": 12, "done": 0, "doing": 0, "ready": 12, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "便の変更",
+         "counts": {"total": 25, "done": 0, "doing": 0, "ready": 25, "waiting": 0},
+         "children": [
+          {"title": "便の遅れを知らせる", "turn": 2, "counts": {"total": 16, "done": 0, "doing": 0, "ready": 16, "waiting": 0}},
+          {"title": "便を組み替える", "turn": 3, "counts": {"total": 9, "done": 0, "doing": 0, "ready": 9, "waiting": 0}}
+         ]
+        },
+        {"title": "車と運転手", "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "配達の製造",
+       "perWeek": 9,
+       "counts": {"total": 164, "done": 93, "doing": 0, "ready": 71, "waiting": 0},
+       "children": [
+        {
+         "title": "配る順の計画",
+         "recheckCount": 11,
+         "counts": {"total": 28, "done": 28, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "配る順の計画の作り", "counts": {"total": 28, "done": 28, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "不在の受け取り",
+         "recheckCount": 12,
+         "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "不在の受け取りの作り", "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "配達員の地図",
+         "counts": {"total": 52, "done": 9, "doing": 0, "ready": 43, "waiting": 0},
+         "children": [
+          {"title": "配る順の見本", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "配る順を地図に出す", "turn": 1, "counts": {"total": 17, "done": 3, "doing": 0, "ready": 14, "waiting": 0}},
+          {"title": "順番を入れ替える", "turn": 3, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+          {"title": "受け持ちの地域を分ける", "turn": 5, "counts": {"total": 21, "done": 0, "doing": 0, "ready": 21, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "不在の対応",
+         "counts": {"total": 31, "done": 3, "doing": 0, "ready": 28, "waiting": 0},
+         "children": [
+          {"title": "不在の記録", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "不在の札を出す", "turn": 2, "counts": {"total": 13, "done": 0, "doing": 0, "ready": 13, "waiting": 0}},
+          {"title": "受け取り方の割引", "turn": 4, "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0}}
+         ]
+        },
+        {"title": "配達員の端末", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "料金の製造",
+       "perWeek": 9,
+       "counts": {"total": 158, "done": 82, "doing": 0, "ready": 76, "waiting": 0},
+       "children": [
+        {
+         "title": "大きさの区分",
+         "recheckCount": 12,
+         "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "大きさの区分の作り", "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "割引の判定",
+         "recheckCount": 12,
+         "counts": {"total": 23, "done": 23, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [{"title": "割引の判定の作り", "counts": {"total": 23, "done": 23, "doing": 0, "ready": 0, "waiting": 0}}]
+        },
+        {
+         "title": "料金の計算",
+         "counts": {"total": 63, "done": 13, "doing": 0, "ready": 50, "waiting": 0},
+         "children": [
+          {
+           "title": "大きさ別",
+           "counts": {"total": 20, "done": 5, "doing": 0, "ready": 15, "waiting": 0},
+           "children": [
+            {"title": "大きさの一覧", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "大きさの料金", "turn": 2, "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0}}
+           ]
+          },
+          {
+           "title": "割引別",
+           "counts": {"total": 43, "done": 8, "doing": 0, "ready": 35, "waiting": 0},
+           "children": [
+            {"title": "割引の一覧", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "地域ごとの料金", "turn": 1, "counts": {"total": 19, "done": 2, "doing": 0, "ready": 17, "waiting": 0}},
+            {"title": "法人の割引", "turn": 4, "counts": {"total": 18, "done": 0, "doing": 0, "ready": 18, "waiting": 0}}
+           ]
+          }
+         ]
+        },
+        {
+         "title": "請求",
+         "counts": {"total": 26, "done": 0, "doing": 0, "ready": 26, "waiting": 0},
+         "children": [
+          {"title": "配る人の手当", "turn": 3, "counts": {"total": 17, "done": 0, "doing": 0, "ready": 17, "waiting": 0}},
+          {"title": "請求書を出す", "turn": 5, "counts": {"total": 9, "done": 0, "doing": 0, "ready": 9, "waiting": 0}}
+         ]
+        },
+        {"title": "支払い方", "counts": {"total": 25, "done": 25, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "結合テスト",
+       "perWeek": 12,
+       "counts": {"total": 150, "done": 0, "doing": 0, "ready": 0, "waiting": 150},
+       "children": [
+        {"title": "受付のテスト", "turn": 1, "counts": {"total": 35, "done": 0, "doing": 0, "ready": 0, "waiting": 35}},
+        {"title": "仕分けのテスト", "turn": 2, "counts": {"total": 33, "done": 0, "doing": 0, "ready": 0, "waiting": 33}},
+        {"title": "輸送のテスト", "turn": 3, "counts": {"total": 36, "done": 0, "doing": 0, "ready": 0, "waiting": 36}},
+        {"title": "配達のテスト", "turn": 4, "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}},
+        {"title": "料金のテスト", "turn": 5, "counts": {"total": 24, "done": 0, "doing": 0, "ready": 0, "waiting": 24}}
+       ]
+      }
+     ]
+    }
+   ],
+   "links": [
+    {"kind": "needs", "from": "荷物の登録", "to": ["登録を探す", "登録を取り消す", "便に荷物を載せる"]},
+    {"kind": "needs", "from": "送り状", "to": ["送り状の見本", "送り状を刷る", "送り状を読み取る", "読めない送り状を分ける"]},
+    {"kind": "needs", "from": "行き先の判定", "to": ["行き先の一覧", "行き先で分ける", "かごへ割り当てる", "配る順に並べる", "読めない送り状を分ける", "受け持ちの地域を分ける", "地域ごとの料金"]},
+    {"kind": "needs", "from": "便の割り当て", "to": ["便の一覧", "便に荷物を載せる", "便の遅れを知らせる", "便を組み替える", "着いた便を受ける"]},
+    {"kind": "needs", "from": "配る順の計画", "to": ["配る順の見本", "配る順に並べる", "配る順を地図に出す", "順番を入れ替える", "配る人の手当"]},
+    {"kind": "needs", "from": "不在の受け取り", "to": ["不在の記録", "不在の札を出す", "受け取り方の割引"]},
+    {"kind": "needs", "from": "大きさの区分", "to": ["大きさの一覧", "大きさの料金", "配る人の手当", "請求書を出す"]},
+    {"kind": "needs", "from": "割引の判定", "to": ["割引の一覧", "受け取り方の割引", "地域ごとの料金", "法人の割引"]},
+    {"kind": "changes", "from": "送り先の項目を分けた", "to": ["荷物の登録", "送り状", "行き先の判定", "配る順の計画", "不在の受け取り"]},
+    {"kind": "changes", "from": "荷物の区分を作り直した", "to": ["便の割り当て", "大きさの区分", "割引の判定"]},
+    {"kind": "changes", "from": "荷物の番号を長くする", "to": ["行き先の判定", "送り状", "大きさの区分"]},
+    {"kind": "changes", "from": "お届け日の持ち方を変える", "to": ["便の割り当て", "割引の判定", "配る順の計画"]},
+    {"kind": "changes", "from": "重さの単位をそろえる", "to": ["配る順の計画", "大きさの区分", "送り状"]},
+    {"kind": "changes", "from": "荷物の種類を増やす", "to": ["便の割り当て", "送り状", "大きさの区分"]},
+    {"kind": "changes", "from": "住所の形をそろえる", "to": ["行き先の判定", "配る順の計画", "送り状"]},
+    {"kind": "changes", "from": "箱の大きさを足す", "to": ["送り状", "大きさの区分"]},
+    {"kind": "changes", "from": "冷やす荷物を足す", "to": ["便の割り当て", "大きさの区分", "送り状"]},
+    {"kind": "changes", "from": "営業所を分ける", "to": ["行き先の判定"]},
+    {"kind": "precedes", "from": "受付の製造", "to": "受付のテスト"},
+    {"kind": "precedes", "from": "仕分けの製造", "to": "仕分けのテスト"},
+    {"kind": "precedes", "from": "輸送の製造", "to": "輸送のテスト"},
+    {"kind": "precedes", "from": "配達の製造", "to": "配達のテスト"},
+    {"kind": "precedes", "from": "料金の製造", "to": "料金のテスト"}
+   ],
+   "limitCases": [
+    {"base": "荷物の登録", "limitWeek": 3, "redo": [29, 45, 54, 54, 54, 54, 54, 54, 54, 54, 54], "lateWeeks": [0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7]},
+    {"base": "送り状", "limitWeek": 2, "redo": [11, 11, 11, 24, 42, 45, 45, 45, 45, 45, 45], "lateWeeks": [0, 0, 0, 1, 2, 3, 4, 4, 5, 6, 7]},
+    {"base": "行き先の判定", "limitWeek": 2, "redo": [31, 49, 59, 69, 79, 80, 80, 80, 88, 97, 101], "lateWeeks": [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8]},
+    {"base": "便の割り当て", "limitWeek": 3, "redo": [24, 34, 44, 54, 64, 74, 78, 78, 78, 78, 78], "lateWeeks": [0, 0, 0, 0, 1, 2, 3, 3, 4, 5, 6]},
+    {"base": "配る順の計画", "limitWeek": 6, "redo": [9, 18, 28, 30, 43, 54, 54, 54, 54, 54, 54], "lateWeeks": [0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4]},
+    {"base": "不在の受け取り", "limitWeek": 9, "redo": [3, 4, 13, 16, 21, 30, 30, 31, 31, 31, 31], "lateWeeks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]},
+    {"base": "大きさの区分", "limitWeek": 9, "redo": [5, 5, 6, 9, 18, 27, 36, 37, 37, 45, 46], "lateWeeks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]},
+    {"base": "割引の判定", "limitWeek": 10, "redo": [14, 23, 25, 25, 25, 32, 48, 57, 57, 58, 58, 58], "lateWeeks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]}
+   ],
+   "checkCases": [
+    {
+     "name": "変更が入るたびに確かめる",
+     "checks": [
+      {"base": "荷物の登録", "weeks": [0]},
+      {"base": "送り状", "weeks": [0, 1, 3, 4, 5, 6, 7]},
+      {"base": "行き先の判定", "weeks": [0, 1, 5, 8]},
+      {"base": "便の割り当て", "weeks": [0, 2, 4, 7]},
+      {"base": "配る順の計画", "weeks": [0, 2, 3, 5]},
+      {"base": "不在の受け取り", "weeks": [0]},
+      {"base": "大きさの区分", "weeks": [0, 1, 3, 4, 6, 7]},
+      {"base": "割引の判定", "weeks": [0, 2]}
+     ],
+     "checkCount": 269,
+     "testStarts": [
+      {"upper": "受付の製造", "week": 11},
+      {"upper": "仕分けの製造", "week": 14},
+      {"upper": "輸送の製造", "week": 17},
+      {"upper": "配達の製造", "week": 20},
+      {"upper": "料金の製造", "week": 22}
+     ],
+     "switchWeek": 24,
+     "oneBad": [
+      {"base": "荷物の登録", "lateWeeks": 4, "redo": 21},
+      {"base": "送り状", "lateWeeks": 4, "redo": 11},
+      {"base": "行き先の判定", "lateWeeks": 3, "redo": 22},
+      {"base": "便の割り当て", "lateWeeks": 3, "redo": 24},
+      {"base": "配る順の計画", "lateWeeks": 3, "redo": 9},
+      {"base": "不在の受け取り", "lateWeeks": 3, "redo": 3},
+      {"base": "大きさの区分", "lateWeeks": 3, "redo": 5},
+      {"base": "割引の判定", "lateWeeks": 3, "redo": 8}
+     ],
+     "onTime": 0,
+     "worstWeeks": 6
+    },
+    {
+     "name": "最後に1回だけ確かめる",
+     "checks": [
+      {"base": "荷物の登録"},
+      {"base": "送り状"},
+      {"base": "行き先の判定"},
+      {"base": "便の割り当て"},
+      {"base": "配る順の計画"},
+      {"base": "不在の受け取り"},
+      {"base": "大きさの区分"},
+      {"base": "割引の判定"}
+     ],
+     "checkCount": 74,
+     "testStarts": [
+      {"upper": "受付の製造", "week": 8},
+      {"upper": "仕分けの製造", "week": 11},
+      {"upper": "輸送の製造", "week": 14},
+      {"upper": "配達の製造", "week": 17},
+      {"upper": "料金の製造", "week": 19}
+     ],
+     "switchWeek": 21,
+     "oneBad": [
+      {"base": "荷物の登録", "lateWeeks": 1, "redo": 54},
+      {"base": "送り状", "lateWeeks": 4, "redo": 45},
+      {"base": "行き先の判定", "lateWeeks": 6, "redo": 101},
+      {"base": "便の割り当て", "lateWeeks": 3, "redo": 78},
+      {"base": "配る順の計画", "lateWeeks": 2, "redo": 54},
+      {"base": "不在の受け取り", "lateWeeks": 0, "redo": 31},
+      {"base": "大きさの区分", "lateWeeks": 0, "redo": 46},
+      {"base": "割引の判定", "lateWeeks": 0, "redo": 58}
+     ],
+     "onTime": 6,
+     "worstWeeks": 10
+    },
+    {
+     "name": "変更が出そろってから1回",
+     "checks": [
+      {"base": "荷物の登録", "weeks": [0]},
+      {"base": "送り状", "weeks": [7]},
+      {"base": "行き先の判定", "weeks": [8]},
+      {"base": "便の割り当て", "weeks": [7]},
+      {"base": "配る順の計画", "weeks": [5]},
+      {"base": "不在の受け取り", "weeks": [0]},
+      {"base": "大きさの区分", "weeks": [7]},
+      {"base": "割引の判定", "weeks": [2]}
+     ],
+     "checkCount": 74,
+     "testStarts": [
+      {"upper": "受付の製造", "week": 8},
+      {"upper": "仕分けの製造", "week": 11},
+      {"upper": "輸送の製造", "week": 14},
+      {"upper": "配達の製造", "week": 17},
+      {"upper": "料金の製造", "week": 19}
+     ],
+     "switchWeek": 21,
+     "oneBad": [
+      {"base": "荷物の登録", "lateWeeks": 0, "redo": 29},
+      {"base": "送り状", "lateWeeks": 4, "redo": 45},
+      {"base": "行き先の判定", "lateWeeks": 6, "redo": 88},
+      {"base": "便の割り当て", "lateWeeks": 3, "redo": 78},
+      {"base": "配る順の計画", "lateWeeks": 0, "redo": 54},
+      {"base": "不在の受け取り", "lateWeeks": 0, "redo": 3},
+      {"base": "大きさの区分", "lateWeeks": 0, "redo": 37},
+      {"base": "割引の判定", "lateWeeks": 0, "redo": 25}
+     ],
+     "onTime": 32,
+     "worstWeeks": 6
+    },
+    {
+     "name": "30件たまったら確かめる",
+     "checks": [
+      {"base": "荷物の登録", "weeks": [2]},
+      {"base": "送り状", "weeks": [4, 7]},
+      {"base": "行き先の判定", "weeks": [1, 8]},
+      {"base": "便の割り当て", "weeks": [1, 7]},
+      {"base": "配る順の計画", "weeks": [5]},
+      {"base": "不在の受け取り", "weeks": [8]},
+      {"base": "大きさの区分", "weeks": [6, 7]},
+      {"base": "割引の判定", "weeks": [7]}
+     ],
+     "checkCount": 107,
+     "testStarts": [
+      {"upper": "受付の製造", "week": 8},
+      {"upper": "仕分けの製造", "week": 11},
+      {"upper": "輸送の製造", "week": 14},
+      {"upper": "配達の製造", "week": 17},
+      {"upper": "料金の製造", "week": 19}
+     ],
+     "switchWeek": 21,
+     "oneBad": [
+      {"base": "荷物の登録", "lateWeeks": 1, "redo": 54},
+      {"base": "送り状", "lateWeeks": 2, "redo": 41},
+      {"base": "行き先の判定", "lateWeeks": 0, "redo": 49},
+      {"base": "便の割り当て", "lateWeeks": 0, "redo": 34},
+      {"base": "配る順の計画", "lateWeeks": 0, "redo": 54},
+      {"base": "不在の受け取り", "lateWeeks": 0, "redo": 31},
+      {"base": "大きさの区分", "lateWeeks": 0, "redo": 37},
+      {"base": "割引の判定", "lateWeeks": 0, "redo": 45}
+     ],
+     "onTime": 36,
+     "worstWeeks": 4
+    },
+    {
+     "name": "枝ごとに分ける",
+     "checks": [
+      {"base": "荷物の登録", "weeks": [0]},
+      {"base": "送り状", "weeks": [2, 7]},
+      {"base": "行き先の判定", "weeks": [2, 8]},
+      {"base": "便の割り当て", "weeks": [3, 7]},
+      {"base": "配る順の計画", "weeks": [5]},
+      {"base": "不在の受け取り", "weeks": [0]},
+      {"base": "大きさの区分", "weeks": [7]},
+      {"base": "割引の判定", "weeks": [2]}
+     ],
+     "checkCount": 95,
+     "testStarts": [
+      {"upper": "受付の製造", "week": 8},
+      {"upper": "仕分けの製造", "week": 11},
+      {"upper": "輸送の製造", "week": 14},
+      {"upper": "配達の製造", "week": 17},
+      {"upper": "料金の製造", "week": 19}
+     ],
+     "switchWeek": 21,
+     "oneBad": [
+      {"base": "荷物の登録", "lateWeeks": 0, "redo": 29},
+      {"base": "送り状", "lateWeeks": 0, "redo": 11},
+      {"base": "行き先の判定", "lateWeeks": 0, "redo": 59},
+      {"base": "便の割り当て", "lateWeeks": 0, "redo": 54},
+      {"base": "配る順の計画", "lateWeeks": 0, "redo": 54},
+      {"base": "不在の受け取り", "lateWeeks": 0, "redo": 3},
+      {"base": "大きさの区分", "lateWeeks": 0, "redo": 37},
+      {"base": "割引の判定", "lateWeeks": 0, "redo": 25}
+     ],
+     "onTime": 192,
+     "worstWeeks": 2,
+     "chosen": true
+    }
+   ],
+   "pairCases": [{"bases": ["荷物の登録", "送り状"], "lateWeeks": 2}]
+  },
+  {
+   "name": "枝ごとに分けると決めて3週後。「送り状」が合わないと分かった直後",
+   "screens": ["screen-5.drawio.svg"],
+   "tasks": [
+    {
+     "title": "開発の全体",
+     "counts": {"total": 1263, "done": 832, "doing": 6, "ready": 186, "waiting": 239},
+     "children": [
+      {"title": "要件定義", "counts": {"total": 62, "done": 62, "doing": 0, "ready": 0, "waiting": 0}},
+      {"title": "設計", "counts": {"total": 149, "done": 149, "doing": 0, "ready": 0, "waiting": 0}},
+      {
+       "title": "共通の部品の製造",
+       "perWeek": 4,
+       "counts": {"total": 97, "done": 77, "doing": 1, "ready": 19, "waiting": 0},
+       "children": [
+        {
+         "title": "荷物の項目",
+         "counts": {"total": 57, "done": 44, "doing": 1, "ready": 12, "waiting": 0},
+         "children": [
+          {"title": "項目の部品", "counts": {"total": 28, "done": 28, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "荷物の区分を作り直した", "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "荷物の番号を長くする", "turn": 1, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "重さの単位をそろえる", "turn": 3, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "荷物の種類を増やす", "turn": 4, "counts": {"total": 5, "done": 0, "doing": 1, "ready": 4, "waiting": 0}},
+          {"title": "箱の大きさを足す", "turn": 6, "counts": {"total": 5, "done": 0, "doing": 0, "ready": 5, "waiting": 0}},
+          {"title": "冷やす荷物を足す", "turn": 7, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "日付と場所",
+         "counts": {"total": 40, "done": 33, "doing": 0, "ready": 7, "waiting": 0},
+         "children": [
+          {"title": "日付の部品", "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "送り先の項目を分けた", "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "お届け日の持ち方を変える", "turn": 2, "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "住所の形をそろえる", "turn": 5, "counts": {"total": 3, "done": 0, "doing": 0, "ready": 3, "waiting": 0}},
+          {"title": "営業所を分ける", "turn": 8, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 4, "waiting": 0}}
+         ]
+        }
+       ]
+      },
+      {
+       "title": "受付の製造",
+       "perWeek": 11,
+       "counts": {"total": 169, "done": 115, "doing": 1, "ready": 15, "waiting": 38},
+       "children": [
+        {
+         "title": "荷物の登録",
+         "recheckCount": 6,
+         "counts": {"total": 30, "done": 30, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "荷物の登録の作り", "counts": {"total": 24, "done": 24, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "荷物の登録の確かめ", "turn": 1, "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "送り状",
+         "recheckCount": 9,
+         "counts": {"total": 45, "done": 27, "doing": 1, "ready": 8, "waiting": 9},
+         "children": [
+          {"title": "送り状の作り", "counts": {"total": 18, "done": 18, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "送り状の確かめ1", "turn": 3, "counts": {"total": 9, "done": 9, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "送り状の確かめ2", "turn": 8, "counts": {"total": 9, "done": 0, "doing": 0, "ready": 0, "waiting": 9}},
+          {"title": "送り状の直し", "turn": 4, "counts": {"total": 9, "done": 0, "doing": 1, "ready": 8, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "受付の画面",
+         "counts": {"total": 34, "done": 27, "doing": 0, "ready": 7, "waiting": 0},
+         "children": [
+          {"title": "登録を探す", "counts": {"total": 7, "done": 7, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "受付の控えを出す", "turn": 2, "counts": {"total": 11, "done": 11, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "登録を取り消す", "turn": 5, "counts": {"total": 16, "done": 9, "doing": 0, "ready": 7, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "送り状の機械",
+         "counts": {"total": 29, "done": 0, "doing": 0, "ready": 0, "waiting": 29},
+         "children": [
+          {"title": "送り状の見本", "counts": {"total": 11, "done": 0, "doing": 0, "ready": 0, "waiting": 11}},
+          {"title": "送り状を刷る", "turn": 6, "counts": {"total": 11, "done": 0, "doing": 0, "ready": 0, "waiting": 11}},
+          {"title": "送り状を読み取る", "turn": 7, "counts": {"total": 7, "done": 0, "doing": 0, "ready": 0, "waiting": 7}}
+         ]
+        },
+        {"title": "お客さまの登録", "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "仕分けの製造",
+       "perWeek": 10,
+       "counts": {"total": 124, "done": 99, "doing": 1, "ready": 4, "waiting": 20},
+       "children": [
+        {
+         "title": "行き先の判定",
+         "recheckCount": 4,
+         "counts": {"total": 34, "done": 30, "doing": 0, "ready": 0, "waiting": 4},
+         "children": [
+          {"title": "行き先の判定の作り", "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "行き先の判定の確かめ1", "turn": 2, "counts": {"total": 4, "done": 4, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "行き先の判定の確かめ2", "turn": 6, "counts": {"total": 4, "done": 0, "doing": 0, "ready": 0, "waiting": 4}}
+         ]
+        },
+        {
+         "title": "行き先ごとの棚",
+         "counts": {"total": 39, "done": 39, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "行き先の一覧", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "行き先で分ける", "turn": 1, "counts": {"total": 26, "done": 26, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "かごへ割り当てる", "turn": 3, "counts": {"total": 8, "done": 8, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "並べ替え",
+         "counts": {"total": 22, "done": 1, "doing": 1, "ready": 4, "waiting": 16},
+         "children": [
+          {"title": "配る順に並べる", "turn": 4, "counts": {"total": 6, "done": 1, "doing": 1, "ready": 4, "waiting": 0}},
+          {"title": "読めない送り状を分ける", "turn": 5, "counts": {"total": 16, "done": 0, "doing": 0, "ready": 0, "waiting": 16}}
+         ]
+        },
+        {"title": "機械の画面", "counts": {"total": 29, "done": 29, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "輸送の製造",
+       "perWeek": 10,
+       "counts": {"total": 143, "done": 101, "doing": 1, "ready": 33, "waiting": 8},
+       "children": [
+        {
+         "title": "便の割り当て",
+         "recheckCount": 8,
+         "counts": {"total": 38, "done": 22, "doing": 1, "ready": 7, "waiting": 8},
+         "children": [
+          {"title": "便の割り当ての作り", "counts": {"total": 22, "done": 22, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "便の割り当ての確かめ1", "turn": 2, "counts": {"total": 8, "done": 0, "doing": 1, "ready": 7, "waiting": 0}},
+          {"title": "便の割り当ての確かめ2", "turn": 6, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 0, "waiting": 8}}
+         ]
+        },
+        {
+         "title": "便の積み込み",
+         "counts": {"total": 53, "done": 41, "doing": 0, "ready": 12, "waiting": 0},
+         "children": [
+          {"title": "便の一覧", "counts": {"total": 10, "done": 10, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "便に荷物を載せる", "turn": 1, "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "着いた便を受ける", "turn": 5, "counts": {"total": 12, "done": 0, "doing": 0, "ready": 12, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "便の変更",
+         "counts": {"total": 25, "done": 11, "doing": 0, "ready": 14, "waiting": 0},
+         "children": [
+          {"title": "便の遅れを知らせる", "turn": 3, "counts": {"total": 16, "done": 11, "doing": 0, "ready": 5, "waiting": 0}},
+          {"title": "便を組み替える", "turn": 4, "counts": {"total": 9, "done": 0, "doing": 0, "ready": 9, "waiting": 0}}
+         ]
+        },
+        {"title": "車と運転手", "counts": {"total": 27, "done": 27, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "配達の製造",
+       "perWeek": 9,
+       "counts": {"total": 187, "done": 120, "doing": 1, "ready": 55, "waiting": 11},
+       "children": [
+        {
+         "title": "配る順の計画",
+         "recheckCount": 11,
+         "counts": {"total": 39, "done": 28, "doing": 0, "ready": 0, "waiting": 11},
+         "children": [
+          {"title": "配る順の計画の作り", "counts": {"total": 28, "done": 28, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "配る順の計画の確かめ", "turn": 4, "counts": {"total": 11, "done": 0, "doing": 0, "ready": 0, "waiting": 11}}
+         ]
+        },
+        {
+         "title": "不在の受け取り",
+         "recheckCount": 12,
+         "counts": {"total": 31, "done": 31, "doing": 0, "ready": 0, "waiting": 0},
+         "children": [
+          {"title": "不在の受け取りの作り", "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "不在の受け取りの確かめ", "turn": 1, "counts": {"total": 12, "done": 12, "doing": 0, "ready": 0, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "配達員の地図",
+         "counts": {"total": 52, "done": 23, "doing": 0, "ready": 29, "waiting": 0},
+         "children": [
+          {"title": "配る順の見本", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "配る順を地図に出す", "turn": 2, "counts": {"total": 17, "done": 17, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "順番を入れ替える", "turn": 5, "counts": {"total": 8, "done": 0, "doing": 0, "ready": 8, "waiting": 0}},
+          {"title": "受け持ちの地域を分ける", "turn": 7, "counts": {"total": 21, "done": 0, "doing": 0, "ready": 21, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "不在の対応",
+         "counts": {"total": 31, "done": 4, "doing": 1, "ready": 26, "waiting": 0},
+         "children": [
+          {"title": "不在の記録", "counts": {"total": 3, "done": 3, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "不在の札を出す", "turn": 3, "counts": {"total": 13, "done": 1, "doing": 1, "ready": 11, "waiting": 0}},
+          {"title": "受け取り方の割引", "turn": 6, "counts": {"total": 15, "done": 0, "doing": 0, "ready": 15, "waiting": 0}}
+         ]
+        },
+        {"title": "配達員の端末", "counts": {"total": 34, "done": 34, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "料金の製造",
+       "perWeek": 9,
+       "counts": {"total": 182, "done": 109, "doing": 1, "ready": 60, "waiting": 12},
+       "children": [
+        {
+         "title": "大きさの区分",
+         "recheckCount": 12,
+         "counts": {"total": 33, "done": 21, "doing": 0, "ready": 0, "waiting": 12},
+         "children": [
+          {"title": "大きさの区分の作り", "counts": {"total": 21, "done": 21, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "大きさの区分の確かめ", "turn": 5, "counts": {"total": 12, "done": 0, "doing": 0, "ready": 0, "waiting": 12}}
+         ]
+        },
+        {
+         "title": "割引の判定",
+         "recheckCount": 12,
+         "counts": {"total": 35, "done": 32, "doing": 1, "ready": 2, "waiting": 0},
+         "children": [
+          {"title": "割引の判定の作り", "counts": {"total": 23, "done": 23, "doing": 0, "ready": 0, "waiting": 0}},
+          {"title": "割引の判定の確かめ", "turn": 2, "counts": {"total": 12, "done": 9, "doing": 1, "ready": 2, "waiting": 0}}
+         ]
+        },
+        {
+         "title": "料金の計算",
+         "counts": {"total": 63, "done": 31, "doing": 0, "ready": 32, "waiting": 0},
+         "children": [
+          {
+           "title": "大きさ別",
+           "counts": {"total": 20, "done": 6, "doing": 0, "ready": 14, "waiting": 0},
+           "children": [
+            {"title": "大きさの一覧", "counts": {"total": 5, "done": 5, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "大きさの料金", "turn": 3, "counts": {"total": 15, "done": 1, "doing": 0, "ready": 14, "waiting": 0}}
+           ]
+          },
+          {
+           "title": "割引別",
+           "counts": {"total": 43, "done": 25, "doing": 0, "ready": 18, "waiting": 0},
+           "children": [
+            {"title": "割引の一覧", "counts": {"total": 6, "done": 6, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "地域ごとの料金", "turn": 1, "counts": {"total": 19, "done": 19, "doing": 0, "ready": 0, "waiting": 0}},
+            {"title": "法人の割引", "turn": 6, "counts": {"total": 18, "done": 0, "doing": 0, "ready": 18, "waiting": 0}}
+           ]
+          }
+         ]
+        },
+        {
+         "title": "請求",
+         "counts": {"total": 26, "done": 0, "doing": 0, "ready": 26, "waiting": 0},
+         "children": [
+          {"title": "配る人の手当", "turn": 4, "counts": {"total": 17, "done": 0, "doing": 0, "ready": 17, "waiting": 0}},
+          {"title": "請求書を出す", "turn": 7, "counts": {"total": 9, "done": 0, "doing": 0, "ready": 9, "waiting": 0}}
+         ]
+        },
+        {"title": "支払い方", "counts": {"total": 25, "done": 25, "doing": 0, "ready": 0, "waiting": 0}}
+       ]
+      },
+      {
+       "title": "結合テスト",
+       "perWeek": 12,
+       "counts": {"total": 150, "done": 0, "doing": 0, "ready": 0, "waiting": 150},
+       "children": [
+        {"title": "受付のテスト", "turn": 1, "counts": {"total": 35, "done": 0, "doing": 0, "ready": 0, "waiting": 35}},
+        {"title": "仕分けのテスト", "turn": 2, "counts": {"total": 33, "done": 0, "doing": 0, "ready": 0, "waiting": 33}},
+        {"title": "輸送のテスト", "turn": 3, "counts": {"total": 36, "done": 0, "doing": 0, "ready": 0, "waiting": 36}},
+        {"title": "配達のテスト", "turn": 4, "counts": {"total": 22, "done": 0, "doing": 0, "ready": 0, "waiting": 22}},
+        {"title": "料金のテスト", "turn": 5, "counts": {"total": 24, "done": 0, "doing": 0, "ready": 0, "waiting": 24}}
+       ]
+      }
+     ]
+    }
+   ],
+   "links": [
+    {"kind": "needs", "from": "荷物の登録", "to": ["登録を探す", "登録を取り消す", "便に荷物を載せる"]},
+    {"kind": "needs", "from": "送り状", "to": ["送り状の見本", "送り状を刷る", "送り状を読み取る", "読めない送り状を分ける"]},
+    {"kind": "needs", "from": "行き先の判定", "to": ["行き先の一覧", "行き先で分ける", "かごへ割り当てる", "配る順に並べる", "読めない送り状を分ける", "受け持ちの地域を分ける", "地域ごとの料金"]},
+    {"kind": "needs", "from": "便の割り当て", "to": ["便の一覧", "便に荷物を載せる", "便の遅れを知らせる", "便を組み替える", "着いた便を受ける"]},
+    {"kind": "needs", "from": "配る順の計画", "to": ["配る順の見本", "配る順に並べる", "配る順を地図に出す", "順番を入れ替える", "配る人の手当"]},
+    {"kind": "needs", "from": "不在の受け取り", "to": ["不在の記録", "不在の札を出す", "受け取り方の割引"]},
+    {"kind": "needs", "from": "大きさの区分", "to": ["大きさの一覧", "大きさの料金", "配る人の手当", "請求書を出す"]},
+    {"kind": "needs", "from": "割引の判定", "to": ["割引の一覧", "受け取り方の割引", "地域ごとの料金", "法人の割引"]},
+    {"kind": "changes", "from": "送り先の項目を分けた", "to": ["荷物の登録", "送り状", "行き先の判定", "配る順の計画", "不在の受け取り"]},
+    {"kind": "changes", "from": "荷物の区分を作り直した", "to": ["便の割り当て", "大きさの区分", "割引の判定"]},
+    {"kind": "changes", "from": "荷物の番号を長くする", "to": ["行き先の判定", "送り状", "大きさの区分"]},
+    {"kind": "changes", "from": "お届け日の持ち方を変える", "to": ["便の割り当て", "割引の判定", "配る順の計画"]},
+    {"kind": "changes", "from": "重さの単位をそろえる", "to": ["配る順の計画", "大きさの区分", "送り状"]},
+    {"kind": "changes", "from": "荷物の種類を増やす", "to": ["便の割り当て", "送り状", "大きさの区分"]},
+    {"kind": "changes", "from": "住所の形をそろえる", "to": ["行き先の判定", "配る順の計画", "送り状"]},
+    {"kind": "changes", "from": "箱の大きさを足す", "to": ["送り状", "大きさの区分"]},
+    {"kind": "changes", "from": "冷やす荷物を足す", "to": ["便の割り当て", "大きさの区分", "送り状"]},
+    {"kind": "changes", "from": "営業所を分ける", "to": ["行き先の判定"]},
+    {"kind": "precedes", "from": "受付の製造", "to": "受付のテスト"},
+    {"kind": "precedes", "from": "仕分けの製造", "to": "仕分けのテスト"},
+    {"kind": "precedes", "from": "輸送の製造", "to": "輸送のテスト"},
+    {"kind": "precedes", "from": "配達の製造", "to": "配達のテスト"},
+    {"kind": "precedes", "from": "料金の製造", "to": "料金のテスト"},
+    {"kind": "verifies", "from": "荷物の登録の確かめ", "to": "荷物の登録"},
+    {"kind": "precedes", "from": ["送り先の項目を分けた"], "to": "荷物の登録の確かめ"},
+    {"kind": "verifies", "from": "送り状の確かめ1", "to": "送り状"},
+    {"kind": "precedes", "from": ["送り先の項目を分けた", "荷物の番号を長くする"], "to": "送り状の確かめ1"},
+    {"kind": "verifies", "from": "送り状の確かめ2", "to": "送り状"},
+    {"kind": "precedes", "from": ["送り先の項目を分けた", "荷物の番号を長くする", "重さの単位をそろえる", "荷物の種類を増やす", "住所の形をそろえる", "箱の大きさを足す", "冷やす荷物を足す"], "to": "送り状の確かめ2"},
+    {"kind": "verifies", "from": "行き先の判定の確かめ1", "to": "行き先の判定"},
+    {"kind": "precedes", "from": ["送り先の項目を分けた", "荷物の番号を長くする"], "to": "行き先の判定の確かめ1"},
+    {"kind": "verifies", "from": "行き先の判定の確かめ2", "to": "行き先の判定"},
+    {"kind": "precedes", "from": ["送り先の項目を分けた", "荷物の番号を長くする", "住所の形をそろえる", "営業所を分ける"], "to": "行き先の判定の確かめ2"},
+    {"kind": "verifies", "from": "便の割り当ての確かめ1", "to": "便の割り当て"},
+    {"kind": "precedes", "from": ["荷物の区分を作り直した", "お届け日の持ち方を変える"], "to": "便の割り当ての確かめ1"},
+    {"kind": "verifies", "from": "便の割り当ての確かめ2", "to": "便の割り当て"},
+    {"kind": "precedes", "from": ["荷物の区分を作り直した", "お届け日の持ち方を変える", "荷物の種類を増やす", "冷やす荷物を足す"], "to": "便の割り当ての確かめ2"},
+    {"kind": "verifies", "from": "配る順の計画の確かめ", "to": "配る順の計画"},
+    {"kind": "precedes", "from": ["送り先の項目を分けた", "お届け日の持ち方を変える", "重さの単位をそろえる", "住所の形をそろえる"], "to": "配る順の計画の確かめ"},
+    {"kind": "verifies", "from": "不在の受け取りの確かめ", "to": "不在の受け取り"},
+    {"kind": "precedes", "from": ["送り先の項目を分けた"], "to": "不在の受け取りの確かめ"},
+    {"kind": "verifies", "from": "大きさの区分の確かめ", "to": "大きさの区分"},
+    {"kind": "precedes", "from": ["荷物の区分を作り直した", "荷物の番号を長くする", "重さの単位をそろえる", "荷物の種類を増やす", "箱の大きさを足す", "冷やす荷物を足す"], "to": "大きさの区分の確かめ"},
+    {"kind": "verifies", "from": "割引の判定の確かめ", "to": "割引の判定"},
+    {"kind": "precedes", "from": ["荷物の区分を作り直した", "お届け日の持ち方を変える"], "to": "割引の判定の確かめ"},
+    {"kind": "fixes", "from": "送り状の直し", "to": "送り状"}
+   ]
+  }
+ ]
+}
