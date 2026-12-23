@@ -17,6 +17,7 @@ PROPOSALS = ROOT / "proposals"
 APPROACHES = ROOT / "approaches"
 SCREEN = re.compile(r"screen-(\d+)\.drawio\.svg")
 HEADINGS = ["狙い", "画面", "データ構造", "集計と表示の決まり", "操作", "弱い点"]
+AIM_ITEMS = ["構成", "状態の持ち方", "データフロー", "依存の向き", "トレードオフ"]
 APPROACH_HEADINGS = ["狙い", "全体の形", "共通ライブラリ", "パーツ群", "組み立て", "確かめたこと", "ほかの方式との違い", "弱い点"]
 # 実装コードは置かない（オーナーの依頼、2026-12-22）
 FORBIDDEN = ["src", "docs", "e2e", "package.json", "index.html"]
@@ -177,6 +178,9 @@ def check_approach(folder: Path) -> list[str]:
     errors += check_readme(folder / "README.md", APPROACH_HEADINGS)
     text = (folder / "README.md").read_text(encoding="utf-8")
     files = re.findall(r"^\*\*`([^`\n]+\.tsx?)`\*\*[^\n]*\n+```tsx?\n", text, re.M)
+    # 「狙い」は、どの案も同じ5項目で書く
+    aim = re.search(r"^## 狙い\n(.*?)(?=^## )", text, re.M | re.S)
+    errors += [f"「狙い」に「{x}」がない" for x in AIM_ITEMS if not aim or f"- **{x}**：" not in aim.group(1)]
     # パーツの仕様書（なくてもよい）
     for spec in sorted((folder / "specs").glob("*")):
         if spec.suffix != ".md":
